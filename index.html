@@ -72,7 +72,7 @@
   button:hover:not(:disabled) { border-color: var(--muted); }
   button:disabled { opacity: .4; cursor: not-allowed; }
   button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  #cm .cm-editor.cm-focused { outline: none; }
+  :is(#cm, #cm2) .cm-editor.cm-focused { outline: none; }
   #lang { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--edit); border: 1px solid var(--line); border-radius: var(--radius); padding: 5px 8px; cursor: pointer; }
   #lang:disabled { opacity: .4; cursor: not-allowed; }
   #run { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); padding: 5px 18px; }
@@ -115,23 +115,53 @@
   .mono { font: 400 14.5px/1.6 ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; tab-size: 4; }
   .editor { flex: 1; min-height: 0; display: flex; background: var(--edit); }
   .codewrap { position: relative; flex: 1; min-width: 0; min-height: 0; }
-  #cm { position: absolute; inset: 0; }
-  #cm .cm-editor { height: 100%; background: transparent; color: var(--ink); }
-  #cm .cm-scroller { font: inherit !important; line-height: inherit !important; overflow: auto; }
-  #cm .cm-content { padding: 14px 0 40px 0; caret-color: var(--ink); font: inherit; }
-  #cm .cm-line { padding: 0 14px; }
-  #cm .cm-gutters { background: var(--edit); color: #566074; border: 0; border-right: 1px solid var(--line); user-select: none; }
-  #cm .cm-gutters .cm-gutterElement { padding: 0 10px 0 0 !important; min-width: 52px; text-align: right; }
-  #cm .cm-lineNumbers .cm-gutterElement { padding-top: 0; }
-  #cm .cm-lineNumbers .gbad { color: var(--err); }
-  #cm .cm-lineNumbers .gbad::before { content: "\25CF "; font-size: 10px; vertical-align: 1px; }
-  #cm .bad { text-decoration: underline wavy var(--err); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  #cm .cm-content ::selection, #cm .cm-content::selection { background: #2f4a6b; }
-  #cm .cm-placeholder { color: var(--muted); opacity: .7; }
-  #cm .tk { color: var(--k); } #cm .tb { color: var(--b); } #cm .ts { color: var(--s); }
-  #cm .tn { color: var(--n); } #cm .tc { color: var(--c); font-style: italic; }
-  #cm .cm-matchingBracket { background: rgba(120,160,255,.25); outline: 1px solid rgba(120,160,255,.35); }
-  #cm .cm-nonmatchingBracket { color: var(--err); }
+  #cm, #cm2 { position: absolute; inset: 0; }
+  /* ---------- Phase 4: panes, split editor, console dock ---------- */
+  #editorArea { position: relative; }
+  #editorArea[data-split="h"] { flex-direction: column; }
+  .pane { position: relative; display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; min-height: 0; }
+  #editorArea:not([data-split="none"]) #pane1 { flex: 0 0 auto; }
+  #editorArea:not([data-split="none"]) .pane { min-width: 120px; min-height: 90px; }
+  #editorArea[data-split="none"] #pane2, #editorArea[data-split="none"] #paneDiv, #editorArea[data-split="none"] .paneHead { display: none; }
+  #paneDiv { flex: 0 0 7px; background: var(--line); touch-action: none; }
+  #paneDiv:hover, #paneDiv.drag, #paneDiv:focus-visible { background: var(--accent); }
+  #editorArea[data-split="v"] #paneDiv { cursor: col-resize; }
+  #editorArea[data-split="h"] #paneDiv { cursor: row-resize; }
+  #editorArea.dragging { user-select: none; }
+  .paneHead { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; height: 26px; box-sizing: border-box; padding: 0 4px 0 8px; font-size: 12px; color: var(--muted); background: var(--bar); border-top: 2px solid transparent; border-bottom: 1px solid var(--line); }
+  .paneHead .paneNum { flex: 0 0 auto; min-width: 16px; text-align: center; border: 1px solid var(--line); border-radius: 4px; font-size: 11px; line-height: 14px; }
+  .paneHead .paneName { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .paneHead .paneX { flex: 0 0 auto; border: 0; padding: 0 6px; font-size: 16px; line-height: 1.2; background: transparent; color: var(--muted); }
+  .paneHead .paneX:hover { color: var(--err); }
+  .pane.focus .paneHead { color: var(--ink); border-top-color: var(--accent); font-weight: 600; }
+  .pane.focus .paneHead .paneNum { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  html[data-contrast="high"] .pane.focus .paneHead { border-top-width: 4px; text-decoration: underline; }
+  .ftab.other { box-shadow: inset 0 -2px 0 var(--muted); }
+  #layHint { display: none; }
+  @media (max-width: 699px) {
+    #rotate, #splitBtn { display: none; }
+    #editorArea #pane2, #editorArea #paneDiv, #editorArea .paneHead { display: none; }
+    #editorArea #pane1 { flex: 1 1 0; }
+    main#main { flex-direction: column; }
+    #layPreset { display: none; }
+    #layHint { display: block; }
+  }
+  :is(#cm, #cm2) .cm-editor { height: 100%; background: transparent; color: var(--ink); }
+  :is(#cm, #cm2) .cm-scroller { font: inherit !important; line-height: inherit !important; overflow: auto; }
+  :is(#cm, #cm2) .cm-content { padding: 14px 0 40px 0; caret-color: var(--ink); font: inherit; }
+  :is(#cm, #cm2) .cm-line { padding: 0 14px; }
+  :is(#cm, #cm2) .cm-gutters { background: var(--edit); color: #566074; border: 0; border-right: 1px solid var(--line); user-select: none; }
+  :is(#cm, #cm2) .cm-gutters .cm-gutterElement { padding: 0 10px 0 0 !important; min-width: 52px; text-align: right; }
+  :is(#cm, #cm2) .cm-lineNumbers .cm-gutterElement { padding-top: 0; }
+  :is(#cm, #cm2) .cm-lineNumbers .gbad { color: var(--err); }
+  :is(#cm, #cm2) .cm-lineNumbers .gbad::before { content: "\25CF "; font-size: 10px; vertical-align: 1px; }
+  :is(#cm, #cm2) .bad { text-decoration: underline wavy var(--err); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :is(#cm, #cm2) .cm-content ::selection, :is(#cm, #cm2) .cm-content::selection { background: #2f4a6b; }
+  :is(#cm, #cm2) .cm-placeholder { color: var(--muted); opacity: .7; }
+  :is(#cm, #cm2) .tk { color: var(--k); } :is(#cm, #cm2) .tb { color: var(--b); } :is(#cm, #cm2) .ts { color: var(--s); }
+  :is(#cm, #cm2) .tn { color: var(--n); } :is(#cm, #cm2) .tc { color: var(--c); font-style: italic; }
+  :is(#cm, #cm2) .cm-matchingBracket { background: rgba(120,160,255,.25); outline: 1px solid rgba(120,160,255,.35); }
+  :is(#cm, #cm2) .cm-nonmatchingBracket { color: var(--err); }
   #probBar { flex: 0 0 auto; display: block; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 6px 14px; font-size: 12.5px; font-weight: 500; color: var(--err); background: var(--bar); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #probBar[hidden] { display: none; }
   #gear { padding: 7px 10px; line-height: 1; }
@@ -203,8 +233,8 @@
     body { position: fixed; left: 0; top: var(--vvt, 0px); width: 100%; height: var(--vvh, 100dvh); padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
     body.kb-open #keybar { display: flex; }
     .mono { font-size: 16px; }
-    #cm .cm-gutters .cm-gutterElement { min-width: 30px; padding: 0 6px 0 0 !important; }
-    #cm .cm-line { padding-left: 10px; padding-right: 10px; }
+    :is(#cm, #cm2) .cm-gutters .cm-gutterElement { min-width: 30px; padding: 0 6px 0 0 !important; }
+    :is(#cm, #cm2) .cm-line { padding-left: 10px; padding-right: 10px; }
     button, #lang { min-height: 40px; }
     :root { --bar-h: 48px; }
     .iconbtn { width: 40px; height: 40px; min-width: 40px; }
@@ -292,8 +322,8 @@
     body { position: fixed; left: 0; top: var(--vvt, 0px); width: 100%; height: var(--vvh, 100dvh); padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
     body.kb-open #keybar { display: flex; }
     .mono { font-size: 16px; }
-    #cm .cm-gutters .cm-gutterElement { min-width: 30px; padding: 0 6px 0 0 !important; }
-    #cm .cm-line { padding-left: 10px; padding-right: 10px; }
+    :is(#cm, #cm2) .cm-gutters .cm-gutterElement { min-width: 30px; padding: 0 6px 0 0 !important; }
+    :is(#cm, #cm2) .cm-line { padding-left: 10px; padding-right: 10px; }
     button, #lang { min-height: 40px; }
     #clear, #copyOut { min-height: 32px; padding: 4px 12px; }
     .ftab { padding: 10px 12px; }
@@ -384,10 +414,10 @@
 
   .mono { font-family: var(--ff); font-size: var(--fs); font-variant-ligatures: var(--lig); }
   #stdinPanel #stdinBox, #ac, #keybar button { font-family: var(--ff); font-variant-ligatures: var(--lig); }
-  #cm .cm-gutters { color: var(--gutter); }
-  #cm .cm-content ::selection, #cm .cm-content::selection { background: var(--sel); }
+  :is(#cm, #cm2) .cm-gutters { color: var(--gutter); }
+  :is(#cm, #cm2) .cm-content ::selection, :is(#cm, #cm2) .cm-content::selection { background: var(--sel); }
   #ac li.sel { background: var(--selac); }
-  #cm .cm-matchingBracket { background: color-mix(in srgb, var(--accent) 28%, transparent); outline: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); }
+  :is(#cm, #cm2) .cm-matchingBracket { background: color-mix(in srgb, var(--accent) 28%, transparent); outline: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); }
   #acctMsg.ok, #pkgMsg.ok { color: var(--ok); }
   #uiOk.danger { background: var(--danger); border-color: var(--danger); color: var(--danger-ink); }
   /* focus rings for everything you can tab to (the editor draws its own caret) */
@@ -425,8 +455,8 @@
   /* ---------- High contrast: shapes and underlines next to colours, thick focus rings ---------- */
   html[data-contrast="high"] *:focus-visible { outline: 3px solid var(--focus) !important; outline-offset: 2px !important; box-shadow: 0 0 0 2px var(--bg); }
   html[data-contrast="high"] .ftab:focus-visible { outline-offset: -4px !important; box-shadow: none; }
-  html[data-contrast="high"] #cm .cm-editor.cm-focused { outline: 3px solid var(--focus); outline-offset: -3px; }
-  html[data-contrast="high"] ::placeholder, html[data-contrast="high"] #cm .cm-placeholder { color: var(--muted); opacity: 1; }
+  html[data-contrast="high"] :is(#cm, #cm2) .cm-editor.cm-focused { outline: 3px solid var(--focus); outline-offset: -3px; }
+  html[data-contrast="high"] ::placeholder, html[data-contrast="high"] :is(#cm, #cm2) .cm-placeholder { color: var(--muted); opacity: 1; }
   html[data-contrast="high"] button, html[data-contrast="high"] select, html[data-contrast="high"] input, html[data-contrast="high"] textarea { border-width: 2px; }
   html[data-contrast="high"] a { text-decoration: underline; }
   html[data-contrast="high"] .ftab.active { font-weight: 800; border-bottom-width: 4px; }
@@ -443,11 +473,11 @@
   html[data-contrast="high"] #ac li.sel { background: var(--selac); outline: 2px solid var(--ink); outline-offset: -2px; font-weight: 700; }
   html[data-contrast="high"] #ac .ic { background: var(--ink); color: var(--edit); }
   html[data-contrast="high"] #ac .lab b { text-decoration: underline; }
-  html[data-contrast="high"] #cm .cm-matchingBracket { background: var(--sel); outline: 2px solid var(--ink); }
-  html[data-contrast="high"] #cm .cm-nonmatchingBracket { font-weight: 800; text-decoration: underline wavy; }
-  html[data-contrast="high"] #cm .bad { text-decoration-thickness: 2px; }
-  html[data-contrast="high"] #cm .cm-lineNumbers .gbad { font-weight: 800; }
-  html[data-contrast="high"] #cm .tc { font-style: italic; }
+  html[data-contrast="high"] :is(#cm, #cm2) .cm-matchingBracket { background: var(--sel); outline: 2px solid var(--ink); }
+  html[data-contrast="high"] :is(#cm, #cm2) .cm-nonmatchingBracket { font-weight: 800; text-decoration: underline wavy; }
+  html[data-contrast="high"] :is(#cm, #cm2) .bad { text-decoration-thickness: 2px; }
+  html[data-contrast="high"] :is(#cm, #cm2) .cm-lineNumbers .gbad { font-weight: 800; }
+  html[data-contrast="high"] :is(#cm, #cm2) .tc { font-style: italic; }
   html[data-contrast="high"] #setPanel .thCard[aria-checked="true"] { border-width: 4px; }
   html[data-contrast="high"] #setPanel .thCard[aria-checked="true"] .thName { font-weight: 800; text-decoration: underline; }
 
@@ -518,7 +548,8 @@
   <div class="hbtns">
     <button id="download">Download</button>
     <button id="pkgBtn" title="Install Python packages (micropip) and save JavaScript packages (npm via esm.sh) for offline use">Packages</button>
-    <button id="rotate" title="Move the output panel">Output: Right</button>
+    <button id="splitBtn" title="Split the editor in two (Ctrl+\)" aria-pressed="false">Split</button>
+    <button id="rotate" title="Move the console: bottom or right">Console: Bottom</button>
     <button id="reset">Reset</button>
     <button id="resetAll" title="Delete every tab and start over with one empty main.py">Reset all</button>
     <button id="installBtn" title="Get Cronoff as a real app for Windows, Mac, Linux or Android, or add it to this browser">Get the app</button>
@@ -530,6 +561,12 @@
 </header>
 <div id="setPanel" role="group" aria-label="Editor settings" hidden>
   <div class="setHead"><b>Editor settings</b><button id="setClose" type="button" aria-label="Close settings" title="Close (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button></div>
+  <div class="setSec" role="group" aria-labelledby="layLbl">
+    <div class="setLbl" id="layLbl">Layout</div>
+    <div class="setRow"><span id="layPresetLbl">Preset</span> <select id="layPreset" aria-labelledby="layPresetLbl"><option value="single">Single</option><option value="splitv">Split vertical (side by side)</option><option value="splith">Split horizontal (stacked)</option><option value="right">Console right</option><option value="custom" hidden>Custom</option></select></div>
+    <div class="setHint" id="layHint">Small screens always use one editor with the console at the bottom.</div>
+    <div class="setHint">Ctrl+\ splits or joins. Ctrl+1 / Ctrl+2 (or Alt+1 / Alt+2) pick a pane.</div>
+  </div>
   <div class="setSec" role="group" aria-labelledby="lookLbl">
     <div class="setLbl" id="lookLbl">Look</div>
     <div id="themeGrid" role="radiogroup" aria-label="Theme"></div>
@@ -554,11 +591,19 @@
   <a href="/about.html" target="_blank" rel="noopener" style="font-size:12px;color:var(--accent)">About Cronoff</a>
   <div style="font-size:11px;opacity:.6">Editor build: codemirror-6</div>
 </div>
-<main id="main" data-layout="right">
+<main id="main" data-layout="bottom">
   <section id="editorSec">
     <div class="tab" id="tabs" role="tablist"></div>
-    <div class="editor">
-      <div class="codewrap"><div id="cm" class="mono"></div></div>
+    <div class="editor" id="editorArea" data-split="none">
+      <div class="pane focus" id="pane1" data-pane="0">
+        <div class="paneHead"><span class="paneNum" aria-hidden="true">1</span><span class="paneName"></span><button type="button" class="paneX" title="Close this pane" aria-label="Close pane 1">&times;</button></div>
+        <div class="codewrap"><div id="cm" class="mono"></div></div>
+      </div>
+      <div id="paneDiv" role="separator" tabindex="0" aria-label="Drag to resize the two panes (arrow keys also work)"></div>
+      <div class="pane" id="pane2" data-pane="1">
+        <div class="paneHead"><span class="paneNum" aria-hidden="true">2</span><span class="paneName"></span><button type="button" class="paneX" title="Close this pane" aria-label="Close pane 2">&times;</button></div>
+        <div class="codewrap"><div id="cm2" class="mono"></div></div>
+      </div>
     </div>
     <div id="stdinPanel">
       <div class="stdinHead"><label for="stdinBox">Input (stdin)</label><span id="stdinHint"></span><button id="stdinClear" type="button" title="Empty the input box">Clear</button></div>
@@ -2904,8 +2949,8 @@ export function drawPickups(ctx) {
   /* ---------- the editor: CodeMirror 6 (vendor/codemirror/cm.js) wrapped to look like the old textarea ---------- */
   // Everything below this block talks to `codeEl` the way it always did (value, selectionStart, setSelectionRange, addEventListener...).
   // If cm.js cannot be loaded, a plain textarea takes its place so Cronoff still runs (no colours or line numbers).
-  const codeEl = (() => {
-    const C = window.CM, host = $("cm");
+  const makeEditor = (host) => {
+    const C = window.CM;
     if (!C) {
       const t = document.createElement("textarea");
       t.className = "mono"; t.wrap = "off"; t.spellcheck = false; t.setAttribute("aria-label", "Code (Ctrl+Enter to run)");
@@ -3090,7 +3135,7 @@ export function drawPickups(ctx) {
       },
     };
     return api;
-  })();
+  };
 
   /* ---------- languages: the file extension picks one ---------- */
   // Keep these two versions in sync with LIB_PATHS / LIBS in sw.js.
@@ -3352,6 +3397,18 @@ export function drawPickups(ctx) {
   const uiConfirm = (text, title, okLabel, danger) => uiDialog({ text, title, ok: okLabel || "OK", cancel: "Cancel", danger }).then((r) => r.ok);
   const uiAlert = (text, title) => uiDialog({ text, title }).then(() => {});
   const uiPrompt = (text, title, hint) => uiDialog({ text, title, input: hint || "Type here", cancel: "Cancel" }).then((r) => (r.ok ? r.value : null));
+
+    // Two editors (pane 1 and pane 2). `codeEl` is whichever one has focus, so every other part of the page keeps talking to one editor.
+  const eds = [makeEditor($("cm")), makeEditor($("cm2"))];
+  let curEd = eds[0];
+  const codeEl = new Proxy({}, {
+    get(_, k) {
+      if (k === "addEventListener") return (type, fn, opts) => eds.forEach((e) => e.addEventListener(type, fn, opts));
+      const v = curEd[k];
+      return typeof v === "function" ? v.bind(curEd) : v;
+    },
+    set(_, k, v) { curEd[k] = v; return true; },
+  });
 
   const FKEY = "pyro-files";
   let fileSeq = 0;
@@ -3756,17 +3813,67 @@ export function drawPickups(ctx) {
   });
   refresh();
 
-  /* ---------- layout: rotate + resize ---------- */
-  const ORDER = ["right", "bottom", "left", "top"];
-  const LABEL = { right: "Right", bottom: "Bottom", left: "Left", top: "Top" };
-  let layout = window.innerWidth < 800 ? "bottom" : "right";
-  let frac = 0.45;
+  /* ---------- Phase 4: layout: console dock (bottom/right), split editor (two panes), presets ---------- */
+  // L is saved. pane[n] = index of the tab shown in pane n; focus = the pane that Run, typing and the console follow (pane[focus] === active).
+  const L2KEY = "cronoff-layout";
+  const L = { dock: "bottom", dockSet: false, split: "none", splitLast: "v", fr: { right: 0.45, bottom: 0.4 }, sf: 0.5, pa: [-1, -1], fo: 0 };
   try {
-    const saved = JSON.parse(localStorage.getItem(LKEY) || "null");
-    if (saved && ORDER.includes(saved.layout)) { layout = saved.layout; frac = saved.frac || frac; }
+    const sv = JSON.parse(localStorage.getItem(L2KEY) || "null");
+    if (sv) {
+      if (sv.dock === "right" || sv.dock === "bottom") L.dock = sv.dock;
+      L.dockSet = sv.dockSet === true;
+      if (["none", "v", "h"].includes(sv.split)) L.split = sv.split;
+      if (sv.splitLast === "v" || sv.splitLast === "h") L.splitLast = sv.splitLast;
+      if (sv.fr) for (const k of ["right", "bottom"]) if (typeof sv.fr[k] === "number" && sv.fr[k] >= 0.1 && sv.fr[k] <= 0.9) L.fr[k] = sv.fr[k];
+      if (typeof sv.sf === "number" && sv.sf >= 0.1 && sv.sf <= 0.9) L.sf = sv.sf;
+      if (Array.isArray(sv.pa)) L.pa = [sv.pa[0] | 0, sv.pa[1] | 0];
+      L.fo = sv.fo === 1 ? 1 : 0;
+    }
   } catch {}
+  const pane = [active, -1], shown = [null, null], paneEls = [$("pane1"), $("pane2")], areaEl = $("editorArea"), paneDiv = $("paneDiv");
+  let focus = 0;
+  const narrowMq = window.matchMedia("(max-width: 699px)"), coarseMq = window.matchMedia("(pointer: coarse)");
+  const isNarrow = () => narrowMq.matches;
+  const curSplit = () => (isNarrow() ? "none" : L.split);
+  // Phones turned sideways keep the old behaviour (console beside the code) until you choose a dock yourself.
+  const curDock = () => (isNarrow() ? "bottom" : (!L.dockSet && coarseMq.matches && innerWidth > innerHeight * 1.2 ? "right" : L.dock));
+  const otherPick = (i) => (files.length < 2 ? -1 : (i + 1) % files.length);
+  function saveLayout() {
+    L.pa = [pane[0], pane[1]]; L.fo = focus;
+    try { localStorage.setItem(L2KEY, JSON.stringify(L)); } catch {}
+  }
+  function loadPane(n, force) {
+    const j = pane[n], ed = eds[n];
+    if (j < 0 || j >= files.length) return;
+    const f = files[j];
+    if (!force && shown[n] === f.id) return;
+    shown[n] = f.id;
+    ed.value = f.code;
+    ed.scrollTop = 0; ed.scrollLeft = 0;
+    ed.setLang(langOf(f.name));
+  }
+  function updatePaneHeads() {
+    const sp = curSplit() !== "none";
+    for (let n = 0; n < 2; n++) {
+      const el = paneEls[n], f = files[pane[n]];
+      el.classList.toggle("focus", !sp || n === focus);
+      if (sp && n === focus) el.setAttribute("aria-current", "true"); else el.removeAttribute("aria-current");
+      const nm = el.querySelector(".paneName"), t = f ? f.name : "";
+      if (nm.textContent !== t) nm.textContent = t;
+    }
+  }
+  // Initial panes: restore the saved pair when it is still valid.
+  (() => {
+    const [p0, p1] = L.pa, ok = (v) => v >= 0 && v < files.length;
+    if (L.split !== "none" && files.length > 1 && ok(p0) && ok(p1) && p0 !== p1 && (L.fo ? p1 : p0) === active) { pane[0] = p0; pane[1] = p1; focus = L.fo; }
+    else if (L.split !== "none" && files.length > 1) { pane[0] = active; pane[1] = otherPick(active); focus = 0; }
+    else { L.split = "none"; }
+    curEd = eds[focus];
+    loadPane(0, true);
+    if (pane[1] >= 0) loadPane(1, true);
+  })();
 
-  const isHoriz = () => layout === "right" || layout === "left";
+  const isHoriz = () => curDock() === "right";
   // Narrowest the editor may get: wide enough to show the longest line.
   function neededEditor() {
     meter.font = getComputedStyle(codeEl.el).font;
@@ -3781,28 +3888,109 @@ export function drawPickups(ctx) {
     const lines = codeEl.value.split("\n").length;
     return document.querySelector("#editorSec .tab").offsetHeight + 28 + Math.ceil(lines * lh) + 2;
   }
-  // Largest share of the space the output panel may take.
+  // Largest share of the space the console may take. With two panes the editors scroll, so only the plain limit applies.
   function maxFrac(total) {
+    if (curSplit() !== "none") return 0.85;
     const need = isHoriz() ? neededEditor() : neededEditorH();
     const room = (total - need) / total;
     if (room < 0.15) return 0.85; // not enough space for both: move freely
     return Math.min(0.85, room);
   }
+  const PRESET_OF = (sp, dock) => (sp === "none" && dock === "bottom" ? "single" : sp === "v" && dock === "bottom" ? "splitv" : sp === "h" && dock === "bottom" ? "splith" : sp === "none" && dock === "right" ? "right" : "custom");
   function applyLayout() {
-    mainEl.dataset.layout = layout;
-    $("rotate").textContent = "Output: " + LABEL[layout];
+    const narrow = isNarrow(), dock = curDock(), sp = curSplit();
+    document.body.classList.toggle("narrow", narrow);
+    // A phone-sized window shows one pane: make sure it is the pane you are using.
+    if (narrow && focus === 1) {
+      pane.reverse(); focus = 0; curEd = eds[0];
+      loadPane(0, true); loadPane(1, true);
+      refresh();
+    }
+    mainEl.dataset.layout = dock;
+    areaEl.dataset.split = sp;
+    $("rotate").textContent = "Console: " + (dock === "right" ? "Right" : "Bottom");
+    $("rotate").setAttribute("aria-label", "Console position: " + dock + ". Click to move it to the " + (dock === "right" ? "bottom" : "right") + ".");
+    $("splitBtn").setAttribute("aria-pressed", String(sp !== "none"));
+    $("splitBtn").textContent = sp === "none" ? "Split" : "Unsplit";
+    if (sp !== "none") {
+      const o = 1 - focus;
+      if (!(pane[o] >= 0 && pane[o] < files.length) || pane[o] === pane[focus]) { pane[o] = otherPick(pane[focus]); shown[o] = null; }   // coming back from a phone-sized window
+      loadPane(o);
+      paneEls[0].style.flexBasis = "calc((100% - 7px) * " + L.sf + ")";
+      paneEls[1].style.flexBasis = "";
+    } else {
+      paneEls[0].style.flexBasis = ""; paneEls[1].style.flexBasis = "";
+    }
+    const psel = $("layPreset");
+    if (psel) psel.value = PRESET_OF(L.split, narrow ? L.dock : dock);
     const r = mainEl.getBoundingClientRect();
     const total = (isHoriz() ? r.width : r.height) - 7;
-    outSec.style.flex = "0 0 " + Math.round(Math.min(frac, maxFrac(total)) * total) + "px";
-    try { localStorage.setItem(LKEY, JSON.stringify({ layout, frac })); } catch {}
+    outSec.style.flex = "0 0 " + Math.round(Math.min(L.fr[dock], maxFrac(total)) * total) + "px";
+    updatePaneHeads();
+  }
+  function setSplit(mode) {
+    if (isNarrow() && mode !== "none") { L.split = mode; L.splitLast = mode; saveLayout(); applyLayout(); return; }   // remembered for when the window is wide again
+    if (mode !== "none" && files.length < 2) {   // two panes need two tabs: make a new empty one
+      const k = curKey();
+      files.push({ id: newFileId(), name: uniqueName("untitled." + (k ? LANGS[k].exts[0] : "py"), -1), code: "", stdin: "" });
+    }
+    if (mode === "none") {
+      if (L.split !== "none") L.splitLast = L.split;
+      L.split = "none";
+      focus = 0; pane[0] = active; pane[1] = -1; shown[1] = null;
+      curEd = eds[0]; loadPane(0);
+    } else {
+      L.split = mode; L.splitLast = mode;
+      const o = pane[1 - focus] >= 0 && pane[1 - focus] < files.length && pane[1 - focus] !== active ? pane[1 - focus] : otherPick(active);
+      pane[focus] = active; pane[1 - focus] = o;
+      shown[1 - focus] = null;
+    }
+    saveFiles(); saveLayout(); applyLayout(); renderTabs(); refresh();
+  }
+  function toggleSplit() { if (!isNarrow()) setSplit(L.split === "none" ? L.splitLast : "none"); }
+  function focusPane(n) {
+    if (curSplit() === "none" || focus === n || pane[n] < 0) return;
+    switchTo(pane[n]);
+  }
+  function applyPreset(v) {
+    if (v === "custom") return;
+    L.dock = v === "right" ? "right" : "bottom"; L.dockSet = true;
+    setSplit(v === "splitv" ? "v" : v === "splith" ? "h" : "none");
   }
   $("rotate").addEventListener("click", () => {
-    layout = ORDER[(ORDER.indexOf(layout) + 1) % ORDER.length];
-    applyLayout();
+    L.dock = curDock() === "right" ? "bottom" : "right"; L.dockSet = true;
+    saveLayout(); applyLayout();
+  });
+  $("splitBtn").addEventListener("click", () => { toggleSplit(); codeEl.focus(); });
+  $("layPreset").addEventListener("change", (e) => applyPreset(e.target.value));
+  paneEls.forEach((el, n) => {
+    el.addEventListener("pointerdown", () => focusPane(n), true);
+    el.addEventListener("focusin", () => focusPane(n));
+    el.querySelector(".paneX").addEventListener("click", () => {   // close this pane: the other one stays
+      if (curSplit() === "none") return;
+      const keep = pane[1 - n];
+      if (keep < 0) return;
+      L.splitLast = L.split; L.split = "none";
+      shown[0] = null; shown[1] = null;
+      switchTo(keep); eds[0].focus();
+    });
   });
   window.addEventListener("resize", applyLayout);
+  narrowMq.addEventListener("change", () => { applyLayout(); saveLayout(); });
   codeEl.addEventListener("input", applyLayout);
+  document.addEventListener("keydown", (e) => {   // Ctrl+\ split, Ctrl+1 / Ctrl+2 pane (Alt+1 / Alt+2 too: browsers keep Ctrl+1..8 for their own tabs)
+    if (e.defaultPrevented || e.isComposing || e.shiftKey) return;
+    const mod = e.ctrlKey || e.metaKey;
+    if (mod && !e.altKey && (e.key === "\\" || e.code === "Backslash")) {
+      e.preventDefault(); toggleSplit(); codeEl.focus(); return;
+    }
+    const n = (e.key === "1" || e.code === "Digit1") ? 0 : (e.key === "2" || e.code === "Digit2") ? 1 : -1;
+    if (n < 0 || !(mod ? !e.altKey : e.altKey)) return;
+    if (curSplit() === "none") return;
+    e.preventDefault(); focusPane(n); eds[n].focus();
+  }, true);
 
+  // Drag the divider between the console and the editor. The size is saved for each dock.
   resizer.addEventListener("pointerdown", (e) => {
     resizer.setPointerCapture(e.pointerId);
     resizer.classList.add("drag");
@@ -3810,23 +3998,44 @@ export function drawPickups(ctx) {
   });
   resizer.addEventListener("pointermove", (e) => {
     if (!resizer.hasPointerCapture(e.pointerId)) return;
-    const r = mainEl.getBoundingClientRect();
+    const r = mainEl.getBoundingClientRect(), dock = curDock();
     let size, total;
-    if (layout === "right")       { size = r.right - e.clientX;  total = r.width; }
-    else if (layout === "left")   { size = e.clientX - r.left;   total = r.width; }
-    else if (layout === "bottom") { size = r.bottom - e.clientY; total = r.height; }
-    else                          { size = e.clientY - r.top;    total = r.height; }
+    if (dock === "right") { size = r.right - e.clientX; total = r.width; }
+    else                  { size = r.bottom - e.clientY; total = r.height; }
     total -= 7;
-    frac = Math.min(maxFrac(total), Math.max(0.15, size / total));
+    L.fr[dock] = Math.min(maxFrac(total), Math.max(0.15, size / total));
     applyLayout();
   });
   const endDrag = (e) => {
     resizer.classList.remove("drag");
     mainEl.classList.remove("dragging");
     if (resizer.hasPointerCapture(e.pointerId)) resizer.releasePointerCapture(e.pointerId);
+    saveLayout();
   };
   resizer.addEventListener("pointerup", endDrag);
   resizer.addEventListener("pointercancel", endDrag);
+
+  // Drag the divider between the two panes (or use the arrow keys on it).
+  const setSf = (v) => { L.sf = Math.min(0.85, Math.max(0.15, v)); applyLayout(); };
+  paneDiv.addEventListener("pointerdown", (e) => { paneDiv.setPointerCapture(e.pointerId); paneDiv.classList.add("drag"); areaEl.classList.add("dragging"); });
+  paneDiv.addEventListener("pointermove", (e) => {
+    if (!paneDiv.hasPointerCapture(e.pointerId)) return;
+    const r = areaEl.getBoundingClientRect();
+    setSf(curSplit() === "v" ? (e.clientX - r.left) / (r.width - 7) : (e.clientY - r.top) / (r.height - 7));
+  });
+  const endPaneDrag = (e) => {
+    paneDiv.classList.remove("drag"); areaEl.classList.remove("dragging");
+    if (paneDiv.hasPointerCapture(e.pointerId)) paneDiv.releasePointerCapture(e.pointerId);
+    saveLayout();
+  };
+  paneDiv.addEventListener("pointerup", endPaneDrag);
+  paneDiv.addEventListener("pointercancel", endPaneDrag);
+  paneDiv.addEventListener("keydown", (e) => {
+    const sp = curSplit(), k = e.key;
+    const d = sp === "v" ? (k === "ArrowLeft" ? -0.02 : k === "ArrowRight" ? 0.02 : 0) : (k === "ArrowUp" ? -0.02 : k === "ArrowDown" ? 0.02 : 0);
+    if (!d) return;
+    e.preventDefault(); setSf(L.sf + d); saveLayout();
+  });
   applyLayout();
 
   /* ---------- tabs ---------- */
@@ -3859,16 +4068,22 @@ export function drawPickups(ctx) {
     return base + "_" + n + ext;
   }
   function switchTo(i) {
+    let split = curSplit() !== "none";
+    if (L.split !== "none" && files.length < 2) { L.split = "none"; split = false; }
+    if (split) {
+      const o = 1 - focus;
+      if (!(pane[o] >= 0 && pane[o] < files.length)) pane[o] = otherPick(i);
+      if (i === pane[o]) focus = o; else pane[focus] = i;    // a tab that is already open in the other pane: just focus that pane
+    } else { focus = 0; pane[0] = i; pane[1] = -1; shown[1] = null; }
     active = i;
+    curEd = eds[focus];
     tabMark[files[i].id] = "";
-    codeEl.value = files[i].code;
+    loadPane(focus);
     stdinBox.value = files[i].stdin || "";
-    codeEl.scrollTop = 0;
-    codeEl.scrollLeft = 0;
     refresh();
     applyLayout();
     renderTabs();
-    saveFiles();
+    saveFiles(); saveLayout();
     paintOut();
     syncInput();
     syncLang();
@@ -3892,6 +4107,10 @@ export function drawPickups(ctx) {
     files.splice(i, 1);
     if (i < active) active -= 1;
     active = Math.min(active, files.length - 1);
+    // Panes: a closed tab that was open in a pane joins the two panes back into one; otherwise just renumber.
+    if (curSplit() !== "none" && (pane[0] === i || pane[1] === i)) { L.split = "none"; pane[0] = active; pane[1] = -1; focus = 0; }
+    else for (let n = 0; n < 2; n++) if (pane[n] > i) pane[n] -= 1;
+    shown[0] = null; shown[1] = null;
     switchTo(active);
   }
   function startRename(i, label) {
@@ -3915,7 +4134,7 @@ export function drawPickups(ctx) {
       }
       label.textContent = files[i].name;
       inp.replaceWith(label);
-      if (save) { refresh(); syncLang(); }
+      if (save) { refresh(); syncLang(); updatePaneHeads(); }
     };
     inp.addEventListener("keydown", (e) => {
       if (e.key === "Enter") { e.preventDefault(); finish(true); }
@@ -3927,7 +4146,7 @@ export function drawPickups(ctx) {
     tabsEl.textContent = "";
     files.forEach((f, i) => {
       const t = document.createElement("div");
-      t.className = "ftab" + (i === active ? " active" : "");
+      t.className = "ftab" + (i === active ? " active" : "") + (curSplit() !== "none" && i === pane[1 - focus] ? " other" : "");
       t.setAttribute("role", "tab");
       t.tabIndex = 0;
       const rn = runs[f.id];
@@ -6053,17 +6272,6 @@ box-shadow|Shadow
     b.addEventListener("click", fn);
     $("keybar").appendChild(b);
   }
-  // Turning the phone sideways puts the output beside the code (and back again), like a split screen.
-  let wasLand = innerWidth > innerHeight * 1.2;
-  window.addEventListener("resize", () => {
-    if (!coarse.matches) return;
-    const land = innerWidth > innerHeight * 1.2;
-    if (land === wasLand) return;
-    wasLand = land;
-    if (land && (layout === "bottom" || layout === "top")) layout = "right";
-    else if (!land && (layout === "right" || layout === "left")) layout = "bottom";
-    applyLayout();
-  });
   codeEl.addEventListener("focus", () => { if (coarse.matches) document.body.classList.add("kb-open"); });
   codeEl.addEventListener("blur", () => document.body.classList.remove("kb-open"));
   // 4. Game windows: a finger drag acts like a mouse drag, and an arrow pad stands in for the keyboard.
