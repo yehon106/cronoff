@@ -544,6 +544,40 @@
     #setPanel #fontSel, #setPanel #fsReset { min-height: 40px; }
     #setPanel #fsRange { min-height: 32px; }
   }
+
+  /* ---------- Phase 6: local files (sidebar, unsaved dot) ---------- */
+  #fsShell { flex: 1; min-height: 0; display: flex; position: relative; }
+  #fsShell > main { min-width: 0; }
+  #fsSide { display: none; flex: 0 0 264px; flex-direction: column; min-height: 0; background: var(--bar); border-right: 1px solid var(--line); }
+  body.fs-open #fsSide { display: flex; }
+  #fsSide [hidden] { display: none !important; }
+  #fsSide .fsHead { display: flex; align-items: center; gap: 6px; padding: 6px 8px 6px 12px; border-bottom: 1px solid var(--line); }
+  #fsSide .fsHead b { flex: 1; min-width: 0; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #fsMode { padding: 8px 12px; font-size: 11.5px; line-height: 1.45; color: var(--muted); border-bottom: 1px solid var(--line); }
+  #fsTools { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px; border-bottom: 1px solid var(--line); }
+  #fsTools button, #fsReconnect button { padding: 3px 9px; font-size: 12px; }
+  #fsReconnect { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 12px; }
+  #fsReconnect #fsRecName { flex: 1 1 100%; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #fsTree { flex: 1; min-height: 0; overflow: auto; padding: 4px 0; font-size: 13px; overscroll-behavior: contain; }
+  .fsEmpty { padding: 10px 12px; color: var(--muted); font-size: 12px; }
+  .fsRow { display: flex; align-items: center; gap: 4px; padding: 4px 6px 4px calc(8px + var(--d, 0) * 14px); cursor: pointer; white-space: nowrap; border-left: 3px solid transparent; color: var(--muted); }
+  .fsRow:hover, .fsRow:focus-visible { background: rgba(127,127,127,.16); color: var(--ink); }
+  .fsRow.sel { background: rgba(127,127,127,.12); }
+  .fsRow.cur { border-left-color: var(--accent); color: var(--ink); font-weight: 600; }
+  .fsRow .ic { flex: 0 0 14px; width: 14px; text-align: center; font-size: 11px; }
+  .fsRow .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .fsRow .acts { display: none; gap: 2px; }
+  .fsRow:hover .acts, .fsRow:focus-within .acts { display: flex; }
+  @media (pointer: coarse) { .fsRow .acts { display: flex; } .fsRow { padding-top: 8px; padding-bottom: 8px; } }
+  .fsRow .acts button { border: 0; background: transparent; color: var(--muted); padding: 0 5px; font-size: 14px; line-height: 1.3; }
+  .fsRow .acts button:hover { color: var(--ink); }
+  .udot { display: inline-block; flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--s); }
+  .ftab .udot { margin-left: -2px; }
+  html[data-contrast="high"] .udot { border-radius: 0; transform: rotate(45deg); outline: 1px solid currentColor; }
+  #fsBtn.on { color: var(--accent); }
+  @media (max-width: 699px) {
+    #fsSide { position: absolute; z-index: 30; top: 0; bottom: 0; left: 0; width: min(86vw, 320px); box-shadow: 4px 0 18px rgba(0,0,0,.45); }
+  }
 </style>
 <script>
 /* Cronoff Phase 3: theme, font and contrast are applied here, in <head>, so the page never flashes the wrong colours.
@@ -601,6 +635,7 @@
   <button id="stop" disabled>Stop</button>
   <div class="hbtns">
     <button id="palBtn" type="button" title="Command palette (Ctrl+K)" aria-label="Command palette" aria-haspopup="dialog">Commands</button>
+    <button id="fsBtn" type="button" title="Files: open a folder from your computer, or open files" aria-controls="fsSide" aria-expanded="false">Files</button>
     <button id="download">Download</button>
     <button id="pkgBtn" title="Install Python packages (micropip) and save JavaScript packages (npm via esm.sh) for offline use">Packages</button>
     <button id="splitBtn" title="Split the editor in two (Ctrl+\)" aria-pressed="false">Split</button>
@@ -658,6 +693,25 @@
   <a href="/about.html" target="_blank" rel="noopener" style="font-size:12px;color:var(--accent)">About Cronoff</a>
   <div style="font-size:11px;opacity:.6">Editor build: codemirror-6</div>
 </div>
+<div id="fsShell">
+<aside id="fsSide" aria-label="Files">
+  <div class="fsHead"><b id="fsTitle">Files</b><button id="fsHide" class="iconbtn" type="button" aria-label="Hide the Files sidebar" title="Hide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button></div>
+  <div id="fsMode" role="status"></div>
+  <div id="fsReconnect" hidden><span id="fsRecName"></span><button id="fsRecBtn" type="button" class="primary">Allow access</button><button id="fsRecForget" type="button">Forget folder</button></div>
+  <div id="fsTools" role="toolbar" aria-label="File actions">
+    <button id="fsOpenDir" type="button">Open folder</button>
+    <button id="fsOpenFiles" type="button">Open files</button>
+    <button id="fsNewFile" type="button" hidden>New file</button>
+    <button id="fsNewDir" type="button" hidden>New folder</button>
+    <button id="fsRefresh" type="button" hidden>Refresh</button>
+    <button id="fsSaveAll" type="button">Save all</button>
+    <button id="fsDlFile" type="button">Download file</button>
+    <button id="fsDlZip" type="button">Download all as zip</button>
+    <button id="fsClose" type="button" hidden>Close folder</button>
+  </div>
+  <div id="fsTree" role="tree" aria-label="Files"></div>
+  <input id="fsInput" type="file" multiple hidden>
+</aside>
 <main id="main" data-layout="bottom">
   <section id="editorSec">
     <div class="tab" id="tabs" role="tablist"></div>
@@ -692,6 +746,7 @@
     </div>
   </section>
 </main>
+</div>
 
 <noscript><main style="padding:24px;font-family:system-ui,sans-serif;color:#e3e8ef;background:#14171c"><h1>Cronoff - free online code runner</h1><p>Cronoff runs Python, JavaScript, TypeScript, SQL, Lua, Ruby and C/C++ in your browser and works offline. It needs JavaScript turned on.</p><p><a href="/about.html" style="color:#19b5c8">About Cronoff</a> &middot; <a href="/python-runner.html" style="color:#19b5c8">Python runner</a></p></main></noscript>
 <dialog id="palDlg" aria-label="Command palette">
@@ -791,7 +846,8 @@ async function withBases(fn, probe) {
 let TAB = null;
 let PKGS = [];            // Python packages to have installed before the program starts
 let STDIN_FIXED = false;  // true when the Input box had text: the program reads exactly that, then gets end-of-input
-let PROJECT = [];   // every tab as {name, code}, when "Tabs work together" is on
+let PROJECT = [];   // every tab as {name, code}, when "Tabs work together" is on. Phase 6: also the opened folder's files as {name: "pkg/mod.py", data: Uint8Array}
+let FSINFO = null;  // Phase 6: { sync, dir } when a folder is mounted for this Python run
    // id of the tab whose program this worker is running; stamped on every message
 function post(m) { m.tabId = TAB; postMessage(m); }
 const dec = new TextDecoder();
@@ -914,6 +970,7 @@ onmessage = async (ev) => {
   } else if (m.type === "run") {
     TAB = m.tabId === undefined ? null : m.tabId;
     PROJECT = m.project || [];
+    FSINFO = m.fs || null;
     PKGS = m.pkgs || [];
     STDIN_FIXED = !!m.stdinFixed;
     try {
@@ -931,6 +988,32 @@ onmessage = async (ev) => {
 </script>
 
 <script id="w-py" type="text/plain">
+// Phase 6: files mounted from the opened folder and when they were written, so only files the program changed or created go back to the folder
+let MOUNTED = new Set();
+const SNAP = new Map();
+function syncBack() {
+  const FS = pyodide.FS, base = "/home/pyodide", out = [], skip = new Set(["__pycache__", "node_modules", ".git"]);
+  let total = 0, over = 0;
+  const walk = (dir, rel) => {
+    let names;
+    try { names = FS.readdir(dir); } catch (e) { return; }
+    for (const n of names) {
+      if (n === "." || n === ".." || skip.has(n) || /\.pyc$/.test(n)) continue;
+      const p = dir + "/" + n, r = rel ? rel + "/" + n : n;
+      let st;
+      try { st = FS.stat(p); } catch (e) { continue; }
+      if (FS.isDir(st.mode)) { walk(p, r); continue; }
+      if (!FS.isFile(st.mode)) continue;
+      if (SNAP.get(r) === new Date(st.mtime).getTime()) continue;
+      if (st.size > 2097152 || out.length >= 100 || total + st.size > 16777216) { over++; continue; }
+      let data;
+      try { data = FS.readFile(p); } catch (e) { continue; }
+      total += data.length; out.push({ name: r, data });
+    }
+  };
+  walk(base, "");
+  if (out.length || over) post({ type: "fsync", changes: out, skipped: over });
+}
 /* friendly errors: turns Python's long traceback into the line, the error and a hint */
 function friendlyPy(raw) {
   const lines = String(raw).replace(/\s+$/, "").split("\n");
@@ -1170,15 +1253,27 @@ const LANG = {
       // pygame, turtle and gfx are built in here; do not download the real ones
       let found = [];
       const own = new Set();
-      if (PROJECT.length) {      // tabs work together: every tab becomes a file next to the program, so `import utils` finds utils.py
-        const mods = [];
+      if (PROJECT.length) {      // tabs work together + Phase 6 folder: every file is written next to the program (folders keep their paths), so `import utils` and `import pkg.mod` work
+        const mods = new Set(), FS = pyodide.FS, base = "/home/pyodide", now = new Set();
+        const okName = (n) => typeof n === "string" && n && n.length < 400 && n.indexOf("\0") < 0 && n[0] !== "/" && n.split("/").every((x) => x && x !== "." && x !== "..");
+        for (const f of PROJECT) if (okName(f.name)) now.add(f.name);
+        for (const n of MOUNTED) if (!now.has(n)) { try { FS.unlink(base + "/" + n); } catch (e) {} SNAP.delete(n); }   // a file that is no longer in the project must not stay importable
+        MOUNTED = now;
         for (const f of PROJECT) {
-          if (!/^[\w.\-]+$/.test(f.name)) continue;
-          try { pyodide.FS.writeFile("/home/pyodide/" + f.name, f.code); } catch (e) {}
-          const mm = /^([A-Za-z_]\w*)\.py$/.exec(f.name);
-          if (mm) { mods.push(mm[1]); own.add(mm[1]); }
+          if (!okName(f.name)) continue;
+          const parts = f.name.split("/");
+          try {
+            let d = base;
+            for (let i = 0; i < parts.length - 1; i++) { d += "/" + parts[i]; try { FS.mkdir(d); } catch (e) {} }
+            FS.writeFile(base + "/" + f.name, f.data || f.code || "");
+            SNAP.set(f.name, new Date(FS.stat(base + "/" + f.name).mtime).getTime());
+          } catch (e) {}
+          const mm = parts.length === 1 ? /^([A-Za-z_]\w*)\.py$/.exec(parts[0]) : /^([A-Za-z_]\w*)$/.exec(parts[0]);
+          if (mm) { mods.add(mm[1]); own.add(mm[1]); }
         }
-        pyodide.runPython("import sys, importlib\nfor _n in " + JSON.stringify(mods) + ":\n    sys.modules.pop(_n, None)\nif '/home/pyodide' not in sys.path:\n    sys.path.insert(0, '/home/pyodide')\nimportlib.invalidate_caches()");
+        let extra = "";
+        if (FSINFO && FSINFO.dir) extra = "\n_d = " + JSON.stringify(base + "/" + FSINFO.dir) + "\nif _d not in sys.path:\n    sys.path.insert(0, _d)";
+        pyodide.runPython("import sys, importlib\nsys.dont_write_bytecode = True\nfor _n in " + JSON.stringify(Array.from(mods)) + ":\n    for _k in [k for k in list(sys.modules) if k == _n or k.startswith(_n + '.')]:\n        sys.modules.pop(_k, None)\nif '/home/pyodide' not in sys.path:\n    sys.path.insert(0, '/home/pyodide')" + extra + "\nimportlib.invalidate_caches()");
       }
       if (PKGS.length) await ensurePkgs(PKGS);
       try { found = pyodide.pyodide_py.code.find_imports(code).toJs(); } catch (e) {}
@@ -1196,6 +1291,7 @@ const LANG = {
       throw new Error(msg);
     } finally {
       g.destroy();
+      if (FSINFO && FSINFO.sync) { try { syncBack(); } catch (e) {} }
     }
   },
 };
@@ -3517,7 +3613,7 @@ export function drawPickups(ctx) {
       const d = $("uiDlg"), inp = $("uiInput"), ok = $("uiOk"), no = $("uiNo");
       $("uiTitle").textContent = o.title || "";
       $("uiText").textContent = o.text || "";
-      inp.hidden = !o.input; inp.value = ""; inp.placeholder = o.input || "";
+      inp.hidden = !o.input; inp.value = o.value || ""; inp.placeholder = o.input || "";
       ok.textContent = o.ok || "OK"; ok.className = "primary" + (o.danger ? " danger" : "");
       no.textContent = o.cancel || "Cancel"; no.hidden = !o.cancel;
       let done = false;
@@ -3564,7 +3660,11 @@ export function drawPickups(ctx) {
   try {
     const s = JSON.parse(localStorage.getItem(FKEY) || "null");
     if (s && Array.isArray(s.files) && s.files.length) {
-      files = s.files.map((f) => ({ id: newFileId(), name: String(f.name || "main.py"), code: String(f.code || ""), stdin: String(f.stdin || "") }));
+      files = s.files.map((f) => {
+        const o = { id: newFileId(), name: String(f.name || "main.py"), code: String(f.code || ""), stdin: String(f.stdin || "") };
+        if (f.src === "folder" || f.src === "file") { o.src = f.src; o.eol = f.eol === "\r\n" ? "\r\n" : "\n"; o.saved = typeof f.base === "string" ? f.base : o.code; if (f.src === "folder" && typeof f.path === "string") o.path = f.path; else if (f.src === "folder") o.src = undefined; }   // Phase 6: a tab opened from a folder or with Open files
+        return o;
+      });
       active = Math.min(Math.max(0, s.active | 0), files.length - 1);
     } else {
       files[0].code = localStorage.getItem(KEY) || DEFAULT_CODE;
@@ -3572,7 +3672,16 @@ export function drawPickups(ctx) {
     }
   } catch {}
   codeEl.value = files[active].code;
-  function saveFiles() { try { localStorage.setItem(FKEY, JSON.stringify({ files, active })); } catch {} }
+  function saveFiles() { try { localStorage.setItem(FKEY, JSON.stringify({ files: files.map((f) => (f.src ? Object.assign({}, f, { saved: undefined, mtime: undefined, base: f.saved !== f.code ? f.saved : undefined }) : f)), active })); } catch {} }
+  function isDirty(f) { return !!(f && f.src && typeof f.saved === "string" && f.code !== f.saved); }   // Phase 6: changed since it was read / saved / downloaded
+  function updateDots() {   // the unsaved dot on the tabs, without redrawing them
+    for (const t of tabsEl.querySelectorAll(".ftab[data-fid]")) {
+      const f = files.find((x) => x.id === t.dataset.fid), has = t.querySelector(".udot");
+      if (isDirty(f) && !has) { const u = document.createElement("span"); u.className = "udot"; u.title = "Unsaved changes"; u.setAttribute("role", "img"); u.setAttribute("aria-label", "Unsaved changes"); const lb = t.querySelector(":scope > span:not([class])"); if (lb) lb.after(u); else t.appendChild(u); }
+      else if (!isDirty(f) && has) has.remove();
+    }
+    const F = window.CronoffFS; if (F) F.refresh();
+  }
   /* ---------- stdin: one Input box under the editor, saved per tab, read line by line by every language ---------- */
   const stdinPanel = $("stdinPanel"), stdinBox = $("stdinBox");
   stdinBox.value = files[active].stdin || "";
@@ -3607,6 +3716,7 @@ export function drawPickups(ctx) {
     refresh();
     files[active].code = codeEl.value;
     saveFiles();
+    updateDots();
   });
 
   /* ===== EDIT ENGINE (pure: no page code inside, tested in Node) ===== */
@@ -4241,7 +4351,9 @@ export function drawPickups(ctx) {
   async function closeTab(i) {
     if (files.length < 2) return;
     const f = files[i];
-    if (!(await uiConfirm('"' + f.name + '" and its code will be deleted.', "Close this tab?", "Close tab", true))) return;
+    const closeMsg = f.src && isDirty(f) ? '"' + f.name + '" has unsaved changes. They will be lost' + (f.src === "folder" ? " (the file in the folder stays as it was last saved)." : ".")
+      : f.src === "folder" ? '"' + f.name + '" closes here. The file stays in the folder.' : '"' + f.name + '" and its code will be deleted.';
+    if (!(await uiConfirm(closeMsg, "Close this tab?", "Close tab", true))) return;
     i = files.indexOf(f);
     if (i < 0 || files.length < 2) return;
     stopRun(files[i].id, true);
@@ -4273,7 +4385,8 @@ export function drawPickups(ctx) {
       renaming = false;
       if (save) {
         const n = cleanName(inp.value, files[i].name);
-        if (n) { files[i].name = uniqueName(n, i); saveFiles(); }
+        if (n && files[i].src === "folder" && window.CronoffFS) window.CronoffFS.renameTab(files[i], n);   // Phase 6: renames the real file; the tab label follows when it is done
+        else if (n) { files[i].name = uniqueName(n, i); saveFiles(); }
       }
       label.textContent = files[i].name;
       inp.replaceWith(label);
@@ -4300,10 +4413,12 @@ export function drawPickups(ctx) {
         ind.title = { input: "Waiting for your input", wait: "Waiting for a free run slot", run: "Running", err: "Finished with errors" }[state];
         t.appendChild(ind);
       }
+      t.dataset.fid = f.id;
       const label = document.createElement("span");
       label.textContent = f.name;
-      label.title = i === active ? "Click to rename" : f.name;
+      label.title = (f.path ? f.path + (i === active ? " (click to rename the file)" : "") : i === active ? "Click to rename" : f.name);
       t.appendChild(label);
+      if (isDirty(f)) { const u = document.createElement("span"); u.className = "udot"; u.title = "Unsaved changes"; u.setAttribute("role", "img"); u.setAttribute("aria-label", "Unsaved changes"); t.appendChild(u); }
       if (files.length > 1) {
         const x = document.createElement("button");
         x.className = "x";
@@ -4525,6 +4640,7 @@ export function drawPickups(ctx) {
       return;
     }
     if (m.type === "npm") { npmSeen(m.spec, m.ok); return; }
+    if (m.type === "fsync") { if (window.CronoffFS) window.CronoffFS.applySync(m.changes || [], id, m.skipped | 0); return; }   // Phase 6: files the Python program wrote
     if (m.type === "ready") {
       slot.state = "ready"; slot.label = m.version; slot.src = m.src || ""; slot.tries = 0; clearTimeout(slot.retryT);
       pump();
@@ -4601,8 +4717,18 @@ export function drawPickups(ctx) {
   }
   function canvasFree() { return !gfxOwner || !runs[gfxOwner]; }
 
+  let mounting = false;
   function run() {
-    if (runBtn.disabled) return;
+    if (runBtn.disabled || mounting) return;
+    const F = window.CronoffFS;
+    if (curKey() === "py" && F && F.mountable()) {      // Phase 6: read the opened folder first (async), then start
+      mounting = true;
+      F.snapshot().then((m) => { mounting = false; run0(m); }, (e) => { mounting = false; write("[Could not read the folder: " + String((e && e.message) || e) + ". Running with the open tabs only.]\n", "info"); run0(null); });
+      return;
+    }
+    run0(null);
+  }
+  function run0(mount) {
     const id = tid(), k = curKey();
     clearOut(id); tabMark[id] = "";
     delete runErr[id];
@@ -4612,6 +4738,15 @@ export function drawPickups(ctx) {
     if (LANGS[k].remote) { runRemote(k, id); return; }
     runs[id] = { key: k, input: false, ctl: null, slot: null, err: false, errText: "", errLine: 0, errFile: "", code: codeEl.value, stdinLines: stdinLinesOf(stdinBox.value), stdinPos: 0, stdinWarned: false,
                  project: settings.linkTabs ? files.map((f) => ({ name: f.name, code: f.id === id ? codeEl.value : f.code })) : [] };   // the code as it was when Run was pressed
+    if (mount && k === "py") {      // Phase 6: every file of the opened folder (open tabs win, so unsaved edits are used) is mounted next to the program
+      const by = new Map(mount.files.map((m) => [m.name, { name: m.name, data: m.data }]));
+      for (const f of files) if (f.src === "folder" && f.path) by.set(f.path, { name: f.path, code: f.id === id ? codeEl.value : f.code });
+      if (settings.linkTabs) for (const f of files) if (f.src !== "folder" && !by.has(f.name)) by.set(f.name, { name: f.name, code: f.id === id ? codeEl.value : f.code });
+      runs[id].project = Array.from(by.values());
+      const me = files.find((f) => f.id === id);
+      runs[id].fs = { sync: true, dir: me && me.src === "folder" && me.path && me.path.includes("/") ? me.path.slice(0, me.path.lastIndexOf("/")) : "" };
+      if (mount.skipped) write("[" + mount.skipped + " folder file(s) were not mounted for Python (over 2 MB each, over 400 files, or over 24 MB in total).]\n", "info", id);
+    }
     queue.push(id);
     pump();
     const run = runs[id];
@@ -4632,8 +4767,8 @@ export function drawPickups(ctx) {
     sndInit();
     run.t0 = Date.now();
     s.gkeys.fill(0);
-    if (canvas) s.worker.postMessage({ type: "run", tabId: id, code: run.code, project: run.project, stdinFixed: !!run.stdinLines, pkgs: k === "py" ? pyPkgs.slice() : [], canvas }, [canvas]);
-    else s.worker.postMessage({ type: "run", tabId: id, code: run.code, project: run.project, stdinFixed: !!run.stdinLines, pkgs: k === "py" ? pyPkgs.slice() : [] });
+    if (canvas) s.worker.postMessage({ type: "run", tabId: id, code: run.code, project: run.project, fs: run.fs || null, stdinFixed: !!run.stdinLines, pkgs: k === "py" ? pyPkgs.slice() : [], canvas }, [canvas]);
+    else s.worker.postMessage({ type: "run", tabId: id, code: run.code, project: run.project, fs: run.fs || null, stdinFixed: !!run.stdinLines, pkgs: k === "py" ? pyPkgs.slice() : [] });
   }
 
   function send() {
@@ -6729,6 +6864,569 @@ box-shadow|Shadow
   $("pkgBtn").addEventListener("click", () => { renderPy(); renderNpm(); const k = curKey(); pkgTab(k === "js" || k === "ts"); pkgDlg.showModal(); });
   $("pkgClose").addEventListener("click", () => pkgDlg.close());
 
+  /* ---------- Phase 6: local files: a real folder (File System Access API) or copy mode ---------- */
+  // Real folder: Chrome / Edge / Opera on a computer (showDirectoryPicker). Everywhere else (Android Chrome, Firefox, Safari) = copy mode:
+  // "Open files" makes copies in tabs, and you save them with Download file / Download all as zip.
+  // A tab opened from a folder has src "folder" + path ("pkg/mod.py"); a tab opened with Open files has src "file". saved = the text last written / downloaded / read.
+  window.CronoffFS = (() => {
+    const HAS_FSA = typeof window.showDirectoryPicker === "function" && window.isSecureContext !== false;
+    const HIDE = new Set([".git", "node_modules", "__pycache__", ".DS_Store", "Thumbs.db", ".venv"]);   // not shown, not mounted for Python
+    const MAX_OPEN = 2 * 1024 * 1024, MAX_MOUNT_FILES = 400, MAX_MOUNT_BYTES = 24 * 1024 * 1024;
+    const OPENKEY = "cronoff-fs-open";
+    let root = null, rootName = "", pending = null, perm = "none", tree = null, sel = "", busy = false, say_t = 0;
+    const mcache = new Map();   // path -> { mt, size, u8 }: folder files already read (re-read only when they changed on disk)
+
+    /* ----- small helpers ----- */
+    function say(msg) {
+      statusEl.textContent = msg;
+      clearTimeout(say_t);
+      say_t = setTimeout(() => { try { updateUI(); } catch {} }, 3200);
+    }
+    function whyFs(e, name) {
+      const n = e && e.name;
+      if (n === "NotAllowedError" || n === "SecurityError") return "The browser did not give access to " + (name ? '"' + name + '"' : "the folder") + ". Press Allow access in the Files sidebar.";
+      if (n === "NotFoundError") return (name ? '"' + name + '"' : "The file") + " is no longer in the folder.";
+      if (n === "NoModificationAllowedError" || n === "InvalidStateError") return (name ? '"' + name + '"' : "The file") + " is locked or read-only (another program may be using it).";
+      if (n === "QuotaExceededError") return "The disk is full.";
+      if (n === "TypeMismatchError") return "A file and a folder cannot swap places.";
+      return String((e && e.message) || e);
+    }
+    const validName = (s) => !!s && s.length <= 120 && !/[\\/:*?"<>|\x00-\x1f]/.test(s) && s !== "." && s !== ".." && !/[ .]$/.test(s);
+    const cleanPath = (p) => (typeof p === "string" && p && p.length < 400 && !p.includes("\0") && !p.startsWith("/") && p.split("/").every((x) => x && x !== "." && x !== ".." && !HIDE.has(x)) ? p : null);
+    const dirOf = (p) => (p.includes("/") ? p.slice(0, p.lastIndexOf("/")) : "");
+    const tabOf = (path) => files.findIndex((f) => f.src === "folder" && f.path === path);
+    const under = (p, base) => p === base || p.startsWith(base + "/");
+    const isText = (u8) => { const n = Math.min(u8.length, 8192); for (let i = 0; i < n; i++) if (u8[i] === 0) return false; return true; };
+    function decode(u8) {
+      if (u8.length > MAX_OPEN || !isText(u8)) return null;
+      try { return new TextDecoder("utf-8", { fatal: true }).decode(u8); } catch { return null; }
+    }
+    const askName = (text, title, value, hint) => uiDialog({ text, title, input: hint || "Name", value: value || "", ok: "OK", cancel: "Cancel" }).then((r) => (r.ok ? r.value.trim() : null));
+
+    /* ----- remembered folder (IndexedDB) ----- */
+    const idb = () => new Promise((res, rej) => { const r = indexedDB.open("cronoff-fs", 1); r.onupgradeneeded = () => r.result.createObjectStore("h"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+    async function idbGet(k) { const db = await idb(); return new Promise((res, rej) => { const q = db.transaction("h").objectStore("h").get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); }
+    async function idbPut(k, v) { const db = await idb(); return new Promise((res, rej) => { const t = db.transaction("h", "readwrite"); t.objectStore("h").put(v, k); t.oncomplete = () => res(); t.onerror = () => rej(t.error); }); }
+    async function idbDel(k) { const db = await idb(); return new Promise((res, rej) => { const t = db.transaction("h", "readwrite"); t.objectStore("h").delete(k); t.oncomplete = () => res(); t.onerror = () => rej(t.error); }); }
+    const queryPerm = async (h) => { try { return await h.queryPermission({ mode: "readwrite" }); } catch { return "denied"; } };
+    const askPerm = async (h) => { try { return await h.requestPermission({ mode: "readwrite" }); } catch { return "denied"; } };
+
+    /* ----- the tree ----- */
+    const mkNode = (handle, path, kind, parent) => ({ name: handle.name, path, kind, handle, parent, children: null, open: false });
+    async function loadDir(node) {
+      const kids = [];
+      for await (const [name, h] of node.handle.entries()) {
+        if (HIDE.has(name)) continue;
+        kids.push({ name, path: node.path ? node.path + "/" + name : name, kind: h.kind, handle: h, parent: node, children: null, open: false });
+      }
+      kids.sort((a, b) => (a.kind === b.kind ? 0 : a.kind === "directory" ? -1 : 1) || a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
+      const old = new Map((node.children || []).map((c) => [c.name, c]));
+      for (const k of kids) { const o = old.get(k.name); if (o && o.kind === k.kind) { k.open = o.open; k.children = o.children; } }
+      node.children = kids;
+    }
+    async function reloadOpen(node) {
+      await loadDir(node);
+      for (const c of node.children) if (c.kind === "directory" && c.open) await reloadOpen(c);
+    }
+    function findNode(path) {
+      if (!tree) return null;
+      if (!path) return tree;
+      let n = tree;
+      for (const part of path.split("/")) { n = (n.children || []).find((c) => c.name === part); if (!n) return null; }
+      return n;
+    }
+    const selDir = () => { const n = findNode(sel); return !n ? tree : n.kind === "directory" ? n : n.parent || tree; };
+
+    /* ----- opening a folder ----- */
+    async function setRoot(h, quiet) {
+      root = h; rootName = h.name; pending = null; perm = "granted"; mcache.clear(); sel = "";
+      tree = mkNode(h, "", "directory", null); tree.open = true;
+      try { await loadDir(tree); } catch (e) { await uiAlert(whyFs(e), "Could not read the folder"); }
+      render(); renderTabs();
+      if (!quiet) say("Opened folder " + rootName);
+    }
+    function detachAll() {
+      let n = 0;
+      for (const f of files) if (f.src === "folder") { f.src = undefined; f.path = undefined; f.saved = undefined; f.mtime = undefined; n++; }
+      return n;
+    }
+    async function openFolder() {
+      if (!HAS_FSA) { openFiles(); return; }
+      let h;
+      try { h = await window.showDirectoryPicker({ mode: "readwrite", id: "cronoff" }); }
+      catch (e) { if (!e || e.name !== "AbortError") await uiAlert(whyFs(e), "Could not open the folder"); return; }
+      const prev = root || (pending && pending.handle);
+      let same = false;
+      try { same = !!prev && (await h.isSameEntry(prev)); } catch {}
+      if (prev && !same) {
+        const dirty = files.filter((f) => f.src === "folder" && isDirty(f)).length;
+        if (dirty && !(await uiConfirm(dirty + " tab" + (dirty === 1 ? " has" : "s have") + " unsaved changes from the old folder. They stay open as loose copies.", "Open another folder?", "Open it", true))) return;
+        detachAll();
+      }
+      try { await idbPut("root", { handle: h, name: h.name }); } catch {}
+      await setRoot(h);
+      showSide(true);
+      saveFiles();
+    }
+    async function closeFolder() {
+      if (!root && !pending) { say("No folder is open."); return; }
+      const dirty = files.filter((f) => f.src === "folder" && isDirty(f)).length;
+      if (dirty && !(await uiConfirm(dirty + " tab" + (dirty === 1 ? " has" : "s have") + " unsaved changes. They stay open as loose copies and are not written to the folder.", "Close the folder?", "Close folder", true))) return;
+      detachAll();
+      root = null; pending = null; tree = null; perm = "none"; sel = ""; mcache.clear();
+      try { await idbDel("root"); } catch {}
+      saveFiles(); render(); renderTabs();
+      say("Folder closed");
+    }
+    async function reconnect() {          // one click after a reload: ask the browser again for the remembered folder
+      if (!pending) return;
+      const p = await askPerm(pending.handle);
+      if (p !== "granted") { say("Access was not given."); return; }
+      try { await setRoot(pending.handle); } catch (e) { await uiAlert(whyFs(e), "Could not open the folder"); }
+    }
+    async function forget() {
+      pending = null;
+      try { await idbDel("root"); } catch {}
+      detachAll(); saveFiles(); render(); renderTabs();
+    }
+    async function ensureWrite(ask) {
+      if (!root) return false;
+      let p = await queryPerm(root);
+      if (p !== "granted" && ask) p = await askPerm(root);
+      perm = p; render();
+      return p === "granted";
+    }
+    async function handleAt(path, create) {          // the file handle at a path inside the folder
+      const parts = path.split("/");
+      let d = root;
+      for (let i = 0; i < parts.length - 1; i++) d = await d.getDirectoryHandle(parts[i], { create });
+      return d.getFileHandle(parts[parts.length - 1], { create });
+    }
+    const outText = (f) => (f.eol === "\r\n" ? f.code.replace(/\n/g, "\r\n") : f.code);
+
+    /* ----- tabs <-> files ----- */
+    async function openNode(node) {
+      const i = tabOf(node.path);
+      if (i >= 0) { switchTo(i); return; }
+      if (files.length >= MAX_TABS) { await uiAlert(MAX_TABS + " tabs are open. Close one, then open this file.", "Too many tabs"); return; }
+      let file, u8;
+      try { file = await node.handle.getFile(); if (file.size > MAX_OPEN) throw new Error("big"); u8 = new Uint8Array(await file.arrayBuffer()); }
+      catch (e) { await uiAlert(e && e.message === "big" ? '"' + node.name + '" is larger than 2 MB, so it does not open in the editor.' : whyFs(e, node.name), "Could not open"); return; }
+      let text = decode(u8);
+      if (text === null) { await uiAlert('"' + node.name + '" is a binary file, so it does not open in the editor. Python can still read it with open() when you run a program.', "Cannot open"); return; }
+      const eol = /\r\n/.test(text) ? "\r\n" : "\n";
+      if (eol === "\r\n") text = text.replace(/\r\n/g, "\n");
+      files.push({ id: newFileId(), name: files.some((f) => f.src === "folder" && f.name === node.name) ? node.path : node.name, code: text, stdin: "", src: "folder", path: node.path, saved: text, eol, mtime: file.lastModified });
+      switchTo(files.length - 1);
+      if (isNarrow()) showSide(false);
+    }
+    async function saveTab(f) {
+      if (!f || f.src !== "folder") return false;
+      if (!root) {
+        if (pending) { showSide(true); await uiAlert('The folder "' + pending.name + '" needs your permission again. Press Allow access in the Files sidebar, then save.', "Allow access first"); }
+        else await uiAlert("The folder for this file is not open. Use Open Folder.", "No folder");
+        return false;
+      }
+      if (!(await ensureWrite(true))) { await uiAlert("The browser did not give write access to the folder. Press Allow access in the Files sidebar and try again.", "Not saved"); return false; }
+      try {
+        let fh = null;
+        try { fh = await handleAt(f.path, false); } catch (e) { if (!e || e.name !== "NotFoundError") throw e; }
+        if (fh && f.mtime) {
+          const cur = await fh.getFile();
+          if (cur.lastModified !== f.mtime && !(await uiConfirm('"' + f.path + '" was changed outside Cronoff after you opened it. Replace it with this tab?', "File changed on disk", "Overwrite", true))) return false;
+        }
+        if (!fh) fh = await handleAt(f.path, true);
+        const w = await fh.createWritable();
+        await w.write(outText(f));
+        await w.close();
+        f.saved = f.code; f.mtime = (await fh.getFile()).lastModified;
+        mcache.delete(f.path);
+        saveFiles(); updateDots(); render();
+        say("Saved " + f.path);
+        return true;
+      } catch (e) { await uiAlert(whyFs(e, f.path), "Not saved"); return false; }
+    }
+    async function saveAll() {
+      if (root) {
+        const list = files.filter((f) => f.src === "folder" && isDirty(f));
+        if (!list.length) { say("Nothing to save: no tab has unsaved changes."); return; }
+        let n = 0;
+        for (const f of list) if (await saveTab(f)) n++;
+        say("Saved " + n + " of " + list.length + " file" + (list.length === 1 ? "" : "s") + " to the folder");
+        return;
+      }
+      if (pending) { showSide(true); say('Press Allow access for "' + pending.name + '" first.'); return; }
+      await downloadZip();
+    }
+    function markSaved(f) { if (f && f.src) { f.saved = f.code; saveFiles(); updateDots(); render(); } }
+
+    /* ----- new file / folder, rename, delete (inside the opened folder) ----- */
+    async function needWrite() {
+      if (!root) { showSide(true); await uiAlert(HAS_FSA ? "Open a folder first (Open folder)." : "This browser cannot edit real folders. Use Open files, then Download.", "No folder"); return false; }
+      if (!(await ensureWrite(true))) { await uiAlert("The browser did not give write access to the folder. Press Allow access in the Files sidebar.", "No access"); return false; }
+      return true;
+    }
+    async function exists(dirHandle, name) {
+      try { await dirHandle.getFileHandle(name); return true; } catch {}
+      try { await dirHandle.getDirectoryHandle(name); return true; } catch {}
+      return false;
+    }
+    async function newEntry(kind, dirNode) {
+      if (!(await needWrite())) return;
+      dirNode = dirNode || selDir();
+      const where = dirNode.path || rootName;
+      const nm = await askName("New " + (kind === "file" ? "file" : "folder") + " in " + where, kind === "file" ? "New file" : "New folder", "", kind === "file" ? "File name, for example hello.py" : "Folder name");
+      if (nm === null) return;
+      if (!validName(nm)) { await uiAlert("That name cannot be used. Avoid  / \\ : * ? \" < > |  and names that end with a space or a dot.", "Invalid name"); return; }
+      try {
+        if (await exists(dirNode.handle, nm)) { await uiAlert('"' + nm + '" already exists in ' + where + ".", "Already there"); return; }
+        if (kind === "file") await dirNode.handle.getFileHandle(nm, { create: true });
+        else await dirNode.handle.getDirectoryHandle(nm, { create: true });
+        dirNode.open = true;
+        await loadDir(dirNode);
+        const node = (dirNode.children || []).find((c) => c.name === nm);
+        sel = node ? node.path : sel;
+        render();
+        if (node && kind === "file") await openNode(node);
+      } catch (e) { await uiAlert(whyFs(e, nm), "Could not create"); }
+    }
+    async function copyDir(src, dst) {
+      for await (const [name, h] of src.entries()) {
+        if (h.kind === "directory") await copyDir(h, await dst.getDirectoryHandle(name, { create: true }));
+        else { const w = await (await dst.getFileHandle(name, { create: true })).createWritable(); await w.write(await h.getFile()); await w.close(); }
+      }
+    }
+    async function renameNode(node, preset) {
+      if (!node || !node.parent) return;
+      if (!(await needWrite())) return;
+      const nm = preset || (await askName("Rename " + node.name, "Rename", node.name, "New name"));
+      if (nm === null || nm === node.name) return;
+      if (!validName(nm)) { await uiAlert("That name cannot be used. Avoid  / \\ : * ? \" < > |  and names that end with a space or a dot.", "Invalid name"); return; }
+      const parent = node.parent, oldPath = node.path, newPath = parent.path ? parent.path + "/" + nm : nm;
+      try {
+        if (await exists(parent.handle, nm)) { await uiAlert('"' + nm + '" already exists in this folder.', "Already there"); return; }
+        if (node.kind === "directory" && !(await uiConfirm('Renaming a folder copies everything in "' + node.name + '" to "' + nm + '", then removes the old folder. Big folders take a while.', "Rename folder?", "Rename", false))) return;
+        let moved = false;
+        try { if (typeof node.handle.move === "function") { await node.handle.move(nm); moved = true; } } catch {}
+        if (!moved) {
+          if (node.kind === "directory") { await copyDir(node.handle, await parent.handle.getDirectoryHandle(nm, { create: true })); await parent.handle.removeEntry(node.name, { recursive: true }); }
+          else { const w = await (await parent.handle.getFileHandle(nm, { create: true })).createWritable(); await w.write(await node.handle.getFile()); await w.close(); await parent.handle.removeEntry(node.name); }
+        }
+        mcache.clear();
+        files.forEach((f, i) => {
+          if (f.src !== "folder" || !under(f.path, oldPath)) return;
+          f.path = newPath + f.path.slice(oldPath.length); f.mtime = undefined;
+          if (f.path === newPath) f.name = files.some((g, j) => j !== i && g.src === "folder" && g.name === nm) ? newPath : nm;
+        });
+        sel = newPath;
+        await loadDir(parent);
+        saveFiles(); render(); renderTabs(); updatePaneHeads(); refresh(); syncLang();
+      } catch (e) { await uiAlert(whyFs(e, node.name), "Could not rename"); }
+    }
+    async function renameTab(f, nm) {       // the tab label was edited: rename the real file too
+      const node = findNode(f.path);
+      if (!root || !node) { await uiAlert("The folder is not open, so the file cannot be renamed. Use Allow access or Open Folder.", "Not renamed"); renderTabs(); return; }
+      await renameNode(node, nm);
+      renderTabs();
+    }
+    async function deleteNode(node) {
+      if (!node || !node.parent) return;
+      if (!(await needWrite())) return;
+      const msg = node.kind === "directory" ? 'Delete the folder "' + node.name + '" and everything inside it from your disk? This cannot be undone.' : 'Delete "' + node.name + '" from your disk? This cannot be undone.';
+      if (!(await uiConfirm(msg, node.kind === "directory" ? "Delete folder?" : "Delete file?", "Delete", true))) return;
+      try {
+        await node.parent.handle.removeEntry(node.name, { recursive: node.kind === "directory" });
+        mcache.clear();
+        let kept = 0;
+        for (const f of files) if (f.src === "folder" && under(f.path, node.path)) { f.src = undefined; f.path = undefined; f.saved = undefined; f.mtime = undefined; kept++; }
+        if (under(sel, node.path)) sel = node.parent.path;
+        await loadDir(node.parent);
+        saveFiles(); render(); renderTabs();
+        say("Deleted " + node.name + (kept ? ". Its tab stays open as a loose copy." : ""));
+      } catch (e) { await uiAlert(whyFs(e, node.name), "Could not delete"); }
+    }
+    async function refreshTree() {
+      if (!tree) return;
+      try { await reloadOpen(tree); } catch (e) { await uiAlert(whyFs(e), "Could not read the folder"); }
+      render();
+    }
+
+    /* ----- copy mode: Open files, Download file, Download all as zip ----- */
+    function openFiles() { const inp = $("fsInput"); inp.value = ""; inp.click(); }
+    async function filesChosen(list) {
+      const skipped = [];
+      let last = -1;
+      for (const file of list) {
+        if (files.length >= MAX_TABS) { skipped.push(file.name + " (" + MAX_TABS + " tabs are open)"); continue; }
+        let text = null;
+        try { if (file.size <= MAX_OPEN) text = decode(new Uint8Array(await file.arrayBuffer())); } catch {}
+        if (text === null) { skipped.push(file.name + " (binary or over 2 MB)"); continue; }
+        const eol = /\r\n/.test(text) ? "\r\n" : "\n";
+        if (eol === "\r\n") text = text.replace(/\r\n/g, "\n");
+        files.push({ id: newFileId(), name: uniqueName(cleanName(file.name, file.name) || "file.txt", -1), code: text, stdin: "", src: "file", saved: text, eol });
+        last = files.length - 1;
+      }
+      if (last >= 0) { switchTo(last); if (isNarrow()) showSide(false); }
+      if (skipped.length) await uiAlert("Not opened:\n" + skipped.join("\n"), "Some files were skipped");
+    }
+    function saveBlob(name, blob) {
+      if (window.cronoffAndroid) {
+        blob.arrayBuffer().then((buf) => {
+          const u8 = new Uint8Array(buf); let bin = "";
+          for (let i = 0; i < u8.length; i += 8192) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 8192));
+          try { window.cronoffAndroid.save(name, blob.type || "application/octet-stream", btoa(bin)); } catch {}
+        });
+        return;
+      }
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
+    const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+    function crc32(u8) { let c = 0xffffffff; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+    function makeZip(entries) {            // stored (no compression) zip, built here so it works offline with no library
+      const enc = new TextEncoder(), parts = [], central = [], now = new Date();
+      const dt = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1), dd = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+      let off = 0;
+      for (const e of entries) {
+        const nm = enc.encode(e.name), crc = crc32(e.data), sz = e.data.length;
+        const lh = new DataView(new ArrayBuffer(30));
+        lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true); lh.setUint16(10, dt, true); lh.setUint16(12, dd, true);
+        lh.setUint32(14, crc, true); lh.setUint32(18, sz, true); lh.setUint32(22, sz, true); lh.setUint16(26, nm.length, true); lh.setUint16(28, 0, true);
+        parts.push(new Uint8Array(lh.buffer), nm, e.data);
+        const ch = new DataView(new ArrayBuffer(46));
+        ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true); ch.setUint16(12, dt, true); ch.setUint16(14, dd, true);
+        ch.setUint32(16, crc, true); ch.setUint32(20, sz, true); ch.setUint32(24, sz, true); ch.setUint16(28, nm.length, true); ch.setUint32(42, off, true);
+        central.push(new Uint8Array(ch.buffer), nm);
+        off += 30 + nm.length + sz;
+      }
+      let csz = 0; for (const p of central) csz += p.length;
+      const end = new DataView(new ArrayBuffer(22));
+      end.setUint32(0, 0x06054b50, true); end.setUint16(8, entries.length, true); end.setUint16(10, entries.length, true); end.setUint32(12, csz, true); end.setUint32(16, off, true);
+      return new Blob(parts.concat(central, [new Uint8Array(end.buffer)]), { type: "application/zip" });
+    }
+    async function downloadZip() {
+      const enc = new TextEncoder(), used = new Set(), entries = [];
+      files.forEach((f, i) => {
+        let nm = f.src === "folder" && f.path ? f.path : f.name;
+        if (used.has(nm.toLowerCase())) { const [b, e] = splitExt(nm); let n = 2; while (used.has((b + "_" + n + e).toLowerCase())) n++; nm = b + "_" + n + e; }
+        used.add(nm.toLowerCase());
+        entries.push({ name: nm, data: enc.encode(i === active ? codeEl.value : outText(f)), f });
+      });
+      saveBlob("cronoff-files.zip", makeZip(entries));
+      entries.forEach((e) => { if (e.f.src === "file") e.f.saved = e.f.code; });
+      saveFiles(); updateDots(); render();
+      say("Downloaded " + entries.length + " file" + (entries.length === 1 ? "" : "s") + " as cronoff-files.zip");
+    }
+    function downloadFile() {
+      const f = files[active];
+      $("download").click();
+      if (f && f.src === "file") markSaved(f);
+    }
+
+    /* ----- Python: mount the folder before Run, sync changes back after ----- */
+    const mountable = () => !!root && perm === "granted";
+    async function snapshot() {
+      if (!root || (await queryPerm(root)) !== "granted") { perm = root ? "prompt" : "none"; render(); return null; }
+      perm = "granted";
+      const out = []; let nbytes = 0, skipped = 0;
+      async function walk(dir, prefix) {
+        for await (const [name, h] of dir.entries()) {
+          if (HIDE.has(name)) continue;
+          const p = prefix ? prefix + "/" + name : name;
+          if (h.kind === "directory") { await walk(h, p); continue; }
+          if (out.length >= MAX_MOUNT_FILES) { skipped++; continue; }
+          const f = await h.getFile();
+          if (f.size > MAX_OPEN || nbytes + f.size > MAX_MOUNT_BYTES) { skipped++; continue; }
+          let c = mcache.get(p);
+          if (!c || c.mt !== f.lastModified || c.size !== f.size) { c = { mt: f.lastModified, size: f.size, u8: new Uint8Array(await f.arrayBuffer()) }; mcache.set(p, c); }
+          nbytes += f.size;
+          out.push({ name: p, data: c.u8 });
+        }
+      }
+      await walk(root, "");
+      return { files: out, skipped };
+    }
+    async function applySync(changes, tabId, skipped) {      // files the Python program wrote: save them into the folder
+      if (!root || !(await ensureWrite(false))) { if (tabId) write("[The program wrote " + changes.length + " file(s), but the folder is not connected, so nothing was saved to it. Press Allow access in the Files sidebar and run again.]\n", "info", tabId); return; }
+      const done = [];
+      for (const c of changes) {
+        const p = cleanPath(c.name);
+        if (!p) continue;
+        try {
+          const fh = await handleAt(p, true);
+          const w = await fh.createWritable(); await w.write(c.data); await w.close();
+          mcache.delete(p); done.push(p);
+          const i = tabOf(p);
+          if (i >= 0) {
+            const f = files[i], u8 = c.data instanceof Uint8Array ? c.data : new Uint8Array(c.data), text = decode(u8);
+            f.mtime = (await fh.getFile()).lastModified;
+            if (text !== null && !isDirty(f)) {
+              f.code = text.replace(/\r\n/g, "\n"); f.saved = f.code;
+              for (let n = 0; n < 2; n++) if (pane[n] === i) { shown[n] = null; loadPane(n); }
+              refresh();
+            }
+          }
+        } catch (e) { if (tabId) write("[Could not save " + p + " to the folder: " + whyFs(e, p) + "]\n", "err", tabId); }
+      }
+      if (done.length) {
+        try { await reloadOpen(tree); } catch {}
+        saveFiles(); updateDots(); render();
+        if (tabId) write("[Saved " + done.length + " file" + (done.length === 1 ? "" : "s") + " written by the program to the folder: " + done.slice(0, 5).join(", ") + (done.length > 5 ? ", ..." : "") + "]\n", "info", tabId);
+      }
+      if (skipped && tabId) write("[" + skipped + " file(s) the program wrote were too big to copy back (limit 2 MB each).]\n", "info", tabId);
+    }
+
+    /* ----- the sidebar ----- */
+    const sideEl = $("fsSide"), treeEl = $("fsTree"), btnEl = $("fsBtn");
+    function showSide(on) {
+      document.body.classList.toggle("fs-open", !!on);
+      btnEl.setAttribute("aria-expanded", String(!!on));
+      try { localStorage.setItem(OPENKEY, on ? "1" : "0"); } catch {}
+      try { applyLayout(); } catch {}
+    }
+    const sideOpen = () => document.body.classList.contains("fs-open");
+    function modeText() {
+      if (!HAS_FSA) return "Mode: copy only. This browser cannot open folders, so files you open here are copies. Save them with Download file or Download all as zip.";
+      if (root) return perm === "granted" ? 'Mode: real folder. Ctrl+S writes straight into "' + rootName + '" on your disk.' : 'Mode: real folder "' + rootName + '", but the browser needs your permission again. Press Allow access.';
+      if (pending) return 'Mode: real folder. "' + pending.name + '" was open last time: press Allow access to use it again.';
+      return "Mode: real folder. Open a folder to edit its files on your disk. Python programs can import the other .py files in it.";
+    }
+    function dotEl(f) {
+      const u = document.createElement("span");
+      u.className = "udot"; u.title = "Unsaved changes"; u.setAttribute("role", "img"); u.setAttribute("aria-label", "Unsaved changes");
+      return u;
+    }
+    function rowEl(label, depth, o) {
+      const r = document.createElement("div");
+      r.className = "fsRow" + (o.cur ? " cur" : "") + (o.sel ? " sel" : "");
+      r.style.setProperty("--d", depth);
+      r.setAttribute("role", "treeitem"); r.tabIndex = o.first ? 0 : -1;
+      r.setAttribute("aria-level", String(depth + 1)); r.setAttribute("aria-selected", o.sel ? "true" : "false");
+      if (o.dir) r.setAttribute("aria-expanded", o.open ? "true" : "false");
+      const ic = document.createElement("span"); ic.className = "ic"; ic.setAttribute("aria-hidden", "true"); ic.textContent = o.dir ? (o.open ? "\u25BE" : "\u25B8") : "";
+      const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = label; nm.title = o.title || label;
+      r.append(ic, nm);
+      if (o.dirty) r.appendChild(dotEl());
+      return r;
+    }
+    function actBtn(text, title, fn) {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = text; b.title = title; b.setAttribute("aria-label", title); b.tabIndex = -1;
+      b.addEventListener("click", (e) => { e.stopPropagation(); fn(); });
+      return b;
+    }
+    function render() {
+      $("fsMode").textContent = modeText();
+      $("fsTitle").textContent = root ? rootName : "Files";
+      const hasRoot = !!root;
+      $("fsOpenDir").hidden = !HAS_FSA;
+      for (const id of ["fsNewFile", "fsNewDir", "fsRefresh", "fsClose"]) $(id).hidden = !hasRoot;
+      $("fsSaveAll").textContent = hasRoot ? "Save all" : "Save all (zip)";
+      $("fsReconnect").hidden = !(HAS_FSA && ((pending && !root) || (root && perm !== "granted")));
+      $("fsRecName").textContent = root ? rootName : pending ? pending.name : "";
+      btnEl.classList.toggle("on", hasRoot);
+      treeEl.textContent = "";
+      const curPath = files[active] && files[active].src === "folder" ? files[active].path : null;
+      if (!HAS_FSA || !root) {
+        // copy mode (or no folder yet): list the files opened with "Open files"
+        const own = files.map((f, i) => [f, i]).filter(([f]) => f.src === "file");
+        if (!own.length) {
+          const p = document.createElement("div"); p.className = "fsEmpty";
+          p.textContent = hasRoot ? "" : HAS_FSA ? "No folder open." : "No files opened yet. Press Open files.";
+          treeEl.appendChild(p);
+        }
+        own.forEach(([f, i], n) => {
+          const r = rowEl(f.name, 0, { cur: i === active, dirty: isDirty(f), first: n === 0 });
+          r.dataset.tab = String(i);
+          r.addEventListener("click", () => { switchTo(i); if (isNarrow()) showSide(false); });
+          treeEl.appendChild(r);
+        });
+        return;
+      }
+      const list = [];
+      (function walk(node, depth) { for (const c of node.children || []) { list.push([c, depth]); if (c.kind === "directory" && c.open) walk(c, depth + 1); } })(tree, 0);
+      if (!list.length) { const p = document.createElement("div"); p.className = "fsEmpty"; p.textContent = "This folder is empty. Use New file."; treeEl.appendChild(p); }
+      list.forEach(([c, depth], n) => {
+        const i = tabOf(c.path), dirty = i >= 0 && isDirty(files[i]);
+        const r = rowEl(c.name, depth, { dir: c.kind === "directory", open: c.open, cur: c.path === curPath, sel: c.path === sel, dirty, first: n === 0, title: c.path });
+        r.dataset.path = c.path;
+        const acts = document.createElement("span"); acts.className = "acts";
+        if (c.kind === "directory") acts.appendChild(actBtn("+", "New file in " + c.name, () => newEntry("file", c)));
+        acts.appendChild(actBtn("\u270E", "Rename " + c.name, () => renameNode(c)));
+        acts.appendChild(actBtn("\u00D7", "Delete " + c.name, () => deleteNode(c)));
+        r.appendChild(acts);
+        r.addEventListener("click", () => activate(c));
+        treeEl.appendChild(r);
+      });
+    }
+    async function activate(c) {
+      sel = c.path;
+      if (c.kind === "directory") {
+        c.open = !c.open;
+        if (c.open) { try { await loadDir(c); } catch (e) { c.open = false; await uiAlert(whyFs(e, c.name), "Could not read the folder"); } }
+        render();
+        const r = treeEl.querySelector('[data-path="' + CSS.escape(c.path) + '"]'); if (r) r.focus();
+      } else { render(); await openNode(c); }
+    }
+    treeEl.addEventListener("keydown", (e) => {
+      const row = e.target.closest && e.target.closest(".fsRow");
+      if (!row || e.target !== row) return;
+      const rows = Array.from(treeEl.querySelectorAll(".fsRow")), i = rows.indexOf(row);
+      const node = row.dataset.path !== undefined ? findNode(row.dataset.path) : null;
+      const go = (n) => { if (rows[n]) { rows.forEach((x) => { x.tabIndex = -1; }); rows[n].tabIndex = 0; rows[n].focus(); } };
+      if (e.key === "ArrowDown") { e.preventDefault(); go(i + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); go(i - 1); }
+      else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (node) activate(node); else row.click(); }
+      else if (e.key === "ArrowRight" && node && node.kind === "directory" && !node.open) { e.preventDefault(); activate(node); }
+      else if (e.key === "ArrowLeft" && node && node.kind === "directory" && node.open) { e.preventDefault(); activate(node); }
+      else if (e.key === "F2" && node) { e.preventDefault(); renameNode(node); }
+      else if (e.key === "Delete" && node) { e.preventDefault(); deleteNode(node); }
+    });
+    $("fsBtn").addEventListener("click", () => showSide(!sideOpen()));
+    $("fsHide").addEventListener("click", () => { showSide(false); btnEl.focus(); });
+    $("fsOpenDir").addEventListener("click", () => openFolder());
+    $("fsOpenFiles").addEventListener("click", openFiles);
+    $("fsInput").addEventListener("change", (e) => { const l = Array.from(e.target.files || []); if (l.length) filesChosen(l); });
+    $("fsNewFile").addEventListener("click", () => newEntry("file"));
+    $("fsNewDir").addEventListener("click", () => newEntry("dir"));
+    $("fsRefresh").addEventListener("click", refreshTree);
+    $("fsClose").addEventListener("click", closeFolder);
+    $("fsSaveAll").addEventListener("click", saveAll);
+    $("fsDlFile").addEventListener("click", downloadFile);
+    $("fsDlZip").addEventListener("click", downloadZip);
+    $("fsRecBtn").addEventListener("click", async () => { if (root) { await ensureWrite(true); if (perm === "granted") { try { await refreshTree(); } catch {} } } else await reconnect(); });
+    $("fsRecForget").addEventListener("click", () => closeFolder());
+    window.addEventListener("focus", () => { if (root && perm === "granted" && sideOpen()) refreshTree().catch(() => {}); });   // changed outside Cronoff? the tree catches up when you come back
+
+    /* ----- start-up ----- */
+    (async () => {
+      let open = false;
+      try { open = localStorage.getItem(OPENKEY) === "1"; } catch {}
+      if (HAS_FSA) {
+        try {
+          const rec = await idbGet("root");
+          if (rec && rec.handle) {
+            pending = rec;
+            if ((await queryPerm(rec.handle)) === "granted") await setRoot(rec.handle, true);
+            else say('Folder "' + rec.name + '" needs your permission: open Files, then press Allow access.');
+          }
+        } catch {}
+      }
+      if (!root && !pending && files.some((f) => f.src === "folder")) { detachAll(); saveFiles(); renderTabs(); }   // tabs that remember a folder that is gone
+      if (open && !isNarrow()) showSide(true); else if (!open) showSide(false);
+      if (!open && pending && !isNarrow()) showSide(true);
+      render();
+    })();
+
+    return {
+      hasFolder: () => !!root || !!pending, canFolder: () => HAS_FSA,
+      openFolder, closeFolder, saveAll, saveTab, markSaved, renameTab, mountable, snapshot, applySync,
+      showSide, toggle: () => showSide(!sideOpen()), refresh: render,
+    };
+  })();
+
   /* ---------- Phase 5: command palette, keymaps (Default / Vim / Emacs), shortcuts you can change ---------- */
   // One list of commands (CMDS) feeds the palette (Ctrl+K), the Settings > Keys list and the keyboard handler below.
   // Shortcuts you change are saved in localStorage ("cronoff-keys"), recently used commands in "cronoff-recent".
@@ -6762,6 +7460,8 @@ box-shadow|Shadow
       flashT = setTimeout(() => { try { updateUI(); } catch {} }, 2600);
     }
     async function saveCmd() {
+      const cur = files[active], F = window.CronoffFS;
+      if (cur && cur.src === "folder" && F) { await F.saveTab(cur); return; }       // Phase 6: write the real file in the opened folder
       saveFiles();                                // the copy in this browser is kept anyway
       if (me) {                                   // logged in: the tabs go to the account
         const r = await saveTabsOnline();
@@ -6769,6 +7469,7 @@ box-shadow|Shadow
         return;
       }
       $("download").click();                      // not logged in: download this file
+      if (cur && cur.src === "file" && F) F.markSaved(cur);
       flash("Saved " + files[active].name + " to your downloads");
     }
     const setFont = (n) => { settings.fontSize = n; persist(); look.apply(); };
@@ -6812,7 +7513,11 @@ box-shadow|Shadow
       { id: "packages", label: "Open Packages", title: "Open Packages", group: "Open", def: "Alt+P", kw: "pip micropip npm install modules", run: () => $("pkgBtn").click() },
       { id: "settings", label: "Open Settings", title: "Open Settings", group: "Open", def: "Mod+,", kw: "options preferences keymap vim emacs", run: () => { setPanelOpen(true); $("setClose").focus(); } },
       { id: "clear", label: "Clear console", title: "Clear console", group: "Output", def: "Alt+C", kw: "output empty wipe", run: () => clearOut(tid()) },
-      { id: "save", label: "Save", title: "Save", group: "File", def: "Mod+S", kw: "download store", run: () => saveCmd() },
+      { id: "save", label: "Save", title: "Save", group: "File", def: "Mod+S", kw: "download store write disk", run: () => saveCmd() },
+      { id: "saveAll", label: "Save All", title: () => (window.CronoffFS.hasFolder() ? "Save All" : "Save All (download as zip)"), group: "File", def: "Mod+Shift+S", kw: "every tabs files write disk zip", run: () => window.CronoffFS.saveAll() },
+      { id: "openFolder", label: "Open Folder", title: () => (window.CronoffFS.canFolder() ? "Open Folder" : "Open Files (this browser cannot open folders)"), group: "File", def: "", kw: "directory project files sidebar disk computer", run: () => window.CronoffFS.openFolder() },
+      { id: "closeFolder", label: "Close Folder", title: "Close Folder", group: "File", def: "", kw: "directory project forget sidebar", enabled: () => window.CronoffFS.hasFolder(), run: () => window.CronoffFS.closeFolder() },
+      { id: "files", label: "Toggle Files sidebar", title: "Toggle Files sidebar", group: "Open", def: "", kw: "explorer tree folder panel", run: () => window.CronoffFS.toggle() },
     ];
     const byId = Object.create(null);
     CMDS.forEach((c) => { byId[c.id] = c; });
