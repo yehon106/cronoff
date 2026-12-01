@@ -15,6 +15,8 @@ import { scheme } from "@codemirror/legacy-modes/mode/scheme";
 import { go } from "@codemirror/legacy-modes/mode/go";
 import { rust } from "@codemirror/legacy-modes/mode/rust";
 import { java, csharp, kotlin } from "@codemirror/legacy-modes/mode/clike";
+import { vim, Vim, getCM } from "@replit/codemirror-vim";
+import { emacs, emacsKeys } from "@replit/codemirror-emacs";
 
 window.CM = {
   version: "6",
@@ -22,6 +24,8 @@ window.CM = {
   EditorView, Decoration, GutterMarker, gutter, lineNumbers, lineNumberMarkers, highlightActiveLine, keymap, placeholder, drawSelection,
   history, historyKeymap, defaultKeymap, undo, redo, insertTab, indentLess, insertNewline,
   StreamLanguage, syntaxHighlighting, bracketMatching, indentUnit, LanguageSupport, tagHighlighter, tags,
+  // Phase 5: keymap engines (Vim / Emacs).
+  vim, Vim, getCM, emacs, emacsKeys,
   langs: {
     py: () => python(), js: () => javascript(), ts: () => javascript({ typescript: true }),
     cpp: () => cpp(), sql: () => sql({ dialect: SQLite }), html: () => html(), css: () => css(),
