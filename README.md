@@ -23,6 +23,7 @@ The code-server languages run on the site's code server, or on **your own comput
 - Graphics and sound windows for Python (turtle, pygame-style) and JavaScript (canvas).
 - A **complete example game** (Star Dodger) made of seven tabs that import each other, from the gear menu.
 - Works **offline** and can be **installed**: as a real app for Windows, Mac and Linux, or added to a phone's home screen.
+- **Share links**: the Share button (or the palette command Share) puts the code, language and Input of one tab or all tabs into the link itself (compressed, after the `#`). No server, no account. *Read-only* links open in a viewer that can Run but not edit (with a Fork button); *Forkable* links open as normal editable tabs. A shared link is never run automatically, and links over 8,000 characters offer a file download instead.
 - **Optional log in** (name and password, or Google) to save your tabs online. Nobody has to log in.
 - **No tracking.** Cronoff does not count visits or runs.
 
