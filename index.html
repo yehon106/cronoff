@@ -164,6 +164,25 @@
   :is(#cm, #cm2) .cm-nonmatchingBracket { color: var(--err); }
   #probBar { flex: 0 0 auto; display: block; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 6px 14px; font-size: 12.5px; font-weight: 500; color: var(--err); background: var(--bar); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #probBar[hidden] { display: none; }
+  /* ---------- Phase 7: share links ---------- */
+  #shareBar { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 12px; font-size: 12.5px; color: var(--ink); background: var(--bar); border-bottom: 1px solid var(--line); border-left: 3px solid var(--accent); }
+  #shareBar[hidden] { display: none; }
+  #shareBar.err { border-left-color: var(--err); }
+  #shareBar .shMsg { flex: 1 1 220px; min-width: 0; line-height: 1.35; }
+  #shareBar button { padding: 4px 12px; font-size: 12.5px; }
+  #shareBar button[hidden] { display: none; }
+  #shareBar .primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #shareBar .primary:disabled { opacity: .55; }
+  #shDismiss { padding: 4px 9px; }
+  .shLbl { margin: 12px 0 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
+  #shSize { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+  #shWarn { margin: 8px 0 0; padding: 8px 10px; font-size: 12.5px; line-height: 1.4; color: var(--ink); border: 1px solid var(--err); border-radius: 6px; }
+  #shUrl { font-size: 12px; }
+  #toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 90; max-width: min(92vw, 420px); padding: 9px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 600; text-align: center; background: var(--ink); color: var(--bg); box-shadow: 0 6px 20px rgba(0, 0, 0, .4); pointer-events: none; opacity: 0; transition: opacity .15s; }
+  #toast.show { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
+  html[data-contrast="high"] #toast { outline: 2px solid var(--bg); outline-offset: 2px; border: 2px solid var(--ink); }
+  html[data-contrast="high"] #shareBar { border-left-width: 6px; }
   #gear { padding: 7px 10px; line-height: 1; }
   #setPanel { position: fixed; z-index: 60; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; font-size: 13px; background: var(--bar); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.45); max-width: calc(100vw - 16px); max-height: calc(100dvh - 70px); overflow-y: auto; }
   #setPanel[hidden] { display: none !important; }
@@ -635,6 +654,7 @@
   <button id="stop" disabled>Stop</button>
   <div class="hbtns">
     <button id="palBtn" type="button" title="Command palette (Ctrl+K)" aria-label="Command palette" aria-haspopup="dialog">Commands</button>
+    <button id="shareBtn" type="button" title="Share a link to this code: no server, no account" aria-haspopup="dialog">Share</button>
     <button id="fsBtn" type="button" title="Files: open a folder from your computer, or open files" aria-controls="fsSide" aria-expanded="false">Files</button>
     <button id="download">Download</button>
     <button id="pkgBtn" title="Install Python packages (micropip) and save JavaScript packages (npm via esm.sh) for offline use">Packages</button>
@@ -714,6 +734,12 @@
 </aside>
 <main id="main" data-layout="bottom">
   <section id="editorSec">
+    <div id="shareBar" role="status" hidden>
+      <span id="shMsg" class="shMsg"></span>
+      <button id="shRun" type="button" class="primary" hidden>Run</button>
+      <button id="shFork" type="button" hidden title="Make your own editable copy of this tab">Fork</button>
+      <button id="shDismiss" type="button" hidden aria-label="Dismiss this message" title="Dismiss">&times;</button>
+    </div>
     <div class="tab" id="tabs" role="tablist"></div>
     <div class="editor" id="editorArea" data-split="none">
       <div class="pane focus" id="pane1" data-pane="0">
@@ -768,6 +794,22 @@
   <input id="uiInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" hidden>
   <div class="row"><button id="uiNo"></button><button id="uiOk" class="primary"></button></div>
 </dialog>
+<dialog id="shareDlg" aria-labelledby="shTitle">
+  <h2 id="shTitle">Share</h2>
+  <p>Anyone with the link can see this code. Nothing is uploaded: the code is inside the link itself.</p>
+  <div id="shScope" hidden>
+    <div class="shLbl" id="shScopeLbl">What to share</div>
+    <div class="row seg" role="group" aria-labelledby="shScopeLbl"><button id="shScopeOne" type="button" aria-pressed="true">Share this tab</button><button id="shScopeAll" type="button" aria-pressed="false">Share all tabs</button></div>
+  </div>
+  <div class="shLbl" id="shModeLbl">How it opens</div>
+  <div class="row seg" role="group" aria-labelledby="shModeLbl"><button id="shModeRo" type="button" aria-pressed="true">Read-only</button><button id="shModeFork" type="button" aria-pressed="false">Forkable</button></div>
+  <p id="shModeHint"></p>
+  <div id="shSize" role="status"></div>
+  <div id="shWarn" role="alert" hidden></div>
+  <input id="shUrl" type="text" readonly hidden aria-label="Share link" spellcheck="false" autocomplete="off">
+  <div class="row"><button id="shClose" type="button">Close</button><button id="shDownload" type="button" hidden>Download as file</button><button id="shCopy" type="button" class="primary" disabled>Copy link</button><button id="shNative" type="button" hidden disabled>Share...</button></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
 <dialog id="instDlg" aria-labelledby="instTitle">
   <h2 id="instTitle">Get Cronoff as an app</h2>
   <p>A real app: its own window and icon. Python, JavaScript, HTML, SQL, Lua, Ruby and C/C++ work with <b>no internet at all</b>, and Java, C#, Go, Rust and Kotlin run on your computer when you have them installed.</p>
@@ -3172,6 +3214,7 @@ export function drawPickups(ctx) {
       t.insertText = (s) => { if (!document.execCommand("insertText", false, s)) { t.setRangeText(s, t.selectionStart, t.selectionEnd, "end"); t.dispatchEvent(new Event("input")); } };
       t.undo = () => document.execCommand("undo"); t.redo = () => document.execCommand("redo");
       t.setKeymap = () => {}; t.keymapOwns = () => false; t.vimMode = () => ""; t.keymapMode = "default";   // Phase 5: no Vim or Emacs without the CodeMirror file
+      t.setReadOnly = (b) => { t.readOnly = !!b; };   // Phase 7: shared read-only tabs
       return t;
     }
 
@@ -3291,7 +3334,11 @@ export function drawPickups(ctx) {
       } catch (e) { console.error(e); }
     }
 
+    let roOn = false;                                       // Phase 7: a read-only shared tab (typing, paste, drop and our own edits are all refused)
+    const roC = new C.Compartment();
+    const roExt = () => [C.EditorView.editable.of(!roOn), C.EditorState.readOnly.of(roOn)];
     const exts = [
+      C.EditorState.changeFilter.of(() => !roOn),
       C.lineNumbers(), markField, C.history(), C.indentUnit.of("    "), C.EditorState.tabSize.of(4),
       C.bracketMatching(), C.syntaxHighlighting(hl),
       C.placeholder("Type or paste your code here. Ctrl+Enter runs it."),
@@ -3304,15 +3351,15 @@ export function drawPickups(ctx) {
       C.keymap.of(C.historyKeymap.concat(keys)),
       C.EditorView.updateListener.of(onUpdate),
     ];
-    const makeState = (text) => C.EditorState.create({ doc: text, selection: { anchor: text.length }, extensions: [exts, langC.of(langExt(curKey)), kmC.of(kmExt(kmMode))] });
+    const makeState = (text) => C.EditorState.create({ doc: text, selection: { anchor: text.length }, extensions: [exts, langC.of(langExt(curKey)), kmC.of(kmExt(kmMode)), roC.of(roExt())] });
     const view = new C.EditorView({ state: makeState(""), parent: host });
     view.scrollDOM.addEventListener("scroll", () => emit("scroll", { type: "scroll" }));
 
     let hasMarks = false;
-    const apply = (from, to, ins) => view.dispatch({
+    const apply = (from, to, ins) => { if (roOn) return; view.dispatch({
       changes: { from, to, insert: ins }, selection: { anchor: from + ins.length },
       userEvent: ins === "" ? "delete.backward" : "input.type", annotations: PROG.of(true), scrollIntoView: true,
-    });
+    }); };
     const api = {
       el: view.contentDOM, view,
       get value() { return view.state.doc.toString(); },
@@ -3331,10 +3378,11 @@ export function drawPickups(ctx) {
       setSelectionRange(a, b) { view.dispatch({ selection: { anchor: a, head: b == null ? a : b }, annotations: PROG.of(true) }); },
       setRangeText(ins, from, to) { apply(from, to, ins); },                       // like a textarea: sends no input event
       edit(from, to, ins) {                                                         // one undoable replacement, input event sent
+        if (roOn) return;
         apply(from, to, ins);
         emit("input", { type: "input", inputType: ins === "" ? "deleteContentBackward" : "insertText", data: ins || null, isComposing: false });
       },
-      insertText(s) { view.dispatch(view.state.update(view.state.replaceSelection(s), { userEvent: "input.type", scrollIntoView: true })); },
+      insertText(s) { if (roOn) return; view.dispatch(view.state.update(view.state.replaceSelection(s), { userEvent: "input.type", scrollIntoView: true })); },
       undo() { C.undo(view); }, redo() { C.redo(view); },
       focus() { view.focus(); }, blur() { view.contentDOM.blur(); },
       setAttribute(n, v) { view.contentDOM.setAttribute(n, v); }, removeAttribute(n) { view.contentDOM.removeAttribute(n); },
@@ -3350,6 +3398,13 @@ export function drawPickups(ctx) {
       get keymapMode() { return kmMode; },
       vimMode() { const v = kmMode === "vim" ? vimState() : null; return kmMode !== "vim" ? "" : v && v.mode ? String(v.mode) : "normal"; },
       keymapOwns,
+      setReadOnly(b) {                                                              // Phase 7
+        b = !!b;
+        if (b === roOn) return;
+        roOn = b;
+        view.dispatch({ effects: roC.reconfigure(roExt()), annotations: PROG.of(true) });
+      },
+      get readOnly() { return roOn; },
       setLang(k) {
         if (k === curKey) return;
         curKey = k;
@@ -3662,6 +3717,8 @@ export function drawPickups(ctx) {
     if (s && Array.isArray(s.files) && s.files.length) {
       files = s.files.map((f) => {
         const o = { id: newFileId(), name: String(f.name || "main.py"), code: String(f.code || ""), stdin: String(f.stdin || "") };
+        if (f.ro === true) o.ro = true;   // Phase 7: a read-only shared tab stays read-only until Fork
+        if (typeof f.sid === "string" && /^[0-9a-f]{8}:\d{1,2}$/.test(f.sid)) o.sid = f.sid;
         if (f.src === "folder" || f.src === "file") { o.src = f.src; o.eol = f.eol === "\r\n" ? "\r\n" : "\n"; o.saved = typeof f.base === "string" ? f.base : o.code; if (f.src === "folder" && typeof f.path === "string") o.path = f.path; else if (f.src === "folder") o.src = undefined; }   // Phase 6: a tab opened from a folder or with Open files
         return o;
       });
@@ -3685,6 +3742,7 @@ export function drawPickups(ctx) {
   /* ---------- stdin: one Input box under the editor, saved per tab, read line by line by every language ---------- */
   const stdinPanel = $("stdinPanel"), stdinBox = $("stdinBox");
   stdinBox.value = files[active].stdin || "";
+  stdinBox.readOnly = !!files[active].ro;
   stdinBox.addEventListener("input", () => { files[active].stdin = stdinBox.value; saveFiles(); });
   $("stdinClear").addEventListener("click", () => { stdinBox.value = ""; files[active].stdin = ""; saveFiles(); stdinBox.focus(); });
   // null = the box is empty: the program asks while it runs (the Input row under the output). Otherwise the lines it will read.
@@ -4107,6 +4165,7 @@ export function drawPickups(ctx) {
     ed.value = f.code;
     ed.scrollTop = 0; ed.scrollLeft = 0;
     ed.setLang(langOf(f.name));
+    if (ed.setReadOnly) ed.setReadOnly(!!f.ro);   // Phase 7
   }
   function updatePaneHeads() {
     const sp = curSplit() !== "none";
@@ -4333,6 +4392,7 @@ export function drawPickups(ctx) {
     tabMark[files[i].id] = "";
     loadPane(focus);
     stdinBox.value = files[i].stdin || "";
+    stdinBox.readOnly = !!files[i].ro;
     refresh();
     applyLayout();
     renderTabs();
@@ -4430,7 +4490,7 @@ export function drawPickups(ctx) {
       }
       const activate = () => {
         if (renaming) return;
-        if (i === active) startRename(i, label); else switchTo(i);
+        if (i === active) { if (!files[i].ro) startRename(i, label); } else switchTo(i);
       };
       t.addEventListener("click", activate);
       t.addEventListener("keydown", (e) => {
@@ -4567,6 +4627,7 @@ export function drawPickups(ctx) {
     statusEl.textContent = t;
     statusEl.dataset.src = (r && r.src) || "";
     retryBtn.hidden = !(r && r.state === "fail" && !noWorker && !rem);
+    if (window.CronoffShare) window.CronoffShare.sync();   // Phase 7: read-only state and the shared-code notice
   }
 
   function startSlot(key, r) {
@@ -4730,6 +4791,7 @@ export function drawPickups(ctx) {
   }
   function run0(mount) {
     const id = tid(), k = curKey();
+    if (window.CronoffShare) window.CronoffShare.ran(id);   // Phase 7: the "check it before you run it" notice has done its job
     clearOut(id); tabMark[id] = "";
     delete runErr[id];
     if (id === tid()) queueMarks(codeEl.value);
@@ -5037,7 +5099,7 @@ export function drawPickups(ctx) {
   buildLangOptions();
   // Picking a language swaps the open file's extension (the language always follows the extension).
   langSel.addEventListener("change", () => {
-    if (runs[tid()] || !langSel.value) { updateUI(); return; }
+    if (runs[tid()] || !langSel.value || files[active].ro) { updateUI(); return; }
     files[active].name = uniqueName(splitExt(files[active].name)[0] + "." + LANGS[langSel.value].exts[0], active);
     saveFiles(); renderTabs(); refresh(); syncLang();
     codeEl.focus();
@@ -5080,6 +5142,7 @@ export function drawPickups(ctx) {
     setTimeout(() => { btn.textContent = "Copy"; }, 1200);
   });
   $("reset").addEventListener("click", () => {
+    if (files[active].ro) return;   // Phase 7: a read-only shared tab cannot be emptied (Fork it first)
     const code = "";
     codeEl.value = code; refresh(); applyLayout();
     files[active].code = code; saveFiles();
@@ -7422,7 +7485,7 @@ box-shadow|Shadow
 
     return {
       hasFolder: () => !!root || !!pending, canFolder: () => HAS_FSA,
-      openFolder, closeFolder, saveAll, saveTab, markSaved, renameTab, mountable, snapshot, applySync,
+      openFolder, closeFolder, saveAll, saveTab, markSaved, renameTab, mountable, snapshot, applySync, downloadZip,
       showSide, toggle: () => showSide(!sideOpen()), refresh: render,
     };
   })();
@@ -7517,6 +7580,7 @@ box-shadow|Shadow
       { id: "saveAll", label: "Save All", title: () => (window.CronoffFS.hasFolder() ? "Save All" : "Save All (download as zip)"), group: "File", def: "Mod+Shift+S", kw: "every tabs files write disk zip", run: () => window.CronoffFS.saveAll() },
       { id: "openFolder", label: "Open Folder", title: () => (window.CronoffFS.canFolder() ? "Open Folder" : "Open Files (this browser cannot open folders)"), group: "File", def: "", kw: "directory project files sidebar disk computer", run: () => window.CronoffFS.openFolder() },
       { id: "closeFolder", label: "Close Folder", title: "Close Folder", group: "File", def: "", kw: "directory project forget sidebar", enabled: () => window.CronoffFS.hasFolder(), run: () => window.CronoffFS.closeFolder() },
+      { id: "share", label: "Share", title: "Share", group: "File", def: "", kw: "link url copy fork read-only send tab code", run: () => window.CronoffShare.open() },
       { id: "files", label: "Toggle Files sidebar", title: "Toggle Files sidebar", group: "Open", def: "", kw: "explorer tree folder panel", run: () => window.CronoffFS.toggle() },
     ];
     const byId = Object.create(null);
@@ -7810,6 +7874,465 @@ box-shadow|Shadow
     });
 
     rebuild(); renderKeys(); applyKeymap();
+  })();
+
+  /* ---------- Phase 7: share links (code, language and Input in the address, no server, no account) ---------- */
+  // A link looks like  https://site/#share=v1.z.<payload>   (z = deflate-compressed, r = plain: used only when compressing would make it longer).
+  // The payload is JSON ({v, m: "r" read-only | "f" forkable, a: active tab, t: [{n name, l language, c code, i Input}]}), compressed with the
+  // browser's CompressionStream ("deflate" = zlib) and written as base64url. Browsers without CompressionStream use the small deflate / inflate
+  // below (no library). Everything after the # stays in the browser: it is never sent to any server. Opening a link never runs the code.
+  // SHARE_CODEC_START
+  const SHARE_CODEC = (() => {
+    const LBASE = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258];
+    const LEXT = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+    const DBASE = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577];
+    const DEXT = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
+    const ORDER = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+    const err = (code) => { const e = new Error(code); e.shareCode = code; return e; };   // code: short | damaged | chars | big
+    let nativeOn = true;
+
+    function adler32(u8) {
+      let a = 1, b = 0;
+      for (let i = 0; i < u8.length;) {
+        const end = Math.min(i + 3800, u8.length);
+        for (; i < end; i++) { a += u8[i]; b += a; }
+        a %= 65521; b %= 65521;
+      }
+      return ((b << 16) | a) >>> 0;
+    }
+
+    /* ----- inflate (raw deflate -> bytes) ----- */
+    const build = (lens, n) => {                  // canonical Huffman table: counts per length + symbols in code order
+      const count = new Uint16Array(16), symbol = new Uint16Array(n), offs = new Uint16Array(16);
+      for (let i = 0; i < n; i++) count[lens[i]]++;
+      for (let i = 1; i < 15; i++) offs[i + 1] = offs[i] + count[i];
+      for (let i = 0; i < n; i++) if (lens[i]) symbol[offs[lens[i]]++] = i;
+      return { count, symbol };
+    };
+    let FIXED = null;
+    const fixed = () => {
+      if (FIXED) return FIXED;
+      const l = new Uint8Array(288);
+      for (let i = 0; i < 288; i++) l[i] = i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8;
+      return (FIXED = { l: build(l, 288), d: build(new Uint8Array(30).fill(5), 30) });
+    };
+    function inflateRaw(src, max) {
+      let pos = 0, bitBuf = 0, bitCnt = 0, n = 0, out = new Uint8Array(Math.min(Math.max(src.length * 4, 1024), max));
+      const need = (k) => {
+        if (n + k <= out.length) return;
+        if (n + k > max) throw err("big");
+        let sz = out.length * 2; while (sz < n + k) sz *= 2;
+        const o = new Uint8Array(Math.min(sz, max)); o.set(out.subarray(0, n)); out = o;
+      };
+      const bits = (k) => {
+        let v = bitBuf;
+        while (bitCnt < k) { if (pos >= src.length) throw err("short"); v |= src[pos++] << bitCnt; bitCnt += 8; }
+        bitBuf = v >>> k; bitCnt -= k;
+        return v & ((1 << k) - 1);
+      };
+      const decode = (h) => {
+        let code = 0, first = 0, index = 0;
+        for (let len = 1; len <= 15; len++) {
+          code |= bits(1);
+          const c = h.count[len];
+          if (code - c < first) return h.symbol[index + (code - first)];
+          index += c; first += c; first <<= 1; code <<= 1;
+        }
+        throw err("damaged");
+      };
+      let last;
+      do {
+        last = bits(1);
+        const type = bits(2);
+        if (type === 0) {                                                  // stored
+          bitBuf = 0; bitCnt = 0;
+          if (pos + 4 > src.length) throw err("short");
+          const len = src[pos] | (src[pos + 1] << 8), nlen = src[pos + 2] | (src[pos + 3] << 8);
+          if ((len ^ 0xffff) !== nlen) throw err("damaged");
+          pos += 4;
+          if (pos + len > src.length) throw err("short");
+          need(len); out.set(src.subarray(pos, pos + len), n); n += len; pos += len;
+        } else if (type === 1 || type === 2) {                             // fixed or dynamic Huffman codes
+          let lc, dc;
+          if (type === 1) { const f = fixed(); lc = f.l; dc = f.d; }
+          else {
+            const nlen = bits(5) + 257, ndist = bits(5) + 1, ncode = bits(4) + 4;
+            if (nlen > 286 || ndist > 30) throw err("damaged");
+            const cll = new Uint8Array(19);
+            for (let i = 0; i < ncode; i++) cll[ORDER[i]] = bits(3);
+            const cl = build(cll, 19), all = new Uint8Array(nlen + ndist);
+            for (let i = 0; i < nlen + ndist;) {
+              const sym = decode(cl);
+              if (sym < 16) all[i++] = sym;
+              else {
+                let rep, val = 0;
+                if (sym === 16) { if (i === 0) throw err("damaged"); val = all[i - 1]; rep = 3 + bits(2); }
+                else if (sym === 17) rep = 3 + bits(3);
+                else rep = 11 + bits(7);
+                if (i + rep > nlen + ndist) throw err("damaged");
+                while (rep--) all[i++] = val;
+              }
+            }
+            if (!all[256]) throw err("damaged");
+            lc = build(all.subarray(0, nlen), nlen); dc = build(all.subarray(nlen), ndist);
+          }
+          for (;;) {
+            let sym = decode(lc);
+            if (sym < 256) { need(1); out[n++] = sym; }
+            else if (sym === 256) break;
+            else {
+              sym -= 257;
+              if (sym >= 29) throw err("damaged");
+              const len = LBASE[sym] + bits(LEXT[sym]), ds = decode(dc);
+              if (ds >= 30) throw err("damaged");
+              const dist = DBASE[ds] + bits(DEXT[ds]);
+              if (dist > n) throw err("damaged");
+              need(len);
+              for (let k = 0; k < len; k++) { out[n] = out[n - dist]; n++; }
+            }
+          }
+        } else throw err("damaged");
+      } while (!last);
+      return { data: out.subarray(0, n), end: pos };
+    }
+    function zlibInflate(src, max) {
+      if (src.length < 6) throw err("short");
+      const cmf = src[0], flg = src[1];
+      if ((cmf & 15) !== 8 || ((cmf << 8) | flg) % 31 !== 0 || (flg & 32)) throw err("damaged");
+      const r = inflateRaw(src.subarray(2), max), end = 2 + r.end;
+      if (end + 4 > src.length) throw err("short");
+      const want = ((src[end] << 24) | (src[end + 1] << 16) | (src[end + 2] << 8) | src[end + 3]) >>> 0;
+      if (adler32(r.data) !== want) throw err("damaged");
+      return r.data;
+    }
+
+    /* ----- deflate (bytes -> zlib): LZ77 with hash chains + the fixed Huffman code (smaller than stored, simple, and every inflater reads it) ----- */
+    function zlibDeflate(data) {
+      const bytes = [0x78, 0x9c];
+      let bb = 0, bn = 0;
+      const put = (v, k) => { bb |= v << bn; bn += k; while (bn >= 8) { bytes.push(bb & 255); bb >>>= 8; bn -= 8; } };
+      const rev = (c, k) => { let r = 0; for (let i = 0; i < k; i++) { r = (r << 1) | (c & 1); c >>= 1; } return r; };
+      const lit = (s) => {
+        if (s < 144) put(rev(0x30 + s, 8), 8);
+        else if (s < 256) put(rev(0x190 + s - 144, 9), 9);
+        else if (s < 280) put(rev(s - 256, 7), 7);
+        else put(rev(0xc0 + s - 280, 8), 8);
+      };
+      const n = data.length, head = new Int32Array(1 << 15).fill(-1), prev = new Int32Array(n);
+      const hash = (i) => ((data[i] << 10) ^ (data[i + 1] << 5) ^ data[i + 2]) & 32767;
+      put(1, 1); put(1, 2);                                                 // last block, fixed Huffman codes
+      for (let i = 0; i < n;) {
+        let bl = 0, bd = 0;
+        if (i + 2 < n) {
+          const h = hash(i), lim = Math.min(258, n - i);
+          let c = head[h], tries = 48;
+          while (c >= 0 && i - c <= 32768 && tries-- > 0) {
+            let l = 0;
+            while (l < lim && data[c + l] === data[i + l]) l++;
+            if (l > bl) { bl = l; bd = i - c; if (l === lim) break; }
+            c = prev[c];
+          }
+          prev[i] = head[h]; head[h] = i;
+        }
+        if (bl >= 3) {
+          let ls = 28;
+          if (bl < 258) { ls = 27; while (LBASE[ls] > bl) ls--; }
+          lit(257 + ls); if (LEXT[ls]) put(bl - LBASE[ls], LEXT[ls]);
+          let ds = 29; while (DBASE[ds] > bd) ds--;
+          put(rev(ds, 5), 5); if (DEXT[ds]) put(bd - DBASE[ds], DEXT[ds]);
+          for (let k = 1; k < bl; k++) { const p = i + k; if (p + 2 < n) { const h2 = hash(p); prev[p] = head[h2]; head[h2] = p; } }
+          i += bl;
+        } else { lit(data[i]); i++; }
+      }
+      lit(256);
+      if (bn > 0) bytes.push(bb & 255);
+      const ad = adler32(data);
+      bytes.push((ad >>> 24) & 255, (ad >>> 16) & 255, (ad >>> 8) & 255, ad & 255);
+      return Uint8Array.from(bytes);
+    }
+
+    /* ----- the browser's own streams (preferred) ----- */
+    const hasNative = () => nativeOn && typeof CompressionStream === "function" && typeof DecompressionStream === "function" && typeof Blob === "function" && !!Blob.prototype.stream && typeof Response === "function";
+    async function nativeDeflate(u8) {
+      return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new CompressionStream("deflate"))).arrayBuffer());
+    }
+    async function nativeInflate(u8, max) {
+      const rd = new Blob([u8]).stream().pipeThrough(new DecompressionStream("deflate")).getReader(), parts = [];
+      let total = 0;
+      for (;;) {
+        let r;
+        try { r = await rd.read(); }
+        catch (e) {                                   // the browser only says "failed": our own reader tells cut off from damaged
+          let own = null; try { own = zlibInflate(u8, max); } catch (e2) { throw err(e2.shareCode || "damaged"); }
+          return own;
+        }
+        if (r.done) break;
+        total += r.value.length;
+        if (total > max) { try { rd.cancel(); } catch {} throw err("big"); }
+        parts.push(r.value);
+      }
+      const out = new Uint8Array(total);
+      let o = 0; for (const p of parts) { out.set(p, o); o += p.length; }
+      return out;
+    }
+    const deflate = async (u8) => { if (hasNative()) { try { return await nativeDeflate(u8); } catch {} } return zlibDeflate(u8); };
+    const inflate = async (u8, max) => (hasNative() ? nativeInflate(u8, max) : zlibInflate(u8, max));
+
+    /* ----- base64url ----- */
+    const b64u = (u8) => {
+      let s = "";
+      for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode.apply(null, u8.subarray(i, i + 8192));
+      return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    };
+    const unb64u = (s) => {
+      if (!/^[A-Za-z0-9_-]*$/.test(s)) throw err("chars");
+      if (s.length % 4 === 1) throw err("short");
+      s = s.replace(/-/g, "+").replace(/_/g, "/");
+      while (s.length % 4) s += "=";
+      let b; try { b = atob(s); } catch { throw err("chars"); }
+      const u = new Uint8Array(b.length);
+      for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+      return u;
+    };
+    return { b64u, unb64u, deflate, inflate, zlibDeflate, zlibInflate, adler32, setNative: (on) => { nativeOn = !!on; }, hasNative };
+  })();
+  // SHARE_CODEC_END
+
+  window.CronoffShare = (() => {
+    const K = SHARE_CODEC;
+    const MAX_LINK = 8000;                          // longer links are warned about (chat apps and email cut them)
+    const MAX_JSON = 2 * 1024 * 1024;               // the most a link may unpack to (a tiny link must not be able to fill the memory)
+    const MODE_KEY = "cronoff-share-mode";
+    const PUBLIC_SITE = "https://cronoff.vercel.app";   // links made inside the desktop or Android app point here: the address those apps run on means nothing to other people
+    const MSG = {
+      empty: "The link has no code in it. It was probably cut off. Ask for the whole link again.",
+      short: "The link looks cut off: the end of it is missing. Copy the whole link and open it again.",
+      chars: "The link has characters in it that do not belong there, so a chat or email app probably changed it. Ask for the link again, or ask for the code as a file.",
+      damaged: "The link is damaged, so the code inside could not be unpacked. Ask for a new link.",
+      version: "This link was made by a newer version of Cronoff. Reload the page to update, then open the link again.",
+      big: "The code inside this link is too big to open (more than 2 MB).",
+      shape: "The link opened, but it does not hold code that Cronoff understands.",
+      format: "This is not a Cronoff share link.",
+    };
+    const fail = (code) => { const e = new Error(code); e.shareCode = code; return e; };
+    const noted = new Set();                        // ids of tabs that still show "Shared code. Check it before you run it."
+    let problem = null;                             // { kind: "err" | "warn", text }: shown in the bar instead of the notice
+
+    const bar = $("shareBar"), msgEl = $("shMsg"), btnRun = $("shRun"), btnFork = $("shFork"), btnX = $("shDismiss");
+    const dlg = $("shareDlg"), sizeEl = $("shSize"), warnEl = $("shWarn"), urlEl = $("shUrl");
+    const btnCopy = $("shCopy"), btnNative = $("shNative"), btnDl = $("shDownload");
+
+    /* ----- the small "Copied" message (a plain element: the dialog is closed by then) ----- */
+    const toastEl = $("toast");
+    let toastT = 0;
+    function toast(text) {
+      toastEl.textContent = text; toastEl.classList.add("show");
+      clearTimeout(toastT);
+      toastT = setTimeout(() => { toastEl.classList.remove("show"); toastT = setTimeout(() => { toastEl.textContent = ""; }, 300); }, 2200);
+    }
+
+    /* ----- building a link ----- */
+    const fnv = (s) => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, "0"); };
+    function baseUrl() {
+      const web = location.protocol === "http:" || location.protocol === "https:";
+      const app = !!(window.cronoffAndroid || window.cronoffDesktop || /Electron\/|CronoffAndroid\//.test(navigator.userAgent || ""));
+      return !web || app ? PUBLIC_SITE + "/" : location.origin + location.pathname;
+    }
+    function collect(scope) {
+      const list = scope === "all" ? files.map((f, i) => i) : [active];
+      return list.map((i) => {
+        const f = files[i], l = langOf(f.name), o = { n: f.name };
+        if (l) o.l = l;
+        o.c = i === active ? codeEl.value : f.code;
+        const si = i === active ? stdinBox.value : f.stdin;
+        if (si) o.i = si;
+        return o;
+      });
+    }
+    async function pack(obj) {
+      const json = new TextEncoder().encode(JSON.stringify(obj));
+      let z = null;
+      try { z = await K.deflate(json); } catch {}
+      const plain = K.b64u(json), packed = z ? K.b64u(z) : null;
+      return packed && packed.length < plain.length ? "v1.z." + packed : "v1.r." + plain;
+    }
+    const makeLink = async (scope, mode) => baseUrl() + "#share=" + (await pack({ v: 1, m: mode, a: scope === "all" ? active : 0, t: collect(scope) }));
+
+    /* ----- reading a link ----- */
+    async function unpack(text) {
+      text = String(text || "");
+      const m = /^v(\d+)\.([zr])\.([^]*)$/.exec(text);
+      if (!m) throw fail(text.trim() ? "format" : "empty");
+      if (+m[1] !== 1) throw fail("version");
+      const payload = m[3].replace(/[\s.,;:!?)\]}>"']+$/, "");        // a chat app may add a full stop or a bracket after the link
+      if (!payload) throw fail("empty");
+      const raw = K.unb64u(payload);
+      let bytes;
+      if (m[2] === "r") { if (raw.length > MAX_JSON) throw fail("big"); bytes = raw; }
+      else bytes = await K.inflate(raw, MAX_JSON);
+      let s, data;
+      try { s = new TextDecoder("utf-8", { fatal: true }).decode(bytes); } catch { throw fail("damaged"); }
+      try { data = JSON.parse(s); } catch { throw fail(/\}\s*$/.test(s) ? "damaged" : "short"); }
+      const ok = data && typeof data === "object" && data.v === 1 && (data.m === "r" || data.m === "f") && Array.isArray(data.t) && data.t.length >= 1;
+      if (!ok) throw fail("shape");
+      for (const t of data.t) if (!t || typeof t !== "object" || typeof t.n !== "string" || typeof t.c !== "string" || (t.i != null && typeof t.i !== "string") || (t.l != null && typeof t.l !== "string")) throw fail("shape");
+      return data;
+    }
+    function tabName(n, l) {                         // a name from a link is never trusted: no slashes or odd characters, the language decides the extension
+      let s = String(n || "").replace(/[\\/]/g, "_").replace(/[:*?"<>|\x00-\x1f]/g, "").trim().replace(/\s+/g, "_").slice(0, 60);
+      if (l && LANGS[l] && langOf(s) !== l) s = ((splitExt(s)[0] || "shared") + "." + LANGS[l].exts[0]).slice(0, 60);
+      return s || "shared." + (l && LANGS[l] ? LANGS[l].exts[0] : "txt");
+    }
+    function add(data, sid) {
+      const have = files.findIndex((f) => f.sid && f.sid.slice(0, 8) === sid);   // the same link again (reload): show the tab that is already there
+      if (have >= 0) { problem = null; noted.add(files[have].id); switchTo(have); sync(); toast("That shared code is already open."); return; }
+      const room = MAX_TABS - files.length;
+      if (room < 1) { problem = { kind: "err", text: "Could not open the shared link. " + MAX_TABS + " tabs are already open. Close one, then open the link again." }; sync(); return; }
+      const src = data.t.slice(0, room), first = files.length;
+      src.forEach((t, i) => {
+        const l = typeof t.l === "string" && LANGS[t.l] ? t.l : null;
+        const o = { id: newFileId(), name: uniqueName(tabName(t.n, l), -1), code: t.c, stdin: t.i || "", sid: sid + ":" + i };
+        if (data.m === "r") o.ro = true;
+        files.push(o);
+        noted.add(o.id);
+      });
+      problem = src.length < data.t.length ? { kind: "warn", text: "Only the first " + src.length + " of " + data.t.length + " shared tabs fit (" + MAX_TABS + " tabs at most). Close some tabs and open the link again for the rest." } : null;
+      switchTo(first + Math.min(Math.max(0, data.a | 0), src.length - 1));
+      sync();
+    }
+    let opening = Promise.resolve();
+    async function openFromHash() {
+      const h = location.hash;
+      if (!/^#share=/i.test(h)) return;
+      const body = h.slice(7);
+      try { add(await unpack(body), fnv(body)); }
+      catch (e) {
+        problem = { kind: "err", text: "Could not open the shared link. " + (MSG[e && e.shareCode] || "Something went wrong while opening it. Ask for a new link.") };
+        if (!(e && e.shareCode)) console.error(e);
+        sync();
+      }
+    }
+
+    /* ----- the bar above the tabs, and the read-only state ----- */
+    let sig = "";
+    function sync() {
+      const f = files[active], ro = !!(f && f.ro);
+      eds.forEach((ed, n) => { const g = files[pane[n]]; if (ed.setReadOnly) ed.setReadOnly(!!(g && g.ro)); });
+      stdinBox.readOnly = ro; $("stdinClear").disabled = ro; $("reset").disabled = ro;
+      if (ro) langSel.disabled = true;
+      const note = !!(f && noted.has(f.id)), kind = problem ? problem.kind : note || ro ? "info" : "";
+      const text = problem ? problem.text : [note ? "Shared code. Check it before you run it." : "", ro ? (note ? "Read-only: you can run it but not change it. Fork to edit." : "Read-only shared code: you can run it but not change it. Fork to edit it.") : ""].filter(Boolean).join(" ");
+      const off = runBtn.disabled, s = [kind, text, note, ro, off].join("|");
+      if (s === sig) return;
+      sig = s;
+      bar.hidden = !kind;
+      bar.classList.toggle("err", kind === "err" || kind === "warn");
+      bar.setAttribute("role", kind === "err" ? "alert" : "status");
+      msgEl.textContent = text;
+      btnRun.hidden = !(note && !problem); btnRun.disabled = off; btnRun.title = off ? "Waiting for the language to load" : "Run this code";
+      btnFork.hidden = !(ro && !problem);
+      btnX.hidden = !(problem || note);
+    }
+    function fork() {
+      const f = files[active];
+      if (!f || !f.ro) return;
+      delete f.ro; noted.delete(f.id);
+      saveFiles(); updateUI();                        // updateUI also calls sync() (language list, Reset and the bar come back)
+      toast("Forked: this tab is now yours to edit.");
+      codeEl.focus();
+    }
+    btnFork.addEventListener("click", fork);
+    btnRun.addEventListener("click", () => { run(); });
+    btnX.addEventListener("click", () => {
+      if (problem) { problem = null; if (/^#share=/i.test(location.hash)) { try { history.replaceState(null, "", location.pathname + location.search); } catch {} } }
+      else if (files[active]) noted.delete(files[active].id);
+      sync();
+    });
+    window.addEventListener("hashchange", () => { opening = opening.then(openFromHash); });
+
+    /* ----- the Share dialog ----- */
+    const st = { scope: "one", mode: "r" };
+    let link = "", seq = 0;
+    try { const m = localStorage.getItem(MODE_KEY); if (m === "r" || m === "f") st.mode = m; } catch {}
+    const nativeShare = () => typeof navigator.share === "function" && matchMedia("(pointer: coarse)").matches;
+    const HINT = { r: "Opens in a viewer. They can run the code but not change it, and can press Fork to get their own editable copy.", f: "Opens as a normal editable tab for them. Nothing they change reaches you." };
+    const press = (id, on) => { const b = $(id); b.setAttribute("aria-pressed", on ? "true" : "false"); };
+    async function refreshDlg() {
+      const my = ++seq;
+      press("shScopeOne", st.scope === "one"); press("shScopeAll", st.scope === "all");
+      press("shModeRo", st.mode === "r"); press("shModeFork", st.mode === "f");
+      $("shModeHint").textContent = HINT[st.mode];
+      urlEl.hidden = true;
+      link = ""; btnCopy.disabled = btnNative.disabled = true;
+      sizeEl.textContent = "Building the link...";
+      let url;
+      try { url = await makeLink(st.scope, st.mode); }
+      catch (e) { console.error(e); if (my === seq) { sizeEl.textContent = "Could not build the link."; } return; }
+      if (my !== seq) return;
+      link = url;
+      const n = url.length, long = n > MAX_LINK;
+      sizeEl.textContent = "Link length: " + n.toLocaleString("en-US") + " characters." + (st.scope === "all" ? " (" + files.length + " tabs)" : "");
+      warnEl.hidden = !long;
+      if (long) warnEl.textContent = "This link is over " + MAX_LINK.toLocaleString("en-US") + " characters. Chat apps, email and some browsers cut links that long. Download the code as a file instead.";
+      btnDl.hidden = !long;
+      btnDl.textContent = st.scope === "all" ? "Download all as zip" : "Download as file";
+      btnCopy.textContent = long ? "Copy link anyway" : "Copy link";
+      btnNative.hidden = !nativeShare();
+      btnCopy.disabled = btnNative.disabled = false;
+      btnDl.classList.toggle("primary", long);
+      btnNative.classList.toggle("primary", !long && nativeShare());
+      btnCopy.classList.toggle("primary", !long && !nativeShare());
+    }
+    async function copyText(text) {
+      try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; } } catch {}
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+      (dlg.open ? dlg : document.body).appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch {}
+      ta.remove();
+      return ok;
+    }
+    function manual() {                              // copying was refused: show the link so it can be copied by hand
+      urlEl.value = link; urlEl.hidden = false; urlEl.focus(); urlEl.select();
+      sizeEl.textContent = "Your browser did not allow copying. Copy the link below by hand.";
+    }
+    function openDlg() {
+      if (dlg.open) return;
+      st.scope = "one";
+      $("shScope").hidden = files.length < 2;
+      dlg.showModal();
+      refreshDlg();
+      (nativeShare() ? btnNative : btnCopy).focus();
+    }
+    $("shScopeOne").addEventListener("click", () => { st.scope = "one"; refreshDlg(); });
+    $("shScopeAll").addEventListener("click", () => { st.scope = "all"; refreshDlg(); });
+    $("shModeRo").addEventListener("click", () => { st.mode = "r"; try { localStorage.setItem(MODE_KEY, "r"); } catch {} refreshDlg(); });
+    $("shModeFork").addEventListener("click", () => { st.mode = "f"; try { localStorage.setItem(MODE_KEY, "f"); } catch {} refreshDlg(); });
+    btnCopy.addEventListener("click", async () => {
+      if (!link) return;
+      if (await copyText(link)) { dlg.close(); toast("Copied"); } else manual();
+    });
+    btnNative.addEventListener("click", async () => {
+      if (!link) return;
+      try { await navigator.share({ title: "Cronoff - shared code", text: "Code shared from Cronoff. Check it before you run it.", url: link }); dlg.close(); }
+      catch (e) { if (e && e.name === "AbortError") return; if (await copyText(link)) { dlg.close(); toast("Copied"); } else manual(); }
+    });
+    btnDl.addEventListener("click", () => {
+      dlg.close();
+      if (st.scope === "all" && window.CronoffFS) window.CronoffFS.downloadZip(); else $("download").click();
+    });
+    $("shClose").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { const r = dlg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close(); });
+    $("shareBtn").addEventListener("click", openDlg);
+
+    setTimeout(() => { opening = opening.then(openFromHash); }, 0);   // after window.CronoffShare exists
+    return {
+      open: openDlg, sync, toast,
+      ran: (id) => { if (noted.delete(id)) sync(); },   // the tab was run: the "check it first" notice has done its job
+      _t: { codec: K, pack, unpack, makeLink, baseUrl },
+    };
   })();
 
   /* ---------- offline support ---------- */
