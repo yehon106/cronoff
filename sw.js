@@ -1,5 +1,5 @@
 /* Cronoff (made by yehon106) service worker: offline support + COOP/COEP headers (needed for SharedArrayBuffer) */
-const APP_CACHE = "cronoff-app-v16";   // v16 (Phase 7): share links (dialog, codec, viewer) are inline in index.html, no new files. A link is just "/" + a #hash, so the saved "/" opens it offline (see networkFirst)
+const APP_CACHE = "cronoff-app-v17";   // v17 (Phase 8): autosave, sync and history are inline in index.html; the only changed vendor file is /vendor/codemirror/cm.js (now with the merge view for the History panel), listed in OPTIONAL below and fetched network-first. v16 (Phase 7): share links (dialog, codec, viewer) are inline in index.html
 const PYO_VERSION = "0.26.4";   // pinned: same as PYODIDE in local-server/get-vendor.js and PYODIDE_VERSION in index.html
 // New cache names on purpose: they drop any broken Pyodide copy an older worker may have saved.
 const PYO_CACHE = "cronoff-pyodide-" + PYO_VERSION + "-v4";
@@ -42,7 +42,7 @@ const CORE = [
   "pyodide-lock.json",
 ].map((f) => PYO_BASE + f);
 
-// /vendor/codemirror/cm.js is the editor (Phase 1); since Phase 5 it also holds the Vim and Emacs keymaps (one file, nothing else to precache). It is our own committed file, so it is fetched network-first like index.html (see the fetch handler) and kept here for offline use.
+// /vendor/codemirror/cm.js is the editor (Phase 1); since Phase 5 it also holds the Vim and Emacs keymaps, and since Phase 8 the side-by-side merge view of the History panel (one file, nothing else to precache). /api/ (tabs and versions) is never cached: offline, changes wait in IndexedDB and are sent when the connection returns. It is our own committed file, so it is fetched network-first like index.html (see the fetch handler) and kept here for offline use.
 const OPTIONAL = ["/index.html", "/vendor/codemirror/cm.js", "/manifest.json", "/jscpp.js", "/ts.js", "/scheme.js", "/prolog.js", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png", "/about.html", "/python-runner.html"];
 
 // Only save a response that is really the file: 200, not a web page (SPA/404 page), right type for .wasm, whole body.
