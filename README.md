@@ -24,6 +24,7 @@ The code-server languages run on the site's code server, or on **your own comput
 - A **complete example game** (Star Dodger) made of seven tabs that import each other, from the gear menu.
 - Works **offline** and can be **installed**: as a real app for Windows, Mac and Linux, or added to a phone's home screen.
 - **Share links**: the Share button (or the palette command Share) puts the code, language and Input of one tab or all tabs into the link itself (compressed, after the `#`). No server, no account. *Read-only* links open in a viewer that can Run but not edit (with a Fork button); *Forkable* links open as normal editable tabs. A shared link is never run automatically, and links over 8,000 characters offer a file download instead.
+- **Autosave and history**: every tab is saved on your device 1.5 seconds after you stop typing (the chip in the header says *Saving...*, *Saved* or *Offline, will sync*). When you are logged in, changes are also synced to your account and queued while offline. If a tab changed on another device while it had unsynced edits here, nothing is overwritten: you choose *keep mine*, *keep cloud* or *keep both (new tab)*. Versions are saved every 5 minutes of editing, after every successful Run and with **Save Version**; the **History** panel (click the chip, or the palette) shows a side-by-side diff with Restore and Delete. Palette: Save Version, Open History, Sync Now.
 - **Optional log in** (name and password, or Google) to save your tabs online. Nobody has to log in.
 - **No tracking.** Cronoff does not count visits or runs.
 
