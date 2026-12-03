@@ -597,6 +597,44 @@
   @media (max-width: 699px) {
     #fsSide { position: absolute; z-index: 30; top: 0; bottom: 0; left: 0; width: min(86vw, 320px); box-shadow: 4px 0 18px rgba(0,0,0,.45); }
   }
+  /* Phase 8: save status, history panel, conflicts */
+  .saveStat { font-size: 12px; font-weight: 500; padding: 3px 9px; border-radius: 999px; border: 1px solid transparent; color: var(--muted); background: transparent; white-space: nowrap; }
+  .saveStat:hover { border-color: var(--line); color: var(--ink); }
+  .saveStat.saving { color: var(--info); }
+  .saveStat.offline { color: var(--accent); border-color: var(--line); }
+  .saveStat.conflict { color: var(--err); border-color: var(--err); }
+  #histDlg { max-width: min(96vw, 1040px); width: 96vw; height: min(90dvh, 780px); padding: 14px 16px; flex-direction: column; gap: 8px; }
+  #histDlg[open] { display: flex; }
+  .histHead { display: flex; align-items: center; gap: 8px; }
+  .histHead h2 { margin: 0; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #histNote { margin: 0; }
+  .histBody { display: flex; gap: 10px; flex: 1 1 0; min-height: 0; }
+  #histList { flex: 0 0 232px; overflow: auto; display: flex; flex-direction: column; gap: 3px; border: 1px solid var(--line); border-radius: 6px; padding: 4px; background: var(--edit); }
+  #histList .histEmpty { padding: 8px; }
+  .hv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; text-align: left; width: 100%; font-weight: 500; padding: 6px 8px; border-radius: 6px; border: 1px solid transparent; flex: 0 0 auto; }
+  .hv[aria-selected=true] { background: var(--accent); color: var(--accent-ink); }
+  .hvK { margin-left: auto; font-size: 11px; opacity: .8; }
+  .hvL { flex: 1 1 100%; font-size: 12px; opacity: .9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #histDiff { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 6px; background: var(--edit); overflow: hidden; }
+  .histCap { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 4px 10px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .histMerge { flex: 1 1 0; min-height: 0; overflow: auto; font-size: 13px; line-height: 1.5; }
+  .histMerge pre { margin: 0; padding: 10px; white-space: pre; }
+  .histMerge .cm-editor { background: transparent; color: var(--ink); }
+  .histMerge .cm-scroller { font: inherit !important; line-height: inherit !important; }
+  .histMerge .cm-line { padding: 0 8px; }
+  .histMerge .cm-gutters { background: var(--edit); color: var(--muted); border: 0; border-right: 1px solid var(--line); }
+  .histMerge .cm-mergeViewEditors { min-width: 0; }
+  .histMerge .tk { color: var(--k); } .histMerge .tb { color: var(--b); } .histMerge .ts { color: var(--s); } .histMerge .tn { color: var(--n); } .histMerge .tc { color: var(--c); font-style: italic; }
+  .histMerge .cm-collapsedLines { color: var(--muted) !important; background: var(--bar) !important; }
+  .cfItem { padding: 10px 0; border-top: 1px solid var(--line); }
+  .cfItem p { margin: 4px 0; }
+  @media (max-width: 699px) {
+    #histDlg { height: 92dvh; padding: 10px; }
+    .histBody { flex-direction: column; }
+    #histList { flex: 0 0 auto; max-height: 26dvh; }
+    .histMerge .cm-mergeViewEditors { flex-direction: column; }
+    .histCap { grid-template-columns: 1fr; }
+  }
 </style>
 <script>
 /* Cronoff Phase 3: theme, font and contrast are applied here, in <head>, so the page never flashes the wrong colours.
@@ -666,6 +704,7 @@
     <button id="acctBtn" title="Log in (optional): save your tabs online" hidden>Log in</button>
     <button id="gear" title="Editor settings" aria-label="Editor settings" aria-haspopup="true" aria-expanded="false" aria-controls="setPanel">&#9881;&#xFE0E;</button>
   </div>
+  <span aria-live="polite"><button id="saveStat" type="button" class="saveStat saved" hidden title="Saved on this device. Click for version history." aria-haspopup="dialog">Saved</button></span>
   <span id="status">Loading Cronoff...</span>
   <button id="retryBtn" hidden title="Try loading this language again">Try again</button>
 </header>
@@ -808,6 +847,21 @@
   <div id="shWarn" role="alert" hidden></div>
   <input id="shUrl" type="text" readonly hidden aria-label="Share link" spellcheck="false" autocomplete="off">
   <div class="row"><button id="shClose" type="button">Close</button><button id="shDownload" type="button" hidden>Download as file</button><button id="shCopy" type="button" class="primary" disabled>Copy link</button><button id="shNative" type="button" hidden disabled>Share...</button></div>
+</dialog>
+<dialog id="histDlg" aria-labelledby="histTitle">
+  <div class="histHead"><h2 id="histTitle">History</h2><button id="histClose" type="button" aria-label="Close history" title="Close">&times;</button></div>
+  <p id="histNote"></p>
+  <div class="histBody">
+    <div id="histList" role="listbox" aria-label="Versions"></div>
+    <div id="histDiff" aria-label="Changes between the chosen version and the current code"></div>
+  </div>
+  <div class="row"><button id="histSave" type="button">Save version</button><button id="histDelete" type="button" disabled>Delete version</button><button id="histRestore" type="button" class="primary" disabled>Restore this version</button></div>
+</dialog>
+<dialog id="cfDlg" aria-labelledby="cfTitle">
+  <h2 id="cfTitle">Conflict</h2>
+  <p>A tab was changed on another device while it also had edits here. Choose what to keep for each tab.</p>
+  <div id="cfList"></div>
+  <div class="row"><button id="cfClose" type="button">Decide later</button></div>
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="instDlg" aria-labelledby="instTitle">
@@ -3718,6 +3772,7 @@ export function drawPickups(ctx) {
       files = s.files.map((f) => {
         const o = { id: newFileId(), name: String(f.name || "main.py"), code: String(f.code || ""), stdin: String(f.stdin || "") };
         if (f.ro === true) o.ro = true;   // Phase 7: a read-only shared tab stays read-only until Fork
+        if (typeof f.cid === "string" && /^[A-Za-z0-9_-]{4,40}$/.test(f.cid)) o.cid = f.cid;   // Phase 8: the tab's id in the cloud and in the history
         if (typeof f.sid === "string" && /^[0-9a-f]{8}:\d{1,2}$/.test(f.sid)) o.sid = f.sid;
         if (f.src === "folder" || f.src === "file") { o.src = f.src; o.eol = f.eol === "\r\n" ? "\r\n" : "\n"; o.saved = typeof f.base === "string" ? f.base : o.code; if (f.src === "folder" && typeof f.path === "string") o.path = f.path; else if (f.src === "folder") o.src = undefined; }   // Phase 6: a tab opened from a folder or with Open files
         return o;
@@ -3729,7 +3784,7 @@ export function drawPickups(ctx) {
     }
   } catch {}
   codeEl.value = files[active].code;
-  function saveFiles() { try { localStorage.setItem(FKEY, JSON.stringify({ files: files.map((f) => (f.src ? Object.assign({}, f, { saved: undefined, mtime: undefined, base: f.saved !== f.code ? f.saved : undefined }) : f)), active })); } catch {} }
+  function saveFiles() { try { localStorage.setItem(FKEY, JSON.stringify({ files: files.map((f) => (f.src ? Object.assign({}, f, { saved: undefined, mtime: undefined, base: f.saved !== f.code ? f.saved : undefined }) : f)), active })); } catch {} if (window.CronoffSync) window.CronoffSync.changed(); }   // Phase 8: autosave follows every change
   function isDirty(f) { return !!(f && f.src && typeof f.saved === "string" && f.code !== f.saved); }   // Phase 6: changed since it was read / saved / downloaded
   function updateDots() {   // the unsaved dot on the tabs, without redrawing them
     for (const t of tabsEl.querySelectorAll(".ftab[data-fid]")) {
@@ -4762,6 +4817,7 @@ export function drawPickups(ctx) {
           else renderMarks();
         } else if (line) { runErr[id] = { line, msg: errMsgFrom(run.errText), code: run.code }; if (id === tid()) renderMarks(); }
       }
+      if (!run.err && window.CronoffSync) window.CronoffSync.snapshotRun(id);   // Phase 8: a Run that finished without errors is a version
       syncInput();
       pump();
     }
@@ -5026,6 +5082,7 @@ export function drawPickups(ctx) {
     pvWrap.appendChild(fr);
     showPreview();
     write("Preview opened. console.log and errors from the page show here.\n", "info", id);
+    if (window.CronoffSync) window.CronoffSync.snapshotRun(id);
   }
   function showPreview() {
     const fr = previews[tid()];
@@ -5073,6 +5130,7 @@ export function drawPickups(ctx) {
         if (j.stderr) write(j.stderr.endsWith("\n") ? j.stderr : j.stderr + "\n", "err", id);
         if (j.note) write(j.note + "\n", "info", id);
         write("--- finished" + (j.code ? " (exit code " + j.code + ")" : "") + " ---\n", "info", id);
+        if (!j.code && window.CronoffSync) window.CronoffSync.snapshotRun(id);
       }
     } catch (e) {
       if (e && e.name === "AbortError") return;
@@ -6742,6 +6800,7 @@ box-shadow|Shadow
       $("gRow").hidden = $("gOr").hidden = !(j && j.google);   // Google only shows when the site owner has added the Google keys
     } catch { acctBtn.hidden = true; }
     acctView();
+    if (window.CronoffSync) window.CronoffSync.userChanged();
   }
   $("acctGoogle").addEventListener("click", () => { location.href = "/api/google"; });   // tabs are already saved in this browser, so leaving the page loses nothing
   // Coming back from Google: ?login=google (worked) or ?login=failed / off
@@ -6762,31 +6821,605 @@ box-shadow|Shadow
     if (!r || !r.ok) { say((r && r.j.error) || "Could not reach the account service."); return; }
     me = r.j.user; $("acctPass").value = ""; say(""); acctView();
     say(acctMode === "new" ? "Account created. You are logged in." : "Logged in.", true);
+    if (window.CronoffSync) window.CronoffSync.userChanged();
   }
   $("acctGo").addEventListener("click", submitAcct);
   $("acctPass").addEventListener("keydown", (e) => { if (e.key === "Enter") submitAcct(); });
-  $("acctLogout").addEventListener("click", async () => { await api("/api/auth", "POST", { action: "logout" }).catch(() => {}); me = null; say(""); acctView(); });
-  const saveTabsOnline = () => api("/api/files", "PUT", { files: files.map((f) => ({ name: f.name, code: f.id === tid() ? codeEl.value : f.code, stdin: f.stdin || "" })) }).catch(() => null);
-  $("acctSave").addEventListener("click", async () => {
+  $("acctLogout").addEventListener("click", async () => { await api("/api/auth", "POST", { action: "logout" }).catch(() => {}); me = null; say(""); acctView(); if (window.CronoffSync) window.CronoffSync.userChanged(); });
+  $("acctSave").addEventListener("click", async () => {     // Phase 8: the same sync that runs by itself
     say("Saving...", true);
-    const r = await saveTabsOnline();
-    say(r && r.ok ? "Saved " + files.length + " tab" + (files.length === 1 ? "" : "s") + "." : (r && r.j.error) || "Could not save.", !!(r && r.ok));
+    const r = await window.CronoffSync.syncNow({});
+    say(r.ok ? "Saved " + files.length + " tab" + (files.length === 1 ? "" : "s") + "." : r.msg || "Could not save.", !!r.ok);
   });
   $("acctLoad").addEventListener("click", async () => {
     say("Loading...", true);
     const r = await api("/api/files", "GET").catch(() => null);
     if (!r || !r.ok) { say((r && r.j.error) || "Could not load.");  return; }
-    const got = r.j.files || [];
+    const got = (r.j.files || []).slice(0, MAX_TABS);
     if (!got.length) { say("You have not saved any tabs yet."); return; }
     if (!(await uiConfirm("Your " + files.length + " open tab" + (files.length === 1 ? "" : "s") + " will be replaced by the " + got.length + " saved tab" + (got.length === 1 ? "" : "s") + ".", "Replace your tabs?", "Replace", true))) { say(""); return; }
     for (const id of Object.keys(runs)) stopRun(id, true);
-    files = got.slice(0, MAX_TABS).map((f) => ({ id: newFileId(), name: String(f.name), code: String(f.code), stdin: String(f.stdin || "") }));
+    files = got.map((f) => ({ id: newFileId(), cid: f.cid, name: String(f.name), code: String(f.code), stdin: String(f.stdin || "") }));
     active = 0;
     codeEl.value = files[0].code;
     switchTo(0);
+    window.CronoffSync.afterReplace(got);
     say("Opened " + files.length + " tab" + (files.length === 1 ? "" : "s") + ".", true);
   });
   loadMe();
+
+  /* ---------- Phase 8: autosave, cloud sync and version history ---------- */
+  // Local first: every tab is saved to IndexedDB 1.5 s after the last keystroke. When logged in, the same changes are queued and
+  // sent through /api/files (each tab has a stable id "cid" and a revision "rev"; a stale save is answered with a conflict, never overwritten).
+  // Versions (snapshots) are kept per tab: every 5 minutes of editing, every successful Run, and on "Save version".
+  window.CronoffSync = (() => {
+    const AUTO_MS = 1500, CLOUD_MS = 6000, SNAP_MS = 300000, MAX_VER = 50, HOUR = 3600000, DAY = 86400000;
+    const stat = $("saveStat");
+    const S = Object.create(null);      // cid -> { cid, name, code, stdin, t, rev, base, cf }   rev/base = what the cloud had when we last synced; cf = open conflict { cloud }
+    const V = Object.create(null);      // cid -> versions, oldest first: { id, cid, t, kind, label, name, code, s }   s = already in the cloud
+    let meta = { k: "meta", user: "", pend: {}, vdel: {} };   // pend: closed tabs the cloud still has { cid: rev }; vdel: deleted version ids to tell the cloud { cid: [ids] }
+    const seen = Object.create(null);   // cid -> { name, code, stdin } as of the last local save
+    const startT = Object.create(null);
+    let known = new Set(), idsSig = "", ready = false, early = false, db = null;
+    let timer = 0, cloudTimer = 0, pollTimer = 0, busy = false, again = false, offlineFlag = false, lastErr = "", lastSync = 0, user = null;
+
+    /* ----- IndexedDB (never required: without it the tabs still live in localStorage as before) ----- */
+    const openDb = () => new Promise((ok) => {
+      try {
+        const r = indexedDB.open("cronoff-sync", 1);
+        r.onupgradeneeded = () => { const d = r.result; d.createObjectStore("files", { keyPath: "cid" }); d.createObjectStore("versions", { keyPath: "id" }).createIndex("cid", "cid"); d.createObjectStore("meta", { keyPath: "k" }); };
+        r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); r.onblocked = () => ok(null);
+      } catch { ok(null); }
+    });
+    const idb = (name, mode, fn) => new Promise((ok) => {
+      if (!db) return ok(undefined);
+      try { const t = db.transaction(name, mode); const rq = fn(t.objectStore(name)); t.oncomplete = () => ok(rq ? rq.result : undefined); t.onerror = t.onabort = () => ok(undefined); } catch { ok(undefined); }
+    });
+    const put = (n, o) => idb(n, "readwrite", (s) => s.put(JSON.parse(JSON.stringify(o))));
+    const del = (n, k) => idb(n, "readwrite", (s) => s.delete(k));
+    const saveMeta = () => put("meta", meta);
+
+    /* ----- small helpers ----- */
+    const newCid = () => "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    const vid = () => "v" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    const cur = (f) => ({ name: f.name, code: f.code, stdin: f.stdin || "" });
+    const same = (a, b) => !!a && !!b && a.name === b.name && a.code === b.code && (a.stdin || "") === (b.stdin || "");
+    const fileByCid = (cid) => files.find((f) => f.cid === cid);
+    const pad = (n) => String(n).padStart(2, "0");
+    function fmt(t) {
+      const d = new Date(t), n = new Date(), y = new Date(n); y.setDate(n.getDate() - 1);
+      const hm = pad(d.getHours()) + ":" + pad(d.getMinutes());
+      return d.toDateString() === n.toDateString() ? "Today " + hm : d.toDateString() === y.toDateString() ? "Yesterday " + hm : d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + " " + hm;
+    }
+    const toastEl = $("toast"); let toastT = 0;
+    function toast(text) {
+      toastEl.textContent = text; toastEl.classList.add("show");
+      clearTimeout(toastT);
+      toastT = setTimeout(() => { toastEl.classList.remove("show"); toastT = setTimeout(() => { toastEl.textContent = ""; }, 300); }, 2600);
+    }
+    const accountsOn = () => !acctBtn.hidden;
+    const pristine = (f) => f.code === "" && !f.stdin && !(S[f.cid] && S[f.cid].rev);
+    const conflictCids = () => Object.keys(S).filter((c) => S[c].cf && fileByCid(c));
+
+    /* ----- the status chip ----- */
+    function hasCloudWork() {
+      if (!user) return false;
+      if (Object.keys(meta.pend).length) return true;
+      for (const f of files) {
+        if (f.ro || !f.cid) continue;
+        const st = S[f.cid];
+        if (st && st.cf) continue;
+        if (!pristine(f) && (!st || !st.base || !same(cur(f), st.base))) return true;
+        if (st && st.rev && (V[f.cid] || []).some((v) => !v.s)) return true;
+        if (st && st.rev && (meta.vdel[f.cid] || []).length) return true;
+      }
+      return false;
+    }
+    function setState() {
+      const nc = conflictCids().length;
+      let s = "saved";
+      if (nc) s = "conflict";
+      else if (timer || busy) s = "saving";
+      else if (hasCloudWork() && (offlineFlag || !navigator.onLine)) s = "offline";
+      stat.hidden = false;
+      stat.className = "saveStat " + s;
+      stat.textContent = s === "saving" ? "Saving..." : s === "offline" ? "Offline, will sync" : s === "conflict" ? "Conflict" + (nc > 1 ? " (" + nc + ")" : "") : "Saved";
+      stat.title = s === "conflict" ? "A tab changed on another device while it had unsynced edits here. Click to choose."
+        : s === "offline" ? (lastErr ? lastErr + " " : "") + "Saved on this device. It will sync when the connection returns. Click for version history."
+        : !user ? "Saved on this device." + (accountsOn() ? " Cloud sync needs sign-in." : "") + " Click for version history."
+        : "Saved" + (lastSync ? " and synced at " + pad(new Date(lastSync).getHours()) + ":" + pad(new Date(lastSync).getMinutes()) : "") + ". Click for version history.";
+      return s;
+    }
+
+    /* ----- versions ----- */
+    const lastT = (cid) => { const l = V[cid]; return l && l.length ? l[l.length - 1].t : (startT[cid] || (startT[cid] = Date.now())); };
+    function addVersion(cid, name, code, kind, label, force) {
+      if (!force && (code === "" || (V[cid] && V[cid].length && V[cid][V[cid].length - 1].code === code))) return null;
+      const list = V[cid] || (V[cid] = []), last = list[list.length - 1];
+      const v = { id: vid(), cid, t: Date.now(), kind, label: label || "", name, code, s: false };
+      if (last && v.t <= last.t) v.t = last.t + 1;
+      list.push(v); put("versions", v);
+      thin(cid); scheduleCloud();
+      return v;
+    }
+    // Keep everything for a day, then one per hour; named versions are never thinned by age; never more than MAX_VER.
+    function thin(cid) {
+      const list = V[cid]; if (!list) return;
+      list.sort((a, b) => a.t - b.t);
+      const now = Date.now(), drop = new Set(), buckets = new Set();
+      for (let i = list.length - 1; i >= 0; i--) {
+        const v = list[i];
+        if (v.kind === "manual" || v.label || now - v.t < DAY) continue;
+        const b = Math.floor(v.t / HOUR);
+        if (buckets.has(b)) drop.add(v.id); else buckets.add(b);
+      }
+      const keep = list.filter((v) => !drop.has(v.id));
+      while (keep.length > MAX_VER) {
+        let i = keep.findIndex((v) => v.kind !== "manual" && !v.label); if (i < 0) i = 0;
+        drop.add(keep[i].id); keep.splice(i, 1);
+      }
+      if (!drop.size) return;
+      V[cid] = keep;
+      const d = meta.vdel[cid] || (meta.vdel[cid] = []);
+      for (const id of drop) { del("versions", id); d.push(id); }
+      saveMeta();
+    }
+    function dropVersion(cid, id) {
+      V[cid] = (V[cid] || []).filter((v) => v.id !== id);
+      del("versions", id);
+      (meta.vdel[cid] || (meta.vdel[cid] = [])).push(id); saveMeta();
+      scheduleCloud();
+    }
+
+    /* ----- local autosave ----- */
+    function changed() {
+      if (!ready) { early = true; return; }
+      let diff = false, ids = "";
+      for (const f of files) {
+        if (f.ro) continue;
+        ids += f.id + ",";
+        const c = f.cid && seen[f.cid];
+        if (!c || c.name !== f.name || c.code !== f.code || c.stdin !== (f.stdin || "")) diff = true;
+      }
+      if (ids !== idsSig) diff = true;
+      if (!diff) return;
+      clearTimeout(timer); timer = setTimeout(flush, AUTO_MS);
+      setState();
+    }
+    function closedTab(cid) {
+      const st = S[cid];
+      if (st && st.rev > 0) meta.pend[cid] = st.rev;
+      delete S[cid]; delete seen[cid]; del("files", cid);
+      for (const v of V[cid] || []) del("versions", v.id);
+      delete V[cid]; delete meta.vdel[cid];
+      saveMeta();
+    }
+    function flush() {
+      clearTimeout(timer); timer = 0;
+      if (!ready) return;
+      const now = Date.now(), list = files.filter((f) => !f.ro), cids = new Set();
+      let assigned = false;
+      for (const f of list) {
+        if (!f.cid || cids.has(f.cid)) { f.cid = newCid(); assigned = true; }
+        cids.add(f.cid);
+      }
+      for (const cid of known) if (!cids.has(cid)) closedTab(cid);
+      known = cids;
+      for (const f of list) {
+        const cid = f.cid, prev = seen[cid], c = cur(f);
+        if (prev && prev.name === c.name && prev.code === c.code && prev.stdin === c.stdin) continue;
+        if (!(V[cid] && V[cid].length) && prev && prev.code && prev.code !== c.code) addVersion(cid, prev.name, prev.code, "auto", "", false);   // how it looked before the first edit
+        else if (now - lastT(cid) >= SNAP_MS) addVersion(cid, c.name, c.code, "auto", "", false);
+        seen[cid] = c;
+        const st = S[cid] || (S[cid] = { cid, rev: 0, base: null, cf: null });
+        st.name = c.name; st.code = c.code; st.stdin = c.stdin; st.t = now;
+        put("files", st);
+      }
+      idsSig = list.map((f) => f.id).join(",") + ",";
+      if (assigned) saveFiles();
+      setState();
+      scheduleCloud();
+    }
+    function snapshotRun(id) {          // a Run finished without errors
+      if (!ready) return;
+      const f = files.find((x) => x.id === id);
+      if (!f || f.ro) return;
+      flush();
+      addVersion(f.cid, f.name, f.code, "run", "", false);
+      setState();
+    }
+    async function saveVersion() {
+      const f = files[active];
+      if (!f || f.ro) { toast("Shared read-only tabs have no history."); return; }
+      const label = await uiPrompt("Name this version if you like (you can leave it empty).", "Save version", "Label, for example: works before refactor");
+      if (label === null) return;
+      const g = files.find((x) => x === f);
+      if (!g) return;
+      flush();
+      addVersion(g.cid, g.name, g.code, "manual", String(label).trim().slice(0, 60), true);
+      toast("Version saved");
+      setState();
+      if (histDlg.open) renderHist();
+    }
+
+    /* ----- cloud sync ----- */
+    function scheduleCloud(delay) {
+      if (!user || cloudTimer || !hasCloudWork()) return;
+      cloudTimer = setTimeout(() => { cloudTimer = 0; syncNow({ auto: true }); }, delay == null ? CLOUD_MS : delay);
+    }
+    function relink(m, cid) {             // an unsynced local tab is the same tab as one in the cloud (same name): join them
+      const old = m.cid;
+      if (old !== cid) {
+        if (S[old]) { S[cid] = Object.assign({}, S[old], { cid }); delete S[old]; put("files", S[cid]); del("files", old); }
+        if (V[old]) { for (const v of V[old]) { del("versions", v.id); v.cid = cid; v.s = false; put("versions", v); } V[cid] = (V[cid] || []).concat(V[old]).sort((a, b) => a.t - b.t); delete V[old]; }
+        if (seen[old]) { seen[cid] = seen[old]; delete seen[old]; }
+        known.delete(old); known.add(cid); m.cid = cid;
+      }
+    }
+    function adopt(st, cc, c) { st.rev = c.rev; st.base = cc; st.cf = null; put("files", st); }
+    function mergePull(cloud) {
+      const mine = files.filter((f) => !f.ro), byCid = new Map(mine.map((f) => [f.cid, f])), cloudSet = new Set(cloud.map((c) => c.cid)), claimed = new Set();
+      let reload = false, redraw = false, skipped = 0;
+      const apply = (f, cc) => {
+        const i = files.indexOf(f);
+        f.name = cc.name === f.name ? f.name : uniqueName(cc.name, i);
+        f.code = cc.code; f.stdin = cc.stdin;
+        seen[f.cid] = cur(f);
+        if (i === active || shown[0] === f.id || shown[1] === f.id) reload = true; else redraw = true;
+      };
+      for (const c of cloud) {
+        if (meta.pend[c.cid]) continue;                    // closed on this device: the delete is on its way
+        let f = byCid.get(c.cid);
+        if (!f) {
+          const m = mine.find((u) => !claimed.has(u) && !cloudSet.has(u.cid) && !(S[u.cid] && S[u.cid].rev) && u.name === c.name);
+          if (m) { relink(m, c.cid); byCid.set(c.cid, m); f = m; claimed.add(m); redraw = true; }
+        }
+        const cc = { name: c.name, code: c.code, stdin: c.stdin || "" };
+        if (!f) {
+          if (files.length >= MAX_TABS) { skipped++; continue; }
+          const nf = { id: newFileId(), cid: c.cid, name: uniqueName(c.name, -1), code: cc.code, stdin: cc.stdin };
+          files.push(nf); known.add(c.cid); seen[c.cid] = cur(nf);
+          const st = S[c.cid] = { cid: c.cid, rev: c.rev, base: cc, cf: null, name: nf.name, code: nf.code, stdin: nf.stdin, t: Date.now() };
+          put("files", st); redraw = true; continue;
+        }
+        const st = S[c.cid] || (S[c.cid] = { cid: c.cid, rev: 0, base: null, cf: null });
+        if (c.rev === st.rev && !st.cf) continue;           // nothing new in the cloud
+        const loc = cur(f);
+        if (same(loc, cc)) { adopt(st, cc, c); continue; }   // same text on both sides
+        const dirty = !st.base || !same(loc, st.base);
+        if (!dirty || (!st.rev && loc.code === "" && !loc.stdin)) { apply(f, cc); adopt(st, cc, c); continue; }   // only the cloud changed (or this tab is still empty): take the cloud copy
+        if (!st.cf || st.cf.cloud.rev !== c.rev) { st.cf = { cloud: c }; put("files", st); }
+      }
+      if (reload) { shown[0] = null; shown[1] = null; switchTo(active); }
+      else if (redraw) { renderTabs(); saveFiles(); }
+      if (skipped) toast(skipped + " more tab" + (skipped === 1 ? "" : "s") + " in the cloud. Close a tab to open " + (skipped === 1 ? "it" : "them") + ".");
+    }
+    async function push() {
+      const sendFiles = [], sent = {};
+      for (const f of files) {
+        if (f.ro || !f.cid) continue;
+        const st = S[f.cid];
+        if (st && st.cf) continue;
+        if (pristine(f) || (st && st.base && same(cur(f), st.base))) continue;
+        const c = cur(f); sent[f.cid] = c;
+        sendFiles.push({ cid: f.cid, name: c.name, code: c.code, stdin: c.stdin, base: (st && st.rev) || 0 });
+      }
+      const dels = Object.keys(meta.pend).map((cid) => ({ cid, base: meta.pend[cid] }));
+      if (!sendFiles.length && !dels.length) return true;
+      const r = await api("/api/files", "PUT", { files: sendFiles, del: dels });
+      if (!r.ok) { lastErr = r.j.error || "The cloud did not accept the save."; return false; }
+      for (const o of r.j.files || []) {
+        const st = S[o.cid]; if (!st) continue;
+        st.rev = o.rev; if (sent[o.cid]) st.base = sent[o.cid];
+        put("files", st);
+      }
+      for (const c of r.j.conflicts || []) { const st = S[c.cid]; if (st) { st.cf = { cloud: c.cloud }; put("files", st); } }
+      for (const d of dels) delete meta.pend[d.cid];
+      saveMeta();
+      if ((r.j.kept || []).length) again = true;              // changed elsewhere after it was closed here: the next round opens it again
+      return true;
+    }
+    const vstrip = (v) => ({ id: v.id, t: v.t, kind: v.kind, label: v.label, name: v.name, code: v.code });
+    async function pushVersions(cid) {
+      const st = S[cid];
+      if (!st || !st.rev) return true;
+      let un = (V[cid] || []).filter((v) => !v.s), dl = meta.vdel[cid] || [];
+      if (!un.length && !dl.length) return true;
+      while (un.length || dl.length) {
+        const batch = []; let size = 0;
+        while (un.length && (batch.length === 0 || size + un[0].code.length < 380000) && batch.length < 60) { size += un[0].code.length; batch.push(un.shift()); }
+        const r = await api("/api/files?v=" + encodeURIComponent(cid), "PUT", { add: batch.map(vstrip), del: dl });
+        if (!r.ok) { lastErr = r.j.error || "The cloud did not accept the versions."; return false; }
+        for (const v of batch) { v.s = true; put("versions", v); }
+        dl = []; delete meta.vdel[cid]; saveMeta();
+        dropRemoteDeleted(cid, r.j.del);
+      }
+      return true;
+    }
+    function dropRemoteDeleted(cid, ids) {
+      const gone = new Set(ids || []);
+      if (!gone.size || !V[cid]) return;
+      V[cid] = V[cid].filter((v) => { if (gone.has(v.id)) { del("versions", v.id); return false; } return true; });
+    }
+    async function pullVersions(cid) {
+      if (!user || !navigator.onLine || !(S[cid] && S[cid].rev)) return false;
+      let r; try { r = await api("/api/files?v=" + encodeURIComponent(cid), "GET"); } catch { return false; }
+      if (!r.ok) return false;
+      const have = new Set((V[cid] || []).map((v) => v.id)), mine = new Set(meta.vdel[cid] || []);
+      const list = V[cid] || (V[cid] = []);
+      for (const v of r.j.versions || []) {
+        if (have.has(v.id) || mine.has(v.id)) continue;
+        const o = { id: v.id, cid, t: v.t, kind: v.kind, label: v.label || "", name: v.name || "", code: v.code, s: true };
+        list.push(o); put("versions", o);
+      }
+      dropRemoteDeleted(cid, r.j.del);
+      thin(cid);
+      return true;
+    }
+    async function cycle() {
+      const who = user;
+      const r = await api("/api/files", "GET");
+      if (r.status === 401) { lastErr = "Your login ended. Log in again."; return false; }
+      if (!r.ok) { lastErr = r.j.error || "The cloud is not available."; return false; }
+      if (user !== who) return true;
+      mergePull(r.j.files || []);
+      if (!(await push())) return false;
+      for (const cid of Object.keys(S)) { if (!fileByCid(cid)) continue; if (!(await pushVersions(cid))) return false; }
+      return true;
+    }
+    async function syncNow(o) {
+      o = o || {};
+      if (!ready) return { ok: false, msg: "Not ready yet." };
+      if (!user) { if (o.manual) toast(accountsOn() ? "Cloud sync needs sign-in." : "Cloud sync is not set up on this site."); return { ok: false, msg: "Log in first." }; }
+      if (busy) { again = true; return { ok: false, msg: "Already syncing." }; }
+      flush(); clearTimeout(cloudTimer); cloudTimer = 0;
+      if (!navigator.onLine) { offlineFlag = true; lastErr = ""; setState(); if (o.manual) toast("Offline: it will sync when the connection returns."); return { ok: false, msg: "Offline." }; }
+      busy = true; setState();
+      let ok = false;
+      try { ok = await cycle(); } catch { ok = false; lastErr = ""; }
+      busy = false; offlineFlag = !ok;
+      if (ok) { lastErr = ""; lastSync = Date.now(); }
+      setState();
+      if (again) { again = false; scheduleCloud(800); }
+      if (o.manual) toast(ok ? (conflictCids().length ? "Synced, with a conflict to resolve." : "Synced") : "Could not sync" + (lastErr ? ": " + lastErr : ". Will retry."));
+      if (!ok) scheduleCloud(30000);
+      announce();
+      return { ok, msg: lastErr };
+    }
+    function resetLinks() {                // another account logged in on this browser: nothing is linked to it yet
+      for (const cid of Object.keys(S)) { S[cid].rev = 0; S[cid].base = null; S[cid].cf = null; put("files", S[cid]); }
+      for (const cid of Object.keys(V)) for (const v of V[cid]) { v.s = false; put("versions", v); }
+      meta.pend = {}; meta.vdel = {};
+    }
+    const announced = new Set();
+    function announce() {                 // a new conflict opens the choice by itself, once
+      let fresh = false;
+      for (const cid of conflictCids()) { const key = cid + ":" + S[cid].cf.cloud.rev; if (!announced.has(key)) { announced.add(key); fresh = true; } }
+      if (fresh && !cfDlg.open) openConflicts();
+    }
+    function userChanged() {
+      const u = typeof me === "string" && me ? me : null;
+      user = u;
+      clearTimeout(cloudTimer); cloudTimer = 0;
+      if (!ready) return;
+      if (u) {
+        if (meta.user && meta.user !== u) resetLinks();
+        meta.user = u; saveMeta();
+        syncNow({ auto: true });
+      }
+      setState();
+    }
+    // The account dialog replaced every tab with the cloud copies.
+    function afterReplace(got) {
+      for (const cid of Object.keys(S)) if (!got.some((g) => g.cid === cid)) { delete S[cid]; delete seen[cid]; del("files", cid); }
+      for (const g of got) {
+        const f = fileByCid(g.cid); if (!f) continue;
+        const cc = { name: f.name, code: f.code, stdin: f.stdin || "" };
+        S[g.cid] = { cid: g.cid, rev: g.rev, base: cc, cf: null, name: cc.name, code: cc.code, stdin: cc.stdin, t: Date.now() };
+        seen[g.cid] = cc; put("files", S[g.cid]);
+      }
+      meta.pend = {}; saveMeta();
+      known = new Set(got.map((g) => g.cid)); idsSig = files.map((f) => f.id).join(",") + ",";
+      setState();
+    }
+
+    /* ----- conflicts ----- */
+    const cfDlg = $("cfDlg"), cfList = $("cfList");
+    function openConflicts() {
+      renderConflicts();
+      if (!cfDlg.open) cfDlg.showModal();
+    }
+    function renderConflicts() {
+      const cids = conflictCids();
+      cfList.textContent = "";
+      if (!cids.length) { if (cfDlg.open) cfDlg.close(); return; }
+      for (const cid of cids) {
+        const f = fileByCid(cid), st = S[cid], c = st.cf.cloud;
+        const box = document.createElement("div"); box.className = "cfItem";
+        const h = document.createElement("b"); h.textContent = f.name; box.appendChild(h);
+        const p = document.createElement("p"); p.textContent = "The cloud copy is newer, and this tab has edits that are not synced. Nothing was overwritten."; box.appendChild(p);
+        const row = document.createElement("div"); row.className = "row";
+        for (const [how, label, title] of [["mine", "Keep mine", "Replace the cloud copy with this tab. The cloud copy stays in the history."], ["cloud", "Keep cloud", "Take the cloud copy. Your edits stay in the history."], ["both", "Keep both (new tab)", "Keep this tab, and open the cloud copy in a new tab."]]) {
+          const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.title = title;
+          if (how === "mine") b.className = "primary";
+          b.addEventListener("click", async () => { if (await resolve(cid, how)) renderConflicts(); });
+          row.appendChild(b);
+        }
+        box.appendChild(row);
+        cfList.appendChild(box);
+      }
+    }
+    async function resolve(cid, how) {
+      const st = S[cid], f = fileByCid(cid);
+      if (!st || !st.cf || !f) { if (st) st.cf = null; return true; }
+      const c = st.cf.cloud, cc = { name: c.name, code: c.code, stdin: c.stdin || "" };
+      if (how === "both") {
+        if (files.length >= MAX_TABS) { await uiAlert("Close a tab first: " + MAX_TABS + " tabs are open.", "No room for a new tab"); return false; }
+        const [b, e] = splitExt(c.name);
+        const nf = { id: newFileId(), cid: newCid(), name: uniqueName((b.slice(0, 40) + "_cloud" + e).slice(0, 60), -1), code: cc.code, stdin: cc.stdin };
+        files.push(nf); known.add(nf.cid); seen[nf.cid] = cur(nf);
+        S[nf.cid] = { cid: nf.cid, rev: 0, base: null, cf: null, name: nf.name, code: nf.code, stdin: nf.stdin, t: Date.now() }; put("files", S[nf.cid]);
+        adopt(st, cc, c);
+        renderTabs(); saveFiles();
+      } else if (how === "mine") {
+        addVersion(cid, cc.name, cc.code, "cloud", "Cloud copy (replaced by mine)", false);
+        adopt(st, cc, c);
+      } else {
+        addVersion(cid, f.name, f.code, "cloud", "My edits (replaced by cloud)", false);
+        const i = files.indexOf(f);
+        f.name = cc.name === f.name ? f.name : uniqueName(cc.name, i); f.code = cc.code; f.stdin = cc.stdin;
+        seen[cid] = cur(f); adopt(st, cur(f), c);
+        shown[0] = null; shown[1] = null; switchTo(active);
+      }
+      setState(); scheduleCloud(500);
+      return true;
+    }
+    $("cfClose").addEventListener("click", () => cfDlg.close());
+
+    /* ----- history panel ----- */
+    const histDlg = $("histDlg"), histList = $("histList"), histDiff = $("histDiff"), histNote = $("histNote"), histTitle = $("histTitle"), histRestore = $("histRestore"), histDelete = $("histDelete");
+    let hist = { cid: "", sel: "", mv: null };
+    const KIND = { auto: "Auto", run: "Run", manual: "Saved", restore: "Safety", cloud: "Cloud" };
+    function noteText() {
+      if (!user) return accountsOn() ? "Cloud sync needs sign-in. Versions are kept on this device." : "Versions are kept on this device.";
+      if (offlineFlag || !navigator.onLine) return "Offline: versions will sync when the connection returns.";
+      return "Versions sync with your account.";
+    }
+    function renderHist() {
+      const f = fileByCid(hist.cid);
+      if (!f) { histDlg.close(); return; }
+      histTitle.textContent = "History: " + f.name;
+      histNote.textContent = noteText();
+      const list = (V[hist.cid] || []).slice().reverse();
+      if (!list.some((v) => v.id === hist.sel)) hist.sel = list.length ? list[0].id : "";
+      histList.textContent = "";
+      if (!list.length) {
+        const e = document.createElement("p"); e.className = "histEmpty";
+        e.textContent = "No versions yet. They are saved every 5 minutes of editing, after every successful Run, and when you use Save version.";
+        histList.appendChild(e);
+      }
+      for (const v of list) {
+        const b = document.createElement("button"); b.type = "button"; b.className = "hv"; b.dataset.id = v.id;
+        b.setAttribute("role", "option"); b.setAttribute("aria-selected", String(v.id === hist.sel));
+        const a = document.createElement("span"); a.className = "hvT"; a.textContent = fmt(v.t);
+        const k = document.createElement("span"); k.className = "hvK"; k.textContent = KIND[v.kind] || v.kind;
+        b.appendChild(a); b.appendChild(k);
+        if (v.label) { const l = document.createElement("span"); l.className = "hvL"; l.textContent = v.label; b.appendChild(l); }
+        b.addEventListener("click", () => { hist.sel = v.id; renderHist(); });
+        histList.appendChild(b);
+      }
+      histRestore.disabled = histDelete.disabled = !hist.sel;
+      showDiff();
+    }
+    function destroyDiff() { if (hist.mv) { try { hist.mv.destroy(); } catch {} hist.mv = null; } histDiff.textContent = ""; }
+    function showDiff() {
+      destroyDiff();
+      const f = fileByCid(hist.cid), v = (V[hist.cid] || []).find((x) => x.id === hist.sel);
+      if (!f || !v) return;
+      const head = document.createElement("div"); head.className = "histCap";
+      const l = document.createElement("span"); l.textContent = "This version: " + fmt(v.t) + (v.label ? " (" + v.label + ")" : "");
+      const r = document.createElement("span"); r.textContent = "Current code";
+      head.appendChild(l); head.appendChild(r); histDiff.appendChild(head);
+      const host = document.createElement("div"); host.className = "histMerge mono"; histDiff.appendChild(host);
+      const C = window.CM;
+      if (!C || !C.MergeView) {          // the editor file did not load: plain text
+        const pre = document.createElement("pre"); pre.textContent = v.code; host.appendChild(pre); return;
+      }
+      const t = C.tags, dark = getComputedStyle(document.documentElement).colorScheme === "dark";
+      const hl = C.tagHighlighter([
+        { tag: [t.keyword, t.controlKeyword, t.definitionKeyword, t.moduleKeyword, t.operatorKeyword, t.modifier, t.self, t.null, t.tagName], class: "tk" },
+        { tag: [t.standard(t.variableName), t.function(t.variableName), t.className, t.typeName, t.attributeName, t.macroName, t.namespace, t.labelName], class: "tb" },
+        { tag: [t.string, t.regexp, t.special(t.string), t.character, t.attributeValue], class: "ts" },
+        { tag: [t.number, t.bool, t.atom, t.color, t.unit, t.escape], class: "tn" },
+        { tag: [t.comment], class: "tc" },
+      ]);
+      const ext = [C.lineNumbers(), C.EditorState.readOnly.of(true), C.EditorView.editable.of(false), C.EditorView.darkTheme.of(dark), C.syntaxHighlighting(hl)];
+      const k = langOf(f.name);
+      try { if (k && k !== "pl" && C.langs[k]) ext.push(C.langs[k]()); } catch {}
+      try {
+        hist.mv = new C.MergeView({ a: { doc: v.code, extensions: ext }, b: { doc: f.code, extensions: ext }, parent: host, orientation: "a-b", highlightChanges: true, gutter: true, collapseUnchanged: { margin: 3, minSize: 6 } });
+      } catch (e) { console.error(e); const pre = document.createElement("pre"); pre.textContent = v.code; host.appendChild(pre); }
+    }
+    async function openHistory() {
+      const f = files[active];
+      if (!f || f.ro) { toast("Shared read-only tabs have no history."); return; }
+      flush();
+      if (!f.cid) return;
+      hist.cid = f.cid; hist.sel = "";
+      renderHist();
+      if (!histDlg.open) histDlg.showModal();
+      const cid = f.cid;
+      if (await pullVersions(cid)) { if (histDlg.open && hist.cid === cid) renderHist(); }
+    }
+    histRestore.addEventListener("click", () => {
+      const f = fileByCid(hist.cid), v = (V[hist.cid] || []).find((x) => x.id === hist.sel);
+      if (!f || !v || f.ro) return;
+      if (f.code === v.code) { toast("The code is already this version."); return; }
+      addVersion(f.cid, f.name, f.code, "restore", "Before restoring " + fmt(v.t), false);   // the code about to be replaced is saved first
+      f.code = v.code;
+      shown[0] = null; shown[1] = null; switchTo(active);
+      flush();
+      toast("Restored");
+      renderHist();
+    });
+    histDelete.addEventListener("click", async () => {
+      const v = (V[hist.cid] || []).find((x) => x.id === hist.sel);
+      if (!v) return;
+      if (!(await uiConfirm("This version (" + fmt(v.t) + ") will be deleted" + (user ? " here and in your account" : "") + ".", "Delete version?", "Delete", true))) return;
+      dropVersion(hist.cid, v.id);
+      if (histDlg.open) renderHist();
+    });
+    $("histSave").addEventListener("click", () => saveVersion());
+    $("histClose").addEventListener("click", () => histDlg.close());
+    histDlg.addEventListener("close", destroyDiff);
+    histList.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      const bs = [...histList.querySelectorAll(".hv")], i = bs.indexOf(document.activeElement);
+      if (i < 0) return;
+      e.preventDefault();
+      const n = bs[Math.min(bs.length - 1, Math.max(0, i + (e.key === "ArrowDown" ? 1 : -1)))];
+      hist.sel = n.dataset.id; renderHist();
+      const again = histList.querySelector('.hv[data-id="' + hist.sel + '"]'); if (again) again.focus();
+    });
+    stat.addEventListener("click", () => { if (conflictCids().length) openConflicts(); else openHistory(); });
+
+    /* ----- wiring ----- */
+    window.addEventListener("online", () => { offlineFlag = false; setState(); if (user) syncNow({ auto: true }); });
+    window.addEventListener("offline", () => setState());
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && user && !busy) syncNow({ auto: true }); });
+    window.addEventListener("pagehide", () => { if (timer) flush(); });
+    pollTimer = setInterval(() => { if (user && !busy && !timer && document.visibilityState === "visible" && navigator.onLine) syncNow({ auto: true }); }, 60000);
+
+    (async function init() {
+      db = await openDb();
+      if (db) {
+        const [fs, vs, ms] = await Promise.all([idb("files", "readonly", (s) => s.getAll()), idb("versions", "readonly", (s) => s.getAll()), idb("meta", "readonly", (s) => s.get("meta"))]);
+        for (const r of fs || []) S[r.cid] = r;
+        for (const v of vs || []) (V[v.cid] || (V[v.cid] = [])).push(v);
+        for (const cid of Object.keys(V)) V[cid].sort((a, b) => a.t - b.t);
+        if (ms && ms.pend && ms.vdel) meta = ms;
+      }
+      let assigned = false;
+      for (const f of files) {
+        if (f.ro) continue;
+        if (!f.cid || known.has(f.cid)) { f.cid = newCid(); assigned = true; }
+        known.add(f.cid); seen[f.cid] = cur(f);
+        if (!S[f.cid]) S[f.cid] = { cid: f.cid, rev: 0, base: null, cf: null };
+      }
+      idsSig = files.filter((f) => !f.ro).map((f) => f.id).join(",") + ",";
+      ready = true;
+      if (assigned) saveFiles();
+      if (early) { early = false; changed(); }
+      userChanged();
+      setState();
+    })();
+
+    return {
+      changed, flush, snapshotRun, saveVersion, openHistory, openConflicts, syncNow, userChanged, afterReplace,
+      status: () => stat.textContent,
+      debug: { S, V, thin, addVersion, get meta() { return meta; }, files: () => files },
+    };
+  })();
 
   /* ---------- Packages: Python (micropip) and JavaScript (npm via esm.sh) ---------- */
   const PYKEY = "cronoff-pypkgs", NPMKEY = "cronoff-npm";
@@ -7581,6 +8214,9 @@ box-shadow|Shadow
       { id: "openFolder", label: "Open Folder", title: () => (window.CronoffFS.canFolder() ? "Open Folder" : "Open Files (this browser cannot open folders)"), group: "File", def: "", kw: "directory project files sidebar disk computer", run: () => window.CronoffFS.openFolder() },
       { id: "closeFolder", label: "Close Folder", title: "Close Folder", group: "File", def: "", kw: "directory project forget sidebar", enabled: () => window.CronoffFS.hasFolder(), run: () => window.CronoffFS.closeFolder() },
       { id: "share", label: "Share", title: "Share", group: "File", def: "", kw: "link url copy fork read-only send tab code", run: () => window.CronoffShare.open() },
+      { id: "saveVersion", label: "Save Version", title: "Save Version", group: "History", def: "", kw: "snapshot checkpoint label history version", enabled: () => !files[active].ro, run: () => window.CronoffSync.saveVersion() },
+      { id: "history", label: "Open History", title: "Open History", group: "History", def: "", kw: "versions restore diff compare older snapshots", enabled: () => !files[active].ro, run: () => window.CronoffSync.openHistory() },
+      { id: "syncNow", label: "Sync Now", title: "Sync Now", group: "History", def: "", kw: "cloud account upload download save online", run: () => window.CronoffSync.syncNow({ manual: true }) },
       { id: "files", label: "Toggle Files sidebar", title: "Toggle Files sidebar", group: "Open", def: "", kw: "explorer tree folder panel", run: () => window.CronoffFS.toggle() },
     ];
     const byId = Object.create(null);
