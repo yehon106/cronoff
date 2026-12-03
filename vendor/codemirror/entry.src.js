@@ -17,6 +17,7 @@ import { rust } from "@codemirror/legacy-modes/mode/rust";
 import { java, csharp, kotlin } from "@codemirror/legacy-modes/mode/clike";
 import { vim, Vim, getCM } from "@replit/codemirror-vim";
 import { emacs, emacsKeys } from "@replit/codemirror-emacs";
+import { MergeView } from "@codemirror/merge";
 
 window.CM = {
   version: "6",
@@ -26,6 +27,8 @@ window.CM = {
   StreamLanguage, syntaxHighlighting, bracketMatching, indentUnit, LanguageSupport, tagHighlighter, tags,
   // Phase 5: keymap engines (Vim / Emacs).
   vim, Vim, getCM, emacs, emacsKeys,
+  // Phase 8: side-by-side diff in the History panel.
+  MergeView,
   langs: {
     py: () => python(), js: () => javascript(), ts: () => javascript({ typescript: true }),
     cpp: () => cpp(), sql: () => sql({ dialect: SQLite }), html: () => html(), css: () => css(),
