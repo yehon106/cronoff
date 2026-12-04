@@ -50,6 +50,7 @@ The code-server languages run on the site's code server, or on **your own comput
 ```
 index.html, about.html, python-runner.html, sw.js, manifest.json, icons    the website
 jscpp.js, ts.js, scheme.js, prolog.js                                      language engines
+github.js, api/github.js, SETUP-GITHUB.md                                  GitHub: Gist and repository push (Phase 9)
 vercel.json                                                                hosting settings
 api/            log in, saved tabs, Google, code server, sitemap           (Vercel runs these)
 local-server/   Cronoff on your PC, the language file downloader
