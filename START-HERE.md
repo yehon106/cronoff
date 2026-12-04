@@ -51,7 +51,7 @@ Those two cannot be removed; that is why the workflow file is created by typing 
 ## What each file is
 
 - `arrange-files.js`: the script that turns the 1 into a `/` and moves the files (the workflow runs it; you can run it too).
-- `index.html`, `about.html`, `python-runner.html`, `sw.js`, `manifest.json`, `vercel.json`, icons, `jscpp.js`, `ts.js`, `scheme.js`, `prolog.js`: the website.
+- `index.html`, `about.html`, `python-runner.html`, `sw.js`, `manifest.json`, `vercel.json`, icons, `jscpp.js`, `ts.js`, `scheme.js`, `prolog.js`, `github.js`: the website.
 - `api1*.js`: log in, Google log in, saved tabs, the code server for Java and others, the search sitemap.
 - `local-server1*.js`: Cronoff on your own PC (`SETUP-LOCAL-PC.md`) and the language file downloader.
 - `desktop1*`: the desktop app (`SETUP-DESKTOP-APP.md`).
