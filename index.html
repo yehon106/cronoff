@@ -738,6 +738,12 @@
     <label title="Black or white background, text at 7:1 contrast or better, thick focus rings, and shapes or underlines next to colours."><input type="checkbox" id="hcOn"> High contrast</label>
     <div class="setHint" id="hcHint">Follows your device setting until you change it here.</div>
   </div>
+  <div class="setSec" role="group" aria-labelledby="ghLbl" id="ghSec">
+    <div class="setLbl" id="ghLbl">GitHub</div>
+    <div class="setHint" id="ghStatus" role="status">Not connected. You can still load a gist.</div>
+    <div class="setRow"><button id="ghConnect" type="button" aria-haspopup="dialog">Connect GitHub</button> <button id="ghDisconnect" type="button" hidden title="Delete the token from this browser">Disconnect</button></div>
+    <div class="setRow"><button id="ghSetGist" type="button" aria-haspopup="dialog">Push to Gist</button> <button id="ghSetRepo" type="button" aria-haspopup="dialog">Push to repo</button> <button id="ghSetLoad" type="button" aria-haspopup="dialog">Load Gist</button></div>
+  </div>
   <label title="On: every tab can use the others. Python: import utils (utils.py). JavaScript and TypeScript: import / export or require(&quot;./utils.js&quot;). Lua: require(&quot;utils&quot;). Other tabs' files (text, json) can be opened too in Python. Off: each tab runs alone."><input type="checkbox" data-set="linkTabs"> Tabs work together (import each other)</label>
   <button id="gameBtn" title="Adds 7 tabs: a complete little game (Star Dodger) built from several files that import each other. Run the game.js tab.">Add the example game (7 tabs)</button>
   <label title="Typing ( [ { or a quote adds the closing one"><input type="checkbox" data-set="autoClose"> Auto-close brackets and quotes</label>
@@ -8214,6 +8220,10 @@ box-shadow|Shadow
       { id: "openFolder", label: "Open Folder", title: () => (window.CronoffFS.canFolder() ? "Open Folder" : "Open Files (this browser cannot open folders)"), group: "File", def: "", kw: "directory project files sidebar disk computer", run: () => window.CronoffFS.openFolder() },
       { id: "closeFolder", label: "Close Folder", title: "Close Folder", group: "File", def: "", kw: "directory project forget sidebar", enabled: () => window.CronoffFS.hasFolder(), run: () => window.CronoffFS.closeFolder() },
       { id: "share", label: "Share", title: "Share", group: "File", def: "", kw: "link url copy fork read-only send tab code", run: () => window.CronoffShare.open() },
+      { id: "ghConnect", label: "Connect GitHub", title: "Connect GitHub", group: "GitHub", def: "", kw: "git account token sign in login oauth disconnect", enabled: () => !!window.CronoffGitHub, run: () => window.CronoffGitHub.open("connect") },
+      { id: "ghGist", label: "Push to Gist", title: "Push to Gist", group: "GitHub", def: "", kw: "github upload save secret public share tab", enabled: () => !!window.CronoffGitHub, run: () => window.CronoffGitHub.open("gist") },
+      { id: "ghRepo", label: "Push to Repo", title: "Push to Repo", group: "GitHub", def: "", kw: "github repository commit branch pull request upload", enabled: () => !!window.CronoffGitHub, run: () => window.CronoffGitHub.open("repo") },
+      { id: "ghLoad", label: "Load Gist", title: "Load Gist", group: "GitHub", def: "", kw: "github open import url id download tabs", enabled: () => !!window.CronoffGitHub, run: () => window.CronoffGitHub.open("load") },
       { id: "saveVersion", label: "Save Version", title: "Save Version", group: "History", def: "", kw: "snapshot checkpoint label history version", enabled: () => !files[active].ro, run: () => window.CronoffSync.saveVersion() },
       { id: "history", label: "Open History", title: "Open History", group: "History", def: "", kw: "versions restore diff compare older snapshots", enabled: () => !files[active].ro, run: () => window.CronoffSync.openHistory() },
       { id: "syncNow", label: "Sync Now", title: "Sync Now", group: "History", def: "", kw: "cloud account upload download save online", run: () => window.CronoffSync.syncNow({ manual: true }) },
@@ -8967,9 +8977,22 @@ box-shadow|Shadow
     return {
       open: openDlg, sync, toast,
       ran: (id) => { if (noted.delete(id)) sync(); },   // the tab was run: the "check it first" notice has done its job
+      // Phase 9: tabs that come from outside (a loaded Gist) open the way a shared link does, so they carry the "check it before you run it" notice. The same content again shows the tab that is already open.
+      openTabs: (list) => { const t = list.map((x) => ({ n: x.name, c: x.code })); add({ v: 1, m: "f", a: 0, t }, fnv(JSON.stringify(t))); },
       _t: { codec: K, pack, unpack, makeLink, baseUrl },
     };
   })();
+
+  /* ---------- Phase 9: what github.js (GitHub: Gist and repository push) needs from the editor ---------- */
+  window.CronoffHost = {
+    tabCount: () => files.length,
+    room: () => MAX_TABS - files.length,
+    // the tabs to push: this one, or all. The active tab's code is read from the editor (the saved copy can be a moment behind). Tabs from an opened folder keep their path.
+    tabs: (scope) => (scope === "all" ? files.map((f, i) => i) : [active]).map((i) => { const f = files[i], o = { name: f.name, code: i === active ? codeEl.value : f.code }; if (f.src === "folder" && f.path) o.path = f.path; return o; }),
+    openTabs: (list) => window.CronoffShare.openTabs(list),
+    save: () => saveFiles(),
+    toast: (m) => window.CronoffShare.toast(m),
+  };
 
   /* ---------- offline support ---------- */
   if ("serviceWorker" in navigator) {
@@ -8984,5 +9007,6 @@ box-shadow|Shadow
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
   }
 </script>
+<script src="/github.js" defer></script>
 </body>
 </html>
