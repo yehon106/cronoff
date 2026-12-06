@@ -635,6 +635,16 @@
     .histMerge .cm-mergeViewEditors { flex-direction: column; }
     .histCap { grid-template-columns: 1fr; }
   }
+  /* Phase 10: smart completion label, hover docs and signature help (colours come from the theme variables, so every theme and high contrast work) */
+  #smartEl { font-size: 12px; color: var(--muted); white-space: nowrap; cursor: help; }
+  .ideTip { position: fixed; z-index: 75; max-width: min(92vw, 520px); background: var(--bar); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 10px 28px rgba(0, 0, 0, .5); font: 13px/1.35 ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; overflow: hidden; pointer-events: auto; }
+  .ideTip[hidden] { display: none; }
+  .ideTip .ideHead { padding: 6px 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .ideTip .ideHead b { color: var(--accent); font-weight: 700; text-decoration: underline; }
+  .ideTip .ideDoc { border-top: 1px solid var(--line); padding: 6px 10px; color: var(--muted); font: 12px/1.45 system-ui, -apple-system, sans-serif; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 180px; overflow-y: auto; }
+  html[data-contrast="high"] .ideTip { border: 2px solid var(--ink); box-shadow: none; }
+  html[data-contrast="high"] .ideTip .ideDoc { color: var(--ink); }
+  html[data-contrast="high"] #smartEl { color: var(--ink); text-decoration: underline dotted; }
 </style>
 <script>
 /* Cronoff Phase 3: theme, font and contrast are applied here, in <head>, so the page never flashes the wrong colours.
@@ -706,6 +716,7 @@
   </div>
   <span aria-live="polite"><button id="saveStat" type="button" class="saveStat saved" hidden title="Saved on this device. Click for version history." aria-haspopup="dialog">Saved</button></span>
   <span id="status">Loading Cronoff...</span>
+  <span id="smartEl" role="status" title="Which engine gives code suggestions for this tab">Smart completion: basic</span>
   <button id="retryBtn" hidden title="Try loading this language again">Try again</button>
 </header>
 <div id="setPanel" role="group" aria-label="Editor settings" hidden>
@@ -752,6 +763,7 @@
   <label title="How many programs may run at the same time in different tabs. More runs need more memory; phones are held to 2."><span>Runs at once</span> <select id="maxRuns" aria-label="Runs at once"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
   <label title="Enter keeps the indent (and adds 4 after a line ending in : or an opening bracket). In Python, Enter on if/for/def/else... with no colon adds the colon. Backspace in leading spaces removes 4. Tab and Shift+Tab indent and un-indent."><input type="checkbox" data-set="autoIndent"> Auto-indent</label>
   <label title="While you type, a list of suggestions appears (words from your file and other tabs, built-in names, what is inside a module after a dot, HTML tags). Tab or Enter after using the arrows picks one. Ctrl+Space opens it any time."><input type="checkbox" data-set="suggest"> Autocomplete suggestions</label>
+  <label title="Uses Jedi inside the Python runner for suggestions that know your code, signature help while typing ( and hover docs. Loaded the first time you edit Python, never at start-up. Saved for offline use in its own cache, which is deleted when you turn this off."><input type="checkbox" data-set="pySmart"> Python smart completion (adds ~15 MB to offline cache)</label>
   <label title="When you finish a word that is a typo we are sure about (pritn, retrun, teh, recieve), it is fixed for you. Backspace right after puts back what you typed. Your own names are never touched."><input type="checkbox" data-set="autocorrect"> Auto-correct typos</label>
   <label title="Type for, if, def, class... and press Tab to get the whole pattern with places to fill in (Tab moves between them)."><input type="checkbox" data-set="snippets"> Patterns (for, if, def...)</label>
   <label title="Optional. Leave empty to use this site's own code server. To use the server on your own computer from this page, type its address, for example http://localhost:3000 (see the local server guide)."><span>Code server address</span> <input id="serverUrl" type="text" placeholder="(this site)" spellcheck="false" autocapitalize="off" style="width:150px"></label>
@@ -1063,6 +1075,12 @@ onmessage = async (ev) => {
     let problems = [];
     try { if (LANG.check) problems = (await LANG.check(m.code)) || []; } catch (e) { problems = []; }
     postMessage({ type: "check", tabId: m.tabId, seq: m.seq, problems });
+  } else if (m.type === "ide") {
+    // Phase 10: smart completion / hover / signature help. Only the Python runner answers (Jedi); never runs the user's code.
+    let r;
+    try { r = LANG.ide ? await LANG.ide(m) : { none: true }; }
+    catch (e) { r = { error: String((e && e.message) || e).split("\n")[0].slice(0, 200) }; }
+    postMessage(Object.assign({ type: "ide", id: m.id, op: m.op }, r));
   } else if (m.type === "pkg") {
     // Package manager request from the Packages window (only the Python runner answers with a list).
     let r;
@@ -1170,6 +1188,7 @@ function friendlyPy(raw) {
 }
 
 let pyodide;
+const JEDI = { p: null, fn: null };   // Phase 10: the smart-completion engine, loaded on first use
 // ---- Pyodide start-up: ONE pinned version (PYO_VERSION), files checked BEFORE loadPyodide, same version from the CDN as fallback.
 const PYO_NEEDED = ["pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"];
 // "" when every needed file under base b exists and is not a web page, else a short reason.
@@ -1332,6 +1351,28 @@ const LANG = {
     if (!r) return [];
     const a = r.toJs(); r.destroy();
     return [{ line: a[0], col: a[1], msg: String(a[2]) }];
+  },
+  // Phase 10: Jedi (pure Python, from /vendor/jedi/) runs here, in the Python worker, so typing never waits for it. Loaded on the first request only.
+  async ide(m) {
+    if (!JEDI.fn) {
+      if (!JEDI.p) {
+        JEDI.p = (async () => {
+          for (const f of ["parso-0.8.7-py2.py3-none-any.whl", "jedi-0.20.1-py2.py3-none-any.whl"]) {
+            const r = await fetch(m.base + f);
+            if (!r.ok) throw new Error(f + ": HTTP " + r.status);
+            if ((r.headers.get("content-type") || "").toLowerCase().indexOf("text/html") >= 0) throw new Error(f + ": got a web page instead of the file");
+            pyodide.unpackArchive(await r.arrayBuffer(), "wheel");
+          }
+          pyodide.runPython(IDE_PY);
+          JEDI.fn = pyodide.globals.get("_cronoff_ide");
+          JEDI.fn("complete", "import os\nos.", 2, 3);   // warm-up: the first call reads the standard-library stubs
+        })();
+        JEDI.p.catch(() => { JEDI.p = null; });
+      }
+      await JEDI.p;
+    }
+    if (m.op === "load") return { ok: true };
+    return { data: JSON.parse(JEDI.fn(m.op, m.code, m.line, m.col, m.word || "")) };
   },
   async pkg(m) {
     const log = (t) => postMessage({ type: "pkglog", id: m.id, text: t });
@@ -2371,6 +2412,158 @@ for _n in [n for n in dir(_ScreenObj) if not n.startswith("_")]:
 sys.modules["turtle"] = _mod
 </script>
 
+<script id="py-ide" type="text/plain">
+# Phase 10: smart completion for Python. Jedi runs inside Pyodide (the Python worker) and answers complete / sig / hover.
+_JEDI_KIND = {"module":"module","class":"class","instance":"variable","function":"function","param":"variable","path":"file","keyword":"keyword","property":"property","statement":"variable"}
+def _cronoff_ide(op, code, line, col, word=""):
+    import jedi, json
+    jedi.settings.case_insensitive_completions = True
+    s = jedi.Script(code, path="/home/pyodide/main.py")
+    if op == "complete":
+        out = []
+        for c in s.complete(line, col)[:80]:
+            t = _JEDI_KIND.get(c.type, "variable")
+            d = ""
+            try:
+                d = c.description if c.type != "keyword" else ""
+            except Exception:
+                pass
+            out.append([c.name, t, d[:90]])
+        out.sort(key=lambda o: (o[0].startswith("__"), o[0].startswith("_")))   # names you wrote first, _private and __dunder__ last (stable)
+        return json.dumps(out)
+    if op == "sig":
+        sg = s.get_signatures(line, col)
+        if not sg:
+            return "null"
+        g = sg[0]
+        return json.dumps({"label": g.to_string(), "index": g.index if g.index is not None else -1, "params": [p.to_string() for p in g.params], "doc": (g.docstring(raw=True) or "")[:600]})
+    if op == "hover":
+        ns = s.infer(line, col) or s.help(line, col)
+        if not ns:
+            return "null"
+        n = ns[0]
+        sig = n.description
+        if n.type in ("instance", "statement", "param"):
+            try:
+                h = n.get_type_hint()
+            except Exception:
+                h = ""
+            sig = (word or n.name) + ": " + (h or n.name)
+        doc = ""
+        try:
+            doc = (n.docstring(raw=False) or "")[:1200]
+        except Exception:
+            pass
+        return json.dumps({"type": n.type, "sig": sig, "full": n.full_name or "", "doc": doc})
+    return "null"
+</script>
+
+<script id="w-tsls" type="text/plain">
+// Cronoff smart completion for JavaScript and TypeScript: the TypeScript language service, in its own worker (never on the typing thread).
+// Loaded the first time a .js / .ts tab is edited. Files come from this site (/vendor/typescript/), so it works offline once saved.
+let svc = null, ready = null;   // the library itself is the global "ts" (typescript.js declares it)
+const FILES = new Map();   // name -> { text, version }
+const LIBS = {};
+const GLOBALS = [
+  "interface Console { log(...a: any[]): void; error(...a: any[]): void; warn(...a: any[]): void; info(...a: any[]): void; debug(...a: any[]): void; table(d: any): void; dir(d: any): void; clear(): void; time(l?: string): void; timeEnd(l?: string): void; assert(c: any, ...a: any[]): void; group(...l: any[]): void; groupEnd(): void; count(l?: string): void; trace(...a: any[]): void; }",
+  "declare var console: Console;",
+  "declare function setTimeout(fn: (...a: any[]) => void, ms?: number, ...args: any[]): number;",
+  "declare function clearTimeout(id?: number): void;",
+  "declare function setInterval(fn: (...a: any[]) => void, ms?: number, ...args: any[]): number;",
+  "declare function clearInterval(id?: number): void;",
+  "declare function queueMicrotask(fn: () => void): void;",
+  "declare function structuredClone<T>(v: T): T;",
+  "declare function fetch(url: string, init?: any): Promise<{ ok: boolean; status: number; text(): Promise<string>; json(): Promise<any> }>;",
+  "declare function input(prompt?: string): string;",
+  "declare function prompt(message?: string, def?: string): string | null;",
+  "declare function alert(message?: any): void;",
+  "declare var performance: { now(): number };",
+  "declare class TextEncoder { encode(s?: string): Uint8Array; }",
+  "declare class TextDecoder { constructor(label?: string); decode(b?: Uint8Array): string; }",
+  "declare var require: (name: string) => any;",
+  "declare var module: { exports: any };",
+  "declare var exports: any;",
+].join("\n");
+const JS_OK = new Set([1002, 1005, 2300, 2448, 2451, 2454, 2588, 2540]);   // JavaScript: syntax errors plus a few certain ones (names the environment adds, such as input(), must never be flagged)
+const IGNORE = new Set([2307, 2792, 7016, 2688, 1259, 2580, 2582, 2584, 80001, 6133, 6196]);   // cannot find module / types, other tabs, unused names: not errors here
+
+function libName(n) { const i = n.lastIndexOf("/"); return i >= 0 ? n.slice(i + 1) : n; }
+const host = () => ({
+  getScriptFileNames: () => [...FILES.keys()],
+  getScriptVersion: (f) => { const e = FILES.get(f); return e ? String(e.version) : "0"; },
+  getScriptSnapshot: (f) => {
+    const e = FILES.get(f);
+    if (e) return ts.ScriptSnapshot.fromString(e.text);
+    const l = LIBS[libName(f)];
+    return l == null ? undefined : ts.ScriptSnapshot.fromString(l);
+  },
+  getCurrentDirectory: () => "/",
+  getCompilationSettings: () => ({ target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, lib: ["lib.es2022.d.ts"], allowJs: true, checkJs: true, noEmit: true, strict: false, skipLibCheck: true, allowNonTsExtensions: true, moduleResolution: ts.ModuleResolutionKind.Bundler || 100, noResolve: true, types: [] }),
+  getDefaultLibFileName: () => "/lib.es2022.d.ts",
+  fileExists: (f) => FILES.has(f) || LIBS[libName(f)] != null,
+  readFile: (f) => { const e = FILES.get(f); return e ? e.text : LIBS[libName(f)]; },
+  directoryExists: () => true, getDirectories: () => [],
+});
+async function load(base) {
+  if (ready) return ready;
+  ready = (async () => {
+    const r = await fetch(base + "libs.json"); if (!r.ok) throw new Error("libs.json: HTTP " + r.status);
+    Object.assign(LIBS, await r.json());
+    importScripts(base + "typescript.js");
+    if (typeof ts === "undefined" || !ts.createLanguageService) throw new Error("typescript.js did not load");
+    FILES.set("/globals.d.ts", { text: GLOBALS, version: 1 });
+    svc = ts.createLanguageService(host(), ts.createDocumentRegistry());
+    return true;
+  })();
+  ready.catch(() => { ready = null; });
+  return ready;
+}
+function put(name, text) {
+  const e = FILES.get(name);
+  if (!e) FILES.set(name, { text, version: 1 }); else if (e.text !== text) { e.text = text; e.version++; }
+}
+const KIND = { "class": "c", "interface": "c", "enum": "c", "type": "c", "alias": "c", "module": "M", "function": "f", "local function": "f", "method": "m", "construct": "f", "call": "f", "property": "p", "getter": "p", "setter": "p", "var": "v", "let": "v", "const": "v", "local var": "v", "parameter": "v", "enum member": "p", "keyword": "k", "string": "v", "directory": "M", "script": "M", "external module name": "M", "primitive type": "k" };
+const text = (parts) => (parts || []).map((p) => p.text).join("");
+function docOf(info) {
+  let t = text(info.documentation);
+  for (const tag of info.tags || []) { const x = text(tag.text); t += (t ? "\n" : "") + "@" + tag.name + (x ? " " + x : ""); }
+  return t.slice(0, 1200);
+}
+onmessage = async (ev) => {
+  const m = ev.data, id = m.id;
+  const out = (o) => postMessage(Object.assign({ id, op: m.op }, o));
+  try {
+    if (m.op === "load") { await load(m.base); out({ ok: true, version: ts.version }); return; }
+    await load(m.base);
+    const name = "/main." + (m.ext || "ts");
+    put(name, m.code);
+    if (m.op === "complete") {
+      const r = svc.getCompletionsAtPosition(name, m.pos, { includeCompletionsForModuleExports: false, includeCompletionsWithInsertText: false, includeAutomaticOptionalChainCompletions: false });
+      const pre = String(m.prefix || "").toLowerCase();
+      const sub = (n) => { if (!pre) return true; n = n.toLowerCase(); let p = 0; for (let i = 0; i < n.length && p < pre.length; i++) if (n[i] === pre[p]) p++; return p === pre.length; };
+      const items = !r ? [] : r.entries.filter((e) => e.kind !== "warning" && sub(e.name)).slice(0, 300).map((e) => ({ n: e.name, k: KIND[e.kind] || "v", s: e.sortText || "", kind: e.kind, o: !!e.hasAction }));
+      out({ items, member: !!(r && r.isMemberCompletion) });
+    } else if (m.op === "detail") {
+      const d = svc.getCompletionEntryDetails(name, m.pos, m.item, {}, undefined, undefined, undefined);
+      out({ sig: d ? text(d.displayParts) : "", doc: d ? text(d.documentation).slice(0, 600) : "" });
+    } else if (m.op === "hover") {
+      const q = svc.getQuickInfoAtPosition(name, m.pos);
+      out(q ? { sig: text(q.displayParts), doc: docOf(q), from: q.textSpan.start, to: q.textSpan.start + q.textSpan.length } : { none: true });
+    } else if (m.op === "sig") {
+      const s = svc.getSignatureHelpItems(name, m.pos, {});
+      if (!s || !s.items.length) { out({ none: true }); return; }
+      const it = s.items[Math.min(s.selectedItemIndex, s.items.length - 1)];
+      const params = it.parameters.map((p) => text(p.displayParts));
+      out({ label: text(it.prefixDisplayParts) + params.join(text(it.separatorDisplayParts)) + text(it.suffixDisplayParts), prefix: text(it.prefixDisplayParts).length, params, index: Math.min(s.argumentIndex, Math.max(0, params.length - 1)), doc: text(it.documentation).slice(0, 600), count: s.items.length });
+    } else if (m.op === "diag") {
+      const js = (m.ext || "ts") === "js";
+      const list = svc.getSyntacticDiagnostics(name).concat(svc.getSemanticDiagnostics(name)).filter((d) => d.start != null && (js ? JS_OK.has(d.code) || d.category === 1 && d.code < 2000 : !IGNORE.has(d.code)));
+      out({ problems: list.slice(0, 50).map((d) => ({ s: d.start, e: d.start + (d.length || 1), msg: ts.flattenDiagnosticMessageText(d.messageText, " ").slice(0, 200), code: d.code })) });
+    } else out({ none: true });
+  } catch (e) { out({ error: String((e && e.message) || e) }); }
+};
+</script>
+
 <script id="py-prep" type="text/plain">
 # Runs before your Python code: makes common things behave like normal Python.
 import sys, time as _time
@@ -3275,6 +3468,7 @@ export function drawPickups(ctx) {
       t.undo = () => document.execCommand("undo"); t.redo = () => document.execCommand("redo");
       t.setKeymap = () => {}; t.keymapOwns = () => false; t.vimMode = () => ""; t.keymapMode = "default";   // Phase 5: no Vim or Emacs without the CodeMirror file
       t.setReadOnly = (b) => { t.readOnly = !!b; };   // Phase 7: shared read-only tabs
+      t.dom = null; t.posAt = () => -1; t.coordsOf = () => null;   // Phase 10: no hover docs in the basic editor
       return t;
     }
 
@@ -3447,6 +3641,9 @@ export function drawPickups(ctx) {
       focus() { view.focus(); }, blur() { view.contentDOM.blur(); },
       setAttribute(n, v) { view.contentDOM.setAttribute(n, v); }, removeAttribute(n) { view.contentDOM.removeAttribute(n); },
       reveal(pos) { view.dispatch({ effects: C.EditorView.scrollIntoView(pos, { y: "center" }), annotations: PROG.of(true) }); },
+      dom: view.dom,                                                                // Phase 10: hover docs
+      posAt(x, y) { const p = view.posAtCoords({ x, y }); return p == null ? -1 : p; },
+      coordsOf(pos) { try { return view.coordsAtPos(pos); } catch (e) { return null; } },
       coordsAtCaret() { return view.coordsAtPos(view.state.selection.main.head) || { left: view.scrollDOM.getBoundingClientRect().left, top: view.scrollDOM.getBoundingClientRect().top, bottom: view.scrollDOM.getBoundingClientRect().top + 23 }; },
       setKeymap(m) {                                                                // "default", "vim" or "emacs"
         m = m === "vim" || m === "emacs" ? m : "default";
@@ -3513,7 +3710,7 @@ export function drawPickups(ctx) {
     py: {
       name: "Python", exts: ["py"], worker: "w-py", mime: "text/x-python",
       probe: VENDOR + "pyodide/pyodide.asm.wasm",
-      extra: () => bases(PYODIDE_LOCAL, PYODIDE_CDN) + "const PYO_VERSION = " + JSON.stringify(PYODIDE_VERSION) + ";\nconst PYO_FALLBACK = " + JSON.stringify(PYODIDE_FALLBACK) + ";\nconst PYGAME = " + JSON.stringify($("py-pygame").textContent) + ";\nconst TURTLE = " + JSON.stringify($("py-turtle").textContent) + ";\nconst PREP = " + JSON.stringify($("py-prep").textContent) + ";\n",
+      extra: () => bases(PYODIDE_LOCAL, PYODIDE_CDN) + "const PYO_VERSION = " + JSON.stringify(PYODIDE_VERSION) + ";\nconst PYO_FALLBACK = " + JSON.stringify(PYODIDE_FALLBACK) + ";\nconst PYGAME = " + JSON.stringify($("py-pygame").textContent) + ";\nconst TURTLE = " + JSON.stringify($("py-turtle").textContent) + ";\nconst PREP = " + JSON.stringify($("py-prep").textContent) + ";\n" + "const IDE_PY = " + JSON.stringify($("py-ide").textContent) + ";\n",
       token: /(#.*$)|("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|\b(\d+\.?\d*)\b|\b([A-Za-z_]\w*)\b/gm,
       kw: words("False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield"),
       bi: words("print input len range int str float list dict set tuple bool sum min max abs sorted enumerate zip map filter open type isinstance round reversed any all"),
@@ -3629,11 +3826,11 @@ export function drawPickups(ctx) {
   const barEl = $("probBar");
   let marksOn = true, problems = [], marksTimer = 0, barIdx = 0;
   const runErr = {};                  // tabId -> { line, msg, code }: where the last run failed (kept while the code is unchanged)
-  let baseProblems = [], synProblems = [], checkSeq = 0, checkWant = null;
+  let baseProblems = [], synProblems = [], tsProblems = [], checkSeq = 0, checkWant = null;
   const CHECK_LANGS = new Set(["js", "ts", "py", "lua", "pl"]);   // languages with a real syntax check (run in an idle worker)
   function queueMarks(v) {            // any edit clears the markers at once; they come back when you pause
     clearTimeout(marksTimer);
-    problems = []; baseProblems = []; synProblems = [];
+    problems = []; baseProblems = []; synProblems = []; tsProblems = [];
     codeEl.setMarks([]);
     barEl.hidden = true;
     if (marksOn) marksTimer = setTimeout(computeMarks, 300);
@@ -3656,7 +3853,20 @@ export function drawPickups(ctx) {
     baseProblems = L && marksOn && !L.noMarks ? EDIT.check(v, { key: k, token: L.token }) : [];
     synProblems = [];
     renderMarks();
-    if (marksOn) askCheck(v);
+    if (marksOn) { askCheck(v); askTs(v); }
+  }
+  // Phase 10: the TypeScript service (own worker) reports errors for .ts files and a short list of sure ones for .js files.
+  function askTs(v) {
+    const k = curKey(), id = tid();
+    if (!marksOn || (k !== "js" && k !== "ts") || !window.CronoffIde) return;
+    window.CronoffIde.diag(v, k).then((list) => {
+      if (!list || id !== tid() || codeEl.value !== v) return;
+      tsProblems = list.map((q) => {
+        const nl = v.indexOf("\n", q.s), end = nl < 0 ? v.length : nl;
+        return { s: q.s, e: Math.max(q.s + 1, Math.min(q.e, end)), line: v.slice(0, q.s).split("\n").length, msg: q.msg };
+      });
+      renderMarks();
+    });
   }
   // Ask an idle worker of this language for a real syntax check of the code (the answer arrives later).
   function askCheck(v) {
@@ -3687,6 +3897,7 @@ export function drawPickups(ctx) {
     if (!marksOn) return;
     const v = codeEl.value, list = baseProblems.slice(), seen = new Set(list.map((q) => q.line));
     for (const q of synProblems) if (!seen.has(q.line)) { list.push(q); seen.add(q.line); }
+    for (const q of tsProblems) if (!seen.has(q.line)) { list.push(q); seen.add(q.line); }
     const re = runErr[tid()];
     if (re && re.code === v && !seen.has(re.line)) {
       const sp = lineSpan(v, re.line);
@@ -4689,6 +4900,7 @@ export function drawPickups(ctx) {
     statusEl.dataset.src = (r && r.src) || "";
     retryBtn.hidden = !(r && r.state === "fail" && !noWorker && !rem);
     if (window.CronoffShare) window.CronoffShare.sync();   // Phase 7: read-only state and the shared-code notice
+    if (window.CronoffIde) window.CronoffIde.refresh();   // Phase 10: which smart-completion engine this tab uses
   }
 
   function startSlot(key, r) {
@@ -4756,6 +4968,7 @@ export function drawPickups(ctx) {
 
   function onMsg(key, ev, slot) {
     const m = ev.data, id = m.tabId, run = id ? runs[id] : null;
+    if (m.type === "ide") { return; }   // Phase 10: answers from the smart-completion worker never come through here
     if (m.type === "pkgres" || m.type === "pkglog") {         // answers from the Packages window
       const w = pkgWait[m.id];
       if (w) { if (m.type === "pkglog") w.log(m.text); else { delete pkgWait[m.id]; w.done(m); } }
@@ -5227,9 +5440,10 @@ export function drawPickups(ctx) {
 
   /* ---------- smart editing: wiring for the edit engine ---------- */
   const SKEY = "pyro-editset2";
+  const IS_PHONE = (matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 700) || /Android.+Mobile|iPhone|iPod/.test(navigator.userAgent);   // Phase 10: Jedi is on by default on desktop, off on phones
   const settings = { autoClose: true, enterRemoves: false, autoIndent: true, markers: true, maxRuns: 2, linkTabs: true, serverUrl: "", suggest: true, snippets: true, autocorrect: true,
                      theme: "system", font: "jetbrains", fontSize: 0, ligatures: false, contrast: "",
-                     keymap: "default" };   // Phase 5: "default", "vim" or "emacs" (phones and new browsers start with default)   // Phase 3: fontSize 0 = default size, contrast "" = follow the device
+                     keymap: "default", pySmart: !IS_PHONE };   // Phase 10: pySmart. Phase 5: "default", "vim" or "emacs" (phones and new browsers start with default)   // Phase 3: fontSize 0 = default size, contrast "" = follow the device
   try {
     const s = JSON.parse(localStorage.getItem(SKEY) || "null");
     if (s) for (const k in settings) if (typeof s[k] === typeof settings[k]) settings[k] = s[k];
@@ -5251,6 +5465,7 @@ export function drawPickups(ctx) {
     codeEl.setSelectionRange(res.selection[0], res.selection[1]);
     ours = res.ours;
     lastText = codeEl.value;
+    if (res.edit && res.edit.ins && window.CronoffIde) window.CronoffIde.onInput({ inputType: "insertText", data: res.edit.ins });   // Phase 10: typing ( through the smart editor (auto-close) still opens signature help
   }
   // true = the engine handled the key
   function smartKey(e) {
@@ -6068,7 +6283,7 @@ box-shadow|Shadow
     return { mode: "word", k, prefix, from: pos - prefix.length, v, pos };
   }
 
-  function acBuild(ctx) {
+  function acBuild(ctx, smart) {
     const { mode, k, v } = ctx;
     let items = [];
     const L = LANGS[k] || {};
@@ -6108,6 +6323,10 @@ box-shadow|Shadow
         if (langOf(f.name) !== k) continue;
         for (const e of exportsOf(f)) push({ label: e.name, kind: e.kind, doc: "from " + f.name, sig: "", call: e.kind === "f" || e.kind === "c", weight: 5 });
       }
+    }
+    if (smart) {                               // Phase 10: the engine's answer; the basic list only adds snippets and names from other tabs
+      if (mode === "member") items = smart;
+      else { const seen = new Set(smart.map((i) => i.label)); items = smart.concat(items.filter((i) => i && !seen.has(i.label) && (i.kind === "s" || /^from /.test(i.doc || "") || i.doc === "another tab"))); }
     }
     // score (ties keep the order of the lists above, which is the useful order)
     const out = [];
@@ -6177,6 +6396,285 @@ box-shadow|Shadow
     return out;
   }
 
+
+  /* ---------- Phase 10: smart completion, signature help and hover docs ----------
+     Python: Jedi, inside the Python worker (loaded on the first Python edit, never at start-up).
+     JavaScript / TypeScript: the TypeScript language service in its own worker (vendor/typescript/, loaded on the first edit).
+     Everything else: the basic suggestions below (keywords, snippets, words from your tabs). Hover shows nothing there instead of a guess.
+     Requests never block typing: one at a time per engine, the newest replaces an older one that is still waiting, and answers for text that has changed since are dropped. */
+  const IDE = (() => {
+    const JEDI_BASE = location.origin + "/vendor/jedi/", TS_BASE = location.origin + "/vendor/typescript/";
+    const st = { jedi: "idle", jediWhy: "", ts: "idle", tsWhy: "" };   // idle | loading | ready | failed
+    let nextId = 1, tsWorker = null, jediTouched = false;
+    const waits = new Map();
+    const mkQueue = (run) => {
+      const q = { busy: false, next: {} }, ORDER = ["load", "complete", "sig", "hover", "detail", "diag"];
+      const pump = () => {
+        if (q.busy) return;
+        const op = ORDER.find((o) => q.next[o]);
+        if (!op) return;
+        const r = q.next[op]; q.next[op] = null; q.busy = true;
+        run(r).then((v) => r.res(v), () => r.res(null)).then(() => { q.busy = false; pump(); });
+      };
+      return { add(r) { return new Promise((res) => { r.res = res; if (q.next[r.op]) q.next[r.op].res(null); q.next[r.op] = r; pump(); }); } };   // an older waiting request of the same kind is cancelled (answers null)
+    };
+    // ---- Python: Jedi lives in its OWN background Python (same worker code as the runner, a separate instance that is never given a program).
+    // Measured: Jedi sharing the runner's worker delayed a Run pressed in the first ~4 s after the first edit by ~4.4 s. A separate instance never touches Run,
+    // and answers even while a program is running. It costs memory (one more Pyodide) only while "Python smart completion" is on, and is stopped when it is turned off.
+    let ide = null;
+    function pyIdeStart() {
+      if (ide) return ide;
+      if (!crossOriginIsolated) { st.jedi = "failed"; st.jediWhy = "this page is not cross-origin isolated"; refresh(); return null; }
+      const sab = new SharedArrayBuffer(8 + 65536), gsab = new SharedArrayBuffer(16 + 256);
+      const o = { state: "loading", worker: null, ready: null };
+      o.ready = new Promise((res) => { o.up = res; });
+      o.worker = new Worker(URL.createObjectURL(new Blob([workerSource("py")], { type: "text/javascript" })));
+      o.worker.onmessage = (ev) => {
+        const m = ev.data;
+        if (m.type === "ready") { o.state = "ready"; o.up(true); }
+        else if (m.type === "fail") { o.state = "fail"; o.why = String(m.text || "Python did not start").split("\n")[0].slice(0, 160); o.up(false); }
+        else if (m.type === "ide") onWorker(m);
+      };
+      o.worker.onerror = (ev) => { o.state = "fail"; o.why = String((ev && ev.message) || "worker error"); o.up(false); };
+      o.worker.postMessage({ type: "init", sab, gsab });
+      ide = o;
+      return o;
+    }
+    const pyQ = mkQueue((r) => new Promise((res) => {
+      const o = pyIdeStart();
+      if (!o) { res(null); return; }
+      if (st.jedi === "idle") { st.jedi = "loading"; refresh(); }
+      let iv = 0, to = 0, id = 0;
+      const done = (m) => { clearInterval(iv); clearTimeout(to); if (id) waits.delete(id); res(m); };
+      to = setTimeout(() => done(null), r.op === "load" ? 120000 : 10000);       // the clock includes starting the background Python the first time
+      iv = setInterval(() => { if (ide !== o) done(null); }, 300);                 // switched off meanwhile
+      o.ready.then((ok) => {
+        if (ide !== o) { done(null); return; }
+        if (!ok) { st.jedi = "failed"; st.jediWhy = o.why || "Python did not start"; refresh(); done(null); return; }
+        id = nextId++;
+        waits.set(id, { res: done });
+        o.worker.postMessage({ type: "ide", id, op: r.op, code: r.code, line: r.line, col: r.col, word: r.word || "", base: JEDI_BASE });
+      });
+    }).then((m) => {
+      if (!m) return null;
+      if (m.error) { st.jedi = "failed"; st.jediWhy = m.error; refresh(); return null; }
+      if (st.jedi !== "ready") { st.jedi = "ready"; st.jediWhy = ""; refresh(); }
+      return m;
+    }));
+    function onWorker(m) {
+      const e = waits.get(m.id);
+      if (e) e.res(m);
+    }
+    function pyStop() { if (ide) { try { ide.worker.terminate(); } catch (e) {} ide = null; } }
+    // ---- TypeScript: its own worker
+    function tsStart() {
+      if (tsWorker) return tsWorker;
+      try { tsWorker = new Worker(URL.createObjectURL(new Blob([$("w-tsls").textContent], { type: "text/javascript" }))); }
+      catch (e) { st.ts = "failed"; st.tsWhy = String((e && e.message) || e); refresh(); return null; }
+      tsWorker.onmessage = (ev) => { const m = ev.data, e = waits.get(m.id); if (e) { waits.delete(m.id); e.res(m); } };
+      tsWorker.onerror = (ev) => { st.ts = "failed"; st.tsWhy = String((ev && ev.message) || "worker error"); refresh(); };
+      return tsWorker;
+    }
+    const tsQ = mkQueue((r) => new Promise((res) => {
+      const w = tsStart();
+      if (!w) { res(null); return; }
+      if (st.ts === "idle") { st.ts = "loading"; refresh(); }
+      const id = nextId++;
+      const to = setTimeout(() => { waits.delete(id); res(null); }, r.msg.op === "load" ? 60000 : 10000);
+      waits.set(id, { res: (m) => { clearTimeout(to); res(m); } });
+      w.postMessage(Object.assign({ id, base: TS_BASE }, r.msg));
+    }).then((m) => {
+      if (!m) return null;
+      if (m.error) { if (st.ts !== "ready") { st.ts = "failed"; st.tsWhy = m.error; refresh(); } return null; }   // a failed request after loading is only that request
+      if (st.ts !== "ready") { st.ts = "ready"; st.tsWhy = ""; refresh(); }
+      return m;
+    }));
+    const tsReq = (op, k, extra) => tsQ.add({ op, msg: Object.assign({ op, ext: k, code: codeEl.value }, extra) });
+
+    // ---- which engine for this tab?
+    function engine(k) {
+      if (k === "py") return settings.pySmart && st.jedi !== "failed" ? "jedi" : "basic";
+      if (k === "js" || k === "ts") return st.ts !== "failed" ? "typescript" : "basic";
+      return "basic";
+    }
+    const ready = (k) => (k === "py" ? st.jedi === "ready" : st.ts === "ready");
+    function refresh() {
+      const el = $("smartEl");
+      if (!el || !files[active]) return;
+      const k = curKey(), e = engine(k);
+      el.textContent = "Smart completion: " + (e === "jedi" ? "Jedi" : e === "typescript" ? "TypeScript" : "basic");
+      let why;
+      if (k === "py") why = !settings.pySmart ? "Python smart completion is off (Settings). Basic suggestions: keywords, snippets and words from your tabs. Hover docs are off."
+        : st.jedi === "failed" ? "Jedi could not load (" + st.jediWhy + "). Basic suggestions. Turn the setting off and on to try again."
+        : st.jedi === "ready" ? "Jedi, in its own background Python: running programs are never slowed down by it."
+        : "Jedi loads when you first edit Python (about 15 MB, saved for offline use) in its own background Python. Basic suggestions until it is ready.";
+      else if (k === "js" || k === "ts") why = st.ts === "failed" ? "The TypeScript service could not load (" + st.tsWhy + "). Basic suggestions."
+        : st.ts === "ready" ? "TypeScript language service (suggestions, hover types, signature help" + (k === "ts" ? ", error underlines)." : ", and underlines for a few sure mistakes).")
+        : "The TypeScript service loads when you first edit JavaScript or TypeScript, and is then saved for offline use. Basic suggestions until it is ready.";
+      else why = "No smart engine for this language: keywords, snippets and words from your tabs. Hover docs are off here.";
+      el.title = why;
+    }
+    const lc = (v, pos) => { const b = v.slice(0, pos); return { line: b.split("\n").length, col: pos - (b.lastIndexOf("\n") + 1) }; };
+    const JK = { module: "M", class: "c", function: "f", property: "p", variable: "v", keyword: "k", file: "M" };
+    const TCALL = new Set(["function", "local function", "method", "construct"]);
+    const eligible = (ctx) => {
+      if (ctx.k !== curKey()) return false;
+      const e = engine(ctx.k);
+      if (e === "jedi") return ctx.mode === "word" || ctx.mode === "member" || ctx.mode === "import" || ctx.mode === "fromimport";
+      if (e === "typescript") return ctx.mode === "word" || ctx.mode === "member";
+      return false;
+    };
+    function complete(ctx, force) {
+      const e = engine(ctx.k);
+      if (e === "jedi") {
+        const { line, col } = lc(ctx.v, ctx.pos);
+        return pyQ.add({ op: "complete", code: ctx.v, line, col }).then((m) => m && m.data ? m.data.map((d) => ({ label: d[0], kind: JK[d[1]] || "v", sig: d[2] || "", doc: d[1] === "keyword" ? "keyword" : "", call: d[1] === "function" || d[1] === "class", smart: true, weight: 30 })) : null);
+      }
+      if (e === "typescript") {
+        return tsQ.add({ op: "complete", msg: { op: "complete", ext: ctx.k, code: ctx.v, pos: ctx.pos, prefix: ctx.prefix, force: !!force } }).then((m) => m && m.items ? m.items.map((d) => ({ label: d.n, kind: d.k, sig: "", doc: d.kind, call: TCALL.has(d.kind), ts: true, rawKind: d.kind, smart: true, weight: Math.max(0, 20 - (parseInt(d.s, 10) || 20)) + 20 })) : null);
+      }
+      return Promise.resolve(null);
+    }
+    function detail(it, a) {                    // the type and docs of a TypeScript item, asked when it is highlighted
+      return tsQ.add({ op: "detail", msg: { op: "detail", ext: a.k, code: a.v, pos: a.pos, item: it.label } }).then((m) => (m && !m.error ? m : null));
+    }
+    function diag(v, k) { return tsQ.add({ op: "diag", msg: { op: "diag", ext: k, code: v } }).then((m) => (m && m.problems ? m.problems : null)); }
+    // The first Python edit loads Jedi in the background (nothing is downloaded before that, and not at all when the setting is off).
+    function touch() {
+      if (curKey() === "py" && settings.pySmart && st.jedi === "idle" && !jediTouched) { jediTouched = true; pyQ.add({ op: "load" }).then(() => { if (st.jedi === "idle") jediTouched = false; }); }
+      else if ((curKey() === "js" || curKey() === "ts") && st.ts === "idle") tsQ.add({ op: "load", msg: { op: "load" } });
+    }
+    function pyToggle(on) {
+      if (!on) { try { caches.delete("cronoff-jedi-v1"); } catch (e) {} pyStop(); st.jedi = "idle"; st.jediWhy = ""; jediTouched = false; hideAll(); }
+      else if (st.jedi === "failed") { st.jedi = "idle"; st.jediWhy = ""; jediTouched = false; }
+      refresh();
+    }
+    // ---- one request for hover or signature help
+    function ask(op, k, v, pos, word) {
+      const e = engine(k);
+      if (e === "jedi") {
+        if (st.jedi !== "ready" && op === "hover") return Promise.resolve(null);
+        const { line, col } = lc(v, pos);
+        return pyQ.add({ op, code: v, line, col, word }).then((m) => (m && m.data ? m.data : null));
+      }
+      if (e === "typescript") return tsQ.add({ op, msg: { op, ext: k, code: v, pos } }).then((m) => (m && !m.none && !m.error ? m : null));
+      return Promise.resolve(null);
+    }
+
+    // ---- the two tooltips: signature help (above the line) and hover docs (under the word)
+    const mkTip = (id, role) => { const d = document.createElement("div"); d.className = "ideTip"; d.id = id; d.hidden = true; d.setAttribute("role", role); d.innerHTML = '<div class="ideHead"></div><div class="ideDoc" hidden></div>'; document.body.appendChild(d); return d; };
+    const sigTip = mkTip("ideSig", "status"), hovTip = mkTip("ideHover", "tooltip");
+    const fill = (tip, head, doc, hi) => {
+      const h = tip.querySelector(".ideHead"), d = tip.querySelector(".ideDoc");
+      h.textContent = "";
+      if (hi && hi.at >= 0) { h.append(head.slice(0, hi.at)); const b = document.createElement("b"); b.textContent = head.slice(hi.at, hi.at + hi.len); h.append(b, head.slice(hi.at + hi.len)); }
+      else h.textContent = head;
+      d.textContent = doc || ""; d.hidden = !doc;
+    };
+    const place = (tip, x, y, above) => {
+      tip.hidden = false; tip.style.left = "0px"; tip.style.top = "0px";
+      const w = tip.offsetWidth, h = tip.offsetHeight;
+      let px = Math.max(6, Math.min(x, window.innerWidth - w - 6)), py = above ? y - h - 4 : y + 4;
+      if (py < 6) py = above ? y + 28 : 6;
+      if (py + h > window.innerHeight - 6) py = Math.max(6, y - h - 24);
+      tip.style.left = Math.round(px) + "px"; tip.style.top = Math.round(py) + "px";
+    };
+    const hideSig = () => { sigTip.hidden = true; sigSeq++; };
+    const hideHover = () => { hovTip.hidden = true; hov = null; hovSeq++; clearTimeout(hovT); };
+    const hideAll = () => { hideSig(); hideHover(); };
+    let sigSeq = 0, hovSeq = 0, hov = null, hovT = 0, sigT = 0;
+
+    // signature help: after ( and , and while the call is open
+    function sigNow() {
+      const k = curKey(), my = ++sigSeq;
+      if (engine(k) === "basic" || (k === "py" && st.jedi !== "ready") || (k !== "py" && st.ts !== "ready")) { sigTip.hidden = true; return; }
+      const v = codeEl.value, pos = codeEl.selectionStart;
+      if (codeEl.selectionEnd !== pos) { sigTip.hidden = true; return; }
+      ask("sig", k, v, pos).then((r) => {
+        if (my !== sigSeq || v !== codeEl.value || pos !== codeEl.selectionStart) return;      // text changed since: stale
+        if (!r || !r.label) { sigTip.hidden = true; return; }
+        let at = -1, len = 0;
+        if (r.params && r.index >= 0 && r.index < r.params.length) { let from = 0; for (let i = 0; i < r.index; i++) { const j = r.label.indexOf(r.params[i], from); if (j >= 0) from = j + r.params[i].length; } at = r.label.indexOf(r.params[r.index], from); len = r.params[r.index].length; }
+        fill(sigTip, r.label, r.doc ? r.doc.split("\n\n")[0].slice(0, 300) : "", { at, len });
+        const c = codeEl.coordsAtCaret();
+        place(sigTip, c.left, c.top, true);
+      });
+    }
+    function onInput(e) {
+      if (e && e.inputType && e.inputType.startsWith("insert")) touch();
+      hideHover();
+      const open = !sigTip.hidden, ch = (e && e.data) || "";
+      if (ch.indexOf("(") >= 0 || ch.indexOf(",") >= 0 || open) { clearTimeout(sigT); sigT = setTimeout(sigNow, 30); }
+    }
+
+    // hover: 400 ms after the pointer rests on a word; on a phone a long press
+    const WORD = /[A-Za-z_$][\w$]*/g;
+    function wordAt(v, pos) {
+      let m; WORD.lastIndex = 0;
+      const ls = v.lastIndexOf("\n", pos - 1) + 1, le = v.indexOf("\n", pos), line = v.slice(ls, le < 0 ? v.length : le);
+      while ((m = WORD.exec(line))) { const a = ls + m.index, b = a + m[0].length; if (pos >= a && pos <= b && pos < b + 0) return { from: a, to: b, text: m[0] }; if (m.index > pos - ls) break; }
+      return null;
+    }
+    function hoverAt(x, y, instant) {
+      const k = curKey(), e = engine(k);
+      if (e === "basic" || !codeEl.dom || (k === "py" && st.jedi !== "ready") || (k !== "py" && st.ts !== "ready")) { hideHover(); return; }
+      const pos = codeEl.posAt(x, y);
+      if (pos < 0) { hideHover(); return; }
+      const v = codeEl.value, w = wordAt(v, pos);
+      if (!w) { hideHover(); return; }
+      const a = codeEl.coordsOf(w.from), b = codeEl.coordsOf(w.to);                       // the pointer must really be on the word, not in the empty space after it
+      if (!a || !b || x < a.left - 2 || x > b.left + 2 || y < a.top - 2 || y > a.bottom + 2) { hideHover(); return; }
+      if (hov && hov.from === w.from && hov.to === w.to && !hovTip.hidden) return;        // already showing it
+      const my = ++hovSeq;
+      hov = { from: w.from, to: w.to };
+      const go = () => {
+        ask("hover", k, v, Math.min(w.to, w.from + Math.max(0, Math.floor(w.text.length / 2))), w.text).then((r) => {
+          if (my !== hovSeq || v !== codeEl.value) return;
+          if (!r || !(r.sig || r.doc)) { hovTip.hidden = true; return; }
+          fill(hovTip, r.sig || w.text, r.doc || "");
+          place(hovTip, a.left, a.bottom, false);
+        });
+      };
+      clearTimeout(hovT);
+      if (instant) go(); else hovT = setTimeout(go, 400);
+    }
+    function wire() {
+      const d = codeEl.dom;
+      if (!d) return;
+      let lastX = -1, lastY = -1, touchAt = 0;                                      // touchAt: the browser sends pretend mouse events after a touch; they must not close a long-press tooltip
+      d.addEventListener("mousemove", (e) => {
+        if (e.buttons || e.pointerType === "touch" || Date.now() - touchAt < 1000) return;
+        if (Math.abs(e.clientX - lastX) < 2 && Math.abs(e.clientY - lastY) < 2) return;
+        lastX = e.clientX; lastY = e.clientY;
+        if (!hovTip.hidden && hov) { const a = codeEl.coordsOf(hov.from), b = codeEl.coordsOf(hov.to); if (a && b && e.clientX >= a.left - 2 && e.clientX <= b.left + 2 && e.clientY >= a.top - 2 && e.clientY <= a.bottom + 2) return; }
+        hideHover(); hoverAt(e.clientX, e.clientY, false);
+      });
+      d.addEventListener("mouseleave", () => { lastX = lastY = -1; clearTimeout(hovT); hovT = setTimeout(() => { if (!hovTip.matches(":hover")) hideHover(); }, 250); });
+      hovTip.addEventListener("mouseleave", () => hideHover());
+      d.addEventListener("scroll", hideHover, true);
+      d.addEventListener("mousedown", () => { if (Date.now() - touchAt >= 1000) hideHover(); });
+      // phone: long press
+      let lp = 0, sx = 0, sy = 0;
+      d.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) { clearTimeout(lp); return; }
+        touchAt = Date.now(); sx = e.touches[0].clientX; sy = e.touches[0].clientY; hideHover();
+        clearTimeout(lp); lp = setTimeout(() => hoverAt(sx, sy, true), 500);
+      }, { passive: true });
+      d.addEventListener("touchmove", (e) => { const t = e.touches[0]; if (t && (Math.abs(t.clientX - sx) > 10 || Math.abs(t.clientY - sy) > 10)) clearTimeout(lp); }, { passive: true });
+      for (const n of ["touchend", "touchcancel"]) d.addEventListener(n, () => { touchAt = Date.now(); clearTimeout(lp); }, { passive: true });
+      document.addEventListener("touchstart", (e) => { if (!hovTip.hidden && !hovTip.contains(e.target) && !d.contains(e.target)) hideHover(); }, { passive: true });
+    }
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!sigTip.hidden) hideSig(); if (!hovTip.hidden) hideHover(); } else if (!hovTip.hidden && !e.ctrlKey && !e.metaKey && e.key.length === 1) hideHover(); }, true);
+    document.addEventListener("selectionchange", () => { if (!sigTip.hidden && codeEl.hasFocus) { clearTimeout(sigT); sigT = setTimeout(sigNow, 120); } });
+    codeEl.addEventListener("blur", hideAll);
+    window.addEventListener("resize", hideAll);
+    wire();
+    const api = { st, engine, ready, refresh, eligible, complete, detail, diag, touch, pyToggle, onInput, onWorker, hideAll, hoverAt };
+    window.CronoffIde = api;
+    return api;
+  })();
+  IDE.refresh();
+
   // ---- the popup ----
   function caretPoint() {
     const c = codeEl.coordsAtCaret(), lh = parseFloat(getComputedStyle(codeEl.el).lineHeight) || 23;
@@ -6214,20 +6712,42 @@ box-shadow|Shadow
     const it = ac.items[ac.sel], li = lis[ac.sel];
     if (li) li.scrollIntoView({ block: "nearest" });
     codeEl.setAttribute("aria-activedescendant", "ac-" + ac.sel);
+    paintDoc(it);
+    if (it && it.ts && !it.detailed && ac) {      // Phase 10: TypeScript gives the type and docs of the highlighted item
+      it.detailed = true;
+      const a = ac;
+      IDE.detail(it, a).then((d) => { if (d && ac === a && a.items[a.sel] === it) { it.sig = d.sig; it.doc = d.doc; paintDoc(it); } });
+    }
+  }
+  function paintDoc(it) {
     acDocEl.textContent = it ? (it.sig ? it.sig + (it.doc ? "  \u2014  " + it.doc : "") : it.doc || KIND[it.kind] || "") : "";
     acDocEl.style.display = acDocEl.textContent ? "block" : "none";
   }
-  function acClose() {
+  let acTok = 0;                                   // Phase 10: an answer from the smart engine only counts while this is the newest request
+  function acHide() {
     if (!ac) return;
     ac = null; acEl.hidden = true; acList.textContent = "";
     codeEl.removeAttribute("aria-activedescendant"); codeEl.setAttribute("aria-expanded", "false");
   }
+  function acClose() { acTok++; acHide(); }       // closing also cancels a smart answer that is still on its way
   function acOpen(force) {
     if (!force && !settings.suggest) { acClose(); return; }
     const ctx = acContext(force);
     if (!ctx) { acClose(); return; }
-    const items = acBuild(ctx);
-    if (!items.length || (!force && items.length === 1 && items[0].label === ctx.prefix && ctx.mode === "word" && !items[0].snippet)) { acClose(); return; }
+    const tok = ++acTok;
+    if (IDE.eligible(ctx)) {
+      const wait = ctx.mode === "member" && IDE.ready(ctx.k);       // engine is warm: the answer takes about 50 ms, so no flash of guesses first
+      IDE.complete(ctx, force).then((sm) => {
+        if (tok !== acTok || codeEl.value !== ctx.v || codeEl.selectionStart !== ctx.pos) return;   // typed on or closed meanwhile: stale
+        if (sm) acShow(ctx, acBuild(ctx, sm), force);
+        else if (wait) acShow(ctx, acBuild(ctx), force);          // engine busy or unavailable: the basic list
+      });
+      if (wait) return;
+    }
+    acShow(ctx, acBuild(ctx), force);
+  }
+  function acShow(ctx, items, force) {
+    if (!items.length || (!force && items.length === 1 && items[0].label === ctx.prefix && ctx.mode === "word" && !items[0].snippet)) { acHide(); return; }
     const keep = ac && ac.items[ac.sel] ? ac.items[ac.sel].label : null;
     ac = { ...ctx, items, sel: 0, touched: ac ? ac.touched : false, caret: ctx.pos };
     if (ac.touched && keep) { const i = items.findIndex((x) => x.label === keep); if (i >= 0) ac.sel = i; }
@@ -6354,6 +6874,7 @@ box-shadow|Shadow
     if (t === "insertText" && e.data) acOpen(false);
     else if (t.startsWith("delete") && ac) acOpen(false);
     else acClose();
+    IDE.onInput(e);   // Phase 10: loads the engine on the first edit, signature help after ( and ,
   });
   codeEl.addEventListener("blur", () => { acClose(); });
   codeEl.addEventListener("scroll", () => { if (ac) acPlace(); });
@@ -6495,6 +7016,7 @@ box-shadow|Shadow
     cb.addEventListener("change", () => {
       settings[cb.dataset.set] = cb.checked;
       if (cb.dataset.set === "markers") { marksOn = cb.checked; queueMarks(codeEl.value); }
+      if (cb.dataset.set === "pySmart" && window.CronoffIde) window.CronoffIde.pyToggle(cb.checked);
       try { localStorage.setItem(SKEY, JSON.stringify(settings)); } catch {}
       if (window.CronoffLook) window.CronoffLook.apply();
     });
