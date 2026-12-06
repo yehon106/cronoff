@@ -1,5 +1,5 @@
 /* Cronoff (made by yehon106) service worker: offline support + COOP/COEP headers (needed for SharedArrayBuffer) */
-const APP_CACHE = "cronoff-app-v18";   // v18 (Phase 9): GitHub (Gist + repository push) lives in the new /github.js, listed in OPTIONAL below and fetched network-first; its dialog and the Settings section are inline in index.html. v17 (Phase 8): autosave, sync and history are inline in index.html; the only changed vendor file is /vendor/codemirror/cm.js (now with the merge view for the History panel), listed in OPTIONAL below and fetched network-first. v16 (Phase 7): share links (dialog, codec, viewer) are inline in index.html
+const APP_CACHE = "cronoff-app-v19";   // v19 (Phase 10): smart completion. Its code is inline in index.html; the two engines are NOT in any precache list (every user would pay for them): Jedi (/vendor/jedi/, about 5 MB, loaded only when "Python smart completion" is on) is saved in its own cache JEDI_CACHE, the TypeScript service (/vendor/typescript/, about 4 MB) in TS_CACHE, both the first time they are used. v18 (Phase 9): GitHub (Gist + repository push) lives in the new /github.js, listed in OPTIONAL below and fetched network-first; its dialog and the Settings section are inline in index.html. v17 (Phase 8): autosave, sync and history are inline in index.html; the only changed vendor file is /vendor/codemirror/cm.js (now with the merge view for the History panel), listed in OPTIONAL below and fetched network-first. v16 (Phase 7): share links (dialog, codec, viewer) are inline in index.html
 const PYO_VERSION = "0.26.4";   // pinned: same as PYODIDE in local-server/get-vendor.js and PYODIDE_VERSION in index.html
 // New cache names on purpose: they drop any broken Pyodide copy an older worker may have saved.
 const PYO_CACHE = "cronoff-pyodide-" + PYO_VERSION + "-v4";
@@ -10,6 +10,9 @@ const VENDOR_CACHE = "cronoff-vendor-v4";
 const ESM_ORIGIN = "https://esm.sh";
 const ESM_CACHE = "cronoff-esm-v1";          // the Packages window "Forget saved modules" button deletes this name
 const PKG_CACHE = "cronoff-pkgs-v1";
+// Phase 10: optional engines, each in its own cache so they can be dropped alone. The Settings toggle "Python smart completion" deletes JEDI_CACHE when switched off.
+const JEDI_CACHE = "cronoff-jedi-v1";
+const TS_CACHE = "cronoff-ts-v1";
 const PYPI_JSON_ORIGIN = "https://pypi.org";
 const PYPI_FILES_ORIGIN = "https://files.pythonhosted.org";
 const VENDOR_CORE = ["/vendor/pyodide/pyodide.js", "/vendor/pyodide/pyodide.asm.js", "/vendor/pyodide/pyodide.asm.wasm", "/vendor/pyodide/python_stdlib.zip", "/vendor/pyodide/pyodide-lock.json",
@@ -129,7 +132,7 @@ self.addEventListener("activate", (e) => {
   e.waitUntil(
     (async () => {
       for (const k of await caches.keys()) {
-        if (k !== APP_CACHE && k !== PYO_CACHE && k !== LIB_CACHE && k !== VENDOR_CACHE && k !== ESM_CACHE && k !== PKG_CACHE) await caches.delete(k);
+        if (k !== APP_CACHE && k !== PYO_CACHE && k !== LIB_CACHE && k !== VENDOR_CACHE && k !== ESM_CACHE && k !== PKG_CACHE && k !== JEDI_CACHE && k !== TS_CACHE) await caches.delete(k);
       }
       await self.clients.claim();
     })()
@@ -185,8 +188,8 @@ async function fetchSaved(cacheName, req, immutable, key) {
 const esmPinned = (u) => /@\d+\.\d+\.\d+/.test(u.pathname) || /^\/(v\d+|stable)\//.test(u.pathname);
 
 // Runtime files from this site: cache first (they never change for a given version), save what was fetched.
-async function vendorCacheFirst(req) {
-  const cache = await caches.open(VENDOR_CACHE);
+async function vendorCacheFirst(req, cacheName) {
+  const cache = await caches.open(cacheName || VENDOR_CACHE);
   const hit = await cache.match(req.url);
   if (hit && good(hit, req.url)) return isolate(hit);
   if (hit) await cache.delete(req.url);
@@ -204,7 +207,7 @@ self.addEventListener("fetch", (e) => {
   if (url.origin === self.location.origin) {
     // /api/ is never cached: log in state, saved tabs and counters must always come from the server.
     if (url.pathname === "/sw.js" || url.pathname.startsWith("/_vercel") || url.pathname.startsWith("/api/")) return;
-    e.respondWith(url.pathname.startsWith("/vendor/") && !url.pathname.startsWith("/vendor/codemirror/") ? vendorCacheFirst(req) : networkFirst(req));
+    e.respondWith(url.pathname.startsWith("/vendor/jedi/") ? vendorCacheFirst(req, JEDI_CACHE) : url.pathname.startsWith("/vendor/typescript/") ? vendorCacheFirst(req, TS_CACHE) : url.pathname.startsWith("/vendor/") && !url.pathname.startsWith("/vendor/codemirror/") ? vendorCacheFirst(req) : networkFirst(req));
   } else if (url.origin === ESM_ORIGIN) {
     e.respondWith(fetchSaved(ESM_CACHE, req, esmPinned(url)));
   } else if (url.origin === PYPI_JSON_ORIGIN && /^\/(simple\/[^/]+\/?|pypi\/[^/]+(\/[^/]+)?\/json)$/.test(url.pathname)) {
