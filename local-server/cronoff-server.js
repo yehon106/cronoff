@@ -122,7 +122,7 @@ async function runCode(lang, code, stdin) {
 }
 
 // ---------- the web server ----------
-const TYPES = { ".wasm": "application/wasm", ".zip": "application/zip", ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".png": "image/png", ".css": "text/css", ".svg": "image/svg+xml", ".txt": "text/plain; charset=utf-8", ".webmanifest": "application/manifest+json", ".ico": "image/x-icon" };
+const TYPES = { ".wasm": "application/wasm", ".zip": "application/zip", ".whl": "application/octet-stream",   /* Phase 10: Jedi wheels */ ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".png": "image/png", ".css": "text/css", ".svg": "image/svg+xml", ".txt": "text/plain; charset=utf-8", ".webmanifest": "application/manifest+json", ".ico": "image/x-icon" };
 const OWN = new Set();
 const setPort = (p) => { OWN.clear(); OWN.add("localhost:" + p); OWN.add("127.0.0.1:" + p); };
 const send = (res, code, body, type) => { res.statusCode = code; res.setHeader("Content-Type", type || "application/json"); res.setHeader("Cache-Control", "no-store"); res.end(typeof body === "string" || Buffer.isBuffer(body) || body === undefined ? body : JSON.stringify(body)); };
