@@ -645,6 +645,79 @@
   html[data-contrast="high"] .ideTip { border: 2px solid var(--ink); box-shadow: none; }
   html[data-contrast="high"] .ideTip .ideDoc { color: var(--ink); }
   html[data-contrast="high"] #smartEl { color: var(--ink); text-decoration: underline dotted; }
+
+  /* ---------- Phase 11: step debugger ---------- */
+  #dbgBtn { }
+  .cm-bpgutter { cursor: pointer; min-width: 18px; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+  .cm-bpgutter .cm-gutterElement { display: flex; align-items: center; justify-content: center; padding: 0 3px; }
+  .cm-bpgutter .bp { width: 11px; height: 11px; border-radius: 50%; background: #e5484d; box-sizing: border-box; }
+  .cm-bpgutter .bp.bpc { background: #e5a000; border-radius: 2px; transform: rotate(45deg); width: 10px; height: 10px; }
+  .cm-bpgutter .bp.bpu { background: transparent; border: 2px solid #e5484d; }
+  .cm-bpgutter .bp.bpc.bpu { border-color: #e5a000; }
+  .cm-bpgutter .cm-gutterElement:hover:not(:has(.bp))::after { content: ""; width: 11px; height: 11px; border-radius: 50%; background: #e5484d; opacity: .3; }
+  @media (pointer: coarse) { .cm-bpgutter { min-width: 26px; } .cm-bpgutter .bp { width: 14px; height: 14px; } }
+  :is(#cm, #cm2) .cm-line.dbg-cur { background: color-mix(in srgb, var(--accent) 30%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
+  :is(#cm, #cm2) .cm-line.dbg-exc { background: color-mix(in srgb, var(--err) 30%, transparent); box-shadow: inset 3px 0 0 var(--err); }
+  :is(#cm, #cm2) .cm-line.dbg-frame { background: color-mix(in srgb, var(--muted) 22%, transparent); box-shadow: inset 3px 0 0 var(--muted); }
+  html[data-contrast="high"] :is(#cm, #cm2) .cm-line.dbg-cur { outline: 2px solid var(--accent); outline-offset: -2px; }
+  html[data-contrast="high"] :is(#cm, #cm2) .cm-line.dbg-exc { outline: 2px dashed var(--err); outline-offset: -2px; }
+  #dbgBar { display: none; flex: 0 0 auto; align-items: center; gap: 4px; padding: 3px 8px; background: var(--bar); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  body.debugging #dbgBar { display: flex; }
+  #dbgBar button { padding: 3px 10px; font-size: 13px; white-space: nowrap; }
+  #dbgBar button kbd { font: inherit; font-size: 11px; opacity: .65; margin-left: 4px; }
+  #dbgBar .dbgSep { flex: 1 1 8px; }
+  #dbgStatus { font-size: 13px; color: var(--ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 46ch; }
+  #dbgStatus.exc { color: var(--err); }
+  #dbgMode { font-size: 11px; border: 1px solid var(--line); border-radius: 10px; padding: 1px 8px; color: var(--muted); cursor: help; }
+  #dbgPanel { display: none; flex: 0 0 auto; height: 42%; min-height: 120px; max-height: 70%; resize: vertical; overflow: hidden; flex-direction: column; background: var(--bar); border-bottom: 1px solid var(--line); }
+  body.debugging #dbgPanel { display: flex; }
+  #dbgTabs { display: none; flex: 0 0 auto; border-bottom: 1px solid var(--line); }
+  #dbgTabs button { flex: 1; border: 0; border-radius: 0; padding: 6px 2px; font-size: 12px; background: transparent; color: var(--muted); border-bottom: 2px solid transparent; }
+  #dbgTabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+  #dbgGrid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr; }
+  #dbgGrid > section { display: none; min-height: 0; overflow: hidden; border-right: 1px solid var(--line); }
+  #dbgGrid > section.sel { display: flex; }
+  #dbgPanel[data-wide="1"] #dbgTabs { display: none; }
+  #dbgPanel[data-wide="1"] #dbgGrid { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+  #dbgPanel[data-wide="1"] #dbgGrid > section { display: flex; border-bottom: 1px solid var(--line); }
+  #dbgPanel[data-wide="0"] #dbgTabs { display: flex; }
+  .dbgHead { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; padding: 3px 8px; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  #dbgPanel[data-wide="0"] .dbgHead { display: none; }
+  .dbgHead button { margin-left: auto; padding: 0 8px; font-size: 11px; }
+  #dbgGrid > section > div.dbgBody { flex: 1; min-height: 0; overflow: auto; font: 400 12.5px/1.5 ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; padding: 2px 0 6px; }
+  #dbgGrid > section { flex-direction: column; }
+  .dv { display: flex; align-items: baseline; gap: 4px; padding: 0 8px; white-space: nowrap; cursor: default; }
+  .dv:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .dv .car { flex: 0 0 14px; width: 14px; text-align: center; color: var(--muted); cursor: pointer; user-select: none; }
+  .dv .nm { color: var(--accent); }
+  .dv .ty { color: var(--muted); font-size: 11px; }
+  .dv .vl { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .dv .vl.bad { color: var(--err); }
+  .dv .rm { margin-left: auto; border: 0; padding: 0 6px; background: transparent; color: var(--muted); }
+  .dv .rm:hover { color: var(--err); }
+  .dv.flash .vl { animation: dbgflash 1.2s ease-out; }
+  @keyframes dbgflash { 0% { background: color-mix(in srgb, #e5a000 70%, transparent); } 100% { background: transparent; } }
+  @media (prefers-reduced-motion: reduce) { .dv.flash .vl { animation: none; background: color-mix(in srgb, #e5a000 35%, transparent); } }
+  .dgrp { padding: 2px 8px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .dbgNone { padding: 6px 10px; color: var(--muted); font-size: 12px; }
+  .dfr { display: flex; gap: 8px; padding: 2px 10px; cursor: pointer; white-space: nowrap; }
+  .dfr:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .dfr.sel { background: color-mix(in srgb, var(--accent) 24%, transparent); }
+  .dfr .loc { margin-left: auto; color: var(--muted); }
+  #watchAdd { display: flex; gap: 4px; padding: 3px 8px; }
+  #watchAdd input { flex: 1; min-width: 0; font: inherit; font-size: 12.5px; background: var(--edit); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; }
+  .dbp small { color: var(--muted); }
+  .dbp .cd { color: #e5a000; }
+  @media (max-width: 699px) {
+    #dbgBar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; border-top: 1px solid var(--line); border-bottom: 0; padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); gap: 4px; flex-wrap: wrap; justify-content: center; }
+    #dbgBar button { flex: 1 1 30%; min-height: 46px; font-size: 14px; }
+    #dbgBar button kbd { display: none; }
+    #dbgBar #dbgStatus { order: -1; flex: 1 0 100%; max-width: none; text-align: center; }
+    #dbgBar .dbgSep, #dbgBar #dbgMode { display: none; }
+    body.debugging #fsShell { padding-bottom: 150px; }
+    body.debugging #keybar { display: none !important; }
+    #dbgPanel { height: 46%; }
+  }
 </style>
 <script>
 /* Cronoff Phase 3: theme, font and contrast are applied here, in <head>, so the page never flashes the wrong colours.
@@ -699,6 +772,7 @@
   <span class="by" title="Made by yehon106">by yehon106</span>
   <select id="lang" aria-label="Language" title="Change language (renames the file extension)"><option value="" disabled hidden>Language</option></select>
   <button id="run" disabled>Run</button>
+  <button id="dbgBtn" type="button" disabled title="Debugging supports Python and JavaScript only">Debug</button>
   <button id="stop" disabled>Stop</button>
   <div class="hbtns">
     <button id="palBtn" type="button" title="Command palette (Ctrl+K)" aria-label="Command palette" aria-haspopup="dialog">Commands</button>
@@ -719,6 +793,17 @@
   <span id="smartEl" role="status" title="Which engine gives code suggestions for this tab">Smart completion: basic</span>
   <button id="retryBtn" hidden title="Try loading this language again">Try again</button>
 </header>
+<div id="dbgBar" role="toolbar" aria-label="Debugger controls">
+  <button id="dbgContinue" type="button" title="Continue to the next breakpoint (F8)" disabled>Continue<kbd>F8</kbd></button>
+  <button id="dbgOver" type="button" title="Step over: run this line (F10)" disabled>Step over<kbd>F10</kbd></button>
+  <button id="dbgIn" type="button" title="Step in: go into the call on this line (F11)" disabled>Step in<kbd>F11</kbd></button>
+  <button id="dbgOut" type="button" title="Step out: run until this function returns (Shift+F11)" disabled>Step out<kbd>&#8679;F11</kbd></button>
+  <button id="dbgRestart" type="button" title="Stop and start again (Ctrl+Shift+F5)">Restart</button>
+  <button id="dbgStop" type="button" title="Stop debugging (Shift+F5)">Stop<kbd>&#8679;F5</kbd></button>
+  <span class="dbgSep"></span>
+  <span id="dbgStatus" role="status" aria-live="polite"></span>
+  <span id="dbgMode" title=""></span>
+</div>
 <div id="setPanel" role="group" aria-label="Editor settings" hidden>
   <div class="setHead"><b>Editor settings</b><button id="setClose" type="button" aria-label="Close settings" title="Close (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button></div>
   <div class="setSec" role="group" aria-labelledby="layLbl">
@@ -819,6 +904,15 @@
   <div id="resizer" role="separator" aria-label="Drag to resize"></div>
   <section id="outSec">
     <div class="tab"><b>Output</b><button id="copyOut" title="Copy the output text">Copy</button><button id="clear">Clear</button></div>
+    <div id="dbgPanel" data-wide="0" aria-label="Debugger panels">
+      <div id="dbgTabs" role="tablist" aria-label="Debugger panels"><button type="button" role="tab" data-dp="vars" aria-selected="true">Variables</button><button type="button" role="tab" data-dp="stack" aria-selected="false">Call stack</button><button type="button" role="tab" data-dp="watch" aria-selected="false">Watch</button><button type="button" role="tab" data-dp="bps" aria-selected="false">Breakpoints</button></div>
+      <div id="dbgGrid">
+        <section data-dp="vars" class="sel" aria-label="Variables"><div class="dbgHead">Variables</div><div class="dbgBody" id="dbgVars"></div></section>
+        <section data-dp="stack" aria-label="Call stack"><div class="dbgHead">Call stack</div><div class="dbgBody" id="dbgStack"></div></section>
+        <section data-dp="watch" aria-label="Watch expressions"><div class="dbgHead">Watch</div><div id="watchAdd"><input id="watchIn" type="text" placeholder="Add expression, press Enter" aria-label="Add a watch expression" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div class="dbgBody" id="dbgWatch"></div></section>
+        <section data-dp="bps" aria-label="Breakpoints"><div class="dbgHead">Breakpoints<button type="button" id="bpClear" title="Remove every breakpoint">Remove all</button></div><div class="dbgBody" id="dbgBps"></div></section>
+      </div>
+    </div>
     <div id="pvWrap"></div>
     <div id="gfxWrap"><canvas id="gfx" width="640" height="480" tabindex="0" aria-label="Graphics window"></canvas></div>
     <pre id="out" class="mono" aria-live="polite"></pre>
@@ -1055,12 +1149,34 @@ function readLine() {
   return s;
 }
 
+// ---- Phase 11: step debugger. The page talks to the worker through a command box in shared memory (dsab), so the worker hears it even
+// while it sleeps or is busy. Without shared memory (fallback) commands arrive as messages and the program waits with `await`.
+let dflag = null, dbytes = null, DBGBASE = "", DBGRUN = null;
+const DBG = { sab: false, cmds: [], waiter: null, inRes: null };
+function dbgPost(m) { postMessage(Object.assign({ type: "dbg", tabId: TAB }, m)); }
+function dbgFlush() { try { O.flush(); E.flush(); flushOut(); gfxFlush(); } catch (e) {} }
+function dbgTake() {                         // the next command from the page, or null (never waits)
+  if (DBG.sab) {
+    if (Atomics.load(dflag, 0) !== 1) return null;
+    let c = null;
+    try { c = JSON.parse(dec.decode(dbytes.slice(0, dflag[1]))); } catch (e) {}
+    Atomics.store(dflag, 0, 0);
+    postMessage({ type: "dbgack" });         // the page may send the next one
+    return c || { cmd: "none" };
+  }
+  return DBG.cmds.length ? DBG.cmds.shift() : null;
+}
+function dbgWait() { for (;;) { const c = dbgTake(); if (c) return c; Atomics.wait(dflag, 0, 0, 1000); } }       // shared memory: sleeps until a command comes
+async function dbgNextAsync() { for (;;) { const c = dbgTake(); if (c) return c; await new Promise((r) => { DBG.waiter = r; }); } }   // fallback
+function dbgReadLineAsync() { dbgFlush(); post({ type: "input" }); return new Promise((r) => { DBG.inRes = r; }); }
+
 // Each language file below defines LANG = { init(): label, run(code) }.
 onmessage = async (ev) => {
   const m = ev.data;
   if (m.type === "init") {
-    i32 = new Int32Array(m.sab);
-    bytes = new Uint8Array(m.sab, 8);
+    if (m.sab) { i32 = new Int32Array(m.sab); bytes = new Uint8Array(m.sab, 8); }   // no shared memory: only the debugger's fallback mode can run
+    DBGBASE = m.dbgBase || "";
+    if (m.dsab) { dflag = new Int32Array(m.dsab, 0, 4); dbytes = new Uint8Array(m.dsab, 16); DBG.sab = true; }
     if (m.gsab) { gi32 = new Int32Array(m.gsab, 0, 4); gkeys = new Uint8Array(m.gsab, 16, 256); }
     try {
       const label = await LANG.init();
@@ -1068,6 +1184,11 @@ onmessage = async (ev) => {
     } catch (e) {
       post({ type: "fail", text: String(e) });
     }
+  } else if (m.type === "dbgcmd") {
+    DBG.cmds.push(m.cmd);
+    if (DBG.waiter) { const w = DBG.waiter; DBG.waiter = null; w(); }
+  } else if (m.type === "dbgin") {
+    if (DBG.inRes) { const r = DBG.inRes; DBG.inRes = null; r(m.line); }
   } else if (m.type === "ev") {
     if (self.__gfxEvent) self.__gfxEvent(m.ev);
   } else if (m.type === "check") {
@@ -1093,6 +1214,8 @@ onmessage = async (ev) => {
     FSINFO = m.fs || null;
     PKGS = m.pkgs || [];
     STDIN_FIXED = !!m.stdinFixed;
+    DBGRUN = m.dbg || null;
+    if (DBGRUN) { DBG.cmds.length = 0; if (DBG.sab) Atomics.store(dflag, 0, 0); }
     try {
       await LANG.run(m.code, m.canvas);
     } catch (e) {
@@ -1102,6 +1225,7 @@ onmessage = async (ev) => {
     } finally {
       O.flush(); E.flush(); flushOut(); gfxFlush();
       post({ type: "done" });
+      DBGRUN = null;
     }
   }
 };
@@ -1142,7 +1266,7 @@ function friendlyPy(raw) {
   if (!em) return String(raw);
   const frames = [];
   for (let i = 0; i < lines.length; i++) {
-    const m = /^\s*File "<exec>", line (\d+)(?:, in (.+))?$/.exec(lines[i]);
+    const m = /^\s*File "<(?:exec|cronoff-main)>", line (\d+)(?:, in (.+))?$/.exec(lines[i]);
     if (!m) continue;
     let src = "";
     const nx = lines[i + 1];
@@ -1423,7 +1547,22 @@ const LANG = {
       const need = found.filter((n) => !["pygame", "turtle", "gfx"].includes(n) && !own.has(n));
       if (need.length) await pyodide.loadPackagesFromImports(need.map((n) => "import " + n).join("\n"));
       code = await pyodide.globals.get("_cronoff_prep")(code);
-      await pyodide.runPythonAsync(code, { globals: g });
+      if (DBGRUN) {      // Phase 11: the same program, run under the step debugger
+        if (!self.__dbgPy) { pyodide.globals.set("_cronoff_dbg_src", DBG_PY); pyodide.runPython("exec(compile(_cronoff_dbg_src, '<cronoff-debug>', 'exec'))"); self.__dbgPy = true; }
+        const host = {
+          post: (t) => dbgPost(JSON.parse(t)),
+          take: () => { const c = dbgTake(); return c ? JSON.stringify(c) : ""; },
+          wait: () => JSON.stringify(dbgWait()),
+          flush: dbgFlush,
+          waitAsync: async () => JSON.stringify(await dbgNextAsync()),
+          readLine: () => dbgReadLineAsync(),
+        };
+        const dfiles = { "<cronoff-main>": DBGRUN.name };
+        for (const f of PROJECT) if (typeof f.name === "string" && /\.py$/.test(f.name) && f.name !== DBGRUN.name) dfiles["/home/pyodide/" + f.name] = f.name;
+        const dfn = pyodide.globals.get(DBG.sab ? "_cronoff_dbg_run" : "_cronoff_dbg_run_gen");
+        try { await dfn(code, g, host, JSON.stringify({ entry: !!DBGRUN.entry, bps: DBGRUN.bps || {}, watches: DBGRUN.watches || [], files: dfiles })); }
+        finally { try { dfn.destroy(); } catch (e) {} }
+      } else await pyodide.runPythonAsync(code, { globals: g });
     } catch (e) {
       const rawMsg = String((e && e.message) || e);
       const last = rawMsg.trim().split("\n").pop();
@@ -1536,8 +1675,430 @@ async function loadNpm(spec, mods, errs) {
   }
 }
 function report(e) {
+  if (e && e.dbgStop) return;
+  if (DBGRUN && !JD.async) { try { JD.postmortem(e); } catch (x) {} }   // Phase 11: an error nobody caught stops the debugger where it was thrown
   { const n = errLineOf(e); if (n) post({ type: "errline", line: n, file: self.__errFile || "" }); }
   emit((e && e.name ? e.name + ": " + e.message : ins(e, 0, [])) + "\n", true);
+}
+
+// ================= Phase 11: step debugger for JavaScript =================
+// The code is parsed with acorn and a small hook is added before every statement (same lines, nothing moves). Each function also
+// gets an enter / exit hook so the call stack is known. Variables are read with a direct eval from inside the hook, so they are the
+// real ones. Shared-memory mode: the hook blocks the worker (Atomics.wait) while paused. Fallback mode: hooks in async code `await`.
+class DbgStop extends Error { constructor() { super("stopped"); this.dbgStop = true; } }
+const JD = {
+  on: false, async: false, meta: [], fns: [], bps: {}, lines: [], watches: [], mode: "run", stepF: null, top: null, lf: null, ll: 0, li: -9,
+  stop: false, n: 0, refs: new Map(), nref: 0, frames: [], seen: new WeakMap(), file: "main", entry: false, entered: false,
+  e(fid) {
+    const f = { fid, name: this.fns[fid] ? this.fns[fid].name : "(main)", parent: this.top, dead: false, line: this.fns[fid] ? this.fns[fid].line : 1, id: 0, ev: null };
+    this.top = f;
+    return f;
+  },
+  x(f) {
+    f.dead = true;
+    if (this.top === f) this.top = f.parent;
+    // stepping out of (or over the end of) a function: stop in the caller, on the line of the call, like other debuggers do
+    if (this.on && !this.async && !this.stop && (this.mode === "out" || this.mode === "over") && f === this.stepF) {
+      const p = f.parent;
+      if (p && !p.dead && p.ev) { this.top = p; this.pauseSync(p, "step"); }
+    }
+  },
+  c(err, f) {                                  // an error is passing through frame f: remember the stack the first time it is seen
+    if (err === null || (typeof err !== "object" && typeof err !== "function") || this.seen.has(err)) return;
+    const snap = []; let r = f;
+    while (r && snap.length < 60) { snap.push({ name: r.name, line: r.line, id: r.id, ev: r.ev }); r = r.parent && !r.parent.dead ? r.parent : null; }
+    this.seen.set(err, snap);
+  },
+  due(f) {                                     // should the program stop before this statement for a step?
+    const m = this.mode;
+    if (m === "in") return true;
+    if (m === "over") return f === this.stepF || this.stepF.dead;
+    if (m === "out") return this.stepF.dead;
+    return false;
+  },
+  k(id, f, ev) {
+    this.top = f; f.ev = ev; f.id = id;
+    const mt = this.meta[id], line = mt.line;
+    f.line = line;
+    if (this.stop) throw new DbgStop();
+    if (DBG.sab ? Atomics.load(dflag, 0) === 1 : DBG.cmds.length) this.poll();
+    const same = f === this.lf && line === this.ll && id === this.li + 1;   // the next statement on the same line is not a new stop
+    this.lf = f; this.ll = line; this.li = id;
+    if (mt.dbg) return true;
+    if (this.async && !(++this.n & 1023)) this.yieldNow = true;
+    if (this.yieldNow) return true;
+    if (same) return false;
+    if (this.bps[line] !== undefined) return true;
+    return this.due(f);
+  },
+  why(id, f) {                                 // null = carry on, else the reason to pause
+    const line = this.meta[id].line;
+    if (this.meta[id].dbg) return "debugger";
+    if (this.bps[line] !== undefined) {
+      const c = this.bps[line];
+      let ok = true;
+      if (c) { try { ok = !!f.ev(c); } catch (e) { this.note = "Condition error: " + (e && e.message); ok = true; } }
+      if (ok) return "breakpoint";
+    }
+    if (this.due(f)) return this.entry && !this.entered ? "entry" : "step";
+    return null;
+  },
+  s(id, f) {                                   // shared-memory pause
+    const r = this.why(id, f);
+    if (!r) return;
+    this.pauseSync(f, r);
+  },
+  async sa(id, f) {                            // fallback pause
+    if (this.yieldNow) { this.yieldNow = false; await new Promise((res) => setTimeout(res, 0)); if (this.stop) throw new DbgStop(); this.drain(); }
+    const r = this.why(id, f);
+    if (!r) return;
+    await this.pauseAsync(f, r);
+  },
+  poll() { let c; while ((c = dbgTake())) this.answer(c); },
+  drain() { this.poll(); },
+  list(f, snap) {
+    if (snap) return snap;
+    const out = []; let r = f;
+    while (r && out.length < 60) { out.push({ name: r.name, line: r.line, id: r.id, ev: r.ev }); r = r.parent && !r.parent.dead ? r.parent : null; }
+    return out;
+  },
+  message(reason, exc) {
+    this.refs.clear(); this.nref = 0;
+    const m = { ev: "paused", reason, file: this.file, line: this.frames[0].line,
+      frames: this.frames.map((x, i) => ({ i, name: x.name, file: this.file, line: x.line })), vars: this.frameVars(0), watches: this.evalAll(0) };
+    if (exc) m.exc = { type: (exc && exc.name) || typeof exc, msg: String((exc && exc.message) !== undefined ? exc.message : exc).slice(0, 300) };
+    if (this.note) { m.note = this.note; this.note = ""; }
+    return m;
+  },
+  pauseSync(f, reason, snap, exc) {
+    this.entered = true;
+    this.frames = this.list(f, snap);
+    if (!this.frames.length) return;
+    dbgFlush();
+    dbgPost(this.message(reason, exc));
+    for (;;) {
+      const op = this.answer(dbgWait());
+      if (op) { this.resume(op); dbgPost({ ev: "running" }); return; }
+    }
+  },
+  async pauseAsync(f, reason, snap, exc) {
+    this.entered = true;
+    this.frames = this.list(f, snap);
+    if (!this.frames.length) return;
+    dbgFlush();
+    dbgPost(this.message(reason, exc));
+    for (;;) {
+      const op = this.answer(await dbgNextAsync());
+      if (op) { this.resume(op); dbgPost({ ev: "running" }); return; }
+    }
+  },
+  resume(op) {
+    this.refs.clear(); this.nref = 0;
+    this.mode = op === "continue" ? "run" : op;
+    this.stepF = this.top;                      // the frame that was paused
+    this.frames = [];
+  },
+  answer(c) {
+    const op = c && c.cmd;
+    if (op === "continue" || op === "over" || op === "in" || op === "out") return op;
+    if (op === "stop") { this.stop = true; throw new DbgStop(); }
+    if (op === "cfg") this.configure(c);
+    else if (op === "frame") dbgPost(Object.assign({ ev: "frame" }, this.frameVars(c.i | 0)));
+    else if (op === "expand") dbgPost({ ev: "children", ref: c.ref, items: this.children(c.ref, c.level | 0 || 1) });
+    else if (op === "watch") dbgPost({ ev: "watches", i: c.i | 0, items: this.evalAll(c.i | 0) });
+    return null;
+  },
+  configure(c) {
+    if (c.watches) this.watches = c.watches.map(String).slice(0, 50);
+    if (c.bps) {
+      const lst = c.bps[this.file] || [], map = {}, bpm = {};
+      this.bps = {};
+      for (const it of lst) {
+        const ln = it[0] | 0, cond = it[1] || null;
+        const nxt = this.lines.find((v) => v >= ln);
+        if (nxt === undefined) { map[ln] = 0; continue; }
+        map[ln] = nxt;
+        if (this.bps[nxt] === undefined || !cond) this.bps[nxt] = cond;
+      }
+      bpm[this.file] = map;
+      dbgPost({ ev: "bpmap", map: bpm });
+    }
+  },
+  // ----- values -----
+  ref(v) { this.refs.set(++this.nref, v); return this.nref; },
+  tname(v) {
+    if (v === null) return "null";
+    const t = typeof v;
+    if (t !== "object") return t;
+    try { if (Array.isArray(v)) return "Array"; const c = v.constructor; return c && c.name ? c.name : "Object"; } catch (e) { return "Object"; }
+  },
+  cut(s) { return s.length > 200 ? s.slice(0, 200) + "\u2026" : s; },
+  prim(v) {
+    const t = typeof v;
+    if (v === undefined) return "undefined";
+    if (v === null) return "null";
+    if (t === "string") return JSON.stringify(v.length > 200 ? v.slice(0, 200) + "\u2026" : v);
+    if (t === "number") return Object.is(v, -0) ? "-0" : String(v);
+    if (t === "bigint") return v + "n";
+    if (t === "symbol") return v.toString();
+    if (t === "function") { let nm = ""; try { nm = v.name; } catch (e) {} return "\u0192 " + (nm || "(anonymous)") + "()"; }
+    return String(v);
+  },
+  entries(v) {                                 // children as [[key, value]] (never runs getters)
+    try {
+      if (Array.isArray(v) || ArrayBuffer.isView(v)) { const n = Math.min(v.length, 100), o = []; for (let i = 0; i < n; i++) o.push([String(i), v[i]]); return [o, v.length]; }
+      if (v instanceof Map) { const o = []; for (const e of v) { if (o.length >= 100) break; o.push([this.shortKey(e[0]), e[1]]); } return [o, v.size]; }
+      if (v instanceof Set) { const o = []; for (const e of v) { if (o.length >= 100) break; o.push(["\u2022", e]); } return [o, v.size]; }
+      const keys = Object.keys(v), o = [];
+      for (const k of keys.slice(0, 100)) { const d = Object.getOwnPropertyDescriptor(v, k); o.push([k, d && "get" in d && d.get ? "(getter)" : d ? d.value : undefined]); }
+      return [o, keys.length];
+    } catch (e) { return [[], 0]; }
+  },
+  shortKey(k) { return typeof k === "object" && k !== null ? this.tname(k) : this.prim(k); },
+  short(v, d) {
+    if (v === null || typeof v !== "object") return this.prim(v);
+    try {
+      if (v instanceof Date) return isNaN(v) ? "Invalid Date" : v.toISOString();
+      if (v instanceof RegExp) return String(v);
+      if (v instanceof Error) return this.cut(v.name + ": " + v.message);
+      if (typeof Promise !== "undefined" && v instanceof Promise) return "Promise";
+      const [it, n] = this.entries(v), tn = this.tname(v);
+      if (d > 0) return Array.isArray(v) ? "Array(" + n + ")" : tn === "Object" ? "{\u2026}" : tn;
+      const show = it.slice(0, 6).map((p) => (Array.isArray(v) || ArrayBuffer.isView(v) ? "" : p[0] + ": ") + this.short(p[1], d + 1));
+      const body = show.join(", ") + (n > 6 ? ", \u2026" : "");
+      if (Array.isArray(v) || ArrayBuffer.isView(v)) return this.cut(tn + "(" + n + ") [" + body + "]");
+      if (v instanceof Map) return this.cut("Map(" + n + ") {" + body + "}");
+      if (v instanceof Set) return this.cut("Set(" + n + ") {" + body + "}");
+      return this.cut((tn === "Object" ? "" : tn + " ") + "{" + body + "}");
+    } catch (e) { return "<unreadable>"; }
+  },
+  entry_for(name, v, level) {
+    const e = { n: String(name), t: this.tname(v), v: this.short(v, 0), r: 0, c: 0 };
+    if (v !== null && (typeof v === "object") && level < 8 && !(v instanceof Date) && !(v instanceof RegExp)) {
+      const n = this.entries(v)[1];
+      if (n) { e.r = this.ref(v); e.c = n; }
+    }
+    return e;
+  },
+  children(ref, level) {
+    const v = this.refs.get(ref);
+    if (v === undefined) return [];
+    const [it, n] = this.entries(v);
+    const out = it.map((p) => this.entry_for(p[0], p[1], level));
+    if (n > it.length) out.push({ n: "\u2026", t: "", v: (n - it.length) + " more not shown", r: 0, c: 0 });
+    return out;
+  },
+  frameVars(i) {
+    const fr = this.frames[i];
+    if (!fr || !fr.ev) return { i, locals: [], globals: [], module: true };
+    const nm = this.meta[fr.id] ? this.meta[fr.id].names : { local: [], closure: [], global: [] };
+    const read = (names, hideFn) => {
+      const out = [];
+      for (const n of names) {
+        let v;
+        try { v = fr.ev(n); } catch (e) { out.push({ n, t: "", v: "<not initialised>", r: 0, c: 0 }); continue; }
+        if (hideFn && typeof v === "function") continue;
+        out.push(this.entry_for(n, v, 0));
+      }
+      return out;
+    };
+    return { i, locals: read(nm.local, false), closure: read(nm.closure, true), globals: read(nm.global, true), module: false };
+  },
+  evalAll(i) {
+    const fr = this.frames[i];
+    return this.watches.map((expr) => {
+      if (!fr || !fr.ev) return { expr, ok: false, err: "no frame" };
+      try { const v = fr.ev(expr); const e = this.entry_for(expr, v, 0); e.expr = expr; e.ok = true; return e; }
+      catch (e) { return { expr, ok: false, err: ((e && e.name) || "Error") + ": " + String((e && e.message) || e).slice(0, 150) }; }
+    });
+  },
+  // an error nobody caught: stop where it was thrown (the stack was saved when it first passed through a function)
+  postmortem(err) {
+    const snap = err && (typeof err === "object" || typeof err === "function") ? this.seen.get(err) : null;
+    if (!snap || !snap.length || this.stop) return;
+    this.seen.delete(err);
+    this.frames = snap;
+    try { dbgFlush(); dbgPost(this.message("exception", err)); } catch (e) { return; }
+    if (this.async) return this.pmAsync();
+    for (;;) { const op = this.answer(dbgWait()); if (op) { this.frames = []; return; } }
+  },
+  async pmAsync() {
+    for (;;) { const op = this.answer(await dbgNextAsync()); if (op) { this.frames = []; return; } }
+  },
+};
+
+function dbgInstrument(src, sab) {
+  if (typeof acorn === "undefined") importScripts(DBGBASE + "acorn/acorn.js");
+  const ast = acorn.parse(src, { ecmaVersion: "latest", sourceType: "script", locations: true, allowReturnOutsideFunction: true, allowAwaitOutsideFunction: true });
+  const ins = [], meta = [], fns = [], lines = new Set();
+  let seq = 0;
+  const put = (pos, text) => ins.push({ pos, text, seq: seq++ });
+  const pat = (p, out) => {
+    if (!p) return;
+    if (p.type === "Identifier") out.push(p.name);
+    else if (p.type === "ObjectPattern") p.properties.forEach((q) => pat(q.type === "RestElement" ? q.argument : q.value, out));
+    else if (p.type === "ArrayPattern") p.elements.forEach((q) => pat(q, out));
+    else if (p.type === "AssignmentPattern") pat(p.left, out);
+    else if (p.type === "RestElement") pat(p.argument, out);
+  };
+  const isFn = (n) => n.type === "FunctionDeclaration" || n.type === "FunctionExpression" || n.type === "ArrowFunctionExpression";
+  const varNames = (n, out) => {                // `var`s of one function (not the ones of nested functions)
+    if (!n || typeof n.type !== "string" || isFn(n)) return;
+    if (n.type === "VariableDeclaration" && n.kind === "var") n.declarations.forEach((d) => pat(d.id, out));
+    if (n.type === "ClassDeclaration" || n.type === "ClassExpression") return;
+    for (const k in n) {
+      const v = n[k];
+      if (k === "type" || k === "loc") continue;
+      if (Array.isArray(v)) v.forEach((x) => x && typeof x.type === "string" && varNames(x, out));
+      else if (v && typeof v.type === "string") varNames(v, out);
+    }
+  };
+  const blockDecls = (stmts, out) => {
+    for (const s of stmts) {
+      if (s.type === "VariableDeclaration" && s.kind !== "var") s.declarations.forEach((d) => pat(d.id, out));
+      else if ((s.type === "ClassDeclaration" || s.type === "FunctionDeclaration") && s.id) out.push(s.id.name);
+    }
+  };
+  const namesOf = (chain) => {
+    const loc = [], clo = [], glo = [], seen = new Set();
+    const add = (arr, ns) => ns.forEach((n) => { if (!seen.has(n) && !/^__(d|f|e|x)$/.test(n)) { seen.add(n); arr.push(n); } });
+    let i = chain.length - 1;
+    while (i >= 0 && chain[i].kind !== "program") { add(loc, chain[i].names); if (chain[i].kind === "fn") { i--; break; } i--; }
+    for (; i >= 0; i--) if (chain[i].kind === "program") add(glo, chain[i].names); else add(clo, chain[i].names);
+    return { local: loc, closure: clo, global: glo };
+  };
+  const hookText = (id, ctx) => sab
+    ? "if(__d.k(" + id + ",__f,(__e)=>eval(__e)))__d.s(" + id + ",__f);"
+    : ctx.await ? "if(__d.k(" + id + ",__f,(__e)=>eval(__e)))await __d.sa(" + id + ",__f);"
+    : "__d.k(" + id + ",__f,(__e)=>eval(__e));";
+  const hook = (st, chain, ctx) => {
+    const id = meta.length;
+    meta.push({ line: st.loc.start.line, names: namesOf(chain), dbg: st.type === "DebuggerStatement" });
+    lines.add(st.loc.start.line);
+    return hookText(id, ctx);
+  };
+  const kids = (n, f) => {
+    for (const k in n) {
+      if (k === "type" || k === "loc" || k === "start" || k === "end") continue;
+      const v = n[k];
+      if (Array.isArray(v)) v.forEach((x) => x && typeof x.type === "string" && f(x, k));
+      else if (v && typeof v.type === "string") f(v, k);
+    }
+  };
+  // a statement that is the body of if / for / while: braces are added so the hook only runs with it
+  const single = (st, chain, ctx) => {
+    if (!st) return;
+    if (st.type === "BlockStatement" || st.type === "EmptyStatement") return stmt(st, chain, ctx);
+    put(st.start, "{" + hook(st, chain, ctx));
+    stmt(st, chain, ctx, true);
+    put(st.end, "}");
+  };
+  const stmts = (list, chain, ctx) => { for (const s of list) stmt(s, chain, ctx); };
+  const expr = (n, chain, ctx, hint) => {
+    if (isFn(n)) return func(n, chain, ctx, hint);
+    if (n.type === "ClassExpression" || n.type === "ClassDeclaration") return cls(n, chain, ctx);
+    if (n.type === "VariableDeclarator" && n.init) { expr(n.init, chain, ctx, n.id.type === "Identifier" ? n.id.name : ""); return; }
+    if (n.type === "AssignmentExpression" && n.right && n.left.type === "Identifier") { expr(n.right, chain, ctx, n.left.name); return; }
+    if (n.type === "Property" || n.type === "MethodDefinition" || n.type === "PropertyDefinition") {
+      const nm = n.key && !n.computed ? (n.key.name || String(n.key.value)) : "";
+      if (n.value) expr(n.value, chain, ctx, nm);
+      return;
+    }
+    kids(n, (c) => expr(c, chain, ctx));
+  };
+  const cls = (n, chain, ctx) => {
+    if (n.superClass) expr(n.superClass, chain, ctx);
+    const sc = n.id ? [{ kind: "block", names: [n.id.name] }] : [];
+    const c2 = chain.concat(sc);
+    for (const m of n.body.body) {
+      if (m.type === "StaticBlock") {
+        const nm = []; blockDecls(m.body, nm);
+        const c3 = c2.concat([{ kind: "block", names: nm }]);
+        stmts(m.body, c3, ctx);
+      } else expr(m, c2, ctx);
+    }
+  };
+  const func = (fn, chain, ctx, hint) => {
+    const params = []; fn.params.forEach((p) => pat(p, params));
+    fn.params.forEach((p) => expr(p, chain, ctx));      // default values may hold functions
+    if (fn.body.type !== "BlockStatement") { expr(fn.body, chain.concat([{ kind: "fn", names: params }]), { await: false }); return; }
+    const names = params.slice();
+    if (fn.type === "FunctionExpression" && fn.id) names.push(fn.id.name);
+    varNames(fn.body, names); blockDecls(fn.body.body, names);
+    const fid = fns.length;
+    fns.push({ name: (fn.id && fn.id.name) || hint || "(anonymous)", line: fn.loc.start.line });
+    const c2 = chain.concat([{ kind: "fn", names }]);
+    const c3 = { await: !sab && !!fn.async };
+    let at = fn.body.start + 1;
+    for (const s of fn.body.body) { if (s.directive === undefined) break; at = s.end; }
+    put(at, "const __f=__d.e(" + fid + ");try{");
+    for (const s of fn.body.body) stmt(s, c2, c3);
+    put(fn.body.end - 1, "\n}catch(__x){__d.c(__x,__f);throw __x}finally{__d.x(__f)}");
+  };
+  const stmt = (st, chain, ctx, noHook) => {
+    if (!st) return;
+    const t = st.type;
+    const hooked = !noHook && t !== "FunctionDeclaration" && t !== "EmptyStatement" && t !== "BlockStatement" && st.directive === undefined;
+    if (hooked) put(st.start, hook(st, chain, ctx));
+    switch (t) {
+      case "FunctionDeclaration": func(st, chain, ctx, ""); break;
+      case "ClassDeclaration": cls(st, chain, ctx); break;
+      case "BlockStatement": { const nm = []; blockDecls(st.body, nm); stmts(st.body, chain.concat([{ kind: "block", names: nm }]), ctx); break; }
+      case "IfStatement": expr(st.test, chain, ctx); single(st.consequent, chain, ctx); single(st.alternate, chain, ctx); break;
+      case "ForStatement": {
+        const nm = []; if (st.init && st.init.type === "VariableDeclaration" && st.init.kind !== "var") st.init.declarations.forEach((d) => pat(d.id, nm));
+        const c2 = chain.concat([{ kind: "block", names: nm }]);
+        if (st.init) expr(st.init, c2, ctx); if (st.test) expr(st.test, c2, ctx); if (st.update) expr(st.update, c2, ctx);
+        single(st.body, c2, ctx); break;
+      }
+      case "ForInStatement": case "ForOfStatement": {
+        const nm = []; if (st.left.type === "VariableDeclaration" && st.left.kind !== "var") st.left.declarations.forEach((d) => pat(d.id, nm));
+        const c2 = chain.concat([{ kind: "block", names: nm }]);
+        expr(st.right, c2, ctx); single(st.body, c2, ctx); break;
+      }
+      case "WhileStatement": expr(st.test, chain, ctx); single(st.body, chain, ctx); break;
+      case "DoWhileStatement": single(st.body, chain, ctx); expr(st.test, chain, ctx); break;
+      case "LabeledStatement": stmt(st.body, chain, ctx, true); break;
+      case "WithStatement": expr(st.object, chain, ctx); single(st.body, chain, ctx); break;
+      case "TryStatement":
+        stmt(st.block, chain, ctx);
+        if (st.handler) { const nm = []; pat(st.handler.param, nm); stmt(st.handler.body, chain.concat([{ kind: "block", names: nm }]), ctx); }
+        if (st.finalizer) stmt(st.finalizer, chain, ctx);
+        break;
+      case "SwitchStatement": {
+        expr(st.discriminant, chain, ctx);
+        const nm = []; st.cases.forEach((c) => blockDecls(c.consequent, nm));
+        const c2 = chain.concat([{ kind: "block", names: nm }]);
+        for (const c of st.cases) { if (c.test) expr(c.test, c2, ctx); stmts(c.consequent, c2, ctx); }
+        break;
+      }
+      default: kids(st, (c) => expr(c, chain, ctx));
+    }
+  };
+  // the whole program: directives first, then the frame for the top level
+  const top = []; varNames(ast, top); blockDecls(ast.body, top);
+  const chain0 = [{ kind: "program", names: top }];
+  fns.push({ name: "(main)", line: 1 });
+  let at = 0;
+  for (const s of ast.body) { if (s.directive === undefined) break; at = s.end; }
+  put(at, "const __f=__d.e(0);try{");
+  stmts(ast.body, chain0, { await: !sab });
+  put(src.length, "\n}catch(__x){__d.c(__x,__f);throw __x}finally{__d.x(__f)}");
+  ins.sort((a, b) => a.pos - b.pos || a.seq - b.seq);
+  let out = "", p = 0;
+  for (const i of ins) { out += src.slice(p, i.pos) + i.text; p = i.pos; }
+  out += src.slice(p);
+  if (out.length > 4000000) throw new Error("This program is too big to debug.");
+  return { code: out, meta, fns, lines: Array.from(lines).sort((a, b) => a - b) };
+}
+
+function dbgSetupJs(r, opts, sab) {
+  JD.on = true; JD.async = !sab; JD.meta = r.meta; JD.fns = r.fns; JD.lines = r.lines; JD.file = opts.name || "main";
+  JD.entry = !!opts.entry; JD.entered = false; JD.mode = JD.entry ? "in" : "run"; JD.stepF = null; JD.top = null; JD.lf = null; JD.ll = 0; JD.li = -9;
+  JD.stop = false; JD.n = 0; JD.yieldNow = false; JD.frames = []; JD.refs.clear(); JD.nref = 0; JD.note = ""; JD.seen = new WeakMap();
+  JD.watches = (opts.watches || []).map(String);
+  JD.bps = {};
+  JD.configure({ bps: opts.bps || {} });
 }
 
 const LANG = {
@@ -1773,13 +2334,25 @@ const LANG = {
         return mod.exports;
       };
       const me = { exports: {} };
-      const fn = new AsyncFunction(...gN, "require", "module", "exports", prep(code, "main"));
-      await fn(...gV, req, me, me.exports);
+      let body = prep(code, "main");
+      if (DBGRUN) {      // Phase 11: hooks before every statement (same lines), then run as usual
+        try {
+          const ins = dbgInstrument(body, DBG.sab);
+          dbgSetupJs(ins, DBGRUN, DBG.sab);
+          body = ins.code;
+        } catch (x) { if (x && x.loc) x.cronoffAt = { file: "", line: x.loc.line }; throw x; }
+        dbgPost({ ev: "started", mode: DBG.sab ? "sab" : "gen", note: DBG.sab ? "" : "Limited mode (this page is not cross-origin isolated): pauses in top-level code and async functions. Plain (non-async) functions run without stepping, and input() is not available." });
+      }
+      const fn = new AsyncFunction(...gN, "require", "module", "exports", "__d", body);
+      await fn(...gV, req, me, me.exports, DBGRUN ? JD : null);
       if (live.size) await new Promise((r) => { waiter = r; });
     } catch (e) {
+      if (DBGRUN && JD.async) { try { await JD.postmortem(e); } catch (x) {} }
       report(e);
       live.forEach(stopHandle);
       live.clear();
+    } finally {
+      if (DBGRUN) { JD.on = false; dbgPost({ ev: "ended" }); }
     }
   },
 };
@@ -2629,6 +3202,732 @@ async def _cronoff_prep(code):
     return code
 </script>
 
+<script id="py-dbg" type="text/plain">
+# Phase 11: step debugger for Python. It is built on sys.settrace, the hook that bdb and pdb use, and runs inside the Pyodide worker.
+# Two ways to wait for the page:
+#   _Dbg     (default)  blocks the worker with Atomics.wait while paused (needs cross-origin isolation).
+#   _GenDbg  (fallback) turns your functions into coroutines that pause with `await` (no shared memory needed, a bit less complete).
+import sys, json, reprlib, inspect, ast, types, builtins, copy, asyncio, collections
+
+_MAXREPR = 200      # longest value text shown
+_MAXKIDS = 100      # most children listed when a value is expanded
+_MAXDEPTH = 8       # deepest expansion shown in the panel
+
+class _DbgStop(BaseException):
+    """Raised inside the program to end it when you press Stop."""
+
+_R = reprlib.Repr()
+_R.maxlevel = 2; _R.maxlist = _R.maxtuple = _R.maxset = _R.maxfrozenset = _R.maxdeque = _R.maxarray = 8
+_R.maxdict = 6; _R.maxstring = 80; _R.maxlong = 40; _R.maxother = 120
+
+def _short(v):
+    try:
+        s = _R.repr(v)
+    except Exception as e:
+        s = "<repr failed: %s>" % type(e).__name__
+    if len(s) > _MAXREPR:
+        s = s[:_MAXREPR] + "\u2026"
+    return s
+
+def _tname(v):
+    try:
+        return type(v).__name__
+    except Exception:
+        return "?"
+
+_SKIP_T = (types.ModuleType, types.FunctionType, types.BuiltinFunctionType, type, types.MethodType)
+
+class _Base:
+    def __init__(self, host, opts):
+        self.host = host
+        self.entry = bool(opts.get("entry"))
+        self.mode = "in" if self.entry else "run"
+        self.step_depth = 0
+        self.depth = 0
+        self.user = dict(opts.get("files") or {})        # co_filename -> name shown to the person
+        self.byname = {v: k for k, v in self.user.items()}
+        self.bps = {}                                    # co_filename -> {line: condition or None}
+        self.valid = {}                                  # co_filename -> sorted lines that hold code
+        self.req = {}                                    # name -> [[line, cond], ...] as the page sent them
+        self.watches = list(opts.get("watches") or [])
+        self.quit = False
+        self.n = 0
+        self.refs = {}
+        self.nref = 0
+        self.frames = []
+        self.entered = False
+        self.configure({"bps": opts.get("bps") or {}, "watches": self.watches})
+
+    # ----- breakpoints and watches -----
+    def configure(self, c):
+        if "watches" in c:
+            self.watches = [str(w) for w in (c.get("watches") or [])][:50]
+        if "bps" in c:
+            self.req = c["bps"] or {}
+            self.rebuild()
+
+    def rebuild(self):
+        self.bps.clear()
+        moved = {}
+        for name, lst in self.req.items():
+            fn = self.byname.get(name)
+            if fn is None:
+                continue
+            valid = self.valid.get(fn)
+            out = {}
+            mp = {}
+            for item in lst:
+                ln = int(item[0]); cond = item[1] if len(item) > 1 and item[1] else None
+                if valid:
+                    nxt = next((v for v in valid if v >= ln), None)
+                    if nxt is None:
+                        mp[ln] = 0
+                        continue
+                    mp[ln] = nxt
+                    ln2 = nxt
+                else:
+                    mp[ln] = ln
+                    ln2 = ln
+                if ln2 not in out or cond is None:
+                    out[ln2] = cond
+            if out:
+                self.bps[fn] = out
+            moved[name] = mp
+        self.post({"ev": "bpmap", "map": moved})
+
+    def note_code(self, fn, co):
+        lines = set()
+        stack = [co]
+        while stack:
+            c = stack.pop()
+            for _s, _e, ln in c.co_lines():
+                if ln:
+                    lines.add(ln)
+            for k in c.co_consts:
+                if isinstance(k, types.CodeType):
+                    stack.append(k)
+        self.valid[fn] = sorted(lines)
+
+    def learn(self, fn):
+        """Which lines of an imported tab can hold a breakpoint (read from the file Run wrote)."""
+        self.valid[fn] = []
+        try:
+            with open(fn) as fh:
+                src = fh.read()
+            self.note_code(fn, compile(src, fn, "exec"))
+            if self.valid[fn]:
+                self.rebuild()
+        except Exception:
+            pass
+
+    def post(self, m):
+        try:
+            self.host.post(json.dumps(m))
+        except Exception:
+            pass
+
+    # ----- values -----
+    def ref(self, v):
+        self.nref += 1
+        self.refs[self.nref] = v
+        return self.nref
+
+    def kids(self, v):
+        """Children of a value as [(shown key, value)], or None when it has none."""
+        try:
+            if isinstance(v, dict):
+                return [(_short(k), x) for k, x in list(v.items())[:_MAXKIDS]], len(v)
+            if isinstance(v, (list, tuple, collections.deque)):
+                return [(str(i), x) for i, x in enumerate(list(v)[:_MAXKIDS])], len(v)
+            if isinstance(v, (set, frozenset)):
+                return [("\u2022", x) for x in list(v)[:_MAXKIDS]], len(v)
+            if isinstance(v, (str, bytes, bytearray, int, float, complex, bool, type(None), _SKIP_T)):
+                return None
+            d = getattr(v, "__dict__", None)
+            items = []
+            if isinstance(d, dict):
+                items = [(k, x) for k, x in d.items() if not (isinstance(k, str) and k.startswith("__"))]
+            sl = []
+            for cls in type(v).__mro__:
+                s = cls.__dict__.get("__slots__", ())
+                if isinstance(s, str):
+                    s = (s,)
+                for nm in s:
+                    if nm in ("__dict__", "__weakref__"):
+                        continue
+                    if hasattr(v, nm):
+                        sl.append((nm, getattr(v, nm)))
+            items += sl
+            if not items:
+                return None
+            return items[:_MAXKIDS], len(items)
+        except Exception:
+            return None
+
+    def entry_for(self, name, v, level=0):
+        e = {"n": str(name), "t": _tname(v), "v": _short(v), "r": 0, "c": 0}
+        if level < _MAXDEPTH:
+            k = self.kids(v)
+            if k:
+                e["r"] = self.ref(v)
+                e["c"] = k[1]
+        return e
+
+    def children(self, ref, level=1):
+        v = self.refs.get(ref)
+        k = self.kids(v) if v is not None or ref in self.refs else None
+        if not k:
+            return []
+        out = [self.entry_for(n, x, level) for n, x in k[0]]
+        if k[1] > len(k[0]):
+            out.append({"n": "\u2026", "t": "", "v": "%d more not shown" % (k[1] - len(k[0])), "r": 0, "c": 0})
+        return out
+
+    def vars_of(self, d, globals_=False):
+        out = []
+        try:
+            items = list(d.items())
+        except Exception:
+            return out
+        for k, v in items:
+            if not isinstance(k, str) or k.startswith("__") or k.startswith("_cronoff"):
+                continue
+            if globals_ and isinstance(v, _SKIP_T):
+                continue
+            out.append(self.entry_for(k, v))
+        return out
+
+    def frame_vars(self, i):
+        if i < 0 or i >= len(self.frames):
+            return {"i": i, "locals": [], "globals": []}
+        f = self.frames[i]["f"]
+        loc, glob = f.f_locals, f.f_globals
+        mod = loc is glob
+        return {"i": i, "locals": [] if mod else self.vars_of(loc), "globals": self.vars_of(glob, True), "module": mod}
+
+    def eval_watch(self, expr, i):
+        if i < 0 or i >= len(self.frames):
+            return {"expr": expr, "ok": False, "err": "no frame"}
+        f = self.frames[i]["f"]
+        try:
+            v = eval(expr, f.f_globals, f.f_locals)
+            e = self.entry_for(expr, v)
+            e.update({"expr": expr, "ok": True})
+            return e
+        except BaseException as ex:
+            if isinstance(ex, _DbgStop):
+                raise
+            return {"expr": expr, "ok": False, "err": "%s: %s" % (type(ex).__name__, str(ex)[:150])}
+
+    def eval_all(self, i):
+        return [self.eval_watch(w, i) for w in self.watches]
+
+    # ----- the stack and the paused message -----
+    def collect(self, frame, lineno=None):
+        out = []
+        f = frame
+        first = True
+        while f is not None and len(out) < 60:
+            fn = f.f_code.co_filename
+            if fn in self.user:
+                nm = f.f_code.co_name
+                if nm.startswith("__cr_tw_"):
+                    nm = nm.split("_", 4)[4]
+                out.append({"f": f, "line": (lineno if (first and lineno) else f.f_lineno), "name": nm, "file": self.user[fn]})
+                first = False
+            f = f.f_back
+        return out
+
+    def state(self, reason, exc=None):
+        self.refs.clear(); self.nref = 0
+        top = self.frames[0] if self.frames else None
+        fv = self.frame_vars(0)
+        m = {"ev": "paused", "reason": reason,
+             "frames": [{"i": i, "name": x["name"], "file": x["file"], "line": x["line"]} for i, x in enumerate(self.frames)],
+             "vars": fv, "watches": self.eval_all(0)}
+        if top:
+            m["file"] = top["file"]; m["line"] = top["line"]
+        if exc is not None:
+            m["exc"] = {"type": type(exc).__name__, "msg": str(exc)[:300]}
+        return m
+
+    def cond_ok(self, frame, cond):
+        try:
+            return bool(eval(cond, frame.f_globals, frame.f_locals))
+        except BaseException as e:
+            if isinstance(e, _DbgStop):
+                raise
+            self.cond_err = "%s: %s" % (type(e).__name__, str(e)[:120])
+            return True          # a broken condition stops, so you notice it (like pdb)
+
+    # one command while paused. Returns the resume word, or None to keep waiting.
+    def answer(self, c):
+        op = c.get("cmd")
+        if op in ("continue", "over", "in", "out"):
+            return op
+        if op == "stop":
+            self.quit = True
+            raise _DbgStop()
+        if op == "cfg":
+            self.configure(c)
+        elif op == "frame":
+            self.post(self.frame_vars(int(c.get("i", 0))) | {"ev": "frame"})
+        elif op == "expand":
+            ref = int(c.get("ref", 0))
+            self.post({"ev": "children", "ref": ref, "items": self.children(ref, int(c.get("level", 1)))})
+        elif op == "watch":
+            self.post({"ev": "watches", "i": int(c.get("i", 0)), "items": self.eval_all(int(c.get("i", 0)))})
+        return None
+
+    def apply(self, op):
+        self.refs.clear(); self.nref = 0
+        self.frames = []
+        if op == "continue":
+            self.mode = "run"
+        else:
+            self.mode = op
+            self.step_depth = self.depth
+
+    def postmortem_frames(self, exc):
+        tb = exc.__traceback__
+        out = []
+        while tb is not None:
+            f = tb.tb_frame
+            fn = f.f_code.co_filename
+            if fn in self.user:
+                out.append({"f": f, "line": tb.tb_lineno, "name": f.f_code.co_name, "file": self.user[fn]})
+            tb = tb.tb_next
+        out.reverse()
+        return out[:60]
+
+
+class _Dbg(_Base):
+    """Shared-memory mode: the worker sleeps in Atomics.wait while the program is paused."""
+    def install(self):
+        d = self
+        user = self.user
+        bps = self.bps
+
+        def ltrace(frame, event, arg):
+            if event == "line":
+                d.n += 1
+                if not (d.n & 127):
+                    d.poll()
+                fb = bps.get(frame.f_code.co_filename)
+                m = d.mode
+                if fb is not None:
+                    ln = frame.f_lineno
+                    if ln in fb:
+                        c = fb[ln]
+                        if c is None or d.cond_ok(frame, c):
+                            d.pause(frame, "breakpoint")
+                            return ltrace
+                if m == "in":
+                    d.pause(frame, "entry" if (d.entry and not d.entered) else "step")
+                elif m == "over":
+                    if d.depth <= d.step_depth:
+                        d.pause(frame, "step")
+                elif m == "out":
+                    if d.depth < d.step_depth:
+                        d.pause(frame, "step")
+            elif event == "return":
+                d.depth -= 1
+                m = d.mode
+                if (m == "out" or m == "over") and d.depth < d.step_depth:      # came back to the caller: stop on the line of the call
+                    back = frame.f_back
+                    if back is not None and back.f_code.co_filename in user:
+                        d.pause(back, "step")
+            return ltrace
+
+        def gtrace(frame, event, arg):
+            fn = frame.f_code.co_filename
+            if fn not in user:
+                return None
+            if fn not in d.valid:
+                d.learn(fn)
+            m = d.mode
+            has = bool(bps.get(fn))
+            if m == "run":
+                if not has:
+                    return None
+            elif m != "in":
+                if d.depth >= d.step_depth and not has:
+                    return None
+            d.depth += 1
+            return ltrace
+
+        sys.settrace(gtrace)
+
+    def poll(self):
+        while True:
+            s = self.host.take()
+            if not s:
+                return
+            try:
+                c = json.loads(s)
+            except Exception:
+                continue
+            self.answer(c)
+
+    def pause(self, frame, reason, frames=None, exc=None):
+        try:
+            self.entered = True
+            self.frames = frames if frames is not None else self.collect(frame)
+            if not self.frames:
+                return
+            self.host.flush()
+            self.cond_err = getattr(self, "cond_err", None)
+            msg = self.state(reason, exc)
+            if self.cond_err:
+                msg["note"] = "Condition error: " + self.cond_err
+                self.cond_err = None
+            self.post(msg)
+            while True:
+                c = json.loads(self.host.wait())
+                op = self.answer(c)
+                if op:
+                    self.apply(op)
+                    self.post({"ev": "running"})
+                    return
+        except _DbgStop:
+            raise
+        except Exception as e:      # a bug in the debugger itself must never kill your program
+            self.post({"ev": "error", "text": "debugger: %s: %s" % (type(e).__name__, e)})
+            self.mode = "run"
+
+
+async def _cronoff_dbg_run(code, g, host, opts_json):
+    opts = json.loads(opts_json)
+    d = _Dbg(host, opts)
+    co = compile(code, "<cronoff-main>", "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT, dont_inherit=True)   # syntax errors come out the usual way
+    d.note_code("<cronoff-main>", co)
+    d.rebuild()
+    d.post({"ev": "started", "mode": "sab"})
+    d.install()
+    try:
+        r = eval(co, g)
+        if inspect.iscoroutine(r):
+            await r
+    except _DbgStop:
+        pass
+    except SystemExit:
+        pass
+    except BaseException as e:
+        sys.settrace(None)
+        stopped = False
+        fr = d.postmortem_frames(e)
+        if fr and not d.quit:
+            try:
+                d.pause(None, "exception", fr, e)
+            except _DbgStop:
+                stopped = True
+        if not stopped:
+            raise
+    finally:
+        sys.settrace(None)
+        d.post({"ev": "ended"})
+
+
+# ---------------- fallback: no shared memory, so the program pauses with `await` ----------------
+# Your own functions are copied into coroutine twins that await a step hook before each statement. The original functions stay
+# as they were, so callbacks (sorted(key=...), map, class special methods) keep working; they just run without stepping.
+_FALLBACK_NOTE = "Limited mode (this page is not cross-origin isolated): steps through top-level code and your own functions. Library callbacks, special methods (__init__...), generators, lambdas and decorated functions run without stepping."
+
+class _GenDbg(_Base):
+    async def pause(self, frame, reason, frames=None, exc=None):
+        try:
+            self.entered = True
+            self.frames = frames if frames is not None else self.collect(frame)
+            if not self.frames:
+                return
+            self.host.flush()
+            msg = self.state(reason, exc)
+            if getattr(self, "cond_err", None):
+                msg["note"] = "Condition error: " + self.cond_err
+                self.cond_err = None
+            self.post(msg)
+            while True:
+                s = await self.host.waitAsync()
+                op = self.answer(json.loads(s))
+                if op:
+                    self.apply(op)
+                    self.post({"ev": "running"})
+                    return
+        except _DbgStop:
+            raise
+        except Exception as e:
+            self.post({"ev": "error", "text": "debugger: %s: %s" % (type(e).__name__, e)})
+            self.mode = "run"
+
+    def depth_of(self, f):
+        n = 0
+        while f is not None:
+            if f.f_code.co_filename in self.user:
+                n += 1
+            f = f.f_back
+        return n
+
+    async def step(self, line):
+        if self.quit:
+            raise _DbgStop()
+        fr = sys._getframe(1)
+        fn = fr.f_code.co_filename
+        why = None
+        fb = self.bps.get(fn)
+        if fb is not None and line in fb:
+            c = fb[line]
+            if c is None or self.cond_ok(fr, c):
+                why = "breakpoint"
+        if why is None:
+            m = self.mode
+            if m == "in":
+                why = "entry" if (self.entry and not self.entered) else "step"
+            elif m == "over":
+                if self.depth_of(fr) <= self.step_depth:
+                    why = "step"
+            elif m == "out":
+                if self.depth_of(fr) < self.step_depth:
+                    why = "step"
+        if why:
+            self.depth = self.depth_of(fr)
+            await self.pause(fr, why, None)
+            return
+        self.n += 1
+        if not (self.n & 255):
+            await asyncio.sleep(0)               # let the page's messages (Stop, breakpoint changes) in
+            while True:
+                s = self.host.take()
+                if not s:
+                    break
+                self.answer(json.loads(s))
+
+    async def call(self, f, /, *a, **k):
+        if self.quit:
+            raise _DbgStop()
+        if f is builtins.input:
+            return await self.read_line(*a)
+        if f is _time_sleep():
+            return await asyncio.sleep(*a)
+        fn = f
+        pre = ()
+        if isinstance(f, types.MethodType):
+            fn = f.__func__
+            pre = (f.__self__,)
+        tw = getattr(fn, "__cr_async__", None)
+        if tw is not None:
+            return await tw(*pre, *a, **k)
+        return f(*a, **k)
+
+    async def read_line(self, prompt=""):
+        if prompt != "":
+            sys.stdout.write(str(prompt))
+        s = await self.host.readLine()
+        if s is None:
+            raise EOFError("EOF when reading a line")
+        return str(s)
+
+
+def _time_sleep():
+    import time
+    return time.sleep
+
+
+def _link(f, tw):
+    tw.__defaults__ = f.__defaults__
+    tw.__kwdefaults__ = f.__kwdefaults__
+    f.__cr_async__ = tw
+
+
+class _Twin(ast.NodeTransformer):
+    """Builds the stepping copy of the code: a step hook before every statement, calls routed through the debugger."""
+    def __init__(self):
+        self.can_await = True
+        self.n_twins = 0
+
+    def hook(self, stmts):
+        out = []
+        for i, s in enumerate(stmts):
+            s = self.visit(s)
+            if s is None:
+                continue
+            items = s if isinstance(s, list) else [s]
+            for it in items:
+                if (self.can_await and isinstance(it, ast.stmt) and hasattr(it, "lineno")
+                        and not isinstance(it, (ast.Global, ast.Nonlocal))
+                        and not getattr(it, "name", "").startswith("__cr_tw_")
+                        and not (isinstance(it, ast.ImportFrom) and it.module == "__future__")
+                        and not (i == 0 and isinstance(it, ast.Expr) and isinstance(it.value, ast.Constant) and isinstance(it.value.value, str))
+                        and not getattr(it, "_cr_skip", False)):
+                    h = ast.Expr(value=ast.Await(value=ast.Call(func=ast.Name(id="__cr_step__", ctx=ast.Load()), args=[ast.Constant(value=it.lineno)], keywords=[])))
+                    ast.copy_location(h, it)
+                    ast.fix_missing_locations(h)
+                    out.append(h)
+                out.append(it)
+        return out
+
+    def visit_Module(self, node):
+        node.body = self.hook(node.body)
+        return node
+
+    def generic_visit(self, node):
+        if isinstance(node, (ast.If, ast.For, ast.AsyncFor, ast.While, ast.With, ast.AsyncWith, ast.Try, ast.ExceptHandler)) or type(node).__name__ == "TryStar":
+            for field, value in ast.iter_fields(node):
+                if field in ("body", "orelse", "finalbody") and isinstance(value, list):
+                    setattr(node, field, self.hook(value))
+                elif isinstance(value, ast.AST):
+                    setattr(node, field, self.visit(value))
+                elif isinstance(value, list):
+                    setattr(node, field, [self.visit(x) if isinstance(x, ast.AST) else x for x in value])
+            return node
+        if isinstance(node, ast.Match):
+            node.subject = self.visit(node.subject)
+            for c in node.cases:
+                c.body = self.hook(c.body)
+            return node
+        return super().generic_visit(node)
+
+    def visit_Call(self, node):
+        self.generic_visit(node)
+        if not self.can_await:
+            return node
+        if isinstance(node.func, ast.Name) and node.func.id in ("super", "__cr_step__", "__cr_call__", "__cr_link__"):
+            return node
+        c = ast.Call(func=ast.Name(id="__cr_call__", ctx=ast.Load()), args=[node.func] + node.args, keywords=node.keywords)
+        a = ast.Await(value=c)
+        ast.copy_location(c, node)
+        ast.copy_location(a, node)
+        return a
+
+    def _no_await(self, node):
+        old = self.can_await
+        self.can_await = False
+        try:
+            return self.generic_visit(node)
+        finally:
+            self.can_await = old
+
+    visit_Lambda = _no_await
+    visit_ListComp = _no_await
+    visit_SetComp = _no_await
+    visit_DictComp = _no_await
+    visit_GeneratorExp = _no_await
+
+    def visit_ClassDef(self, node):
+        old = self.can_await
+        self.can_await = False        # a class body is not a place for await
+        try:
+            out = []
+            for s in node.body:
+                r = self.visit(s)
+                out.extend(r if isinstance(r, list) else [r])
+            node.body = out or [ast.Pass()]
+        finally:
+            self.can_await = old
+        return node
+
+    def visit_AsyncFunctionDef(self, node):
+        old = self.can_await
+        self.can_await = True
+        try:
+            node.body = self.hook(node.body)
+        finally:
+            self.can_await = old
+        return node
+
+    def visit_FunctionDef(self, node):
+        has_yield = any(isinstance(x, (ast.Yield, ast.YieldFrom)) for x in self._own_nodes(node))
+        dunder = node.name.startswith("__") and node.name.endswith("__")
+        plain = all(isinstance(d, ast.Name) and d.id in ("staticmethod", "classmethod") for d in node.decorator_list)
+        if has_yield or dunder or not plain:
+            return node                       # runs as written, without stepping
+        self.n_twins += 1
+        tw = copy.deepcopy(node)
+        tw.decorator_list = []
+        tw.name = "__cr_tw_%d_%s" % (self.n_twins, node.name)
+        a = tw.args                           # defaults come from the original (see _link); no second evaluation here
+        a.defaults = [ast.Constant(value=None) for _ in a.defaults]
+        a.kw_defaults = [None if x is None else ast.Constant(value=None) for x in a.kw_defaults]
+        for x in list(a.posonlyargs) + list(a.args) + list(a.kwonlyargs) + [a.vararg, a.kwarg]:
+            if x is not None:
+                x.annotation = None
+        old = self.can_await
+        self.can_await = True
+        try:
+            body = self.hook(tw.body)
+        finally:
+            self.can_await = old
+        atw = ast.AsyncFunctionDef(name=tw.name, args=tw.args, body=body, decorator_list=[], returns=None, type_comment=None)
+        if hasattr(tw, "type_params"):
+            atw.type_params = []
+        ast.copy_location(atw, node)
+        link = ast.Expr(value=ast.Call(func=ast.Name(id="__cr_link__", ctx=ast.Load()), args=[ast.Name(id=node.name, ctx=ast.Load()), ast.Name(id=tw.name, ctx=ast.Load())], keywords=[]))
+        ast.copy_location(link, node)
+        link._cr_skip = True
+        deco = node.decorator_list
+        node.decorator_list = []              # decorate after the twin is attached
+        out = [node, atw, link]
+        if deco:
+            val = ast.Name(id=node.name, ctx=ast.Load())
+            for d in reversed(deco):
+                val = ast.Call(func=d, args=[val], keywords=[])
+            re_ = ast.Assign(targets=[ast.Name(id=node.name, ctx=ast.Store())], value=val)
+            ast.copy_location(re_, node)
+            re_._cr_skip = True
+            out.append(re_)
+        return out
+
+    def _own_nodes(self, fn):
+        stack = list(fn.body)
+        while stack:
+            n = stack.pop()
+            yield n
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.ClassDef)):
+                continue
+            stack.extend(ast.iter_child_nodes(n))
+
+
+def _cronoff_gen_transform(code):
+    tree = ast.parse(code)
+    tree = _Twin().visit(tree)
+    ast.fix_missing_locations(tree)
+    return compile(tree, "<cronoff-main>", "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT, dont_inherit=True)
+
+
+async def _cronoff_dbg_run_gen(code, g, host, opts_json):
+    opts = json.loads(opts_json)
+    d = _GenDbg(host, opts)
+    src = compile(code, "<cronoff-main>", "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT, dont_inherit=True)   # syntax errors come out the usual way
+    d.note_code("<cronoff-main>", src)
+    d.rebuild()
+    co = _cronoff_gen_transform(code)
+    g["__cr_step__"] = d.step
+    g["__cr_call__"] = d.call
+    g["__cr_link__"] = _link
+    d.post({"ev": "started", "mode": "gen", "note": _FALLBACK_NOTE})
+    try:
+        r = eval(co, g)
+        if inspect.iscoroutine(r):
+            await r
+    except _DbgStop:
+        pass
+    except SystemExit:
+        pass
+    except BaseException as e:
+        fr = d.postmortem_frames(e)
+        stopped = False
+        if fr and not d.quit:
+            try:
+                await d.pause(None, "exception", fr, e)
+            except _DbgStop:
+                stopped = True
+        if not stopped:
+            raise
+    finally:
+        for k in ("__cr_step__", "__cr_call__", "__cr_link__"):
+            g.pop(k, None)
+        d.post({"ev": "ended"})
+</script>
+
 <script id="py-pygame" type="text/plain">
 # A small pygame look-alike for Cronoff. It draws through the gfx window (import gfx).
 # Supported: display, draw (rect/circle/line/lines/polygon/ellipse), event, key, mouse, time.Clock, font text, Rect, Vector2, simple sounds.
@@ -3468,6 +4767,7 @@ export function drawPickups(ctx) {
       t.undo = () => document.execCommand("undo"); t.redo = () => document.execCommand("redo");
       t.setKeymap = () => {}; t.keymapOwns = () => false; t.vimMode = () => ""; t.keymapMode = "default";   // Phase 5: no Vim or Emacs without the CodeMirror file
       t.setReadOnly = (b) => { t.readOnly = !!b; };   // Phase 7: shared read-only tabs
+      t.presetBps = () => {}; t.setBps = () => {}; t.getBps = () => []; t.toggleBp = null; t.setBpStatus = () => {}; t.setDebugLine = () => {}; t.revealLine = () => {}; t.cursorLine = () => 1;   // Phase 11: no breakpoints gutter in the basic editor
       t.dom = null; t.posAt = () => -1; t.coordsOf = () => null;   // Phase 10: no hover docs in the basic editor
       return t;
     }
@@ -3486,6 +4786,89 @@ export function drawPickups(ctx) {
         return tr.docChanged ? EMPTY : v;
       },
       provide: (f) => [C.EditorView.decorations.from(f, (v) => v.deco), C.lineNumberMarkers.from(f, (v) => v.gut)],
+    });
+
+    // Phase 11: breakpoints (a dot in their own gutter, they move with their line) and the highlighted line of the debugger
+    const setBpsEff = C.StateEffect.define(), setDbgEff = C.StateEffect.define();
+    class BpMarker extends C.GutterMarker {
+      constructor(cond, stat, to) { super(); this.cond = cond || ""; this.stat = stat || ""; this.to = to || 0; }
+      eq(o) { return o.cond === this.cond && o.stat === this.stat && o.to === this.to; }
+      toDOM() {
+        const d = document.createElement("div");
+        d.className = "bp" + (this.cond ? " bpc" : "") + (this.stat === "u" ? " bpu" : "");
+        const t = (this.cond ? "Breakpoint when " + this.cond : "Breakpoint") + (this.stat === "u" ? " (no code on this line: it will not stop)" : this.to ? " (stops at line " + this.to + ")" : "");
+        d.title = t; d.setAttribute("role", "img"); d.setAttribute("aria-label", t);
+        return d;
+      }
+    }
+    const BP_SPACER = new BpMarker();
+    let curBps = [], pendingBps = null, loadingBps = false, bpKey = "[]";
+    const bpFromList = (state, list) => {
+      const b = new C.RangeSetBuilder(), seen = new Set();
+      for (const it of list.slice().sort((x, y) => x.line - y.line)) {
+        if (!(it.line >= 1 && it.line <= state.doc.lines) || seen.has(it.line)) continue;
+        seen.add(it.line);
+        const p = state.doc.line(it.line).from;
+        b.add(p, p, new BpMarker(it.cond, it.stat, it.to));
+      }
+      return b.finish();
+    };
+    const bpField = C.StateField.define({
+      create: (state) => bpFromList(state, pendingBps !== null ? pendingBps : curBps),
+      update(v, tr) {
+        for (const e of tr.effects) if (e.is(setBpsEff)) return bpFromList(tr.state, e.value);
+        return tr.docChanged ? v.map(tr.changes) : v;
+      },
+    });
+    const bpLines = (state) => {
+      const out = [], seen = new Set();
+      for (const it = state.field(bpField).iter(); it.value; it.next()) {
+        const n = state.doc.lineAt(it.from).number;
+        if (!seen.has(n)) { seen.add(n); out.push({ line: n, cond: it.value.cond, stat: it.value.stat, to: it.value.to }); }
+      }
+      return out;
+    };
+    const dbgField = C.StateField.define({
+      create: () => C.Decoration.none,
+      update(v, tr) {
+        for (const e of tr.effects) if (e.is(setDbgEff)) {
+          const x = e.value;
+          if (!x || !(x.line >= 1 && x.line <= tr.state.doc.lines)) return C.Decoration.none;
+          return C.Decoration.set([C.Decoration.line({ class: "dbg-" + x.kind }).range(tr.state.doc.line(x.line).from)]);
+        }
+        return tr.docChanged ? C.Decoration.none : v;
+      },
+      provide: (f) => C.EditorView.decorations.from(f),
+    });
+    let lpAt = 0, lpT = 0, lpFired = false, lastMenu = 0;
+    const lineNo = (view, line) => view.state.doc.lineAt(line.from).number;
+    const openMenu = (n) => { if (Date.now() - lastMenu < 1500) return; lastMenu = Date.now(); if (api.onBpMenu) api.onBpMenu(n); };
+    const bpGutter = C.gutter({
+      class: "cm-bpgutter", markers: (v) => v.state.field(bpField), initialSpacer: () => BP_SPACER,
+      domEventHandlers: {
+        mousedown(view, line, e) { if (e.button !== 0) return false; e.preventDefault(); if (Date.now() - lpAt < 900) return true; api.toggleBp(lineNo(view, line)); return true; },
+        contextmenu(view, line, e) { e.preventDefault(); lpAt = Date.now(); openMenu(lineNo(view, line)); return true; },
+        touchstart(view, line, e) {
+          clearTimeout(lpT); lpFired = false;
+          const tc = e.touches && e.touches[0];
+          if (!tc) return false;
+          // a touch event carries no clientY of its own, so the line is worked out from the finger
+          const n = view.state.doc.lineAt(view.lineBlockAtHeight(tc.clientY - view.documentTop).from).number;
+          lpT = setTimeout(() => { lpFired = true; lpAt = Date.now(); openMenu(n); }, 520); return false; },
+        touchmove() { clearTimeout(lpT); return false; },
+        touchend() { clearTimeout(lpT); if (lpFired) { lpAt = Date.now(); lpFired = false; } return false; },
+        touchcancel() { clearTimeout(lpT); return false; },
+      },
+    });
+    const bpListener = C.EditorView.updateListener.of((u) => {
+      if (u.startState.field(bpField) === u.state.field(bpField)) return;
+      const l = bpLines(u.state);
+      curBps = l;
+      if (loadingBps) return;
+      const key = JSON.stringify(l.map((x) => [x.line, x.cond]));
+      if (key === bpKey) return;
+      bpKey = key;
+      queueMicrotask(() => { if (api.onBps) api.onBps(l.map((x) => ({ line: x.line, cond: x.cond }))); });
     });
 
     // Prolog has no CodeMirror package: a tiny tokenizer built from the word lists of the old highlighter.
@@ -3593,7 +4976,7 @@ export function drawPickups(ctx) {
     const roExt = () => [C.EditorView.editable.of(!roOn), C.EditorState.readOnly.of(roOn)];
     const exts = [
       C.EditorState.changeFilter.of(() => !roOn),
-      C.lineNumbers(), markField, C.history(), C.indentUnit.of("    "), C.EditorState.tabSize.of(4),
+      bpGutter, bpField, dbgField, bpListener, C.lineNumbers(), markField, C.history(), C.indentUnit.of("    "), C.EditorState.tabSize.of(4),
       C.bracketMatching(), C.syntaxHighlighting(hl),
       C.placeholder("Type or paste your code here. Ctrl+Enter runs it."),
       C.EditorView.contentAttributes.of({ spellcheck: "false", autocapitalize: "off", autocorrect: "off", autocomplete: "off", enterkeyhint: "enter", "aria-label": "Code (Ctrl+Enter to run)" }),
@@ -3618,7 +5001,9 @@ export function drawPickups(ctx) {
       el: view.contentDOM, view,
       get value() { return view.state.doc.toString(); },
       set value(v) {                                           // like a textarea: new text, caret at the end, undo history cleared
-        view.setState(makeState(String(v)));
+        loadingBps = true;
+        try { view.setState(makeState(String(v))); } finally { loadingBps = false; }
+        curBps = bpLines(view.state); bpKey = JSON.stringify(curBps.map((x) => [x.line, x.cond])); pendingBps = null;
       },
       get selectionStart() { return view.state.selection.main.from; },
       get selectionEnd() { return view.state.selection.main.to; },
@@ -3640,6 +5025,26 @@ export function drawPickups(ctx) {
       undo() { C.undo(view); }, redo() { C.redo(view); },
       focus() { view.focus(); }, blur() { view.contentDOM.blur(); },
       setAttribute(n, v) { view.contentDOM.setAttribute(n, v); }, removeAttribute(n) { view.contentDOM.removeAttribute(n); },
+      // Phase 11: debugger
+      presetBps(list) { pendingBps = (list || []).map((x) => ({ line: x.line, cond: x.cond })); },
+      setBps(list) { view.dispatch({ effects: setBpsEff.of((list || []).map((x) => ({ line: x.line, cond: x.cond, stat: x.stat, to: x.to }))), annotations: PROG.of(true) }); },
+      getBps() { return bpLines(view.state).map((x) => ({ line: x.line, cond: x.cond })); },
+      setBpStatus(map) {                                                            // { requestedLine: lineThatRuns (0 = none) } or null
+        const l = bpLines(view.state).map((x) => { const to = map ? map[x.line] : undefined; return { line: x.line, cond: x.cond, stat: map && to === 0 ? "u" : "", to: to && to !== x.line ? to : 0 }; });
+        view.dispatch({ effects: setBpsEff.of(l), annotations: PROG.of(true) });
+      },
+      toggleBp(n, cond) {
+        if (!(n >= 1 && n <= view.state.doc.lines)) return;
+        const l = bpLines(view.state), i = l.findIndex((x) => x.line === n);
+        if (i >= 0 && cond === undefined) l.splice(i, 1);
+        else if (i >= 0) l[i] = { line: n, cond: cond || "" };
+        else l.push({ line: n, cond: cond || "" });
+        view.dispatch({ effects: setBpsEff.of(l), annotations: PROG.of(true) });
+      },
+      setDebugLine(line, kind) { view.dispatch({ effects: setDbgEff.of(line ? { line, kind: kind || "cur" } : null), annotations: PROG.of(true) }); },
+      revealLine(n) { if (n >= 1 && n <= view.state.doc.lines) view.dispatch({ effects: C.EditorView.scrollIntoView(view.state.doc.line(n).from, { y: "center" }), annotations: PROG.of(true) }); },
+      cursorLine() { return view.state.doc.lineAt(view.state.selection.main.head).number; },
+      get lineCount() { return view.state.doc.lines; },
       reveal(pos) { view.dispatch({ effects: C.EditorView.scrollIntoView(pos, { y: "center" }), annotations: PROG.of(true) }); },
       dom: view.dom,                                                                // Phase 10: hover docs
       posAt(x, y) { const p = view.posAtCoords({ x, y }); return p == null ? -1 : p; },
@@ -3710,7 +5115,7 @@ export function drawPickups(ctx) {
     py: {
       name: "Python", exts: ["py"], worker: "w-py", mime: "text/x-python",
       probe: VENDOR + "pyodide/pyodide.asm.wasm",
-      extra: () => bases(PYODIDE_LOCAL, PYODIDE_CDN) + "const PYO_VERSION = " + JSON.stringify(PYODIDE_VERSION) + ";\nconst PYO_FALLBACK = " + JSON.stringify(PYODIDE_FALLBACK) + ";\nconst PYGAME = " + JSON.stringify($("py-pygame").textContent) + ";\nconst TURTLE = " + JSON.stringify($("py-turtle").textContent) + ";\nconst PREP = " + JSON.stringify($("py-prep").textContent) + ";\n" + "const IDE_PY = " + JSON.stringify($("py-ide").textContent) + ";\n",
+      extra: () => bases(PYODIDE_LOCAL, PYODIDE_CDN) + "const PYO_VERSION = " + JSON.stringify(PYODIDE_VERSION) + ";\nconst PYO_FALLBACK = " + JSON.stringify(PYODIDE_FALLBACK) + ";\nconst PYGAME = " + JSON.stringify($("py-pygame").textContent) + ";\nconst TURTLE = " + JSON.stringify($("py-turtle").textContent) + ";\nconst PREP = " + JSON.stringify($("py-prep").textContent) + ";\n" + "const IDE_PY = " + JSON.stringify($("py-ide").textContent) + ";\n" + "const DBG_PY = " + JSON.stringify($("py-dbg").textContent) + ";\n",
       token: /(#.*$)|("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|\b(\d+\.?\d*)\b|\b([A-Za-z_]\w*)\b/gm,
       kw: words("False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield"),
       bi: words("print input len range int str float list dict set tuple bool sum min max abs sorted enumerate zip map filter open type isinstance round reversed any all"),
@@ -3988,6 +5393,7 @@ export function drawPickups(ctx) {
     if (s && Array.isArray(s.files) && s.files.length) {
       files = s.files.map((f) => {
         const o = { id: newFileId(), name: String(f.name || "main.py"), code: String(f.code || ""), stdin: String(f.stdin || "") };
+        if (Array.isArray(f.bps)) { const b = f.bps.filter((x) => x && Number.isInteger(x.line) && x.line > 0).slice(0, 200).map((x) => ({ line: x.line, cond: typeof x.cond === "string" ? x.cond.slice(0, 300) : "" })); if (b.length) o.bps = b; }   // Phase 11: breakpoints
         if (f.ro === true) o.ro = true;   // Phase 7: a read-only shared tab stays read-only until Fork
         if (typeof f.cid === "string" && /^[A-Za-z0-9_-]{4,40}$/.test(f.cid)) o.cid = f.cid;   // Phase 8: the tab's id in the cloud and in the history
         if (typeof f.sid === "string" && /^[0-9a-f]{8}:\d{1,2}$/.test(f.sid)) o.sid = f.sid;
@@ -4027,6 +5433,13 @@ export function drawPickups(ctx) {
   }
   // The program asked for a line: answer from the Input box, or say clearly that there is no more.
   function feedStdin(run, r, id) {
+    if (!r.i32) {      // debugger fallback mode: answered by message
+      let line = null;
+      if (run.stdinPos < run.stdinLines.length) line = run.stdinLines[run.stdinPos++];
+      else if (!run.stdinWarned) { run.stdinWarned = true; write("[No more input: the program asked for more lines than the Input box has.]\n", "err", id); }
+      r.worker.postMessage({ type: "dbgin", line });
+      return;
+    }
     if (run.stdinPos < run.stdinLines.length) {
       const enc = new TextEncoder().encode(run.stdinLines[run.stdinPos++]).slice(0, 65536);
       r.bytes.set(enc);
@@ -4434,10 +5847,12 @@ export function drawPickups(ctx) {
     const f = files[j];
     if (!force && shown[n] === f.id) return;
     shown[n] = f.id;
+    if (ed.presetBps) ed.presetBps(f.bps || []);   // Phase 11: breakpoints of this tab
     ed.value = f.code;
     ed.scrollTop = 0; ed.scrollLeft = 0;
     ed.setLang(langOf(f.name));
     if (ed.setReadOnly) ed.setReadOnly(!!f.ro);   // Phase 7
+    if (window.CronoffDebug) window.CronoffDebug.paint(ed, f);   // Phase 11: current line of a paused program
   }
   function updatePaneHeads() {
     const sp = curSplit() !== "none";
@@ -4900,22 +6315,29 @@ export function drawPickups(ctx) {
     statusEl.dataset.src = (r && r.src) || "";
     retryBtn.hidden = !(r && r.state === "fail" && !noWorker && !rem);
     if (window.CronoffShare) window.CronoffShare.sync();   // Phase 7: read-only state and the shared-code notice
+    if (window.CronoffDebug) window.CronoffDebug.refresh();   // Phase 11: the Debug button
     if (window.CronoffIde) window.CronoffIde.refresh();   // Phase 10: which smart-completion engine this tab uses
   }
 
   function startSlot(key, r) {
-    if (!crossOriginIsolated) { updateUI(); return; }
+    if (!crossOriginIsolated && !r.dbgForce) { updateUI(); return; }   // Phase 11: the debugger's fallback mode may start a runner without shared memory
     if (r.worker) r.worker.terminate();
-    const sab = new SharedArrayBuffer(8 + 65536);
-    r.i32 = new Int32Array(sab);
-    r.bytes = new Uint8Array(sab, 8);
-    r.gsab = new SharedArrayBuffer(16 + 256);   // mouse + key state for the graphics window
-    r.gi32 = new Int32Array(r.gsab, 0, 4);
-    r.gkeys = new Uint8Array(r.gsab, 16, 256);
+    let sab, dsab;
+    if (typeof SharedArrayBuffer === "function" && crossOriginIsolated) {
+      sab = new SharedArrayBuffer(8 + 65536);
+      r.i32 = new Int32Array(sab);
+      r.bytes = new Uint8Array(sab, 8);
+      r.gsab = new SharedArrayBuffer(16 + 256);   // mouse + key state for the graphics window
+      r.gi32 = new Int32Array(r.gsab, 0, 4);
+      r.gkeys = new Uint8Array(r.gsab, 16, 256);
+      dsab = new SharedArrayBuffer(16 + 65536);   // Phase 11: commands to the debugger
+      r.dflag = new Int32Array(dsab, 0, 4);
+      r.dbytes = new Uint8Array(dsab, 16);
+    } else { r.i32 = r.bytes = r.gsab = r.gi32 = r.gkeys = r.dflag = r.dbytes = null; }
     const url = URL.createObjectURL(new Blob([workerSource(key)], { type: "text/javascript" }));
     r.worker = new Worker(url);
     r.worker.onmessage = (ev) => onMsg(key, ev, r);
-    r.worker.postMessage({ type: "init", sab, gsab: r.gsab });
+    r.worker.postMessage({ type: "init", sab, gsab: r.gsab || undefined, dsab, dbgBase: VENDOR });
     r.state = "loading"; r.label = ""; r.owner = null;
   }
   retryBtn.addEventListener("click", () => {
@@ -4968,6 +6390,8 @@ export function drawPickups(ctx) {
 
   function onMsg(key, ev, slot) {
     const m = ev.data, id = m.tabId, run = id ? runs[id] : null;
+    if (m.type === "dbg" || m.type === "dbgack") { if (window.CronoffDebug) window.CronoffDebug.onWorker(m, slot, id); return; }   // Phase 11
+    if (m.type === "done" && window.CronoffDebug) window.CronoffDebug.finished(id);
     if (m.type === "ide") { return; }   // Phase 10: answers from the smart-completion worker never come through here
     if (m.type === "pkgres" || m.type === "pkglog") {         // answers from the Packages window
       const w = pkgWait[m.id];
@@ -5054,17 +6478,17 @@ export function drawPickups(ctx) {
   function canvasFree() { return !gfxOwner || !runs[gfxOwner]; }
 
   let mounting = false;
-  function run() {
-    if (runBtn.disabled || mounting) return;
+  function run(dbg) {
+    if ((runBtn.disabled && !dbg) || mounting) return;
     const F = window.CronoffFS;
     if (curKey() === "py" && F && F.mountable()) {      // Phase 6: read the opened folder first (async), then start
       mounting = true;
-      F.snapshot().then((m) => { mounting = false; run0(m); }, (e) => { mounting = false; write("[Could not read the folder: " + String((e && e.message) || e) + ". Running with the open tabs only.]\n", "info"); run0(null); });
+      F.snapshot().then((m) => { mounting = false; run0(m, dbg); }, (e) => { mounting = false; write("[Could not read the folder: " + String((e && e.message) || e) + ". Running with the open tabs only.]\n", "info"); run0(null, dbg); });
       return;
     }
-    run0(null);
+    run0(null, dbg);
   }
-  function run0(mount) {
+  function run0(mount, dbg) {
     const id = tid(), k = curKey();
     if (window.CronoffShare) window.CronoffShare.ran(id);   // Phase 7: the "check it before you run it" notice has done its job
     clearOut(id); tabMark[id] = "";
@@ -5073,7 +6497,7 @@ export function drawPickups(ctx) {
     if (LANGS[k].preview) { runPreview(id); return; }
     if (LANGS[k].assets) { write("CSS is used by HTML tabs. Open the .html tab and press Run there.\n", "info", id); return; }
     if (LANGS[k].remote) { runRemote(k, id); return; }
-    runs[id] = { key: k, input: false, ctl: null, slot: null, err: false, errText: "", errLine: 0, errFile: "", code: codeEl.value, stdinLines: stdinLinesOf(stdinBox.value), stdinPos: 0, stdinWarned: false,
+    runs[id] = { dbg: dbg || null, key: k, input: false, ctl: null, slot: null, err: false, errText: "", errLine: 0, errFile: "", code: codeEl.value, stdinLines: stdinLinesOf(stdinBox.value), stdinPos: 0, stdinWarned: false,
                  project: settings.linkTabs ? files.map((f) => ({ name: f.name, code: f.id === id ? codeEl.value : f.code })) : [] };   // the code as it was when Run was pressed
     if (mount && k === "py") {      // Phase 6: every file of the opened folder (open tabs win, so unsaved edits are used) is mounted next to the program
       const by = new Map(mount.files.map((m) => [m.name, { name: m.name, data: m.data }]));
@@ -5103,9 +6527,9 @@ export function drawPickups(ctx) {
     }
     sndInit();
     run.t0 = Date.now();
-    s.gkeys.fill(0);
-    if (canvas) s.worker.postMessage({ type: "run", tabId: id, code: run.code, project: run.project, fs: run.fs || null, stdinFixed: !!run.stdinLines, pkgs: k === "py" ? pyPkgs.slice() : [], canvas }, [canvas]);
-    else s.worker.postMessage({ type: "run", tabId: id, code: run.code, project: run.project, fs: run.fs || null, stdinFixed: !!run.stdinLines, pkgs: k === "py" ? pyPkgs.slice() : [] });
+    if (s.gkeys) s.gkeys.fill(0);
+    if (canvas) s.worker.postMessage({ type: "run", tabId: id, code: run.code, project: run.project, fs: run.fs || null, stdinFixed: !!run.stdinLines, dbg: run.dbg || undefined, pkgs: k === "py" ? pyPkgs.slice() : [], canvas }, [canvas]);
+    else s.worker.postMessage({ type: "run", tabId: id, code: run.code, project: run.project, fs: run.fs || null, stdinFixed: !!run.stdinLines, dbg: run.dbg || undefined, pkgs: k === "py" ? pyPkgs.slice() : [] });
   }
 
   function send() {
@@ -5113,6 +6537,7 @@ export function drawPickups(ctx) {
     if (!run || !run.input) return;
     const r = run.slot;
     if (!r) return;
+    if (!r.i32) { write(inputEl.value + "\n", "info", id); run.input = false; r.worker.postMessage({ type: "dbgin", line: inputEl.value }); hideInput(); return; }   // debugger fallback mode
     const enc = new TextEncoder().encode(inputEl.value).slice(0, 65536);
     write(inputEl.value + "\n", "info", id);
     run.input = false;
@@ -5382,12 +6807,13 @@ export function drawPickups(ctx) {
     codeEl.focus();
   });
 
-  runBtn.addEventListener("click", run);
+  runBtn.addEventListener("click", () => run());   // Phase 11: run() takes debugger options, so it must not get the click event
   // Stops one tab's run. A language worker can only be stopped by restarting it; no other tab shares it yet.
   function stopRun(id, quiet) {
     const run = runs[id];
     if (!run) return;
     delete runs[id];
+    if (window.CronoffDebug) window.CronoffDebug.aborted(id);   // Phase 11
     dropFromQueue(id);
     tabMark[id] = "";
     if (!quiet) write("--- stopped ---\n", "info", id);
@@ -8651,6 +10077,410 @@ box-shadow|Shadow
     };
   })();
 
+  /* ---------- Phase 11: step debugger (Python and JavaScript) ---------- */
+  // Breakpoints live in each tab (files[i].bps = [{line, cond}]). While debugging, the worker pauses and sends its state here;
+  // commands go back through a small box of shared memory (so a worker that is busy or asleep still hears them), or through
+  // postMessage in the fallback mode. Nothing here touches your files: the program runs on a copy, as with Run.
+  window.CronoffDebug = (() => {
+    const WKEY = "cronoff-watch";
+    const btn = $("dbgBtn"), panel = $("dbgPanel"), statusT = $("dbgStatus"), modeT = $("dbgMode");
+    const B = { continue: $("dbgContinue"), over: $("dbgOver"), in: $("dbgIn"), out: $("dbgOut"), restart: $("dbgRestart"), stop: $("dbgStop") };
+    const body = { vars: $("dbgVars"), stack: $("dbgStack"), watch: $("dbgWatch"), bps: $("dbgBps") };
+    const OK = (k) => k === "py" || k === "js";
+    const isoSab = () => typeof SharedArrayBuffer === "function" && window.crossOriginIsolated;
+    let S = null, sel = "vars", watches = [];
+    try { const w = JSON.parse(localStorage.getItem(WKEY) || "[]"); if (Array.isArray(w)) watches = w.filter((x) => typeof x === "string").slice(0, 50); } catch {}
+    const saveW = () => { try { localStorage.setItem(WKEY, JSON.stringify(watches)); } catch {} };
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+
+    function canStart() {
+      const k = curKey();
+      if (S || !OK(k) || runs[tid()] || mounting) return false;
+      if (window.crossOriginIsolated && !(rt[k] && rt[k].state !== "fail")) return false;
+      return true;
+    }
+    const isPaused = () => !!S && S.status === "paused";
+    function refresh() {
+      if (S && !runs[S.id]) { end(); return; }                 // the run vanished (runtime failed, tab closed, worker restarted)
+      const k = curKey();
+      btn.disabled = !canStart();
+      btn.title = !OK(k) ? "Debugging supports Python and JavaScript only" : S ? "A debug session is open" : runs[tid()] ? "Wait for the current run to finish" : "Debug this tab: breakpoints and stepping (F5)";
+    }
+
+    /* ----- breakpoints ----- */
+    function collectBps() {
+      const out = {};
+      for (const f of files) if (f.bps && f.bps.length) out[f.name] = f.bps.map((b) => [b.line, b.cond || null]);
+      return out;
+    }
+    const fileOfEd = (n) => files.find((f) => f.id === shown[n]);
+    eds.forEach((ed, n) => {
+      if (!ed.onBps && ed.toggleBp) {
+        ed.onBps = (list) => {
+          const f = fileOfEd(n);
+          if (!f) return;
+          f.bps = list.length ? list : undefined;
+          saveFiles();
+          bpsChanged();
+        };
+        ed.onBpMenu = (line) => condMenu(ed, line);
+      }
+    });
+    async function condMenu(ed, line) {
+      const cur = ed.getBps().find((b) => b.line === line);
+      const r = await uiDialog({ title: "Breakpoint on line " + line, text: "Stop here only when this expression is true. Leave it empty for a normal breakpoint.", input: "for example  i == 5", value: cur ? cur.cond || "" : "", ok: "Save", cancel: "Cancel" });
+      if (!r.ok) return;
+      ed.toggleBp(line, r.value.trim());
+    }
+    function toggleAtCursor() { const ed = curEd; if (ed && ed.toggleBp) ed.toggleBp(ed.cursorLine()); }
+    function clearAll() {
+      let any = false;
+      for (const f of files) if (f.bps && f.bps.length) { f.bps = undefined; any = true; }
+      eds.forEach((ed) => { if (ed.setBps) ed.setBps([]); });
+      if (any) saveFiles();
+      bpsChanged();
+    }
+    function removeBp(f, line) {
+      const n = shown.indexOf(f.id);
+      if (n >= 0 && eds[n].toggleBp) { eds[n].toggleBp(line); return; }
+      f.bps = (f.bps || []).filter((b) => b.line !== line);
+      if (!f.bps.length) f.bps = undefined;
+      saveFiles(); bpsChanged();
+    }
+    let cfgT = 0;
+    function bpsChanged() {
+      renderBps();
+      if (!S) return;
+      clearTimeout(cfgT);
+      cfgT = setTimeout(() => { cfgT = 0; send({ cmd: "cfg", bps: collectBps(), watches }); }, 40);
+    }
+
+    /* ----- talking to the worker ----- */
+    const slotOf = () => { const r = S && runs[S.id]; return r && r.slot; };
+    function send(cmd) {
+      const s = slotOf();
+      if (!S || !s || !s.worker) return;
+      if (S.mode !== "sab") { s.worker.postMessage({ type: "dbgcmd", cmd }); return; }
+      if (cmd.cmd === "cfg") S.q = S.q.filter((c) => c.cmd !== "cfg");
+      S.q.push(cmd);
+      flush();
+    }
+    function flush() {
+      const s = slotOf();
+      if (!S || !s || !s.dflag) return;
+      while (S.q.length && Atomics.load(s.dflag, 0) === 0) {
+        const enc = new TextEncoder().encode(JSON.stringify(S.q.shift()));
+        if (enc.length > 65000) continue;
+        s.dbytes.set(enc); s.dflag[1] = enc.length;
+        Atomics.store(s.dflag, 0, 1); Atomics.notify(s.dflag, 0);
+      }
+      if (S.q.length) setTimeout(flush, 30);
+    }
+
+    /* ----- start, step, stop ----- */
+    function start(entry) {
+      if (!canStart()) return false;
+      const k = curKey(), id = tid(), f = files[active];
+      const mode = isoSab() ? "sab" : "gen";
+      S = { id, key: k, mode, entry: !!entry, status: "starting", pause: null, frames: [], fi: 0, vars: {}, prev: {}, flash: new Set(), open: new Set(), q: [], pend: {}, name: f.name, note: "", bpmap: {}, watchRes: [], stopping: false, restart: false, ptimer: 0, killT: 0, mark: null, reason: "" };
+      document.body.classList.add("debugging");
+      if (mode === "gen") { const p = pool[k] || (pool[k] = [{}]); rt[k] = p[0]; p[0].dbgForce = true; if (!p[0].worker) startSlot(k, p[0]); }
+      renderAll();
+      run({ mode, entry: !!entry, name: f.name, bps: collectBps(), watches: watches.slice() });
+      if (!runs[id]) { end(); return false; }
+      updateUI();
+      return true;
+    }
+    function resume(op) {
+      if (!S || S.status !== "paused") return;
+      S.status = "running"; S.mark = null; S.pend = {}; S.flash = new Set();
+      clearTimeout(S.ptimer);
+      repaint(); renderBar(); renderVars(); renderStack(); renderWatch();
+      if (cfgT) { clearTimeout(cfgT); cfgT = 0; send({ cmd: "cfg", bps: collectBps(), watches }); }   // breakpoint edits go first, so the next step already knows them
+      send({ cmd: op });
+    }
+    function stop(restart) {
+      if (!S) return;
+      if (restart) S.restart = true;
+      if (S.stopping) return;
+      S.stopping = true; renderBar();
+      const id = S.id;
+      if (S.key === "js") { stopRun(id, true); return; }       // a JavaScript worker starts again in a blink
+      send({ cmd: "stop" });
+      S.killT = setTimeout(() => { if (S && S.id === id && runs[id]) stopRun(id, true); }, 1500);   // it did not hear us (busy or waiting for input): restart the runner
+    }
+    function end() {
+      if (!S) return;
+      const again = S.restart, entry = S.entry;
+      clearTimeout(S.ptimer); clearTimeout(S.killT); clearTimeout(cfgT);
+      S = null;
+      document.body.classList.remove("debugging");
+      repaint(); statusClear();
+      renderAll();
+      try { updateUI(); } catch {}
+      if (again) setTimeout(() => start(entry), 120);
+    }
+    const finished = (id) => { if (S && S.id === id) end(); };
+    const aborted = (id) => { if (S && S.id === id) end(); };
+
+    /* ----- messages from the worker ----- */
+    function onWorker(m, slot, id) {
+      if (!S) return;
+      if (m.type === "dbgack") { flush(); return; }
+      if (id !== undefined && id !== null && id !== S.id) return;
+      if (m.ev === "started") { S.mode = m.mode || S.mode; S.note = m.note || ""; S.status = "running"; renderBar(); }
+      else if (m.ev === "bpmap") { Object.assign(S.bpmap, m.map || {}); statusPaint(); renderBps(); }
+      else if (m.ev === "paused") onPaused(m);
+      else if (m.ev === "running") { if (S.status === "paused") { S.status = "running"; S.mark = null; repaint(); renderBar(); } }
+      else if (m.ev === "frame") { S.vars[m.i] = m; if (m.i === S.fi) renderVars(); }
+      else if (m.ev === "children") onChildren(m);
+      else if (m.ev === "watches") { if (m.i === S.fi) { S.watchRes = m.items || []; renderWatch(); } }
+      else if (m.ev === "error") write("[debugger] " + String(m.text || "") + "\n", "err", S.id);
+    }
+    function flat(v) {
+      const o = {};
+      if (!v) return o;
+      for (const g of ["locals", "closure", "globals"]) for (const e of v[g] || []) o[g + "|" + e.n] = e.v;
+      return o;
+    }
+    function onPaused(m) {
+      S.status = "paused"; S.pause = m; S.frames = m.frames || []; S.fi = 0; S.vars = { 0: m.vars }; S.watchRes = m.watches || []; S.reason = m.reason; S.pend = {};
+      const now = flat(m.vars);
+      S.flash = new Set(Object.keys(now).filter((k) => k in S.prev && S.prev[k] !== now[k]));
+      S.prev = now;
+      S.ptimer = setTimeout(() => {
+        if (S && S.status === "paused") { S.long = true; renderBar(); write("[debugger] The program has been paused for 5 minutes. It is still waiting: press Continue, or Stop to end it.\n", "info", S.id); }
+      }, 300000);
+      S.long = false;
+      renderAll();
+      mark(m.file, m.line, m.reason === "exception" ? "exc" : "cur");
+    }
+
+    /* ----- showing the current line ----- */
+    function mark(name, line, kind) {
+      S.mark = { name, line, kind };
+      const i = files.findIndex((f) => f.name === name);
+      if (i >= 0 && shown.indexOf(files[i].id) < 0) switchTo(i);
+      else if (i >= 0 && active !== i) switchTo(i);
+      repaint();
+      const n = shown.indexOf((files[i] || {}).id);
+      if (n >= 0 && eds[n].revealLine) eds[n].revealLine(line);
+    }
+    function paint(ed, f) {
+      if (!ed || !ed.setDebugLine) return;
+      const mk = S && S.mark && f && S.mark.name === f.name ? S.mark : null;
+      ed.setDebugLine(mk ? mk.line : 0, mk ? mk.kind : "cur");
+      if (ed.setBpStatus && f && f.bps && f.bps.length) ed.setBpStatus(S ? S.bpmap[f.name] || null : null);
+    }
+    function repaint() { eds.forEach((ed, n) => paint(ed, fileOfEd(n))); }
+    function statusPaint() { repaint(); }
+    function statusClear() { eds.forEach((ed) => { if (ed.setBpStatus) ed.setBpStatus(null); }); }
+
+    /* ----- panels ----- */
+    function setSel(name) {
+      sel = name;
+      for (const s of panel.querySelectorAll("#dbgGrid > section")) s.classList.toggle("sel", s.dataset.dp === name);
+      for (const t of panel.querySelectorAll("#dbgTabs button")) t.setAttribute("aria-selected", t.dataset.dp === name ? "true" : "false");
+    }
+    panel.querySelector("#dbgTabs").addEventListener("click", (e) => { const b = e.target.closest("button[data-dp]"); if (b) setSel(b.dataset.dp); });
+    try {
+      new ResizeObserver(() => { panel.dataset.wide = panel.clientWidth >= 560 && panel.clientHeight >= 230 ? "1" : "0"; }).observe(panel);
+    } catch {}
+    function renderBar() {
+      const on = !!S;
+      const p = isPaused() && !S.stopping;
+      B.continue.disabled = !p; B.over.disabled = !p; B.in.disabled = !p; B.out.disabled = !p;
+      B.stop.disabled = !on || S.stopping; B.restart.disabled = !on;
+      statusT.classList.toggle("exc", !!(on && S.status === "paused" && S.reason === "exception"));
+      if (!on) { statusT.textContent = ""; modeT.textContent = ""; return; }
+      let t;
+      if (S.stopping) t = "Stopping...";
+      else if (S.status === "starting") t = "Starting the debugger...";
+      else if (S.status === "running") t = "Running... (output keeps streaming below)";
+      else {
+        const m = S.pause || {};
+        const why = { breakpoint: "at a breakpoint", step: "after a step", entry: "on the first line", exception: "on an exception", debugger: "on a debugger statement" }[S.reason] || "";
+        t = "Paused " + why + " \u00b7 " + (m.file || "") + ":" + (m.line || "");
+        if (S.reason === "exception" && m.exc) t = "Paused on " + m.exc.type + (m.exc.msg ? ": " + m.exc.msg : "") + " \u00b7 " + (m.file || "") + ":" + (m.line || "");
+        if (m.note) t += " \u00b7 " + m.note;
+        if (S.long) t += " \u00b7 paused for over 5 minutes, still waiting";
+      }
+      statusT.textContent = t; statusT.title = t;
+      modeT.textContent = S.mode === "sab" ? "Shared-memory mode" : "Limited mode";
+      modeT.title = S.mode === "sab" ? "The program sleeps while paused (this page is cross-origin isolated). Every step works." : (S.note || "This page is not cross-origin isolated, so the debugger pauses with await instead.");
+    }
+    function groupHead(t) { return el("div", "dgrp", t); }
+    function rowFor(e, level, path, flash, watch) {
+      const row = el("div", "dv" + (flash ? " flash" : ""));
+      row.style.paddingLeft = 8 + level * 14 + "px";
+      row.dataset.path = path; row.dataset.level = String(level);
+      const car = el("span", "car", e.r ? "\u25b8" : "");
+      if (e.r) { row.dataset.ref = String(e.r); car.setAttribute("role", "button"); car.setAttribute("aria-label", "Expand " + e.n); car.tabIndex = 0; }
+      row.appendChild(car);
+      row.appendChild(el("span", "nm", e.n));
+      if (watch && e.ok === false) { row.appendChild(el("span", "vl bad", e.err || "error")); }
+      else {
+        if (e.t) row.appendChild(el("span", "ty", e.t));
+        row.appendChild(el("span", "vl", "= " + e.v + (e.r && e.c ? "  (" + e.c + ")" : "")));
+      }
+      row.title = e.n + (e.t ? " : " + e.t : "") + (e.v !== undefined ? " = " + e.v : "");
+      return row;
+    }
+    function renderVars() {
+      const b = body.vars;
+      b.textContent = "";
+      if (!S || S.status === "starting") return;
+      if (S.status === "running") { b.appendChild(el("div", "dbgNone", "Running...")); return; }
+      const v = S.vars[S.fi];
+      if (!v) { b.appendChild(el("div", "dbgNone", "Loading...")); return; }
+      const groups = [["Locals", v.locals, "locals"], ["Closure", v.closure, "closure"], ["Globals", v.globals, "globals"]];
+      let any = false;
+      for (const [title, list, key] of groups) {
+        if (!list || !list.length) continue;
+        any = true;
+        b.appendChild(groupHead(title));
+        for (const e of list) {
+          const path = key + "|" + e.n, row = rowFor(e, 0, path, S.fi === 0 && S.flash.has(key + "|" + e.n));
+          b.appendChild(row);
+          if (e.r && S.open.has(path)) expand(row);
+        }
+      }
+      if (!any) b.appendChild(el("div", "dbgNone", "No variables yet."));
+    }
+    function expand(row) {
+      const ref = +row.dataset.ref;
+      if (!ref || !S) return;
+      row.dataset.open = "1";
+      row.firstChild.textContent = "\u25be";
+      S.open.add(row.dataset.path);
+      S.pend[ref] = row;
+      send({ cmd: "expand", ref, level: +row.dataset.level + 1 });
+    }
+    function collapse(row) {
+      row.dataset.open = "0";
+      row.firstChild.textContent = "\u25b8";
+      S.open.delete(row.dataset.path);
+      const n = row.nextElementSibling;
+      if (n && n.classList.contains("kids")) n.remove();
+    }
+    function onChildren(m) {
+      const row = S.pend[m.ref];
+      delete S.pend[m.ref];
+      if (!row || !row.isConnected) return;
+      const n = row.nextElementSibling;
+      if (n && n.classList.contains("kids")) n.remove();
+      const box = el("div", "kids"), level = +row.dataset.level + 1;
+      for (const e of m.items || []) {
+        const r = rowFor(e, level, row.dataset.path + "/" + e.n, false);
+        box.appendChild(r);
+        if (e.r && S.open.has(r.dataset.path)) setTimeout(() => { if (S && r.isConnected) expand(r); }, 0);
+      }
+      row.after(box);
+    }
+    function onTree(e) {
+      const car = e.target.closest(".car");
+      const row = e.target.closest(".dv");
+      if (!row || !row.dataset.ref || (!car && e.type !== "dblclick")) return;
+      if (row.dataset.open === "1") collapse(row); else expand(row);
+    }
+    for (const b of [body.vars, body.watch]) {
+      b.addEventListener("click", onTree);
+      b.addEventListener("dblclick", onTree);
+      b.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("car")) { e.preventDefault(); onTree(e); } });
+    }
+    function renderStack() {
+      const b = body.stack;
+      b.textContent = "";
+      if (!S || S.status !== "paused") { if (S && S.status === "running") b.appendChild(el("div", "dbgNone", "Running...")); return; }
+      S.frames.forEach((f, i) => {
+        const r = el("div", "dfr" + (i === S.fi ? " sel" : ""));
+        r.setAttribute("role", "button"); r.tabIndex = 0; r.dataset.i = String(i);
+        r.appendChild(el("span", "", f.name));
+        r.appendChild(el("span", "loc", f.file + ":" + f.line));
+        b.appendChild(r);
+      });
+    }
+    function selectFrame(i) {
+      if (!S || S.status !== "paused" || i < 0 || i >= S.frames.length) return;
+      S.fi = i; S.pend = {};
+      const f = S.frames[i];
+      renderStack();
+      if (S.vars[i]) renderVars(); else { body.vars.textContent = ""; body.vars.appendChild(el("div", "dbgNone", "Loading...")); send({ cmd: "frame", i }); }
+      send({ cmd: "watch", i });
+      mark(f.file, f.line, i === 0 ? (S.reason === "exception" ? "exc" : "cur") : "frame");
+    }
+    body.stack.addEventListener("click", (e) => { const r = e.target.closest(".dfr"); if (r) selectFrame(+r.dataset.i); });
+    body.stack.addEventListener("keydown", (e) => { const r = e.target.closest(".dfr"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); selectFrame(+r.dataset.i); } });
+    function renderWatch() {
+      const b = body.watch;
+      b.textContent = "";
+      if (!watches.length) { b.appendChild(el("div", "dbgNone", "No watch expressions. Type one above and press Enter.")); return; }
+      watches.forEach((w, n) => {
+        const res = S && S.status === "paused" ? (S.watchRes || []).find((x) => x.expr === w) : null;
+        const row = res ? rowFor(Object.assign({}, res, { n: w }), 0, "watch|" + w, false, true) : rowFor({ n: w, t: "", v: S ? (S.status === "paused" ? "..." : "not paused") : "not debugging", r: 0 }, 0, "watch|" + w, false, true);
+        const x = el("button", "rm", "\u00d7");
+        x.type = "button"; x.title = "Remove this watch"; x.setAttribute("aria-label", "Remove watch " + w);
+        x.addEventListener("click", (ev) => { ev.stopPropagation(); watches.splice(n, 1); saveW(); renderWatch(); if (S) send({ cmd: "cfg", watches }); });
+        row.appendChild(x);
+        b.appendChild(row);
+        if (res && res.r && S.open.has(row.dataset.path)) expand(row);
+      });
+    }
+    $("watchIn").addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      e.preventDefault();
+      const v = e.target.value.trim();
+      if (!v || watches.includes(v) || watches.length >= 50) return;
+      watches.push(v); saveW(); e.target.value = "";
+      renderWatch();
+      if (S) { send({ cmd: "cfg", watches }); if (S.status === "paused") send({ cmd: "watch", i: S.fi }); }
+    });
+    function renderBps() {
+      const b = body.bps;
+      b.textContent = "";
+      let n = 0;
+      for (const f of files) {
+        if (!f.bps || !f.bps.length || !OK(langOf(f.name))) continue;
+        const lines = String(f.code).split("\n");
+        for (const bp of f.bps) {
+          n++;
+          const r = el("div", "dfr dbp");
+          r.setAttribute("role", "button"); r.tabIndex = 0;
+          const map = S && S.bpmap[f.name], to = map ? map[bp.line] : undefined;
+          r.appendChild(el("span", "", f.name + ":" + bp.line));
+          if (bp.cond) r.appendChild(el("span", "cd", "when " + bp.cond));
+          if (to === 0) r.appendChild(el("small", "", "no code here"));
+          else if (to && to !== bp.line) r.appendChild(el("small", "", "runs at line " + to));
+          r.appendChild(el("small", "", (lines[bp.line - 1] || "").trim().slice(0, 40)));
+          const x = el("button", "rm", "\u00d7");
+          x.type = "button"; x.title = "Remove this breakpoint"; x.setAttribute("aria-label", "Remove breakpoint " + f.name + " line " + bp.line);
+          x.style.marginLeft = "auto";
+          x.addEventListener("click", (ev) => { ev.stopPropagation(); removeBp(f, bp.line); });
+          r.appendChild(x);
+          const go = () => { const i = files.indexOf(f); if (i >= 0) { if (i !== active) switchTo(i); const k = shown.indexOf(f.id); if (k >= 0 && eds[k].revealLine) eds[k].revealLine(bp.line); } };
+          r.addEventListener("click", go);
+          r.addEventListener("keydown", (ev) => { if (ev.key === "Enter") go(); });
+          b.appendChild(r);
+        }
+      }
+      if (!n) b.appendChild(el("div", "dbgNone", "No breakpoints. Click the space left of a line number to add one; right-click or long-press for a condition."));
+    }
+    $("bpClear").addEventListener("click", clearAll);
+    function renderAll() { renderBar(); renderVars(); renderStack(); renderWatch(); renderBps(); if (!S) return; }
+
+    /* ----- buttons ----- */
+    B.continue.addEventListener("click", () => resume("continue"));
+    B.over.addEventListener("click", () => resume("over"));
+    B.in.addEventListener("click", () => resume("in"));
+    B.out.addEventListener("click", () => resume("out"));
+    B.stop.addEventListener("click", () => stop(false));
+    B.restart.addEventListener("click", () => stop(true));
+    btn.addEventListener("click", () => start(false));
+    renderBps();
+
+    return { refresh, canStart, isPaused, isActive: () => !!S, start, resume, stop, toggleAtCursor, clearAll, bpsChanged, onWorker, finished, aborted, paint, setSel, hasBps: () => files.some((f) => f.bps && f.bps.length) };
+  })();
+
   /* ---------- Phase 5: command palette, keymaps (Default / Vim / Emacs), shortcuts you can change ---------- */
   // One list of commands (CMDS) feeds the palette (Ctrl+K), the Settings > Keys list and the keyboard handler below.
   // Shortcuts you change are saved in localStorage ("cronoff-keys"), recently used commands in "cronoff-recent".
@@ -8726,6 +10556,15 @@ box-shadow|Shadow
       { id: "palette", label: "Command palette", title: "Command palette", group: "General", def: "Mod+K", aliases: ["F1"], hidden: true, run: () => openPalette() },
       { id: "run", label: "Run", title: "Run", group: "Run", def: "Mod+Enter", aliases: IS_MAC ? ["Ctrl+Enter"] : [], kw: "execute start play", enabled: () => !runBtn.disabled, run: () => run() },
       { id: "stop", label: "Stop", title: "Stop", group: "Run", def: "Mod+.", kw: "halt cancel kill", enabled: () => !stopBtn.disabled, run: () => stopRun(tid()) },
+      { id: "debug", label: "Debug", title: "Debug", group: "Debug", def: "F5", kw: "start breakpoints step python javascript run inspect", passWhenOff: true, enabled: () => CD().canStart() || CD().isPaused(), run: () => (CD().isPaused() ? CD().resume("continue") : CD().start(false)) },
+      { id: "dbgContinue", label: "Continue", title: "Continue (debugger)", group: "Debug", def: "F8", kw: "resume run breakpoint", passWhenOff: true, enabled: () => CD().isPaused(), run: () => CD().resume("continue") },
+      { id: "dbgOver", label: "Step over", title: "Step over (debugger)", group: "Debug", def: "F10", kw: "next line", passWhenOff: true, enabled: () => CD().isPaused(), run: () => CD().resume("over") },
+      { id: "dbgIn", label: "Step in", title: "Step in (debugger)", group: "Debug", def: "F11", kw: "into call start first line", passWhenOff: true, enabled: () => CD().canStart() || CD().isPaused(), run: () => (CD().isPaused() ? CD().resume("in") : CD().start(true)) },
+      { id: "dbgOut", label: "Step out", title: "Step out (debugger)", group: "Debug", def: "Shift+F11", kw: "return finish function", passWhenOff: true, enabled: () => CD().isPaused(), run: () => CD().resume("out") },
+      { id: "dbgStop", label: "Stop debugging", title: "Stop debugging", group: "Debug", def: "Shift+F5", kw: "end halt kill", passWhenOff: true, enabled: () => CD().isActive(), run: () => CD().stop(false) },
+      { id: "dbgRestart", label: "Restart debugging", title: "Restart debugging", group: "Debug", def: "Mod+Shift+F5", kw: "again", passWhenOff: true, enabled: () => CD().isActive(), run: () => CD().stop(true) },
+      { id: "toggleBp", label: "Toggle Breakpoint", title: "Toggle Breakpoint", group: "Debug", def: "F9", kw: "line stop dot", passWhenOff: true, enabled: () => !!curEd.toggleBp, run: () => CD().toggleAtCursor() },
+      { id: "clearBps", label: "Clear All Breakpoints", title: "Clear All Breakpoints", group: "Debug", def: "", kw: "remove delete every dots", enabled: () => CD().hasBps(), run: () => CD().clearAll() },
       { id: "newTab", label: "New tab", title: "New tab", group: "Tabs", def: "Alt+N", kw: "file create add", enabled: () => files.length < MAX_TABS, run: () => addTab() },
       { id: "closeTab", label: "Close tab", title: "Close tab", group: "Tabs", def: "Alt+Shift+W", kw: "file remove delete", enabled: () => files.length > 1, run: () => closeTab(active) },
       { id: "language", label: "Switch language", title: "Switch language", group: "Editor", def: "Alt+Shift+L", kw: "python javascript sql lua ruby c++", enabled: () => !langSel.disabled, level: langLevel },
@@ -8751,6 +10590,7 @@ box-shadow|Shadow
       { id: "syncNow", label: "Sync Now", title: "Sync Now", group: "History", def: "", kw: "cloud account upload download save online", run: () => window.CronoffSync.syncNow({ manual: true }) },
       { id: "files", label: "Toggle Files sidebar", title: "Toggle Files sidebar", group: "Open", def: "", kw: "explorer tree folder panel", run: () => window.CronoffFS.toggle() },
     ];
+    const CD = () => window.CronoffDebug;
     const byId = Object.create(null);
     CMDS.forEach((c) => { byId[c.id] = c; });
     const titleOf = (c) => (typeof c.title === "function" ? c.title() : c.title);
@@ -8931,9 +10771,11 @@ box-shadow|Shadow
       if (document.querySelector("dialog[open]")) return;
       const ed = eds.find((x) => x.hasFocus);       // Vim and Emacs keep the keys they use while you type in the editor (Ctrl+K is kill-line in Emacs: F1 opens the palette there)
       if (ed && ed.keymapOwns(e) && !(cmd.aliases || []).includes(combo)) return;
+      const off = cmd.enabled && !cmd.enabled();
+      if (off && cmd.passWhenOff) return;     // Phase 11: F5 / F10 / F11 keep their browser meaning when the debugger cannot use them
       e.preventDefault(); e.stopPropagation();
       if (e.repeat) return;
-      if (cmd.enabled && !cmd.enabled()) return;
+      if (off) return;
       runCmd(cmd);
     }, true);
     window.CronoffKeys = { run: (id) => { const c = byId[id]; if (c && (!c.enabled || c.enabled())) runCmd(c); }, open: () => openPalette() };
