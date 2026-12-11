@@ -1,5 +1,5 @@
 /* Cronoff (made by yehon106) service worker: offline support + COOP/COEP headers (needed for SharedArrayBuffer) */
-const APP_CACHE = "cronoff-app-v20";   // v20 (Phase 11): step debugger, acorn added. v19 (Phase 10): smart completion. Its code is inline in index.html; the two engines are NOT in any precache list (every user would pay for them): Jedi (/vendor/jedi/, about 5 MB, loaded only when "Python smart completion" is on) is saved in its own cache JEDI_CACHE, the TypeScript service (/vendor/typescript/, about 4 MB) in TS_CACHE, both the first time they are used. v18 (Phase 9): GitHub (Gist + repository push) lives in the new /github.js, listed in OPTIONAL below and fetched network-first; its dialog and the Settings section are inline in index.html. v17 (Phase 8): autosave, sync and history are inline in index.html; the only changed vendor file is /vendor/codemirror/cm.js (now with the merge view for the History panel), listed in OPTIONAL below and fetched network-first. v16 (Phase 7): share links (dialog, codec, viewer) are inline in index.html
+const APP_CACHE = "cronoff-app-v21";   // v21 (regression pass): VENDOR_CORE precache fixed (full URLs).    // v20 (Phase 11): step debugger, acorn added. v19 (Phase 10): smart completion. Its code is inline in index.html; the two engines are NOT in any precache list (every user would pay for them): Jedi (/vendor/jedi/, about 5 MB, loaded only when "Python smart completion" is on) is saved in its own cache JEDI_CACHE, the TypeScript service (/vendor/typescript/, about 4 MB) in TS_CACHE, both the first time they are used. v18 (Phase 9): GitHub (Gist + repository push) lives in the new /github.js, listed in OPTIONAL below and fetched network-first; its dialog and the Settings section are inline in index.html. v17 (Phase 8): autosave, sync and history are inline in index.html; the only changed vendor file is /vendor/codemirror/cm.js (now with the merge view for the History panel), listed in OPTIONAL below and fetched network-first. v16 (Phase 7): share links (dialog, codec, viewer) are inline in index.html
 const PYO_VERSION = "0.26.4";   // pinned: same as PYODIDE in local-server/get-vendor.js and PYODIDE_VERSION in index.html
 // New cache names on purpose: they drop any broken Pyodide copy an older worker may have saved.
 const PYO_CACHE = "cronoff-pyodide-" + PYO_VERSION + "-v4";
@@ -86,7 +86,8 @@ self.addEventListener("install", (e) => {
         })
       );
       await Promise.allSettled(
-        VENDOR_CORE.map(async (u) => {
+        VENDOR_CORE.map(async (path) => {
+          const u = new URL(path, self.location.origin).href; // good() needs a full URL (a relative one threw and nothing was saved)
           if (await vendor.match(u)) return;
           const r = await fetch(u, { cache: "reload" });
           if (good(r, u)) await vendor.put(u, r);
