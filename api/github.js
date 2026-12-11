@@ -1,677 +1,123 @@
-/* Cronoff Phase 9: GitHub (made by yehon106). Connect GitHub, push to a Gist or a repository, load a Gist.
-   No framework, no build step. Loaded by index.html with <script src="/github.js" defer>.
-   - The token lives only in this browser (IndexedDB database "cronoff-github"). It is never logged, never shown, never sent anywhere but api.github.com
-     (and, only for "Sign in with GitHub", handed over once by /api/github, which keeps the client secret on the server).
-   - Everything here needs the internet and says so. Nothing is queued for later.
-   - Never a force-push: files are committed through the contents API with the sha GitHub gave us, and a conflict stops the push. */
-(() => {
-  "use strict";
-  const H = window.CronoffHost;
-  if (!H) return;
-  const $ = (id) => document.getElementById(id);
-  const API = "https://api.github.com";
-  const DB = "cronoff-github", LINKS = "cronoff-gh-links", PROJ = "cronoff-project";
-  const MAX_FILE = 400000;                       // characters: a bigger gist file is skipped when loading (a tab cannot hold it comfortably)
-  const MAX_SHAS = 200;
+// Cronoff: optional "Connect GitHub" (made by yehon106).
+// Standard OAuth 2.0 "authorization code" flow, all on the server, same pattern as api/google.js.
+// The client secret lives only in Vercel environment variables and never reaches the browser.
+//   GET  /api/github                   -> { ready }            ready=false when the three variables below are not set
+//   GET  /api/github?start=1           -> sends you to GitHub
+//   GET  /api/github?code=&state=      -> GitHub sends you back here; the token is parked in a short-lived, encrypted,
+//                                         HttpOnly cookie and you are sent to /?github=ready
+//   POST /api/github {action:"claim"}  -> hands the parked token to the page once (the page keeps it in IndexedDB only)
+//   POST /api/github {action:"revoke", token} -> best effort: asks GitHub to delete the token (used by Disconnect)
+// Environment variables: GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, SESSION_SECRET (16+ characters; also used for the accounts).
+// Optional: GITHUB_REDIRECT_URI. No database is needed. See SETUP-GITHUB.md.
+// The token is never logged and never put in a URL.
+"use strict";
+const crypto = require("crypto");
+const L = require("./_lib");
 
-  /* ---------- errors, in plain words ---------- */
-  class GhError extends Error {
-    constructor(kind, message, raw) { super(message); this.kind = kind; this.raw = raw || ""; }
-  }
-  const OFFLINE = "Needs internet. Nothing was sent, and nothing is saved for later: get online and try again.";
-  const clock = (sec) => { try { return new Date(sec * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); } catch { return "later"; } };
-  const scrub = (s) => { s = String(s == null ? "" : s); if (auth && auth.token) s = s.split(auth.token).join("***"); return s.replace(/\b(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\b/g, "***"); };
-  function scopeMessage(need) {
-    return need === "gist"
-      ? "This token cannot write gists: it is missing the \u201Cgist\u201D permission. Make a new token with the gist scope, then connect again."
-      : "This token cannot write to repositories: it is missing the \u201Crepo\u201D permission. Make a new token with the repo scope, then connect again.";
-  }
-  function errFrom(r, j, need) {
-    const status = r.status, msg = j && j.message ? String(j.message) : "";
-    const parts = [msg].concat(j && Array.isArray(j.errors) ? j.errors.map((x) => (x && (x.message || x.code)) || "") : []).filter(Boolean);
-    const raw = scrub(parts.join(" ")).slice(0, 300);
-    const left = r.headers.get("x-ratelimit-remaining"), reset = +r.headers.get("x-ratelimit-reset") || 0, retry = +r.headers.get("retry-after") || 0;
-    if (status === 401) return new GhError("auth", "GitHub did not accept the token (it may be wrong, expired or deleted). Connect again with a new one.", raw);
-    if ((status === 403 || status === 429) && (left === "0" || retry || /rate limit|abuse|secondary/i.test(msg))) {
-      const when = retry ? clock(Date.now() / 1000 + retry) : reset ? clock(reset) : "";
-      return new GhError("rate", "GitHub\u2019s rate limit is used up. " + (when ? "Try again at " + when + "." : "Wait a few minutes and try again.") + (auth ? "" : " Connecting GitHub gives a much higher limit."), raw);
-    }
-    if (status === 403 && r.headers.get("x-github-sso")) return new GhError("scope", "This organization wants the token authorized for single sign-on. On GitHub: Settings, Developer settings, Tokens, then Configure SSO.", raw);
-    if ((status === 403 || status === 404) && need && auth && Array.isArray(auth.scopes) && !hasScope(need)) return new GhError("scope", scopeMessage(need), raw);
-    if (status === 403) return new GhError("scope", "GitHub refused this. The token may lack the permission (gist for Gists, repo for repositories), or the repository does not allow it (protected branch, archived, or needs approval)." + (raw ? " GitHub says: " + raw : ""), raw);
-    if (status === 404) return new GhError("notfound", "GitHub could not find that" + (auth ? ", or this token cannot see it." : ". If it is private, connect GitHub first."), raw);
-    if (status === 409) return new GhError("conflict", "Conflict: the files changed on GitHub while pushing. Nothing was overwritten.", raw);
-    if (status === 422) return new GhError("invalid", "GitHub did not accept this" + (raw ? ": " + raw : "."), raw);
-    if (status >= 500) return new GhError("server", "GitHub has a problem right now (error " + status + "). Try again in a minute.", raw);
-    return new GhError("other", "GitHub answered with error " + status + (raw ? ": " + raw : "."), raw);
-  }
-  const explain = (e) => (e instanceof GhError ? e.message : "Something went wrong. Try again.");
+const AUTH_URL = () => process.env.GITHUB_AUTH_URL || "https://github.com/login/oauth/authorize";
+const TOKEN_URL = () => process.env.GITHUB_TOKEN_URL || "https://github.com/login/oauth/access_token";
+const API_URL = () => (process.env.GITHUB_API_URL || "https://api.github.com").replace(/\/$/, "");
+const SCOPE = "gist repo";
+const OAUTH_COOKIE = "cronoff_gh_oauth";
+const HAND_COOKIE = "cronoff_gh_hand";
+const COOKIE_PATH = "/api/github";
 
-  /* ---------- the token (IndexedDB only) ---------- */
-  let auth = null;                               // { token, login, via: "oauth" | "token", scopes: [..] | null }
-  let memoryOnly = false;                        // this browser would not store it: it lives until the page closes
-  const idb = () => new Promise((ok, no) => {
-    let r; try { r = indexedDB.open(DB, 1); } catch (e) { no(e); return; }
-    r.onupgradeneeded = () => r.result.createObjectStore("kv");
-    r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); r.onblocked = () => no(new Error("blocked"));
-  });
-  async function kv(mode, fn) {
-    const db = await idb();
-    return new Promise((ok, no) => {
-      const t = db.transaction("kv", mode), rq = fn(t.objectStore("kv"));
-      t.oncomplete = () => { db.close(); ok(rq && rq.result); };
-      t.onerror = t.onabort = () => { db.close(); no(t.error); };
-    });
-  }
-  const hasScope = (need) => !auth || auth.scopes === null || (need === "gist" ? auth.scopes.includes("gist") : auth.scopes.includes("repo") || auth.scopes.includes("public_repo"));
-  async function loadAuth() {
-    try { const a = await kv("readonly", (s) => s.get("auth")); if (a && typeof a.token === "string" && typeof a.login === "string") auth = { token: a.token, login: a.login, via: a.via === "oauth" ? "oauth" : "token", scopes: Array.isArray(a.scopes) ? a.scopes : null }; } catch {}
-    paintSettings();
-  }
-  async function keep(a) {
-    auth = a; memoryOnly = false;
-    try { await kv("readwrite", (s) => s.put({ token: a.token, login: a.login, via: a.via, scopes: a.scopes, at: Date.now() }, "auth")); } catch { memoryOnly = true; }
-    paintSettings();
-  }
-  async function disconnect() {
-    const old = auth;
-    auth = null; memoryOnly = false;
-    try { await kv("readwrite", (s) => s.delete("auth")); } catch {}
-    paintSettings();
-    if (old && old.via === "oauth") { try { fetch("/api/github", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "x-cronoff": "1" }, body: JSON.stringify({ action: "revoke", token: old.token }) }).catch(() => {}); } catch {} }
-    return old;
-  }
+const ready = () => !!(process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET && String(process.env.SESSION_SECRET || "").length >= 16);
+const secure = (req) => (L.isLocal(req) ? "" : "; Secure");
 
-  /* ---------- one place that talks to GitHub ---------- */
-  // opts: { token, anon, need }  need = "gist" | "repo": what a 403/404 should be blamed on when the token lacks it
-  async function gh(method, path, body, opts) {
-    opts = opts || {};
-    if (navigator.onLine === false) throw new GhError("offline", OFFLINE);
-    const headers = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
-    const tok = opts.anon ? "" : opts.token || (auth && auth.token) || "";
-    if (tok) headers.Authorization = "Bearer " + tok;
-    if (body !== undefined) headers["Content-Type"] = "application/json";
-    let r;
+function redirectUri(req) {
+  if (process.env.GITHUB_REDIRECT_URI) return process.env.GITHUB_REDIRECT_URI;
+  const host = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim();
+  const proto = String(req.headers["x-forwarded-proto"] || (L.isLocal(req) ? "http" : "https")).split(",")[0].trim();
+  return proto + "://" + host + "/api/github";
+}
+
+// The parked token is encrypted (AES-256-GCM, key from SESSION_SECRET) so it is not readable in the cookie jar.
+const key = () => crypto.createHash("sha256").update("cronoff-github|" + process.env.SESSION_SECRET).digest();
+function seal(text) {
+  const iv = crypto.randomBytes(12), c = crypto.createCipheriv("aes-256-gcm", key(), iv);
+  const enc = Buffer.concat([c.update(text, "utf8"), c.final()]);
+  return Buffer.concat([iv, c.getAuthTag(), enc]).toString("base64url");
+}
+function unseal(blob) {
+  try {
+    const raw = Buffer.from(String(blob || ""), "base64url");
+    if (raw.length < 29) return null;
+    const d = crypto.createDecipheriv("aes-256-gcm", key(), raw.subarray(0, 12));
+    d.setAuthTag(raw.subarray(12, 28));
+    return Buffer.concat([d.update(raw.subarray(28)), d.final()]).toString("utf8");
+  } catch { return null; }
+}
+const setCookie = (req, res, name, value, maxAge) => L.addCookie(res, name + "=" + value + "; Path=" + COOKIE_PATH + "; HttpOnly; SameSite=Lax; Max-Age=" + maxAge + secure(req));
+const TOKEN_SHAPE = /^[A-Za-z0-9_\-]{20,255}$/;
+
+module.exports = async (req, res) => {
+  const back = (why) => { res.statusCode = 302; res.setHeader("Location", "/?github=" + why); res.setHeader("Cache-Control", "no-store"); res.end(); };
+
+  if (req.method === "GET") {
+    const q = new URL(req.url, "http://x").searchParams;
+    const code = q.get("code"), state = q.get("state");
+    if (!q.get("start") && !code && !q.get("error")) return L.send(res, 200, { ready: ready() });   // the page asks whether to show "Sign in with GitHub"
+    if (!ready()) return back("off");
+    const secret = process.env.SESSION_SECRET, clientId = process.env.GITHUB_CLIENT_ID;
     try {
-      r = await fetch(API + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), cache: "no-store", credentials: "omit", signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined });
-    } catch { throw new GhError("network", OFFLINE); }
-    let j = null;
-    try { const t = await r.text(); j = t ? JSON.parse(t) : null; } catch {}
-    if (!r.ok) throw errFrom(r, j, opts.need);
-    return { status: r.status, json: j, headers: r.headers };
-  }
-
-  /* ---------- small helpers ---------- */
-  const rand = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
-  function allLinks() { try { const v = JSON.parse(localStorage.getItem(LINKS) || "null"); return v && typeof v === "object" ? v : {}; } catch { return {}; } }
-  function projectId() {
-    let p = ""; try { p = localStorage.getItem(PROJ) || ""; } catch {}
-    if (!/^[a-z0-9]{6,32}$/.test(p)) { p = rand(); try { localStorage.setItem(PROJ, p); } catch {} }
-    return p;
-  }
-  const link = () => allLinks()[projectId()] || {};
-  function setLink(patch) {
-    const all = allLinks(), p = projectId(), cur = all[p] || {};
-    const next = Object.assign({}, cur, patch);
-    if (next.shas) { const k = Object.keys(next.shas); if (k.length > MAX_SHAS) k.slice(0, k.length - MAX_SHAS).forEach((x) => delete next.shas[x]); }
-    all[p] = next;
-    try { localStorage.setItem(LINKS, JSON.stringify(all)); } catch {}
-  }
-  function unlinkGist() { const all = allLinks(), p = projectId(); if (all[p]) { delete all[p].gist; try { localStorage.setItem(LINKS, JSON.stringify(all)); } catch {} } }
-  function b64(text) {
-    const bytes = new TextEncoder().encode(text); let s = "";
-    for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
-    return btoa(s);
-  }
-  async function blobSha(text) {                  // the id git gives this content: lets us skip files GitHub already has
-    try {
-      if (!(window.crypto && crypto.subtle)) return "";
-      const body = new TextEncoder().encode(text), head = new TextEncoder().encode("blob " + body.length + "\0"), all = new Uint8Array(head.length + body.length);
-      all.set(head); all.set(body, head.length);
-      return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-1", all))).map((x) => x.toString(16).padStart(2, "0")).join("");
-    } catch { return ""; }
-  }
-  const encPath = (p) => p.split("/").map(encodeURIComponent).join("/");
-  const httpsUrl = (u, host) => { try { const x = new URL(u); return x.protocol === "https:" && x.hostname === host ? x.href : ""; } catch { return ""; } };
-  function parseGistId(text) {
-    const s = String(text || "").trim();
-    if (!s) return null;
-    if (/^[0-9a-f]{20,32}$/i.test(s)) return s.toLowerCase();
-    let u; try { u = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(s) ? s : "https://" + s); } catch { return null; }
-    if (!/^(gist\.github\.com|gist\.githubusercontent\.com|api\.github\.com|github\.com)$/i.test(u.hostname)) return null;
-    const seg = u.pathname.split("/").filter(Boolean);
-    for (const x of seg) if (/^[0-9a-f]{20,32}$/i.test(x)) return x.toLowerCase();
-    const i = seg.indexOf("gists");
-    if (i >= 0 && /^\d{1,12}$/.test(seg[i + 1] || "")) return seg[i + 1];
-    return null;
-  }
-  const okBranch = (b) => !!b && b.length <= 100 && /^[A-Za-z0-9._\/-]+$/.test(b) && !b.includes("..") && !b.includes("//") && !/^[-\/]|[\/.]$/.test(b) && !b.split("/").some((p) => p.startsWith(".") || p.endsWith(".lock"));
-  function cleanDir(s) {                          // "" or "src/lib"; null = not allowed
-    s = String(s || "").trim().replace(/\\/g, "/").replace(/^\/+|\/+$/g, "").replace(/\/{2,}/g, "/");
-    if (!s) return "";
-    return s.length <= 200 && s.split("/").every(okSeg) ? s : null;
-  }
-  function okSeg(x) { return !!x && x !== "." && x !== ".." && x.toLowerCase() !== ".git" && !/[\x00-\x1f]/.test(x) && x.length <= 120; }
-
-  /* ---------- the dialog (built the first time it is needed) ---------- */
-  const S = { view: "", scope: "one", gistMode: "update", pub: false, repoScope: "one", busy: false, pending: "", repos: null, info: {}, seq: 0 };
-  let dlg = null;
-  const STYLE = [
-    "#ghDlg{max-width:min(94vw,440px);max-height:92vh;max-height:92dvh;overflow:auto}",
-    "#ghDlg label.ghLbl{display:block;margin-top:10px;font-size:12.5px;color:var(--muted)}",
-    "#ghDlg .ghHint{font-size:12px;color:var(--muted);margin:4px 0}",
-    "#ghDlg #ghRBranchHint{min-height:2.8em}",
-    "#ghDlg .ghWarn{margin:8px 0;padding:6px 10px;font-size:12.5px;line-height:1.4;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--err)}",
-    "#ghDlg .ghChk{display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:13px;color:var(--ink);cursor:pointer}",
-    "#ghDlg .ghChk input{margin-top:3px;flex:0 0 auto}",
-    "#ghDlg .ghBox{margin-top:10px;padding:8px 10px;font-size:13px;line-height:1.4;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--bg);color:var(--ink);word-break:break-word}",
-    "#ghDlg .ghBox.err{border-left-color:var(--err)}",
-    "#ghDlg .ghBox b{margin-right:4px}",
-    "#ghDlg .ghBox a{color:var(--accent)}",
-    "#ghDlg .ghBox[hidden]{display:none}",
-    "#ghDlg .ghProg{margin-top:8px;font-size:12.5px;color:var(--muted)}",
-    "#ghDlg a{color:var(--accent)}",
-    "#ghDlg .ghLinked{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin-top:8px}",
-    "html[data-contrast=\"high\"] #ghDlg .ghBox{border-width:2px}",
-  ].join("\n");
-  const HTML = [
-    '<h2 id="ghTitle">GitHub</h2>',
-    '<div class="ghView" data-view="connect">',
-    '  <p id="ghConnState"></p>',
-    '  <div id="ghOauthBox"><div class="row"><button id="ghOauthBtn" type="button" class="primary">Sign in with GitHub</button></div><p id="ghOauthHint" class="ghHint"></p></div>',
-    '  <div id="ghTokBox">',
-    '    <label class="ghLbl" for="ghTok">Or paste a personal access token (scopes: gist, repo)</label>',
-    '    <input id="ghTok" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ghp_... or github_pat_..." data-lpignore="true" data-1p-ignore="true">',
-    '    <p class="ghWarn" role="note"><b>Warning:</b> the token is saved as plain text in this browser only (IndexedDB), and anyone who can use this browser profile can read it. Do not use this on a shared computer. Give it only the gist and repo scopes and a short expiry. Disconnect deletes it from this browser; also delete it on GitHub when you are done.</p>',
-    '    <p class="ghHint"><a href="https://github.com/settings/tokens/new?scopes=gist,repo&amp;description=Cronoff" target="_blank" rel="noopener noreferrer">Create a token on GitHub</a> (opens in a new tab)</p>',
-    '    <div class="row"><button id="ghTokBtn" type="button">Connect with token</button></div>',
-    '  </div>',
-    '  <div id="ghConnected" hidden><div class="row"><button id="ghDisc" type="button">Disconnect</button></div></div>',
-    '</div>',
-    '<div class="ghView" data-view="gist">',
-    '  <div id="ghGScopeRow"><label class="ghLbl" id="ghGScopeLbl">What to push</label><div class="row seg" role="group" aria-labelledby="ghGScopeLbl"><button id="ghGOne" type="button" aria-pressed="true">This tab</button><button id="ghGAll" type="button" aria-pressed="false">All tabs</button></div></div>',
-    '  <div id="ghGLinked" hidden><div class="ghLinked"><span id="ghGLinkedTxt"></span><button id="ghGUnlink" type="button">Unlink</button></div>',
-    '    <label class="ghLbl" id="ghGModeLbl">Where</label><div class="row seg" role="group" aria-labelledby="ghGModeLbl"><button id="ghGUpd" type="button" aria-pressed="true">Update linked gist</button><button id="ghGNew" type="button" aria-pressed="false">New gist</button></div></div>',
-    '  <div id="ghGVisRow"><label class="ghLbl" id="ghGVisLbl">Who can see the new gist</label><div class="row seg" role="group" aria-labelledby="ghGVisLbl"><button id="ghGSecret" type="button" aria-pressed="true">Secret</button><button id="ghGPublic" type="button" aria-pressed="false">Public</button></div>',
-    '  <p class="ghHint" id="ghGVisHint"></p></div>',
-    '  <label class="ghLbl" for="ghGDesc">Description (optional)</label><input id="ghGDesc" type="text" maxlength="256" autocomplete="off" spellcheck="false">',
-    '  <p class="ghHint" id="ghGHint"></p>',
-    '  <div class="row"><button id="ghGGo" type="button" class="primary">Push to Gist</button></div>',
-    '</div>',
-    '<div class="ghView" data-view="repo">',
-    '  <label class="ghLbl" for="ghRRepo">Repository (owner/name)</label><input id="ghRRepo" type="text" list="ghRepoList" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourname/your-repo"><datalist id="ghRepoList"></datalist>',
-    '  <label class="ghLbl" for="ghRBranch">Branch</label><input id="ghRBranch" type="text" list="ghBranchList" autocomplete="off" autocapitalize="off" spellcheck="false"><datalist id="ghBranchList"></datalist>',
-    '  <p class="ghHint" id="ghRBranchHint"></p>',
-    '  <label class="ghLbl" for="ghRDir">Folder in the repository (optional)</label><input id="ghRDir" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="for example src/examples">',
-    '  <div id="ghRScopeRow"><label class="ghLbl" id="ghRScopeLbl">What to push</label><div class="row seg" role="group" aria-labelledby="ghRScopeLbl"><button id="ghROne" type="button" aria-pressed="true">This tab</button><button id="ghRAll" type="button" aria-pressed="false">All tabs</button></div></div>',
-    '  <label class="ghLbl" for="ghRMsg">Commit message</label><input id="ghRMsg" type="text" maxlength="300" autocomplete="off" spellcheck="true">',
-    '  <label class="ghChk" id="ghRPrRow"><input id="ghRPr" type="checkbox" disabled><span>Create a pull request into the default branch (needs a branch other than the default)</span></label>',
-    '  <label class="ghChk" id="ghRRepRow" hidden><input id="ghRRep" type="checkbox"><span id="ghRRepTxt">Replace the files that changed on GitHub</span></label>',
-    '  <p class="ghHint">Each file becomes its own commit (GitHub\u2019s file API). Nothing is ever force-pushed.</p>',
-    '  <div class="row"><button id="ghRGo" type="button" class="primary">Push to repository</button></div>',
-    '</div>',
-    '<div class="ghView" data-view="load">',
-    '  <label class="ghLbl" for="ghLUrl">Gist URL or ID</label><input id="ghLUrl" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://gist.github.com/name/0123abcd...">',
-    '  <p class="ghHint">Works without connecting. Secret gists open if you have the link. The files open as new tabs.</p>',
-    '  <div class="row"><button id="ghLGo" type="button" class="primary">Open as tabs</button></div>',
-    '</div>',
-    '<div id="ghProg" class="ghProg" role="status" aria-live="polite"></div>',
-    '<div id="ghErr" class="ghBox err" role="alert" hidden></div>',
-    '<div id="ghOk" class="ghBox" role="status" hidden></div>',
-    '<div class="row"><button id="ghClose" type="button">Close</button></div>',
-  ].join("\n");
-  const TITLES = { connect: "Connect GitHub", gist: "Push to Gist", repo: "Push to repository", load: "Load from Gist" };
-
-  function build() {
-    if (dlg) return;
-    const st = document.createElement("style"); st.id = "ghStyle"; st.textContent = STYLE; document.head.appendChild(st);
-    dlg = document.createElement("dialog");
-    dlg.id = "ghDlg"; dlg.setAttribute("aria-labelledby", "ghTitle");
-    dlg.innerHTML = HTML;                          // fixed text only: nothing from GitHub or the person goes in through innerHTML
-    document.body.appendChild(dlg);
-    dlg.addEventListener("cancel", (e) => { if (S.busy) e.preventDefault(); });
-    dlg.addEventListener("click", (e) => { if (S.busy) return; const r = dlg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close(); });
-    $("ghClose").addEventListener("click", () => { if (!S.busy) dlg.close(); });
-    wire();
-  }
-  const press = (id, on) => $(id).setAttribute("aria-pressed", on ? "true" : "false");
-  function clearMsg() { $("ghErr").hidden = true; $("ghOk").hidden = true; $("ghErr").textContent = ""; $("ghOk").textContent = ""; $("ghProg").textContent = ""; }
-  function showErr(text) { const b = $("ghErr"); b.textContent = ""; const l = document.createElement("b"); l.textContent = "Error:"; b.append(l, document.createTextNode(" " + scrub(text))); b.hidden = false; }
-  function showOk(parts) {                         // parts: strings and { href, text }
-    const b = $("ghOk"); b.textContent = ""; const l = document.createElement("b"); l.textContent = "Done:"; b.appendChild(l);
-    for (const p of parts) {
-      if (typeof p === "string") b.appendChild(document.createTextNode(" " + p));
-      else { b.appendChild(document.createTextNode(" ")); const a = document.createElement("a"); a.href = p.href; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = p.text; b.appendChild(a); }
-    }
-    b.hidden = false;
-  }
-  function showNote(text) { const b = $("ghOk"); b.textContent = ""; const l = document.createElement("b"); l.textContent = "Note:"; b.append(l, document.createTextNode(" " + text)); b.hidden = false; }
-  const prog = (t) => { $("ghProg").textContent = t; };
-  function setBusy(on) {
-    S.busy = on;
-    dlg.setAttribute("aria-busy", on ? "true" : "false");
-    for (const b of dlg.querySelectorAll("button")) b.disabled = on;
-    if (!on) { paintConnect(); paintGist(); paintRepoHints(); }
-  }
-  async function guarded(fn) {                     // run one action: one at a time, errors in plain words
-    if (S.busy) return;
-    clearMsg(); setBusy(true);
-    try { await fn(); }
-    catch (e) { showErr(explain(e)); if (!(e instanceof GhError)) { try { console.error("Cronoff GitHub:", e && e.name); } catch {} } }
-    finally { setBusy(false); prog(""); }
-  }
-
-  function open(view) {
-    build();
-    clearMsg();
-    S.pending = "";
-    if ((view === "gist" || view === "repo") && !auth) { S.pending = view; view = "connect"; }
-    S.view = view;
-    for (const v of dlg.querySelectorAll(".ghView")) v.hidden = v.dataset.view !== view;
-    $("ghTitle").textContent = TITLES[view] || "GitHub";
-    if (view === "connect") { paintConnect(); if (S.pending) showNote("Connect GitHub first. The push opens right after."); checkOauth(); }
-    if (view === "gist") openGist();
-    if (view === "repo") openRepo();
-    if (view === "load") { $("ghLUrl").value = ""; }
-    if (!dlg.open) dlg.showModal();
-    const first = { connect: auth ? "ghDisc" : "ghTok", gist: "ghGGo", repo: "ghRRepo", load: "ghLUrl" }[view];
-    const el = $(first); if (el && !el.disabled) el.focus(); else $("ghClose").focus();
-  }
-
-  /* ---------- Connect ---------- */
-  let oauthReady = null;                           // null = not asked yet, true / false = the server said, "offline" = could not ask
-  async function checkOauth() {
-    const hint = $("ghOauthHint"), btn = $("ghOauthBtn");
-    if (!/^https?:$/.test(location.protocol)) { oauthReady = false; hint.textContent = "Sign in with GitHub works on the website (cronoff.vercel.app). In this app, paste a token below."; btn.disabled = true; return; }
-    if (navigator.onLine === false) { oauthReady = "offline"; hint.textContent = OFFLINE; btn.disabled = true; return; }
-    hint.textContent = "Checking..."; btn.disabled = true;
-    try {
-      const r = await fetch("/api/github", { cache: "no-store", credentials: "same-origin" });
-      const j = await r.json();
-      oauthReady = !!(r.ok && j && j.ready);
-    } catch { oauthReady = "offline"; }
-    if (S.view !== "connect" || !dlg.open) return;
-    btn.disabled = oauthReady !== true || !!auth;
-    hint.textContent = oauthReady === true ? "Opens GitHub, then brings you back here. The secret stays on the server." : oauthReady === "offline" ? OFFLINE : "Sign in with GitHub is not set up on this site (the site owner has to add the GitHub app first). Paste a token below instead.";
-  }
-  function paintConnect() {
-    if (!dlg) return;
-    const on = !!auth;
-    $("ghConnState").textContent = on ? "Connected as " + auth.login + (auth.scopes ? " (scopes: " + (auth.scopes.join(", ") || "none") + ")" : "") + "." + (memoryOnly ? " This browser would not save the token, so it is forgotten when you close the page." : "") : "Not connected. Connecting lets Cronoff push your code to your GitHub.";
-    $("ghOauthBox").hidden = on; $("ghTokBox").hidden = on; $("ghConnected").hidden = !on;
-    if (!on) $("ghOauthBtn").disabled = oauthReady !== true;
-  }
-  function afterConnect(a) {
-    const note = Array.isArray(a.scopes) && !hasScope("gist") && !hasScope("repo") ? " This token has neither the gist nor the repo scope, so pushing will not work. Make a new token with both." : "";
-    H.toast("Connected to GitHub as " + a.login);
-    paintConnect();
-    if (S.pending) { const v = S.pending; open(v); if (note) showErr(note.trim()); return; }
-    showOk(["Connected as " + a.login + "." + note]);
-  }
-  async function verify(token, via) {
-    const r = await gh("GET", "/user", undefined, { token });
-    const h = r.headers.get("x-oauth-scopes");
-    return { token, login: String(r.json && r.json.login || ""), via, scopes: h === null ? null : h.split(",").map((s) => s.trim()).filter(Boolean) };
-  }
-  async function connectToken() {
-    const box = $("ghTok"), tok = box.value.trim();
-    if (!/^[A-Za-z0-9_\-]{20,255}$/.test(tok)) throw new GhError("invalid", "That does not look like a GitHub token. Copy the whole token from GitHub (it starts with ghp_ or github_pat_), with no spaces.");
-    const a = await verify(tok, "token");
-    if (!a.login) throw new GhError("invalid", "GitHub did not say who this token belongs to. Try a different token.");
-    box.value = "";                                // the field never holds it longer than needed
-    await keep(a);
-    afterConnect(a);
-  }
-  async function claimOauth() {
-    const r = await fetch("/api/github", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "x-cronoff": "1" }, body: JSON.stringify({ action: "claim" }) }).catch(() => null);
-    if (!r) throw new GhError("network", OFFLINE);
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok || typeof j.token !== "string") throw new GhError("auth", (j && j.error) || "The sign in did not finish. Press Sign in with GitHub again.");
-    const a = await verify(j.token, "oauth");
-    if (!a.login) throw new GhError("invalid", "GitHub did not say who signed in. Try again.");
-    await keep(a);
-    return a;
-  }
-  async function fromRedirect() {                  // back from /api/github: ?github=ready | failed | off
-    let p; try { p = new URLSearchParams(location.search).get("github"); } catch { return; }
-    if (!p) return;
-    try { const u = new URL(location.href); u.searchParams.delete("github"); history.replaceState(null, "", u.pathname + (u.search || "") + u.hash); } catch {}
-    if (p === "failed") { H.toast("GitHub sign in did not finish. Try again, or paste a token."); return; }
-    if (p === "off") { H.toast("Sign in with GitHub is not set up on this site. Paste a token instead."); return; }
-    if (p !== "ready") return;
-    build(); open("connect");
-    await guarded(async () => { const a = await claimOauth(); afterConnect(a); });
-  }
-  async function doDisconnect() {
-    const old = await disconnect();
-    paintConnect(); S.pending = "";
-    showOk([old && old.via === "oauth" ? "Disconnected. The token is deleted from this browser and GitHub was asked to cancel it." : "Disconnected. The token is deleted from this browser. If you made it by hand, also delete it on GitHub (Settings, Developer settings, Tokens)."]);
-    checkOauth();
-  }
-
-  /* ---------- Push to Gist ---------- */
-  function openGist() {
-    const n = H.tabCount(), lk = link().gist;
-    S.scope = n > 1 ? S.scope : "one"; S.gistMode = lk ? "update" : "new";
-    $("ghGScopeRow").hidden = n < 2;
-    $("ghGDesc").value = "";
-    paintGist();
-  }
-  function paintGist() {
-    if (!dlg || !$("ghGGo")) return;
-    const lk = link().gist, one = S.scope === "one", update = !!lk && S.gistMode === "update";
-    press("ghGOne", one); press("ghGAll", !one);
-    $("ghGLinked").hidden = !lk;
-    if (lk) { $("ghGLinkedTxt").textContent = "Linked gist: " + lk.id.slice(0, 8) + "... (" + (lk.public ? "public" : "secret") + ")"; press("ghGUpd", update); press("ghGNew", !update); }
-    $("ghGVisRow").hidden = update;
-    press("ghGSecret", !S.pub); press("ghGPublic", S.pub);
-    $("ghGVisHint").textContent = S.pub ? "Public: it shows up in your public profile and in search." : "Secret: not listed anywhere, but anyone who has the link can open it.";
-    $("ghGHint").textContent = update ? "Updates the files you picked. Other files already in the gist are left alone." : "Makes a new " + (S.pub ? "public" : "secret") + " gist. Empty tabs are skipped (GitHub does not allow empty gist files).";
-    $("ghGDesc").placeholder = one ? "Cronoff: " + (H.tabs("one")[0] || { name: "code" }).name : "Cronoff: " + H.tabCount() + " files";
-    $("ghGGo").textContent = update ? "Update gist" : "Create " + (S.pub ? "public" : "secret") + " gist";
-  }
-  async function pushGist() {
-    if (!hasScope("gist")) throw new GhError("scope", scopeMessage("gist"));
-    const tabs = H.tabs(S.scope), full = tabs.filter((t) => t.code.trim() !== ""), skipped = tabs.length - full.length;
-    if (!full.length) throw new GhError("invalid", "GitHub does not allow empty files in a gist. Type something in the tab first.");
-    const files = {}; for (const t of full) files[t.name] = { content: t.code };
-    const desc = $("ghGDesc").value.trim(), lk = link().gist, update = !!lk && S.gistMode === "update";
-    prog(update ? "Updating the gist..." : "Creating the gist...");
-    let r;
-    try {
-      r = update ? await gh("PATCH", "/gists/" + encodeURIComponent(lk.id), desc ? { description: desc, files } : { files }, { need: "gist" })
-                 : await gh("POST", "/gists", { description: desc || $("ghGDesc").placeholder, public: S.pub, files }, { need: "gist" });
-    } catch (e) {
-      if (update && e instanceof GhError && e.kind === "notfound") throw new GhError("notfound", "The linked gist was not found. It was deleted, or it belongs to another account. Press New gist to make a fresh one, or Unlink.");
-      throw e;
-    }
-    const g = r.json || {};
-    if (typeof g.id === "string") setLink({ gist: { id: g.id, public: !!g.public } });
-    paintSettings();
-    const url = httpsUrl(g.html_url, "gist.github.com");
-    const n = full.length;
-    showOk([(update ? "Updated" : "Created a " + (g.public ? "public" : "secret") + " gist with") + " " + n + " file" + (n === 1 ? "" : "s") + "." + (skipped ? " Skipped " + skipped + " empty tab" + (skipped === 1 ? "" : "s") + "." : ""), url ? { href: url, text: "Open the gist" } : ""].filter(Boolean));
-    paintGist();
-  }
-
-  /* ---------- Load from Gist ---------- */
-  async function loadGist() {
-    const id = parseGistId($("ghLUrl").value);
-    if (!id) throw new GhError("invalid", "That is not a gist link or ID. Paste the address of the gist (gist.github.com/...) or just its ID.");
-    const room = H.room();
-    if (room < 1) throw new GhError("invalid", "All tabs are in use. Close a tab first, then load the gist.");
-    prog("Loading the gist...");
-    let r;
-    try { r = await gh("GET", "/gists/" + encodeURIComponent(id)); }
-    catch (e) { if (e instanceof GhError && e.kind === "notfound") throw new GhError("notfound", "No gist was found with that ID. Check the link. (A secret gist only opens when the ID is exactly right.)"); throw e; }
-    const g = r.json || {}, list = [], notes = [];
-    const entries = g.files && typeof g.files === "object" ? Object.values(g.files) : [];
-    if (!entries.length) throw new GhError("invalid", "That gist has no files.");
-    for (const f of entries) {
-      if (!f || typeof f.filename !== "string") continue;
-      let code = typeof f.content === "string" ? f.content : null;
-      if (f.truncated || code === null) {
-        const raw = httpsUrl(f.raw_url, "gist.githubusercontent.com");
-        if (!raw || (f.size | 0) > MAX_FILE * 2) { notes.push(f.filename + " is too big"); continue; }
-        try { const rr = await fetch(raw, { cache: "no-store", credentials: "omit" }); if (!rr.ok) throw 0; code = await rr.text(); } catch { notes.push(f.filename + " could not be downloaded"); continue; }
+      // ---- step 1: send the person to GitHub ----
+      if (q.get("start")) {
+        try { if (L.dbReady() && await L.overLimit("rl:ghstart:" + L.clientIp(req), 30, 3600)) return back("failed"); } catch {}
+        const s = crypto.randomBytes(16).toString("hex");
+        setCookie(req, res, OAUTH_COOKIE, L.signToken({ s, e: Date.now() + 600000 }, secret), 600);
+        const url = new URL(AUTH_URL());
+        url.search = new URLSearchParams({ client_id: clientId, redirect_uri: redirectUri(req), scope: SCOPE, state: s, allow_signup: "true" }).toString();
+        res.statusCode = 302; res.setHeader("Location", url.toString()); res.setHeader("Cache-Control", "no-store"); return res.end();
       }
-      if (code.length > MAX_FILE) { notes.push(f.filename + " is too big"); continue; }
-      if (code.indexOf("\u0000") >= 0) { notes.push(f.filename + " is not a text file"); continue; }
-      list.push({ name: f.filename, code });
+
+      // ---- step 2: GitHub sent them back ----
+      setCookie(req, res, OAUTH_COOKIE, "", 0);
+      if (q.get("error") || !code || !state) return back("failed");
+      const saved = L.readToken(L.cookies(req)[OAUTH_COOKIE], secret);   // proves this browser started the sign-in (blocks forged callbacks)
+      if (!saved || typeof saved.s !== "string") return back("failed");
+      const a = Buffer.from(String(state)), b = Buffer.from(saved.s);
+      if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return back("failed");
+
+      const r = await fetch(TOKEN_URL(), {
+        method: "POST", headers: { Accept: "application/json", "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ client_id: clientId, client_secret: process.env.GITHUB_CLIENT_SECRET, code, redirect_uri: redirectUri(req) }).toString(),
+      });
+      const j = await r.json().catch(() => null);   // GitHub answers 200 even for errors: look at the body
+      if (!r.ok || !j || typeof j.access_token !== "string" || !TOKEN_SHAPE.test(j.access_token)) return back("failed");
+      setCookie(req, res, HAND_COOKIE, seal(j.access_token), 120);
+      return back("ready");
+    } catch {
+      return back("failed");
     }
-    if (!list.length) throw new GhError("invalid", "None of the files could be opened" + (notes.length ? " (" + notes.join("; ") + ")" : "") + ".");
-    const shown = list.slice(0, room);
-    if (shown.length < list.length) notes.push((list.length - shown.length) + " more did not fit in the " + (H.tabCount() + room) + " tabs");
-    H.openTabs(shown);
-    if (auth && g.owner && g.owner.login === auth.login && typeof g.id === "string") setLink({ gist: { id: g.id, public: !!g.public } });   // your own gist: Push to Gist updates it
-    paintSettings();
-    dlg.close();
-    H.toast("Opened " + shown.length + " file" + (shown.length === 1 ? "" : "s") + " from the gist" + (notes.length ? ". " + notes.join(". ") + "." : ""));
   }
 
-  /* ---------- Push to repository ---------- */
-  const parseRepo = (s) => { const m = /^\s*([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+?)(?:\.git)?\s*$/.exec(String(s || "")); return m ? m[1] + "/" + m[2] : null; };
-  function openRepo() {
-    const n = H.tabCount(), lk = link().repo || {};
-    S.repoScope = n > 1 ? S.repoScope : "one";
-    $("ghRScopeRow").hidden = n < 2;
-    $("ghRRepo").value = lk.full || ""; $("ghRBranch").value = lk.branch || ""; $("ghRDir").value = lk.dir || "";
-    $("ghRMsg").value = ""; $("ghRPr").checked = false; $("ghRRep").checked = false; $("ghRRepRow").hidden = true;
-    $("ghRepoList").textContent = ""; $("ghBranchList").textContent = "";
-    paintRepoHints(); refreshRepos();
-    if (lk.full) refreshBranches();
+  if (req.method !== "POST") return L.send(res, 405, { error: "method" });
+  if (!ready()) return L.send(res, 503, { error: "Sign in with GitHub is not set up on this site." });
+  if (!L.sameSiteCall(req)) return L.send(res, 403, { error: "Blocked." });
+  const b = await L.readBody(req, 4000);
+  if (!b) return L.send(res, 400, { error: "Bad request." });
+
+  if (b.action === "claim") {
+    const token = unseal(L.cookies(req)[HAND_COOKIE]);
+    setCookie(req, res, HAND_COOKIE, "", 0);                        // one use only
+    if (!token || !TOKEN_SHAPE.test(token)) return L.send(res, 404, { error: "The sign in expired. Press Sign in with GitHub again." });
+    return L.send(res, 200, { token });
   }
-  async function refreshRepos() {
-    if (!auth) return;
+
+  if (b.action === "revoke") {
+    const token = String(b.token || "");
+    if (!TOKEN_SHAPE.test(token)) return L.send(res, 400, { error: "Bad request." });
     try {
-      if (!S.repos) {
-        const out = [];
-        for (let page = 1; page <= 3; page++) {
-          const r = await gh("GET", "/user/repos?per_page=100&sort=pushed&affiliation=owner,collaborator,organization_member&page=" + page, undefined, { need: "repo" });
-          const rows = Array.isArray(r.json) ? r.json : []; out.push(...rows);
-          if (rows.length < 100) break;
-        }
-        S.repos = out.filter((x) => x && x.full_name && !x.archived && (!x.permissions || x.permissions.push)).map((x) => ({ full: x.full_name, def: x.default_branch || "main" }));
-        for (const x of S.repos) S.info[x.full] = Object.assign(S.info[x.full] || {}, { def: x.def });
-      }
-    } catch { return; }                            // the list is a convenience: typing owner/name always works, and the push says what is wrong
-    if (S.view !== "repo") return;
-    const dl = $("ghRepoList"); dl.textContent = "";
-    for (const x of S.repos) { const o = document.createElement("option"); o.value = x.full; dl.appendChild(o); }
-  }
-  async function refreshBranches() {
-    const full = parseRepo($("ghRRepo").value);
-    if (!full || !auth) { paintRepoHints(); return; }
-    const my = ++S.seq;
-    try {
-      const info = S.info[full] && S.info[full].def && S.info[full].branches ? S.info[full] : null;
-      if (!info) {
-        const repo = await gh("GET", "/repos/" + full, undefined, { need: "repo" });
-        const br = await gh("GET", "/repos/" + full + "/branches?per_page=100", undefined, { need: "repo" });
-        S.info[full] = { def: repo.json.default_branch || "main", push: !repo.json.permissions || !!repo.json.permissions.push, branches: (Array.isArray(br.json) ? br.json : []).map((b) => b.name), more: Array.isArray(br.json) && br.json.length >= 100 };
-      }
-    } catch (e) { if (my === S.seq) paintRepoHints(explain(e)); return; }
-    if (my !== S.seq) return;
-    const i = S.info[full], dl = $("ghBranchList"); dl.textContent = "";
-    for (const b of i.branches) { const o = document.createElement("option"); o.value = b; dl.appendChild(o); }
-    if (!$("ghRBranch").value.trim()) $("ghRBranch").value = i.def;
-    paintRepoHints();
-  }
-  function paintRepoHints(problem) {
-    if (!dlg || !$("ghRGo")) return;
-    const full = parseRepo($("ghRRepo").value), i = full ? S.info[full] : null, b = $("ghRBranch").value.trim();
-    let hint = problem || "";
-    let pr = false;
-    if (!hint && i && i.def && b) {
-      if (b === i.def) hint = "This is the default branch.";
-      else { pr = true; hint = i.branches && !i.branches.includes(b) && !i.more ? "New branch: it will be created from " + i.def + "." : "Not the default branch (" + i.def + ")."; }
-    }
-    $("ghRBranchHint").textContent = hint;
-    $("ghRPr").disabled = !pr;                       // the row stays put: a row that appears or vanishes moves the Push button while it is being tapped
-    if (!pr) $("ghRPr").checked = false;
-    press("ghROne", S.repoScope === "one"); press("ghRAll", S.repoScope === "all");
-    $("ghRMsg").placeholder = S.repoScope === "one" ? "Update " + (H.tabs("one")[0] || { name: "file" }).name + " from Cronoff" : "Update files from Cronoff";
-  }
-  function targetPaths(tabs, dir) {
-    const out = [], seen = new Set();
-    for (const t of tabs) {
-      const rel = (t.path || t.name).replace(/\\/g, "/").replace(/^\/+/, "");
-      if (!rel.split("/").every(okSeg)) throw new GhError("invalid", "The file name \u201C" + t.name + "\u201D cannot be used as a path on GitHub. Rename the tab.");
-      const path = dir ? dir + "/" + rel : rel;
-      if (path.length > 250) throw new GhError("invalid", "The path for \u201C" + t.name + "\u201D is too long for GitHub.");
-      if (seen.has(path.toLowerCase())) throw new GhError("invalid", "Two tabs would land on the same path (" + path + "). Rename one.");
-      seen.add(path.toLowerCase()); out.push({ path, code: t.code, name: t.name });
-    }
-    return out;
-  }
-  async function refSha(full, branch) {            // the commit a branch points at, or "" when there is no such branch
-    try { const r = await gh("GET", "/repos/" + full + "/git/ref/heads/" + encPath(branch), undefined, { need: "repo" }); return r.json && r.json.object ? r.json.object.sha : ""; }
-    catch (e) { if (e instanceof GhError && e.kind === "notfound") return ""; throw e; }
-  }
-  async function pushRepo() {
-    const full = parseRepo($("ghRRepo").value);
-    if (!full) throw new GhError("invalid", "Type the repository as owner/name, for example yourname/my-code.");
-    if (!hasScope("repo")) throw new GhError("scope", scopeMessage("repo"));
-    const branchIn = $("ghRBranch").value.trim();
-    const dir = cleanDir($("ghRDir").value);
-    if (dir === null) throw new GhError("invalid", "The folder is not allowed. Use plain names separated by /, for example src/examples (no .. and no .git).");
-    const tabs = H.tabs(S.repoScope), targets = targetPaths(tabs, dir);
-    const msg = ($("ghRMsg").value.trim() || $("ghRMsg").placeholder).slice(0, 300);
-
-    prog("Checking the repository...");
-    const repo = await gh("GET", "/repos/" + full, undefined, { need: "repo" });
-    const def = repo.json.default_branch || "main";
-    if (repo.json.permissions && repo.json.permissions.push === false) throw new GhError("scope", "You do not have write access to " + full + ".");
-    const branch = branchIn || def;
-    if (!okBranch(branch)) throw new GhError("invalid", "That branch name is not allowed. Use letters, numbers, - _ . and / (no spaces, no ..).");
-    const have = await refSha(full, branch), isNew = !have;
-    if (isNew && branch === def) throw new GhError("notfound", "The default branch \u201C" + def + "\u201D has no commits yet. Make a first commit on GitHub (for example add a README), then push again.");
-    const readRef = isNew ? def : branch;           // a new branch starts as a copy of the default branch, so its files are the default branch's
-
-    // 1. look at every file first (read only): is it new, the same, or different?
-    const known = (link().shas) || {}, plan = [], diverged = [];
-    for (let k = 0; k < targets.length; k++) {
-      const t = targets[k];
-      prog("Checking " + (k + 1) + " of " + targets.length + ": " + t.path);
-      let remote = null;
-      try { remote = (await gh("GET", "/repos/" + full + "/contents/" + encPath(t.path) + "?ref=" + encodeURIComponent(readRef), undefined, { need: "repo" })).json; }
-      catch (e) { if (!(e instanceof GhError && e.kind === "notfound")) throw e; }
-      if (Array.isArray(remote) || (remote && remote.type && remote.type !== "file")) throw new GhError("invalid", "\u201C" + t.path + "\u201D is a folder or a link on GitHub, not a file. Pick another folder or rename the tab.");
-      const mine = await blobSha(t.code), key = full + "@" + branch + ":" + t.path, readKey = full + "@" + readRef + ":" + t.path;
-      if (remote && remote.sha) {
-        if (mine && remote.sha === mine) { plan.push(Object.assign(t, { same: true, key, sha: remote.sha })); continue; }
-        if (known[readKey] !== remote.sha) diverged.push(t.path);
-        plan.push(Object.assign(t, { sha: remote.sha, key }));
-      } else plan.push(Object.assign(t, { key }));
-    }
-    const replaceOk = $("ghRRep").checked;
-    if (diverged.length && !replaceOk) {
-      $("ghRRepRow").hidden = false;
-      $("ghRRepTxt").textContent = "Replace on GitHub: " + diverged.slice(0, 4).join(", ") + (diverged.length > 4 ? " and " + (diverged.length - 4) + " more" : "");
-      throw new GhError("conflict", "Not pushed. " + (diverged.length === 1 ? "This file is" : "These files are") + " already on GitHub with different content, and you have not pushed " + (diverged.length === 1 ? "it" : "them") + " from here before: " + diverged.slice(0, 4).join(", ") + (diverged.length > 4 ? " and " + (diverged.length - 4) + " more" : "") + ". Nothing was overwritten. Tick the box to add your version as a new commit (the old one stays in history), then push again.");
-    }
-    const todo = plan.filter((t) => !t.same), unchanged = plan.length - todo.length;
-
-    // 2. create the branch if it is new (never moves an existing branch)
-    if (todo.length && isNew) {
-      prog("Creating the branch " + branch + "...");
-      const base = await refSha(full, def);
-      if (!base) throw new GhError("notfound", "Could not read the default branch \u201C" + def + "\u201D.");
-      await gh("POST", "/repos/" + full + "/git/refs", { ref: "refs/heads/" + branch, sha: base }, { need: "repo" });
-    }
-
-    // 3. commit the files one after the other (the same branch cannot take two commits at once)
-    const done = [], shas = Object.assign({}, known);
-    let lastCommit = "";
-    for (let k = 0; k < todo.length; k++) {
-      const t = todo[k];
-      prog("Pushing " + (k + 1) + " of " + todo.length + ": " + t.path);
-      try {
-        const body = { message: msg, content: b64(t.code), branch }; if (t.sha) body.sha = t.sha;
-        const r = await gh("PUT", "/repos/" + full + "/contents/" + encPath(t.path), body, { need: "repo" });
-        done.push(t.path);
-        if (r.json && r.json.content && r.json.content.sha) shas[t.key] = r.json.content.sha;
-        if (r.json && r.json.commit && r.json.commit.html_url) lastCommit = r.json.commit.html_url;
-      } catch (e) {
-        if (e instanceof GhError && (e.kind === "conflict" || (e.kind === "invalid" && /sha/i.test(e.raw)))) {
-          setLink({ shas });
-          throw new GhError("conflict", "Conflict on \u201C" + t.path + "\u201D: it changed on GitHub while pushing (someone else committed, or the branch moved). Nothing was overwritten and nothing was forced. " + (done.length ? done.length + " earlier file" + (done.length === 1 ? " was" : "s were") + " already pushed. " : "") + "Push again to compare with the new version.");
-        }
-        if (e instanceof GhError && done.length) { setLink({ shas }); throw new GhError(e.kind, e.message + " " + done.length + " of " + todo.length + " files were pushed before this (" + done.slice(0, 3).join(", ") + (done.length > 3 ? "..." : "") + ").", e.raw); }
-        throw e;
-      }
-    }
-    for (const t of plan) if (t.same) shas[t.key] = t.sha;
-    setLink({ shas, repo: { full, branch, dir } });
-    $("ghRRepRow").hidden = true; $("ghRRep").checked = false;
-    if (isNew && S.info[full] && S.info[full].branches) { S.info[full].branches.push(branch); }
-
-    // 4. optional pull request
-    let prUrl = "", prNote = "";
-    if ($("ghRPr").checked && branch !== def) {
-      prog("Creating the pull request...");
-      try { prUrl = await makePr(full, branch, def, msg.split("\n")[0].slice(0, 120)); }
-      catch (e) { prNote = "The files are pushed, but the pull request was not created: " + explain(e); }
-    }
-    const parts = [(todo.length ? "Pushed " + todo.length + " file" + (todo.length === 1 ? "" : "s") + " to " + full + " on " + branch + (isNew ? " (new branch)" : "") + "." : "Nothing to push: GitHub already has " + (plan.length === 1 ? "this file" : "these files") + ".") + (todo.length && unchanged ? " " + unchanged + " unchanged file" + (unchanged === 1 ? " was" : "s were") + " skipped." : "")];
-    const cu = httpsUrl(lastCommit, "github.com"); if (cu) parts.push({ href: cu, text: "Open the last commit" });
-    const pu = httpsUrl(prUrl, "github.com"); if (pu) parts.push({ href: pu, text: "Open the pull request" });
-    showOk(parts);
-    if (prNote) { showErr(prNote); }
-    paintRepoHints();
-  }
-  async function makePr(full, head, base, title) {
-    try {
-      const r = await gh("POST", "/repos/" + full + "/pulls", { title: title || "Update from Cronoff", head, base, body: "Opened from Cronoff." }, { need: "repo" });
-      return r.json && r.json.html_url || "";
-    } catch (e) {
-      if (e instanceof GhError && e.kind === "invalid") {
-        if (/already exists/i.test(e.raw)) {
-          const owner = full.split("/")[0];
-          const l = await gh("GET", "/repos/" + full + "/pulls?state=open&head=" + encodeURIComponent(owner + ":" + head), undefined, { need: "repo" });
-          if (Array.isArray(l.json) && l.json[0]) return l.json[0].html_url || "";
-        }
-        if (/no commits between/i.test(e.raw)) throw new GhError("invalid", "this branch has nothing that " + base + " does not already have.");
-      }
-      throw e;
+      const r = await fetch(API_URL() + "/applications/" + encodeURIComponent(process.env.GITHUB_CLIENT_ID) + "/token", {
+        method: "DELETE",
+        headers: { Accept: "application/vnd.github+json", "Content-Type": "application/json", "User-Agent": "cronoff", Authorization: "Basic " + Buffer.from(process.env.GITHUB_CLIENT_ID + ":" + process.env.GITHUB_CLIENT_SECRET).toString("base64") },
+        body: JSON.stringify({ access_token: token }),
+      });
+      return L.send(res, 200, { revoked: r.status === 204 });       // a token from another app answers 404: nothing to do
+    } catch {
+      return L.send(res, 200, { revoked: false });
     }
   }
-
-  /* ---------- wiring ---------- */
-  function wire() {
-    $("ghOauthBtn").addEventListener("click", () => {
-      if (navigator.onLine === false) { clearMsg(); showErr(OFFLINE); return; }
-      try { H.save(); } catch {}
-      location.href = "/api/github?start=1";
-    });
-    $("ghTokBtn").addEventListener("click", () => guarded(connectToken));
-    $("ghTok").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); guarded(connectToken); } });
-    $("ghDisc").addEventListener("click", () => guarded(doDisconnect));
-
-    const gp = () => paintGist();
-    $("ghGOne").addEventListener("click", () => { S.scope = "one"; gp(); });
-    $("ghGAll").addEventListener("click", () => { S.scope = "all"; gp(); });
-    $("ghGUpd").addEventListener("click", () => { S.gistMode = "update"; gp(); });
-    $("ghGNew").addEventListener("click", () => { S.gistMode = "new"; gp(); });
-    $("ghGSecret").addEventListener("click", () => { S.pub = false; gp(); });
-    $("ghGPublic").addEventListener("click", () => { S.pub = true; gp(); });
-    $("ghGUnlink").addEventListener("click", () => { unlinkGist(); S.gistMode = "new"; clearMsg(); gp(); paintSettings(); });
-    $("ghGGo").addEventListener("click", () => guarded(pushGist));
-
-    $("ghROne").addEventListener("click", () => { S.repoScope = "one"; paintRepoHints(); });
-    $("ghRAll").addEventListener("click", () => { S.repoScope = "all"; paintRepoHints(); });
-    $("ghRRepo").addEventListener("change", () => { $("ghRBranch").value = ""; $("ghBranchList").textContent = ""; refreshBranches(); });
-    $("ghRRepo").addEventListener("input", () => { const f = parseRepo($("ghRRepo").value); if (f && S.info[f] && S.info[f].branches) { if (!$("ghRBranch").value) $("ghRBranch").value = S.info[f].def; refreshBranches(); } });
-    $("ghRBranch").addEventListener("input", () => paintRepoHints());
-    $("ghRGo").addEventListener("click", () => guarded(pushRepo));
-
-    $("ghLGo").addEventListener("click", () => guarded(loadGist));
-    $("ghLUrl").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); guarded(loadGist); } });
-  }
-
-  /* ---------- the GitHub part of the Settings panel ---------- */
-  function paintSettings() {
-    const st = $("ghStatus"); if (!st) return;
-    const lk = link();
-    st.textContent = auth ? "Connected as " + auth.login + (lk.gist ? ". This project is linked to a gist." : ".") : "Not connected. You can still load a gist.";
-    const c = $("ghConnect"), d = $("ghDisconnect");
-    if (c) c.textContent = auth ? "GitHub account" : "Connect GitHub";
-    if (d) d.hidden = !auth;
-    if (dlg && dlg.open && S.view === "connect") paintConnect();
-  }
-  function bindSettings() {
-    const on = (id, fn) => { const el = $(id); if (el) el.addEventListener("click", fn); };
-    on("ghConnect", () => open("connect"));
-    on("ghSetGist", () => open("gist"));
-    on("ghSetRepo", () => open("repo"));
-    on("ghSetLoad", () => open("load"));
-    on("ghDisconnect", async () => { await disconnect(); H.toast("Disconnected from GitHub. The token is deleted from this browser."); });
-  }
-
-  window.CronoffGitHub = {
-    open, connected: () => !!auth,
-    _t: { parseGistId, blobSha, cleanDir, okBranch, b64, errFrom, GhError },
-  };
-  bindSettings();
-  loadAuth().then(() => fromRedirect());
-})();
+  return L.send(res, 400, { error: "Bad request." });
+};
