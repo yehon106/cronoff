@@ -1,0 +1,3 @@
+{ "id": "csharp", "name": "C#", "ext": "cs", "file": "Program.cs", "mise": "dotnet@8", "bin": ["dotnet"],
+  "extra": { "Main.csproj": "<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable></PropertyGroup></Project>" },
+  "compile": "dotnet build --nologo -v q -o out", "run": "dotnet out/Main.dll", "image": "mcr.microsoft.com/dotnet/sdk:8.0" }
