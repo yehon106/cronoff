@@ -1,0 +1,13 @@
+{
+  "name": "cro-native",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "prepare-site": "node scripts/prepare-site.js",
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}
