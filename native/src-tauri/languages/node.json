@@ -1,0 +1,2 @@
+{ "id": "node", "name": "JavaScript (Node)", "ext": "mjs", "file": "main.mjs", "mise": "node@22", "bin": ["node"],
+  "run": "node {file}", "install": "npm install {pkg}", "repl": "node -i", "lsp": "typescript-language-server --stdio", "image": "node:22-slim" }

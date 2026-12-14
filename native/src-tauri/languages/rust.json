@@ -1,0 +1,2 @@
+{ "id": "rust", "name": "Rust", "ext": "rs", "file": "main.rs", "mise": "rust@stable", "bin": ["rustc"],
+  "compile": "rustc {file} -o {out}", "run": "{exe}", "lsp": "rust-analyzer", "image": "rust:1" }

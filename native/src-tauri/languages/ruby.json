@@ -1,0 +1,2 @@
+{ "id": "ruby", "name": "Ruby (native)", "ext": "rb", "file": "main.rb", "mise": "ruby@3.3", "bin": ["ruby"],
+  "run": "ruby {file}", "install": "gem install {pkg}", "repl": "irb --simple-prompt", "lsp": "solargraph stdio", "image": "ruby:3.3-slim" }

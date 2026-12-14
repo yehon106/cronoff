@@ -1,0 +1,2 @@
+{ "id": "kotlin", "name": "Kotlin", "ext": "kt", "file": "Main.kt", "mise": "kotlin@2", "bin": ["kotlinc"],
+  "compile": "kotlinc Main.kt -include-runtime -d main.jar", "run": "java -jar main.jar", "image": "zenika/kotlin" }

@@ -1,0 +1,2 @@
+{ "id": "java", "name": "Java", "ext": "java", "file": "Main.java", "mise": "java@temurin-21", "bin": ["javac"],
+  "compile": "javac Main.java", "run": "java -cp . Main", "lsp": "jdtls", "image": "eclipse-temurin:21" }

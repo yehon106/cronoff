@@ -1,0 +1,2 @@
+{ "id": "go", "name": "Go", "ext": "go", "file": "main.go", "mise": "go@1.23", "bin": ["go"],
+  "compile": "go build -o {out} {file}", "run": "{exe}", "lsp": "gopls", "image": "golang:1.23" }

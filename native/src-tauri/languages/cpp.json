@@ -1,0 +1,2 @@
+{ "id": "cpp", "name": "C++ (native)", "ext": "cpp", "file": "main.cpp", "bin": ["g++", "clang++"],
+  "compile": "g++ {file} -o {out}", "run": "{exe}", "lsp": "clangd", "image": "gcc:14" }

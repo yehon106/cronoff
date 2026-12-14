@@ -1,0 +1,2 @@
+{ "id": "c", "name": "C (native)", "ext": "c", "file": "main.c", "bin": ["gcc", "cc", "clang"],
+  "compile": "gcc {file} -o {out} -lm", "run": "{exe}", "lsp": "clangd", "image": "gcc:14" }

@@ -1,0 +1,2 @@
+{ "id": "python", "name": "Python", "ext": "py", "file": "main.py", "mise": "python@3.12", "bin": ["python3", "python"],
+  "run": "python {file}", "install": "pip install {pkg}", "repl": "python -u -i", "lsp": "pyright-langserver --stdio", "env": "venv", "image": "python:3.12-slim" }
