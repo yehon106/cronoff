@@ -137,14 +137,12 @@
   .pane.focus .paneHead .paneNum { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
   html[data-contrast="high"] .pane.focus .paneHead { border-top-width: 4px; text-decoration: underline; }
   .ftab.other { box-shadow: inset 0 -2px 0 var(--muted); }
-  #layHint { display: none; }
+  #layHint { display: block; }
   @media (max-width: 699px) {
     #rotate, #splitBtn { display: none; }
     #editorArea #pane2, #editorArea #paneDiv, #editorArea .paneHead { display: none; }
     #editorArea #pane1 { flex: 1 1 0; }
     main#main { flex-direction: column; }
-    #layPreset { display: none; }
-    #layHint { display: block; }
   }
   :is(#cm, #cm2) .cm-editor { height: 100%; background: transparent; color: var(--ink); }
   :is(#cm, #cm2) .cm-scroller { font: inherit !important; line-height: inherit !important; overflow: auto; }
@@ -708,6 +706,67 @@
   #watchAdd input { flex: 1; min-width: 0; font: inherit; font-size: 12.5px; background: var(--edit); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; }
   .dbp small { color: var(--muted); }
   .dbp .cd { color: #e5a000; }
+  /* ---------- Phase 12: split-pane layout ---------- */
+  html:not(.lyReady) #fsShell { visibility: hidden; }
+  #lyRoot { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; overflow: hidden; }
+  #lyRoot > * { flex: 1 1 0; min-width: 0; min-height: 0; }
+  #lyPark { display: none !important; }
+  .lySplit { display: flex; min-width: 0; min-height: 0; }
+  .lySplit[data-d="r"] { flex-direction: row; }
+  .lySplit[data-d="c"] { flex-direction: column; }
+  .lyLeaf { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg); overflow: hidden; }
+  .lyHead { flex: 0 0 auto; display: flex; align-items: stretch; height: 26px; background: var(--bar); border-bottom: 1px solid var(--line); }
+  .lyTabs { display: flex; min-width: 0; overflow: hidden; }
+  .lyTab { border: 0; border-radius: 0; background: transparent; color: var(--muted); padding: 0 12px; font-size: 12px; font-weight: 600; cursor: grab; touch-action: none; border-bottom: 2px solid transparent; }
+  .lyTab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+  .lyTitle { display: none; }
+  .lyActs { margin-left: auto; display: flex; align-items: center; gap: 4px; padding: 0 4px; }
+  .lyActs button { margin: 0; padding: 0 8px; height: 20px; font-size: 11.5px; }
+  .lyX { border: 0; background: transparent; padding: 0 9px; font-size: 16px; line-height: 1; color: var(--muted); }
+  .lyX:hover:not(:disabled) { color: var(--err); }
+  .lyBody { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; position: relative; }
+  .lyBody > * { flex: 1 1 0 !important; min-width: 0; min-height: 0; }
+  .lyDiv { flex: 0 0 6px; background: var(--line); touch-action: none; position: relative; z-index: 2; }
+  .lyDiv[data-d="r"] { cursor: col-resize; }
+  .lyDiv[data-d="c"] { cursor: row-resize; }
+  .lyDiv::after { content: ""; position: absolute; }
+  .lyDiv[data-d="r"]::after { inset: 0 -4px; }
+  .lyDiv[data-d="c"]::after { inset: -4px 0; }
+  .lyDiv:hover, .lyDiv.drag, .lyDiv:focus-visible { background: var(--accent); }
+  .lyDragging { user-select: none; }
+  .lyDragging iframe, body.lyDocking iframe { pointer-events: none; }
+  body.lyDocking { user-select: none; cursor: grabbing; }
+  .lyGhost { position: fixed; z-index: 200; pointer-events: none; padding: 3px 10px; font-size: 12px; font-weight: 600; background: var(--accent); color: var(--accent-ink); border-radius: 4px; }
+  .lyDrop { position: fixed; z-index: 190; pointer-events: none; background: color-mix(in srgb, var(--accent) 28%, transparent); border: 2px solid var(--accent); box-sizing: border-box; }
+  .lyDrop[hidden] { display: none; }
+  html[data-contrast="high"] .lyDrop { border-style: dashed; border-width: 3px; }
+  @media (pointer: coarse) { .lyDiv { flex-basis: 10px; } .lyDiv[data-d="r"]::after { inset: 0 -8px; } .lyDiv[data-d="c"]::after { inset: -8px 0; } .lyHead { height: 34px; } }
+  .lyBody > #fsSide { display: flex; border-right: 0; }
+  .lyBody > #dbgPanel { display: flex; height: auto; max-height: none; resize: none; border-bottom: 0; }
+  .lyBody > #stdinPanel:not([hidden]) { display: flex; flex-direction: column; border-top: 0; }
+  .lyBody > #stdinPanel #stdinBox { flex: 1 1 0; height: auto; max-height: none; resize: none; }
+  .lyBody > #histDlg { display: flex; width: auto; height: auto !important; max-width: none; border: 0; margin: 0; padding: 8px; background: var(--bar); color: var(--ink); }
+  .lyBody > #histDlg .histBody { flex-wrap: wrap; overflow: auto; }
+  .lyBody > #histDlg .histBody > * { min-width: 200px; }
+  #histDlg { display: none; }
+  #histDlg[open] { display: flex; }
+  #lyStash { display: none; }
+  #vizSec { position: relative; }
+  #vizSec #pvWrap { flex: 1 1 0; height: auto; max-height: none; resize: none; border-bottom: 0; }
+  #vizSec #gfxWrap { flex: 1 1 0; max-height: none; border-bottom: 0; }
+  #vizSec .vizEmpty { display: none; padding: 14px; color: var(--muted); font-size: 13px; }
+  #vizSec:not(:has(#pvWrap[style*="block"], #gfxWrap[style*="block"])) .vizEmpty { display: block; }
+  #lyBar { display: none; }
+  body.narrow #lyBar { display: flex; flex: 0 0 auto; background: var(--bar); border-top: 1px solid var(--line); }
+  #lyBar[hidden] { display: none !important; }
+  #lyBar button { flex: 1 1 0; min-width: 0; min-height: 48px; border: 0; border-radius: 0; background: transparent; color: var(--muted); font-size: 12px; padding: 0 2px; }
+  #lyBar button[aria-pressed="true"] { color: var(--ink); box-shadow: inset 0 3px 0 var(--accent); }
+  html[data-contrast="high"] #lyBar button[aria-pressed="true"] { text-decoration: underline; }
+  body.narrow .lyTabs, body.narrow .lyX { display: none; }
+  body.narrow .lyTitle { display: block; padding: 0 12px; line-height: 26px; font-size: 12px; font-weight: 600; color: var(--ink); }
+  body.narrow .lyLeaf[data-g="editor"] > .lyHead, body.narrow .lyLeaf[data-g="stdin"] > .lyHead { display: none; }
+  body.narrow #dbgBar { bottom: 48px !important; }
+  #layReset { margin-left: 6px; }
   @media (max-width: 699px) {
     #dbgBar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; border-top: 1px solid var(--line); border-bottom: 0; padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); gap: 4px; flex-wrap: wrap; justify-content: center; }
     #dbgBar button { flex: 1 1 30%; min-height: 46px; font-size: 14px; }
@@ -808,8 +867,8 @@
   <div class="setHead"><b>Editor settings</b><button id="setClose" type="button" aria-label="Close settings" title="Close (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button></div>
   <div class="setSec" role="group" aria-labelledby="layLbl">
     <div class="setLbl" id="layLbl">Layout</div>
-    <div class="setRow"><span id="layPresetLbl">Preset</span> <select id="layPreset" aria-labelledby="layPresetLbl"><option value="single">Single</option><option value="splitv">Split vertical (side by side)</option><option value="splith">Split horizontal (stacked)</option><option value="right">Console right</option><option value="custom" hidden>Custom</option></select></div>
-    <div class="setHint" id="layHint">Small screens always use one editor with the console at the bottom.</div>
+    <div class="setRow"><span id="layPresetLbl">Preset</span> <select id="layPreset" aria-labelledby="layPresetLbl"><option value="default">Default</option><option value="focus">Focus (editor only)</option><option value="side">Side-by-side (editor | output)</option><option value="debug">Debug (editor + variables + call stack)</option><option value="stacked">Stacked (phone)</option><option value="custom" hidden>Custom</option></select> <button id="layReset" type="button" title="Go back to the default layout">Reset layout</button></div>
+    <div class="setHint" id="layHint">Drag a panel title onto another panel to dock it.</div>
     <div class="setHint">Ctrl+\ splits or joins. Ctrl+1 / Ctrl+2 (or Alt+1 / Alt+2) pick a pane.</div>
   </div>
   <div class="setSec" role="group" aria-labelledby="keysLbl">
@@ -875,6 +934,7 @@
   <input id="fsInput" type="file" multiple hidden>
 </aside>
 <main id="main" data-layout="bottom">
+<div id="lyRoot">
   <section id="editorSec">
     <div id="shareBar" role="status" hidden>
       <span id="shMsg" class="shMsg"></span>
@@ -894,16 +954,13 @@
         <div class="codewrap"><div id="cm2" class="mono"></div></div>
       </div>
     </div>
-    <div id="stdinPanel">
-      <div class="stdinHead"><label for="stdinBox">Input (stdin)</label><span id="stdinHint"></span><button id="stdinClear" type="button" title="Empty the input box">Clear</button></div>
-      <textarea id="stdinBox" rows="2" placeholder="One line per input() / cin / gets / io.read. Leave empty to type input while the program runs." aria-label="Program input (stdin)" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
-    </div>
     <button id="probBar" hidden title="Click to jump to the problem"></button>
     <div id="keybar" role="toolbar" aria-label="Quick keys"></div>
   </section>
-  <div id="resizer" role="separator" aria-label="Drag to resize"></div>
-  <section id="outSec">
-    <div class="tab"><b>Output</b><button id="copyOut" title="Copy the output text">Copy</button><button id="clear">Clear</button></div>
+  <div id="stdinPanel">
+      <div class="stdinHead"><label for="stdinBox">Input (stdin)</label><span id="stdinHint"></span><button id="stdinClear" type="button" title="Empty the input box">Clear</button></div>
+      <textarea id="stdinBox" rows="2" placeholder="One line per input() / cin / gets / io.read. Leave empty to type input while the program runs." aria-label="Program input (stdin)" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+    </div>
     <div id="dbgPanel" data-wide="0" aria-label="Debugger panels">
       <div id="dbgTabs" role="tablist" aria-label="Debugger panels"><button type="button" role="tab" data-dp="vars" aria-selected="true">Variables</button><button type="button" role="tab" data-dp="stack" aria-selected="false">Call stack</button><button type="button" role="tab" data-dp="watch" aria-selected="false">Watch</button><button type="button" role="tab" data-dp="bps" aria-selected="false">Breakpoints</button></div>
       <div id="dbgGrid">
@@ -913,8 +970,13 @@
         <section data-dp="bps" aria-label="Breakpoints"><div class="dbgHead">Breakpoints<button type="button" id="bpClear" title="Remove every breakpoint">Remove all</button></div><div class="dbgBody" id="dbgBps"></div></section>
       </div>
     </div>
+  <section id="vizSec" aria-label="Output">
     <div id="pvWrap"></div>
     <div id="gfxWrap"><canvas id="gfx" width="640" height="480" tabindex="0" aria-label="Graphics window"></canvas></div>
+    <div class="vizEmpty">HTML pages and graphics show here when you run them.</div>
+  </section>
+  <section id="outSec">
+    <div id="lyStash"><button id="copyOut" title="Copy the output text">Copy</button><button id="clear">Clear</button></div>
     <pre id="out" class="mono" aria-live="polite"></pre>
     <div id="inputRow" class="mono">
       <span>input:</span>
@@ -922,8 +984,11 @@
       <button id="send">Send</button>
     </div>
   </section>
+</div>
+<div id="resizer" role="separator" aria-label="Drag to resize" hidden></div>
 </main>
 </div>
+<nav id="lyBar" aria-label="Panels" hidden></nav>
 
 <noscript><main style="padding:24px;font-family:system-ui,sans-serif;color:#e3e8ef;background:#14171c"><h1>Cronoff - free online code runner</h1><p>Cronoff runs Python, JavaScript, TypeScript, SQL, Lua, Ruby and C/C++ in your browser and works offline. It needs JavaScript turned on.</p><p><a href="/about.html" style="color:#19b5c8">About Cronoff</a> &middot; <a href="/python-runner.html" style="color:#19b5c8">Python runner</a></p></main></noscript>
 <dialog id="palDlg" aria-label="Command palette">
@@ -960,7 +1025,7 @@
   <input id="shUrl" type="text" readonly hidden aria-label="Share link" spellcheck="false" autocomplete="off">
   <div class="row"><button id="shClose" type="button">Close</button><button id="shDownload" type="button" hidden>Download as file</button><button id="shCopy" type="button" class="primary" disabled>Copy link</button><button id="shNative" type="button" hidden disabled>Share...</button></div>
 </dialog>
-<dialog id="histDlg" aria-labelledby="histTitle">
+<section id="histDlg" role="region" aria-labelledby="histTitle">
   <div class="histHead"><h2 id="histTitle">History</h2><button id="histClose" type="button" aria-label="Close history" title="Close">&times;</button></div>
   <p id="histNote"></p>
   <div class="histBody">
@@ -968,7 +1033,7 @@
     <div id="histDiff" aria-label="Changes between the chosen version and the current code"></div>
   </div>
   <div class="row"><button id="histSave" type="button">Save version</button><button id="histDelete" type="button" disabled>Delete version</button><button id="histRestore" type="button" class="primary" disabled>Restore this version</button></div>
-</dialog>
+</section>
 <dialog id="cfDlg" aria-labelledby="cfTitle">
   <h2 id="cfTitle">Conflict</h2>
   <p>A tab was changed on another device while it also had edits here. Choose what to keep for each tab.</p>
@@ -4707,6 +4772,565 @@ export function drawPickups(ctx) {
 }
 </script>
 <script src="/vendor/codemirror/cm.js"></script>
+<script id="layout-engine">
+/* ---------- Phase 12: split-pane layout engine ----------
+   Panels (Editor, Terminal, Output, Stdin, Debug, History, Sidebar) live in a tree: "s" nodes split row ("r") or column ("c"),
+   "g" nodes are tab groups of panels. Hidden panels wait in #lyPark, so every id the other phases use keeps working.
+   Phones (under 700px) ignore the free tree: presets only (Focus, Stacked), one column, bottom tab bar. */
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const KEY = "cronoff-layout2";
+  const root = $("lyRoot"), bar = $("lyBar"), body = document.body;
+  if (!root) return;
+  const narrowMq = window.matchMedia("(max-width: 699px)");
+  const isNarrow = () => narrowMq.matches;
+  const park = document.createElement("div");
+  park.id = "lyPark"; park.hidden = true; body.appendChild(park);
+
+  const PANELS = {
+    editor:   { title: "Editor",   el: $("editorSec"), minW: 240, minH: 150 },
+    terminal: { title: "Terminal", el: $("outSec"),    minW: 160, minH: 90, acts: ["copyOut", "clear"], stash: $("lyStash") },
+    output:   { title: "Output",   el: $("vizSec"),    minW: 160, minH: 90 },
+    stdin:    { title: "Stdin",    el: $("stdinPanel"), minW: 160, minH: 100 },
+    debug:    { title: "Debug",    el: $("dbgPanel"), minW: 240, minH: 150 },
+    history:  { title: "History",  el: $("histDlg"),  minW: 240, minH: 150 },
+    sidebar:  { title: "Files",    el: $("fsSide"),   minW: 180, minH: 120 },
+  };
+  const IDS = Object.keys(PANELS);
+  for (const id of IDS) { const p = PANELS[id]; if (p.acts) p.btns = p.acts.map($); }   // keep refs: they leave the document while a panel is being moved
+  const PRESETS = ["default", "focus", "side", "debug", "stacked"];
+  const g = (p, a) => ({ t: "g", p: p.slice(), a: a || p[0] });
+  const s = (d, c, w) => ({ t: "s", d, c, w: w.slice(), dw: w.slice() });
+
+  function build(name, phone) {
+    const edCol = () => s("c", [g(["editor"]), g(["stdin"])], [0.78, 0.22]);
+    const con = () => g(["terminal", "history"], "terminal");
+    const wrap = (m) => (phone ? m : s("r", [g(["sidebar"]), m], [0.2, 0.8]));
+    switch (name) {
+      case "focus": return g(["editor"]);
+      case "side": return wrap(s("r", [edCol(), s("c", [g(["debug"]), g(["output"]), con()], [0.4, 0.3, 0.3])], [0.55, 0.45]));
+      case "debug": return wrap(s("c", [s("r", [edCol(), g(["debug"])], [0.6, 0.4]), s("c", [g(["output"]), con()], [0.4, 0.6])], [0.68, 0.32]));
+      case "stacked": return wrap(s("c", [edCol(), g(["terminal", "output", "debug", "history"], "terminal")], [0.62, 0.38]));
+      default: return wrap(s("c", [edCol(), s("c", [g(["debug"]), g(["output"]), con()], [0.4, 0.3, 0.3])], [0.6, 0.4]));
+    }
+  }
+
+  /* ----- saved state ----- */
+  function check(n, seen, depth) {
+    if (!n || typeof n !== "object" || depth > 8) return false;
+    if (n.t === "g") {
+      if (!Array.isArray(n.p) || !n.p.length) return false;
+      for (const id of n.p) { if (!PANELS[id] || seen.has(id)) return false; seen.add(id); }
+      if (!n.p.includes(n.a)) n.a = n.p[0];
+      return true;
+    }
+    if (n.t !== "s" || (n.d !== "r" && n.d !== "c") || !Array.isArray(n.c) || n.c.length < 2 || n.c.length > 8) return false;
+    for (const k of ["w", "dw"]) {
+      if (!Array.isArray(n[k]) || n[k].length !== n.c.length || !n[k].every((x) => typeof x === "number" && isFinite(x) && x > 0)) return false;
+    }
+    return n.c.every((c) => check(c, seen, depth + 1));
+  }
+  const okTree = (t) => { const seen = new Set(); return check(t, seen, 0) && seen.has("editor"); };
+  function load() {
+    const st = { v: 1, preset: "default", tree: build("default"), ph: "stacked", phTree: build("stacked", true), pin: false };
+    let sv = null;
+    try { sv = JSON.parse(localStorage.getItem(KEY) || "null"); } catch {}
+    if (sv && sv.v === 1) {
+      if (sv.preset === "custom" || PRESETS.includes(sv.preset)) st.preset = sv.preset;
+      if (okTree(sv.tree)) st.tree = sv.tree;
+      if (sv.ph === "focus" || sv.ph === "stacked") st.ph = sv.ph;
+      if (okTree(sv.phTree)) st.phTree = sv.phTree;
+      st.pin = sv.pin === true;
+    }
+    return st;
+  }
+  const st = load();
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} }
+
+  /* ----- tree helpers ----- */
+  const FOCUS = g(["editor"]);
+  const tree = () => (isNarrow() ? (st.ph === "focus" ? FOCUS : st.phTree) : st.tree);
+  const T = () => (isNarrow() ? st.phTree : st.tree);   // the tree that edits apply to
+  const setT = (t) => { if (isNarrow()) st.phTree = t; else st.tree = t; };
+  function parentOf(t, n) {
+    if (t.t !== "s") return null;
+    for (const c of t.c) { if (c === n) return t; const p = parentOf(c, n); if (p) return p; }
+    return null;
+  }
+  function groupOf(t, id) {
+    if (t.t === "g") return t.p.includes(id) ? t : null;
+    for (const c of t.c) { const r = groupOf(c, id); if (r) return r; }
+    return null;
+  }
+  function replace(n, rep) {
+    const p = parentOf(T(), n);
+    if (!p) { setT(rep); return; }
+    p.c[p.c.indexOf(n)] = rep;
+  }
+  function removePanel(id) {
+    const gr = groupOf(T(), id);
+    if (!gr) return;
+    gr.p.splice(gr.p.indexOf(id), 1);
+    if (gr.a === id) gr.a = gr.p[0];
+    if (gr.p.length) return;
+    const p = parentOf(T(), gr);
+    if (!p) return;
+    const i = p.c.indexOf(gr);
+    p.c.splice(i, 1); p.w.splice(i, 1); p.dw.splice(i, 1);
+    if (p.c.length === 1) replace(p, p.c[0]);
+  }
+  function dock(id, target, zone) {
+    if (zone === "c") {
+      if (target.t !== "g") return;
+      if (target.p.includes(id)) { target.a = id; return; }
+      removePanel(id);
+      target.p.push(id); target.a = id;
+      return;
+    }
+    if (target.t === "g" && target.p.length === 1 && target.p[0] === id) return;
+    const d = zone === "l" || zone === "r" ? "r" : "c", first = zone === "l" || zone === "t";
+    const ng = g([id]);
+    removePanel(id);
+    const par = parentOf(T(), target);
+    if (par && par.d === d) {
+      const i = par.c.indexOf(target), tw = par.w[i], td = par.dw[i];
+      par.c.splice(first ? i : i + 1, 0, ng);
+      par.w.splice(i, 1, ...(first ? [tw * 0.4, tw * 0.6] : [tw * 0.6, tw * 0.4]));
+      par.dw.splice(i, 1, ...(first ? [td * 0.4, td * 0.6] : [td * 0.6, td * 0.4]));
+    } else {
+      replace(target, s(d, first ? [ng, target] : [target, ng], first ? [0.4, 0.6] : [0.6, 0.4]));
+    }
+  }
+  function mainNode() {
+    const t = T();
+    if (t.t === "s" && t.d === "r" && t.c[0].t === "g" && t.c[0].p.length === 1 && t.c[0].p[0] === "sidebar") return t.c[1];
+    return t;
+  }
+  function insertDefault(id) {
+    if (groupOf(T(), id)) return;
+    if (id === "sidebar") { setT(s("r", [g(["sidebar"]), T()], [0.2, 0.8])); return; }
+    const ed = groupOf(T(), "editor");
+    if (id === "stdin") { dock(id, ed, "b"); return; }
+    const fam = ["terminal", "output", "debug", "history"].find((x) => x !== id && groupOf(T(), x));
+    if (fam) {
+      const tg = groupOf(T(), "terminal") || groupOf(T(), fam);
+      dock(id, tg, id === "history" ? "c" : id === "terminal" ? "b" : "t");
+      return;
+    }
+    const m = mainNode();
+    replace(m, s("c", [m, g([id])], [0.62, 0.38]));
+  }
+
+  /* ----- what is visible right now ----- */
+  const hasViz = () => $("pvWrap").style.display === "block" || $("gfxWrap").style.display === "block";
+  function vis(id) {
+    switch (id) {
+      case "stdin": return !PANELS.stdin.el.hidden;
+      case "debug": return body.classList.contains("debugging");
+      case "history": return PANELS.history.el.hasAttribute("open");
+      case "sidebar": return !isNarrow() && body.classList.contains("fs-open");
+      case "output": return isNarrow() || st.pin || hasViz();
+      default: return true;
+    }
+  }
+  const visTabs = (n) => n.p.filter(vis);
+  const activeOf = (n) => { const v = visTabs(n); return v.length ? (v.includes(n.a) ? n.a : v[0]) : null; };
+  function sig(n) {
+    if (n.t === "g") { const a = activeOf(n); return a ? "g[" + visTabs(n).join(",") + "]" + a : ""; }
+    const parts = n.c.map(sig).filter(Boolean);
+    return parts.length ? n.d + "(" + parts.join(";") + ")" : "";
+  }
+  function minOf(n, d) {
+    if (n.t === "g") { const v = visTabs(n); return v.length ? Math.max(...v.map((id) => (d === "r" ? PANELS[id].minW : PANELS[id].minH))) : 0; }
+    const m = n.c.map((c) => minOf(c, d)).filter((x) => x > 0);
+    if (!m.length) return 0;
+    return n.d === d ? m.reduce((a, b) => a + b, 0) + 6 * (m.length - 1) : Math.max(...m);
+  }
+
+  /* ----- drawing ----- */
+  let lastSig = "", kickQ = 0;
+  function kick() {
+    if (kickQ) return;
+    kickQ = requestAnimationFrame(() => { kickQ = 0; window.dispatchEvent(new Event("resize")); });
+  }
+  const mk = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
+  const closable = (id) => id !== "editor" && id !== "debug";
+
+  function hidePanel(id) {
+    if (id === "sidebar") { if (body.classList.contains("fs-open")) $("fsHide").click(); return; }
+    if (id === "history") { if (PANELS.history.el.hasAttribute("open")) PANELS.history.el.close(); return; }
+    if (isNarrow()) { phoneToggle(id, true); return; }
+    removePanel(id);
+    if (id === "output") st.pin = false;
+    st.preset = "custom";
+    render(); save();
+  }
+
+  function buildEl(n) {
+    if (n.t === "g") {
+      const v = visTabs(n), a = activeOf(n);
+      if (!a) return null;
+      const el = mk("div", "lyLeaf");
+      el._n = n; el.dataset.g = a;
+      el.setAttribute("role", "region"); el.setAttribute("aria-label", PANELS[a].title + " panel");
+      const head = mk("div", "lyHead"), tabs = mk("div", "lyTabs");
+      tabs.setAttribute("role", "tablist");
+      for (const id of v) {
+        const b = mk("button", "lyTab");
+        b.type = "button"; b.dataset.p = id; b.textContent = PANELS[id].title;
+        b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(id === a));
+        b.title = "Click to show. Drag to dock it somewhere else.";
+        wireTab(b, id, n);
+        tabs.appendChild(b);
+      }
+      const title = mk("span", "lyTitle"); title.textContent = PANELS[a].title;
+      const acts = mk("div", "lyActs");
+      head.append(tabs, title, acts);
+      if (closable(a)) {
+        const x = mk("button", "lyX");
+        x.type = "button"; x.textContent = "\u00d7"; x.title = "Hide " + PANELS[a].title; x.setAttribute("aria-label", "Hide " + PANELS[a].title);
+        x.addEventListener("click", () => hidePanel(a));
+        head.appendChild(x);
+      }
+      const bd = mk("div", "lyBody");
+      bd.appendChild(PANELS[a].el);
+      if (PANELS[a].btns) acts.append(...PANELS[a].btns);
+      el.append(head, bd);
+      return el;
+    }
+    const kids = [];
+    n.c.forEach((c, i) => { const e = buildEl(c); if (e) kids.push({ e, i }); });
+    if (!kids.length) return null;
+    if (kids.length === 1) return kids[0].e;
+    const el = mk("div", "lySplit");
+    el.dataset.d = n.d; el._n = n;
+    kids.forEach((k, j) => {
+      k.e.style.flex = n.w[k.i] + " 1 0px";
+      k.e.style.minWidth = minOf(n.c[k.i], "r") + "px";
+      k.e.style.minHeight = minOf(n.c[k.i], "c") + "px";
+      if (j) el.appendChild(divider(n, kids[j - 1], k));
+      el.appendChild(k.e);
+    });
+    return el;
+  }
+
+  /* ----- dividers: drag, double-click reset, arrow keys ----- */
+  function divider(n, A, B) {
+    const d = mk("div", "lyDiv"), horiz = n.d === "r";
+    d.dataset.d = n.d; d.tabIndex = 0;
+    d.setAttribute("role", "separator"); d.setAttribute("aria-orientation", horiz ? "vertical" : "horizontal");
+    d.setAttribute("aria-label", "Resize panels. Double-click to reset. Arrow keys also work.");
+    const size = (e) => { const r = e.getBoundingClientRect(); return horiz ? r.width : r.height; };
+    let s0 = null;
+    const setPair = (sa, sb, wa, wb, newA) => {
+      const tot = sa + sb, minA = minOf(n.c[A.i], n.d), minB = minOf(n.c[B.i], n.d);
+      if (minA + minB <= tot) newA = Math.max(minA, Math.min(tot - minB, newA));
+      const W = wa + wb;
+      n.w[A.i] = Math.max(0.001, W * newA / tot); n.w[B.i] = Math.max(0.001, W - n.w[A.i]);
+      A.e.style.flexGrow = n.w[A.i]; B.e.style.flexGrow = n.w[B.i];
+      kick();
+    };
+    d.addEventListener("pointerdown", (ev) => {
+      if (ev.button) return;
+      d.setPointerCapture(ev.pointerId);
+      d.classList.add("drag"); root.classList.add("lyDragging");
+      s0 = { p: horiz ? ev.clientX : ev.clientY, sa: size(A.e), sb: size(B.e), wa: n.w[A.i], wb: n.w[B.i] };
+      ev.preventDefault();
+    });
+    d.addEventListener("pointermove", (ev) => {
+      if (!s0 || !d.hasPointerCapture(ev.pointerId)) return;
+      setPair(s0.sa, s0.sb, s0.wa, s0.wb, s0.sa + ((horiz ? ev.clientX : ev.clientY) - s0.p));
+    });
+    const end = (ev) => {
+      if (!s0) return;
+      s0 = null; d.classList.remove("drag"); root.classList.remove("lyDragging");
+      if (d.hasPointerCapture(ev.pointerId)) d.releasePointerCapture(ev.pointerId);
+      save(); kick();
+    };
+    d.addEventListener("pointerup", end); d.addEventListener("pointercancel", end);
+    d.addEventListener("dblclick", () => {
+      const W = n.w[A.i] + n.w[B.i], r = n.dw[A.i] / (n.dw[A.i] + n.dw[B.i]);
+      n.w[A.i] = W * r; n.w[B.i] = W - W * r;
+      A.e.style.flexGrow = n.w[A.i]; B.e.style.flexGrow = n.w[B.i];
+      save(); kick();
+    });
+    d.addEventListener("keydown", (ev) => {
+      const back = horiz ? "ArrowLeft" : "ArrowUp", fwd = horiz ? "ArrowRight" : "ArrowDown";
+      if (ev.key !== back && ev.key !== fwd) return;
+      ev.preventDefault();
+      const sa = size(A.e), sb = size(B.e), step = (sa + sb) * 0.03;
+      setPair(sa, sb, n.w[A.i], n.w[B.i], sa + (ev.key === fwd ? step : -step));
+      save();
+    });
+    return d;
+  }
+
+  /* ----- docking: drag a panel header onto another panel ----- */
+  let drag = null, ghost = null, drop = null, noClick = false;
+  function zoneAt(x, y) {
+    const e = document.elementFromPoint(x, y), leaf = e && e.closest && e.closest(".lyLeaf");
+    if (!leaf || !root.contains(leaf)) return null;
+    const r = leaf.getBoundingClientRect(), fx = (x - r.left) / r.width, fy = (y - r.top) / r.height;
+    const m = Math.min(fx, 1 - fx, fy, 1 - fy);
+    const z = m < 0.28 ? (m === fx ? "l" : m === 1 - fx ? "r" : m === fy ? "t" : "b") : "c";
+    const tn = leaf._n;
+    if (tn.p.length === 1 && tn.p[0] === drag.id) return null;
+    if (z === "c" && tn.p.includes(drag.id)) return null;
+    return { tn, z, r };
+  }
+  function showDrop(zn) {
+    if (!zn) { drop.hidden = true; return; }
+    const { r, z } = zn;
+    let x = r.left, y = r.top, w = r.width, h = r.height;
+    if (z === "l") w /= 2; else if (z === "r") { x += w / 2; w /= 2; } else if (z === "t") h /= 2; else if (z === "b") { y += h / 2; h /= 2; }
+    Object.assign(drop.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
+    drop.hidden = false;
+  }
+  function endDrag(commit, ev) {
+    if (!drag) return;
+    const dd = drag; drag = null;
+    document.removeEventListener("keydown", escDrag, true);
+    if (dd.on) {
+      noClick = true; setTimeout(() => { noClick = false; }, 0);
+      const zn = commit && ev ? (drag = dd, zoneAt(ev.clientX, ev.clientY)) : null;
+      drag = null;
+      if (ghost) { ghost.remove(); ghost = null; }
+      if (drop) { drop.remove(); drop = null; }
+      body.classList.remove("lyDocking");
+      if (zn) { dock(dd.id, zn.tn, zn.z); st.preset = "custom"; render(); save(); }
+    }
+    try { if (dd.b.hasPointerCapture(dd.pid)) dd.b.releasePointerCapture(dd.pid); } catch {}
+  }
+  const escDrag = (e) => { if (e.key === "Escape" && drag) { e.preventDefault(); e.stopPropagation(); endDrag(false); } };
+  function wireTab(b, id, n) {
+    b.addEventListener("click", () => {
+      if (noClick) return;
+      n.a = id; render(); save();
+    });
+    b.addEventListener("pointerdown", (ev) => {
+      if (ev.button || isNarrow()) return;
+      drag = { id, b, pid: ev.pointerId, x: ev.clientX, y: ev.clientY, on: false };
+      b.setPointerCapture(ev.pointerId);
+    });
+    b.addEventListener("pointermove", (ev) => {
+      if (!drag || drag.b !== b || ev.pointerId !== drag.pid) return;
+      if (!drag.on) {
+        if (Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) < 7) return;
+        drag.on = true;
+        ghost = mk("div", "lyGhost"); ghost.textContent = PANELS[id].title; body.appendChild(ghost);
+        drop = mk("div", "lyDrop"); drop.hidden = true; body.appendChild(drop);
+        body.classList.add("lyDocking");
+        document.addEventListener("keydown", escDrag, true);
+      }
+      ghost.style.left = ev.clientX + 12 + "px"; ghost.style.top = ev.clientY + 12 + "px";
+      showDrop(zoneAt(ev.clientX, ev.clientY));
+    });
+    b.addEventListener("pointerup", (ev) => { if (drag && drag.b === b) endDrag(true, ev); });
+    b.addEventListener("pointercancel", () => { if (drag && drag.b === b) endDrag(false); });
+  }
+
+  /* ----- the phone bar ----- */
+  const lowerGroup = () => groupOf(st.phTree, "terminal");
+  const lowerActive = () => { const gr = lowerGroup(); return gr ? activeOf(gr) : null; };
+  function updateBar() {
+    if (!bar) return;
+    const narrow = isNarrow();
+    bar.hidden = !narrow;
+    if (!narrow) return;
+    const items = [["editor", "Editor"], ["terminal", "Terminal"], ["output", "Output"]];
+    if (vis("debug")) items.push(["debug", "Debug"]);
+    if (vis("history")) items.push(["history", "History"]);
+    const la = lowerActive();
+    const btns = items.map(([id, label]) => {
+      const b = mk("button");
+      b.type = "button"; b.textContent = label; b.dataset.p = id;
+      b.setAttribute("aria-pressed", String(id === "editor" ? st.ph === "focus" : st.ph === "stacked" && la === id));
+      b.addEventListener("click", () => phoneShow(id));
+      return b;
+    });
+    const f = mk("button");
+    f.type = "button"; f.textContent = "Files"; f.id = "lyBarFiles";
+    f.setAttribute("aria-pressed", String(body.classList.contains("fs-open")));
+    f.addEventListener("click", () => $("fsBtn").click());
+    bar.replaceChildren(...btns, f);
+  }
+  function phoneShow(id) {
+    if (id === "editor") st.ph = "focus";
+    else { st.ph = "stacked"; const gr = groupOf(st.phTree, id); if (gr) gr.a = id; }
+    render(); save();
+  }
+  function phoneToggle(id, forceFocus) {
+    if (forceFocus || (st.ph === "stacked" && lowerActive() === id)) st.ph = "focus"; else phoneShow(id);
+    render(); save();
+  }
+
+  /* ----- render ----- */
+  const SCROLLERS = ".cm-scroller, #out, .dbgBody, #histList, .histMerge, #fsTree, #stdinBox, #pvWrap, #gfxWrap";
+  function render(force) {
+    const narrow = isNarrow();
+    body.classList.toggle("narrow", narrow);
+    const t = tree(), sg = (narrow ? "P" : "D") + sig(t);
+    if (force || sg !== lastSig) {
+      lastSig = sg;
+      const keep = document.activeElement;
+      const scr = [];
+      for (const id of IDS) PANELS[id].el.querySelectorAll(SCROLLERS).forEach((e) => { if (e.scrollTop || e.scrollLeft) scr.push([e, e.scrollTop, e.scrollLeft]); });
+      for (const id of IDS) { const p = PANELS[id]; if (p.btns) p.stash.append(...p.btns); }
+      for (const id of IDS) {
+        if (id === "sidebar" && narrow) { $("fsShell").insertBefore(PANELS.sidebar.el, $("main")); continue; }
+        park.appendChild(PANELS[id].el);
+      }
+      const el = buildEl(t);
+      root.replaceChildren(el);
+      for (const [e, top, left] of scr) { e.scrollTop = top; e.scrollLeft = left; }
+      if (keep && keep !== body && document.contains(keep) && keep.focus) { try { keep.focus({ preventScroll: true }); } catch {} }
+      kick();
+    }
+    updateBar();
+    const sel = $("layPreset");
+    if (sel) {
+      for (const o of sel.options) o.disabled = narrow && o.value !== "focus" && o.value !== "stacked" && o.value !== "custom";
+      sel.value = narrow ? st.ph : st.preset;
+      $("layHint").textContent = narrow
+        ? "Phone: choose Focus (editor only) or Stacked (editor on top, tabs below). Free docking is for bigger screens."
+        : "Drag a panel title onto another panel to dock it. Drag a divider to resize, double-click it to reset.";
+    }
+  }
+
+  /* ----- presets, reset, toggles ----- */
+  function preset(name) {
+    if (!PRESETS.includes(name)) return;
+    if (isNarrow()) {
+      if (name === "focus") st.ph = "focus";
+      else if (name === "stacked") { st.ph = "stacked"; st.phTree = build("stacked", true); }
+      else return;
+    } else { st.tree = build(name); st.preset = name; st.pin = false; autoDbg = false; }
+    render(true); save();
+  }
+  function reset() {
+    st.tree = build("default"); st.preset = "default"; st.ph = "stacked"; st.phTree = build("stacked", true); st.pin = false; autoDbg = false;
+    render(true); save();
+  }
+  function showPanel(id) {
+    if (isNarrow()) { phoneShow(id); return; }
+    if (!groupOf(st.tree, id)) { insertDefault(id); st.preset = "custom"; }
+    groupOf(st.tree, id).a = id;
+    if (id === "output") st.pin = true;
+    render(); save();
+  }
+  const isShown = (id) => (isNarrow() ? (st.ph === "stacked" && lowerActive() === id) : !!groupOf(st.tree, id) && vis(id));
+  function toggle(id) {
+    if (id === "sidebar") { $("fsBtn").click(); return; }
+    if (id === "stdin" && !vis("stdin") && groupOf(T(), "stdin")) return;   // this language has no stdin box
+    if (isNarrow()) { if (id === "terminal" || id === "output") phoneToggle(id); return; }
+    if (isShown(id)) hidePanel(id); else showPanel(id);
+  }
+  // Phase 4 compatibility: where is the console, and move it to the other side of the editor.
+  function dockOf() {
+    const t = PANELS.terminal.el, e = PANELS.editor.el;
+    if (!root.contains(t) || !root.contains(e)) return "bottom";
+    const a = t.getBoundingClientRect(), b = e.getBoundingClientRect();
+    return a.left >= b.right - 4 ? "right" : "bottom";
+  }
+  function toggleDock() {
+    if (isNarrow()) return;
+    const right = dockOf() === "right";
+    const edLeaf = groupOf(st.tree, "editor"), par = parentOf(st.tree, edLeaf);
+    const region = par && par.d === "c" && par.c.every((c) => c.t === "g" && c.p.every((p) => p === "editor" || p === "stdin")) ? par : edLeaf;
+    if (!groupOf(st.tree, "terminal")) insertDefault("terminal");
+    dock("terminal", region, right ? "b" : "r");
+    if (groupOf(st.tree, "output")) dock("output", groupOf(st.tree, "terminal"), "t");
+    st.preset = "custom"; render(true); save();
+  }
+
+  /* ----- History panel: #histDlg keeps its dialog API (open, showModal, close, "close" event) ----- */
+  function adoptHistory(el) {
+    Object.defineProperty(el, "open", { get: () => el.hasAttribute("open") });
+    el.showModal = () => { el.setAttribute("open", ""); showPanel("history"); };
+    el.show = el.showModal;
+    el.close = () => {
+      if (!el.hasAttribute("open")) return;
+      el.removeAttribute("open");
+      render();
+      el.dispatchEvent(new Event("close"));
+    };
+    return el;
+  }
+
+  /* ----- auto-reveal: the debugger, a program asking for input, a preview ----- */
+  let autoDbg = false, prevPh = null, lastDbg = false, lastViz = false, lastInput = false;
+  function onBody() {
+    const dbg = body.classList.contains("debugging"), open = body.classList.contains("fs-open");
+    if (dbg !== lastDbg) {
+      lastDbg = dbg;
+      if (isNarrow()) {
+        if (dbg) { prevPh = st.ph; st.ph = "stacked"; const gr = groupOf(st.phTree, "debug"); if (gr) gr.a = "debug"; }
+        else if (prevPh) { st.ph = prevPh; prevPh = null; const gr = lowerGroup(); if (gr) gr.a = "terminal"; }
+      } else if (dbg) {
+        const gr = groupOf(st.tree, "debug");
+        if (!gr) { insertDefault("debug"); autoDbg = true; } else gr.a = "debug";
+      } else {
+        if (autoDbg) { removePanel("debug"); autoDbg = false; }
+        const gr = groupOf(st.tree, "terminal");
+        if (gr && gr.p.includes("debug")) gr.a = "terminal";
+      }
+    }
+    if (open && !isNarrow() && !groupOf(st.tree, "sidebar")) insertDefault("sidebar");
+    render(); save();
+  }
+  function onInput() {
+    const on = $("inputRow").classList.contains("show");
+    if (on === lastInput) return;
+    lastInput = on;
+    if (!on) return;
+    if (isNarrow()) { st.ph = "stacked"; const gr = lowerGroup(); if (gr) gr.a = "terminal"; }
+    else { if (!groupOf(st.tree, "terminal")) insertDefault("terminal"); groupOf(st.tree, "terminal").a = "terminal"; }
+    render();
+  }
+  function onViz() {
+    const v = hasViz();
+    if (v === lastViz) return;
+    lastViz = v;
+    if (v) {
+      if (isNarrow()) { /* the bar shows Output; the person taps it */ }
+      else {
+        if (!groupOf(st.tree, "output") && groupOf(st.tree, "terminal")) insertDefault("output");
+        const gr = groupOf(st.tree, "output"); if (gr && gr.p.length > 1) gr.a = "output";
+      }
+    }
+    render();
+  }
+  const mo = (el, opts, fn) => new MutationObserver(fn).observe(el, opts);
+  mo(body, { attributes: true, attributeFilter: ["class"] }, onBody);
+  mo(PANELS.stdin.el, { attributes: true, attributeFilter: ["hidden"] }, () => render());
+  mo(PANELS.history.el, { attributes: true, attributeFilter: ["open"] }, () => render());
+  mo($("inputRow"), { attributes: true, attributeFilter: ["class"] }, onInput);
+  mo($("pvWrap"), { attributes: true, attributeFilter: ["style"] }, onViz);
+  mo($("gfxWrap"), { attributes: true, attributeFilter: ["style"] }, onViz);
+  narrowMq.addEventListener("change", () => render(true));
+
+  /* ----- Settings controls ----- */
+  const sel = $("layPreset");
+  if (sel) sel.addEventListener("change", () => { if (sel.value !== "custom") preset(sel.value); });
+  const rb = $("layReset");
+  if (rb) rb.addEventListener("click", reset);
+
+  /* ----- first draw, before the first paint ----- */
+  lastDbg = body.classList.contains("debugging"); lastViz = hasViz(); lastInput = $("inputRow").classList.contains("show");
+  if (!isNarrow() && body.classList.contains("fs-open") && !groupOf(st.tree, "sidebar")) insertDefault("sidebar");
+  render(true);
+  const ready = () => document.documentElement.classList.add("lyReady");
+  document.addEventListener("DOMContentLoaded", () => requestAnimationFrame(() => { render(true); ready(); }));
+  setTimeout(ready, 3000);
+
+  window.CronoffLayout = {
+    preset, reset, toggle, show: showPanel, hide: hidePanel, dockOf, toggleDock, adoptHistory,
+    isNarrow, vis, state: () => JSON.parse(JSON.stringify(st)), render: () => render(true),
+    canFree: () => !isNarrow(),
+  };
+})();
+</script>
 <script>
   const DEFAULT_CODE = "";   // new tabs start empty: Cronoff never fills in code for you
   const KEY = "pyro-code", LKEY = "pyro-layout";
@@ -5835,7 +6459,7 @@ export function drawPickups(ctx) {
   const isNarrow = () => narrowMq.matches;
   const curSplit = () => (isNarrow() ? "none" : L.split);
   // Phones turned sideways keep the old behaviour (console beside the code) until you choose a dock yourself.
-  const curDock = () => (isNarrow() ? "bottom" : (!L.dockSet && coarseMq.matches && innerWidth > innerHeight * 1.2 ? "right" : L.dock));
+  const curDock = () => window.CronoffLayout.dockOf();   // Phase 12: the layout tree decides where the console is
   const otherPick = (i) => (files.length < 2 ? -1 : (i + 1) % files.length);
   function saveLayout() {
     L.pa = [pane[0], pane[1]]; L.fo = focus;
@@ -5908,7 +6532,6 @@ export function drawPickups(ctx) {
       loadPane(0, true); loadPane(1, true);
       refresh();
     }
-    mainEl.dataset.layout = dock;
     areaEl.dataset.split = sp;
     $("rotate").textContent = "Console: " + (dock === "right" ? "Right" : "Bottom");
     $("rotate").setAttribute("aria-label", "Console position: " + dock + ". Click to move it to the " + (dock === "right" ? "bottom" : "right") + ".");
@@ -5923,11 +6546,6 @@ export function drawPickups(ctx) {
     } else {
       paneEls[0].style.flexBasis = ""; paneEls[1].style.flexBasis = "";
     }
-    const psel = $("layPreset");
-    if (psel) psel.value = PRESET_OF(L.split, narrow ? L.dock : dock);
-    const r = mainEl.getBoundingClientRect();
-    const total = (isHoriz() ? r.width : r.height) - 7;
-    outSec.style.flex = "0 0 " + Math.round(Math.min(L.fr[dock], maxFrac(total)) * total) + "px";
     updatePaneHeads();
   }
   function setSplit(mode) {
@@ -5959,12 +6577,8 @@ export function drawPickups(ctx) {
     L.dock = v === "right" ? "right" : "bottom"; L.dockSet = true;
     setSplit(v === "splitv" ? "v" : v === "splith" ? "h" : "none");
   }
-  $("rotate").addEventListener("click", () => {
-    L.dock = curDock() === "right" ? "bottom" : "right"; L.dockSet = true;
-    saveLayout(); applyLayout();
-  });
+  $("rotate").addEventListener("click", () => { window.CronoffLayout.toggleDock(); applyLayout(); });
   $("splitBtn").addEventListener("click", () => { toggleSplit(); codeEl.focus(); });
-  $("layPreset").addEventListener("change", (e) => applyPreset(e.target.value));
   paneEls.forEach((el, n) => {
     el.addEventListener("pointerdown", () => focusPane(n), true);
     el.addEventListener("focusin", () => focusPane(n));
@@ -9260,7 +9874,7 @@ box-shadow|Shadow
     $("cfClose").addEventListener("click", () => cfDlg.close());
 
     /* ----- history panel ----- */
-    const histDlg = $("histDlg"), histList = $("histList"), histDiff = $("histDiff"), histNote = $("histNote"), histTitle = $("histTitle"), histRestore = $("histRestore"), histDelete = $("histDelete");
+    const histDlg = window.CronoffLayout.adoptHistory($("histDlg")), histList = $("histList"), histDiff = $("histDiff"), histNote = $("histNote"), histTitle = $("histTitle"), histRestore = $("histRestore"), histDelete = $("histDelete");
     let hist = { cid: "", sel: "", mv: null };
     const KIND = { auto: "Auto", run: "Run", manual: "Saved", restore: "Safety", cloud: "Cloud" };
     function noteText() {
@@ -10601,7 +11215,17 @@ box-shadow|Shadow
       { id: "fontSize", label: "Change font size", title: "Change font size", group: "Look", def: "Alt+Z", kw: "text zoom bigger smaller", level: fontLevel },
       { id: "split", label: "Toggle split", title: "Toggle split", group: "Layout", def: "Mod+\\", kw: "panes side by side two editors", enabled: () => !isNarrow(), run: () => { toggleSplit(); codeEl.focus(); } },
       { id: "dock", label: "Dock console", title: () => "Dock console " + (dockNow() === "right" ? "at the bottom" : "on the right"), group: "Layout", def: "Alt+Shift+D", kw: "output move rotate", enabled: () => !isNarrow(),
-        run: () => { L.dock = dockNow() === "right" ? "bottom" : "right"; L.dockSet = true; saveLayout(); applyLayout(); } },
+        run: () => { window.CronoffLayout.toggleDock(); applyLayout(); } },
+      { id: "layDefault", label: "Layout: Default", title: "Layout: Default", group: "Layout", def: "", kw: "preset panels editor output", enabled: () => !isNarrow(), run: () => window.CronoffLayout.preset("default") },
+      { id: "layFocus", label: "Layout: Focus", title: "Layout: Focus", group: "Layout", def: "", kw: "preset editor only zen", run: () => window.CronoffLayout.preset("focus") },
+      { id: "laySide", label: "Layout: Side-by-side", title: "Layout: Side-by-side", group: "Layout", def: "", kw: "preset editor output columns", enabled: () => !isNarrow(), run: () => window.CronoffLayout.preset("side") },
+      { id: "layDebug", label: "Layout: Debug", title: "Layout: Debug", group: "Layout", def: "", kw: "preset variables call stack", enabled: () => !isNarrow(), run: () => window.CronoffLayout.preset("debug") },
+      { id: "layStacked", label: "Layout: Stacked", title: "Layout: Stacked", group: "Layout", def: "", kw: "preset phone column tabs", run: () => window.CronoffLayout.preset("stacked") },
+      { id: "layReset", label: "Layout: Reset", title: "Layout: Reset", group: "Layout", def: "", kw: "preset default restore panels", run: () => window.CronoffLayout.reset() },
+      { id: "togSidebar", label: "Toggle Sidebar", title: "Toggle Sidebar", group: "Layout", def: "Mod+B", kw: "files explorer panel", run: () => window.CronoffLayout.toggle("sidebar") },
+      { id: "togOutput", label: "Toggle Output", title: "Toggle Output", group: "Layout", def: "", kw: "preview graphics panel", run: () => window.CronoffLayout.toggle("output") },
+      { id: "togTerminal", label: "Toggle Terminal", title: "Toggle Terminal", group: "Layout", def: "Mod+J", kw: "console bottom panel text", run: () => window.CronoffLayout.toggle("terminal") },
+      { id: "togStdin", label: "Toggle Stdin", title: "Toggle Stdin", group: "Layout", def: "", kw: "input panel", run: () => window.CronoffLayout.toggle("stdin") },
       { id: "packages", label: "Open Packages", title: "Open Packages", group: "Open", def: "Alt+P", kw: "pip micropip npm install modules", run: () => $("pkgBtn").click() },
       { id: "settings", label: "Open Settings", title: "Open Settings", group: "Open", def: "Mod+,", kw: "options preferences keymap vim emacs", run: () => { setPanelOpen(true); $("setClose").focus(); } },
       { id: "clear", label: "Clear console", title: "Clear console", group: "Output", def: "Alt+C", kw: "output empty wipe", run: () => clearOut(tid()) },
