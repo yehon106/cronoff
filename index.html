@@ -7060,7 +7060,7 @@ export function drawPickups(ctx) {
       markTabs();
     } else if (m.type === "done") {
       if (!run) return;
-      write("--- finished ---\n", "info", id);
+      write("--- finished" + (run.startedAt ? " in " + ((performance.now() - run.startedAt) / 1000).toFixed(2) + " s" : "") + " ---\n", "info", id);
       delete runs[id];
       if (slot.owner === id) slot.owner = null;
       tabMark[id] = run.err && id !== tid() ? "err" : "";
@@ -7111,7 +7111,7 @@ export function drawPickups(ctx) {
     if (LANGS[k].preview) { runPreview(id); return; }
     if (LANGS[k].assets) { write("CSS is used by HTML tabs. Open the .html tab and press Run there.\n", "info", id); return; }
     if (LANGS[k].remote) { runRemote(k, id); return; }
-    runs[id] = { dbg: dbg || null, key: k, input: false, ctl: null, slot: null, err: false, errText: "", errLine: 0, errFile: "", code: codeEl.value, stdinLines: stdinLinesOf(stdinBox.value), stdinPos: 0, stdinWarned: false,
+    runs[id] = { startedAt: performance.now(), dbg: dbg || null, key: k, input: false, ctl: null, slot: null, err: false, errText: "", errLine: 0, errFile: "", code: codeEl.value, stdinLines: stdinLinesOf(stdinBox.value), stdinPos: 0, stdinWarned: false,
                  project: settings.linkTabs ? files.map((f) => ({ name: f.name, code: f.id === id ? codeEl.value : f.code })) : [] };   // the code as it was when Run was pressed
     if (mount && k === "py") {      // Phase 6: every file of the opened folder (open tabs win, so unsaved edits are used) is mounted next to the program
       const by = new Map(mount.files.map((m) => [m.name, { name: m.name, data: m.data }]));
@@ -11193,9 +11193,58 @@ box-shadow|Shadow
       return { kind: "font", items };
     };
 
+    /* ----- templates, search all tabs, time limit, run time, click "line N" ----- */
+    const TEMPLATES = [
+      ["Python: guess the number", "guess.py", 'import random\nsecret = random.randint(1, 100)\nwhile True:\n    n = int(input("Guess 1-100: "))\n    if n == secret:\n        print("Correct!")\n        break\n    print("Too low" if n < secret else "Too high")\n'],
+      ["Python: turtle star", "star.py", "import turtle\nt = turtle.Turtle()\nfor _ in range(5):\n    t.forward(150)\n    t.right(144)\n"],
+      ["JavaScript: bubble sort", "sort.js", "const a = [5, 2, 9, 1, 7];\nfor (let i = 0; i < a.length; i++)\n  for (let j = 0; j + 1 < a.length - i; j++)\n    if (a[j] > a[j + 1]) [a[j], a[j + 1]] = [a[j + 1], a[j]];\nconsole.log(a.join(\", \"));\n"],
+      ["HTML: click counter", "counter.html", '<!doctype html>\n<button id="b">Clicks: 0</button>\n<script>\n  let n = 0;\n  b.onclick = () => b.textContent = "Clicks: " + ++n;\n<\/script>\n'],
+    ];
+    const templateLevel = () => ({ kind: "template", items: TEMPLATES.map(([label, name, code]) => ({ label, run: () => {
+      if (files.length >= MAX_TABS) return;
+      files.push({ id: newFileId(), name: uniqueName(name, -1), code, stdin: "" });
+      switchTo(files.length - 1);
+    } })) });
+    function goLine(n) {
+      const v = codeEl.value.split("\n");
+      if (n < 1 || n > v.length) return;
+      const pos = v.slice(0, n - 1).reduce((t, l) => t + l.length + 1, 0);
+      codeEl.focus(); codeEl.setSelectionRange(pos, pos + v[n - 1].length); curEd.revealLine(n);
+    }
+    const findLevel = () => {
+      const items = [];
+      files.forEach((f, i) => f.code.split("\n").forEach((l, k) => {
+        if (l.trim() && items.length < 3000) items.push({ label: f.name + ":" + (k + 1) + "  " + l.trim().slice(0, 90), run: () => { switchTo(i); goLine(k + 1); } });
+      }));
+      return { kind: "find", items };
+    };
+    const LKEY = "cronoff-time-limit";
+    const limitNow = () => { try { return Number(localStorage.getItem(LKEY)) || 0; } catch { return 0; } };
+    const limitLevel = () => ({ kind: "limit", items: [0, 10, 30, 60, 300].map((n) => ({ label: n ? n + " seconds" : "Off", current: limitNow() === n, run: () => { try { localStorage.setItem(LKEY, String(n)); } catch {} } })) });
+    const timed = new Map();   // run object -> start time
+    setInterval(() => {
+      const now = performance.now(), max = limitNow();
+      for (const id in runs) {
+        const r = runs[id];
+        if (!timed.has(r)) timed.set(r, now);
+        else if (max && !r.dbg && !r.input && now - timed.get(r) > max * 1000) { write("[Stopped: over the " + max + " second time limit]\n", "info", id); stopRun(id, true); updateUI(); markTabs(); }
+      }
+      const live = new Set(Object.values(runs));
+      for (const r of timed.keys()) if (!live.has(r)) timed.delete(r);
+    }, 250);
+    outEl.addEventListener("click", () => {
+      const sel = getSelection();
+      if (!sel.isCollapsed || !sel.anchorNode) return;
+      const t = sel.anchorNode.textContent || "", at = sel.anchorOffset, re = /\bline (\d+)|\.[a-z]+:(\d+)/gi;
+      for (let m; (m = re.exec(t)); ) if (at >= m.index && at <= m.index + m[0].length) { goLine(Number(m[1] || m[2])); return; }
+    });
+
     /* ----- the commands ----- */
     // def = default shortcut, aliases = extra shortcuts that always work (not changeable), enabled() greys a command out.
     const CMDS = [
+      { id: "templates", label: "New from template", title: "New from template", group: "Tabs", def: "", kw: "example starter gallery game", enabled: () => files.length < MAX_TABS, level: templateLevel },
+      { id: "findAll", label: "Search all tabs", title: "Search all tabs", group: "Editor", def: "", kw: "find files project text", level: findLevel },
+      { id: "timeLimit", label: "Run time limit", title: "Run time limit", group: "Run", def: "", kw: "timeout infinite loop stop", level: limitLevel },
       { id: "palette", label: "Command palette", title: "Command palette", group: "General", def: "Mod+K", aliases: ["F1"], hidden: true, run: () => openPalette() },
       { id: "run", label: "Run", title: "Run", group: "Run", def: "Mod+Enter", aliases: IS_MAC ? ["Ctrl+Enter"] : [], kw: "execute start play", enabled: () => !runBtn.disabled, run: () => run() },
       { id: "stop", label: "Stop", title: "Stop", group: "Run", def: "Mod+.", kw: "halt cancel kill", enabled: () => !stopBtn.disabled, run: () => stopRun(tid()) },
