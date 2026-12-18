@@ -19,3 +19,4 @@ jobs:
           node local-server/cronoff-server.js --port 3000 &
           sleep 3
           node tests/smoke.mjs
+          node tests/tests-challenges.mjs
