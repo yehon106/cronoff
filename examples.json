@@ -1,0 +1,233 @@
+{
+ "py": [
+  {
+   "title": "Greet by name",
+   "code": "name = input(\"Your name: \")\nprint(f\"Hello, {name}!\")\n",
+   "stdin": "Ada"
+  },
+  {
+   "title": "FizzBuzz",
+   "code": "for i in range(1, 31):\n    print(\"Fizz\" * (i % 3 == 0) + \"Buzz\" * (i % 5 == 0) or i)\n"
+  },
+  {
+   "title": "Word count",
+   "code": "text = \"the cat saw the dog and the bird\"\ncounts = {}\nfor w in text.split():\n    counts[w] = counts.get(w, 0) + 1\nfor w, n in sorted(counts.items(), key=lambda p: -p[1]):\n    print(w, n)\n"
+  }
+ ],
+ "js": [
+  {
+   "title": "Array tools",
+   "code": "const prices = [4, 8, 15, 16, 23];\nconsole.log(prices.filter(p => p > 10).map(p => p * 2));\nconsole.log(prices.reduce((a, b) => a + b, 0));\n"
+  },
+  {
+   "title": "Async countdown",
+   "code": "const wait = ms => new Promise(r => setTimeout(r, ms));\nfor (let i = 3; i > 0; i--) {\n  console.log(i);\n  await wait(300);\n}\nconsole.log(\"Go!\");\n"
+  },
+  {
+   "title": "Stack class",
+   "code": "class Stack {\n  items = [];\n  push(x) { this.items.push(x); }\n  pop() { return this.items.pop(); }\n}\nconst s = new Stack();\ns.push(1); s.push(2);\nconsole.log(s.pop(), s.items);\n"
+  }
+ ],
+ "ts": [
+  {
+   "title": "Typed shapes",
+   "code": "interface Rect { w: number; h: number }\nconst area = (r: Rect): number => r.w * r.h;\nconsole.log(area({ w: 3, h: 4 }));\n"
+  },
+  {
+   "title": "Generic function",
+   "code": "function last<T>(list: T[]): T { return list[list.length - 1]; }\nconsole.log(last([1, 2, 3]), last([\"a\", \"b\"]));\n"
+  },
+  {
+   "title": "Union types",
+   "code": "type Result = { ok: true; value: number } | { ok: false; error: string };\nfunction half(n: number): Result {\n  return n % 2 === 0 ? { ok: true, value: n / 2 } : { ok: false, error: \"odd\" };\n}\nconsole.log(half(8), half(3));\n"
+  }
+ ],
+ "html": [
+  {
+   "title": "Click counter",
+   "code": "<!doctype html>\n<button id=\"b\">Clicks: 0</button>\n<script>\n  let n = 0;\n  b.onclick = () => b.textContent = \"Clicks: \" + ++n;\n</script>\n"
+  },
+  {
+   "title": "To-do list",
+   "code": "<!doctype html>\n<input id=\"i\" placeholder=\"New task\"> <button id=\"add\">Add</button>\n<ul id=\"list\"></ul>\n<script>\n  add.onclick = () => {\n    if (!i.value) return;\n    const li = document.createElement(\"li\");\n    li.textContent = i.value;\n    li.onclick = () => li.remove();\n    list.append(li);\n    i.value = \"\";\n  };\n</script>\n"
+  },
+  {
+   "title": "Canvas circles",
+   "code": "<!doctype html>\n<canvas id=\"c\" width=\"300\" height=\"200\"></canvas>\n<script>\n  const g = c.getContext(\"2d\");\n  for (let n = 0; n < 40; n++) {\n    g.fillStyle = `hsl(${n * 9} 70% 55%)`;\n    g.beginPath();\n    g.arc(Math.random() * 300, Math.random() * 200, 12, 0, 7);\n    g.fill();\n  }\n</script>\n"
+  }
+ ],
+ "css": [
+  {
+   "title": "Card",
+   "code": ".card {\n  max-width: 260px;\n  padding: 16px;\n  border: 1px solid #ccc;\n  border-radius: 8px;\n}\n"
+  },
+  {
+   "title": "Flex centering",
+   "code": "body {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  min-height: 100vh;\n  margin: 0;\n}\n"
+  },
+  {
+   "title": "Pulse animation",
+   "code": ".pulse {\n  animation: pulse 1s infinite alternate;\n}\n@keyframes pulse {\n  to { transform: scale(1.15); }\n}\n"
+  }
+ ],
+ "sql": [
+  {
+   "title": "Filter and sort",
+   "code": "CREATE TABLE pets (name TEXT, kind TEXT, age INT);\nINSERT INTO pets VALUES ('Mia','cat',3), ('Rex','dog',5), ('Tom','cat',8);\nSELECT * FROM pets WHERE kind = 'cat' ORDER BY age DESC;\n"
+  },
+  {
+   "title": "Group totals",
+   "code": "CREATE TABLE sales (city TEXT, amount INT);\nINSERT INTO sales VALUES ('Haifa',10), ('Eilat',7), ('Haifa',5);\nSELECT city, SUM(amount) AS total FROM sales GROUP BY city;\n"
+  },
+  {
+   "title": "Join tables",
+   "code": "CREATE TABLE a (id INT, name TEXT);\nCREATE TABLE b (a_id INT, book TEXT);\nINSERT INTO a VALUES (1,'Orwell'), (2,'Austen');\nINSERT INTO b VALUES (1,'1984'), (2,'Emma');\nSELECT name, book FROM a JOIN b ON a.id = b.a_id;\n"
+  }
+ ],
+ "lua": [
+  {
+   "title": "Greet",
+   "code": "io.write(\"Your name: \")\nlocal name = io.read()\nprint(\"Hello, \" .. name)\n",
+   "stdin": "Ada"
+  },
+  {
+   "title": "Table sum",
+   "code": "local t, sum = {3, 1, 4, 1, 5}, 0\nfor _, v in ipairs(t) do sum = sum + v end\nprint(\"Sum:\", sum)\n"
+  },
+  {
+   "title": "Fibonacci",
+   "code": "local a, b = 0, 1\nfor i = 1, 10 do\n  print(a)\n  a, b = b, a + b\nend\n"
+  }
+ ],
+ "rb": [
+  {
+   "title": "Greet",
+   "code": "print \"Your name: \"\nname = gets.chomp\nputs \"Hello, #{name}!\"\n",
+   "stdin": "Ada"
+  },
+  {
+   "title": "Squares",
+   "code": "puts (1..5).map { |n| n * n }.inspect\n"
+  },
+  {
+   "title": "Letter frequency",
+   "code": "\"banana\".chars.tally.each { |c, n| puts \"#{c}: #{n}\" }\n"
+  }
+ ],
+ "cpp": [
+  {
+   "title": "Sum two numbers",
+   "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << a + b << endl;\n    return 0;\n}\n",
+   "stdin": "3 4"
+  },
+  {
+   "title": "Times table",
+   "code": "#include <iostream>\nusing namespace std;\nint main() {\n    for (int i = 1; i <= 10; i++) cout << \"7 x \" << i << \" = \" << 7 * i << endl;\n    return 0;\n}\n"
+  },
+  {
+   "title": "Array maximum",
+   "code": "#include <cstdio>\nint main() {\n    int a[5] = {3, 9, 2, 8, 1};\n    int m = a[0];\n    for (int i = 1; i < 5; i++) if (a[i] > m) m = a[i];\n    printf(\"Max: %d\\n\", m);\n    return 0;\n}\n"
+  }
+ ],
+ "scm": [
+  {
+   "title": "Factorial",
+   "code": "(define (fact n) (if (= n 0) 1 (* n (fact (- n 1)))))\n(display (fact 10))\n(newline)\n"
+  },
+  {
+   "title": "Map a list",
+   "code": "(display (map (lambda (x) (* x x)) '(1 2 3 4)))\n(newline)\n"
+  },
+  {
+   "title": "Count down",
+   "code": "(define (down n)\n  (when (> n 0)\n    (display n)\n    (newline)\n    (down (- n 1))))\n(down 5)\n"
+  }
+ ],
+ "pl": [
+  {
+   "title": "Family tree",
+   "code": "parent(dana, noam).\nparent(noam, tal).\ngrandparent(X, Z) :- parent(X, Y), parent(Y, Z).\n?- grandparent(Who, tal).\n"
+  },
+  {
+   "title": "List length",
+   "code": "len([], 0).\nlen([_|T], N) :- len(T, M), N is M + 1.\n?- len([a,b,c], N).\n"
+  },
+  {
+   "title": "Colors",
+   "code": "color(red). color(green). color(blue).\n?- color(C).\n"
+  }
+ ],
+ "java": [
+  {
+   "title": "Hello",
+   "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, world!\");\n    }\n}\n"
+  },
+  {
+   "title": "Sum input",
+   "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner s = new Scanner(System.in);\n        System.out.println(s.nextInt() + s.nextInt());\n    }\n}\n",
+   "stdin": "3 4"
+  },
+  {
+   "title": "List loop",
+   "code": "import java.util.List;\npublic class Main {\n    public static void main(String[] args) {\n        for (String f : List.of(\"apple\", \"kiwi\")) System.out.println(f);\n    }\n}\n"
+  }
+ ],
+ "cs": [
+  {
+   "title": "Hello",
+   "code": "using System;\nclass Program {\n    static void Main() { Console.WriteLine(\"Hello, world!\"); }\n}\n"
+  },
+  {
+   "title": "Sum input",
+   "code": "using System;\nclass Program {\n    static void Main() {\n        int a = int.Parse(Console.ReadLine()), b = int.Parse(Console.ReadLine());\n        Console.WriteLine(a + b);\n    }\n}\n",
+   "stdin": "3\n4"
+  },
+  {
+   "title": "LINQ squares",
+   "code": "using System;\nusing System.Linq;\nclass Program {\n    static void Main() { Console.WriteLine(string.Join(\", \", Enumerable.Range(1, 5).Select(n => n * n))); }\n}\n"
+  }
+ ],
+ "go": [
+  {
+   "title": "Hello",
+   "code": "package main\nimport \"fmt\"\nfunc main() { fmt.Println(\"Hello, world!\") }\n"
+  },
+  {
+   "title": "Slice sum",
+   "code": "package main\nimport \"fmt\"\nfunc main() {\n\tsum := 0\n\tfor _, v := range []int{3, 1, 4} {\n\t\tsum += v\n\t}\n\tfmt.Println(sum)\n}\n"
+  },
+  {
+   "title": "Map lookup",
+   "code": "package main\nimport \"fmt\"\nfunc main() {\n\tages := map[string]int{\"Ada\": 36}\n\tif a, ok := ages[\"Ada\"]; ok {\n\t\tfmt.Println(a)\n\t}\n}\n"
+  }
+ ],
+ "rs": [
+  {
+   "title": "Hello",
+   "code": "fn main() { println!(\"Hello, world!\"); }\n"
+  },
+  {
+   "title": "Vector sum",
+   "code": "fn main() {\n    let v = vec![3, 1, 4];\n    println!(\"{}\", v.iter().sum::<i32>());\n}\n"
+  },
+  {
+   "title": "Match numbers",
+   "code": "fn main() {\n    for n in 1..=5 {\n        match n % 2 {\n            0 => println!(\"{n} even\"),\n            _ => println!(\"{n} odd\"),\n        }\n    }\n}\n"
+  }
+ ],
+ "kt": [
+  {
+   "title": "Hello",
+   "code": "fun main() { println(\"Hello, world!\") }\n"
+  },
+  {
+   "title": "Sum input",
+   "code": "fun main() { println(readLine()!!.split(\" \").sumOf { it.toInt() }) }\n",
+   "stdin": "3 4"
+  },
+  {
+   "title": "List filter",
+   "code": "fun main() { println(listOf(1, 2, 3, 4).filter { it % 2 == 0 }) }\n"
+  }
+ ]
+}
