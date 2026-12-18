@@ -197,6 +197,43 @@
   #saDlg { max-width: min(92vw, 640px); }
   #saList { height: min(40vh, 320px); overflow-y: auto; margin: 6px 0 10px; font: 12px/1.5 monospace; white-space: pre-wrap; word-break: break-all; }
   #fmtBtn:disabled { opacity: .5; }
+  /* ---------- Phase 3 + 4: tests, challenges, lessons ---------- */
+  #tpDlg, #lsDlg, #chDlg { max-width: min(94vw, 680px); --tok: #2e9e49; }
+  #tpList, #lsList, #chList { max-height: min(50vh, 440px); overflow-y: auto; margin: 6px 0 10px; }
+  #lsList button, #chList button { display: flex; justify-content: space-between; gap: 12px; width: 100%; text-align: left; margin: 0 0 4px; }
+  #lsList small, #chList small { color: var(--muted); white-space: nowrap; }
+  #chDlg input[type=text], #chDlg select, #tpLimit { font: inherit; padding: 8px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+  #chDlg .chRow { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; align-items: center; }
+  #chDlg .chRow input[type=text] { flex: 1 1 140px; min-width: 0; }
+  #tpLimit { width: 5em; }
+  .tpCase { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 0 0 8px; }
+  .tpHead { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }
+  .tGrow { flex: 1 1 auto; }
+  .tpCase label { display: block; font-size: 12px; color: var(--muted); margin: 0 0 6px; }
+  .tpCase textarea { display: block; width: 100%; font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; resize: vertical; }
+  .tpBadge { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--line); color: var(--muted); }
+  .tpBadge:empty { display: none; }
+  .tpBadge.pass { color: var(--tok); border-color: var(--tok); }
+  .tpBadge.fail, .tpBadge.error, .tpBadge.timeout, .tpBadge.noload { color: var(--err); border-color: var(--err); }
+  .tNote { margin: 4px 0; font-size: 13px; color: var(--muted); }
+  .tDiff { font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; border: 1px solid var(--line); border-radius: 6px; overflow-x: auto; margin: 4px 0; }
+  .tKey { color: var(--muted); padding: 2px 8px; }
+  .tRow { white-space: pre; padding: 0 8px; }
+  .tRowM { background: rgba(255,123,138,.16); } .tRowP { background: rgba(46,158,73,.18); } .tRowS { color: var(--muted); }
+  .tErr { font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--err); white-space: pre-wrap; word-break: break-word; margin: 4px 0; max-height: 8em; overflow: auto; }
+  #tpSum { min-height: 1.3em; font-weight: 600; margin: 0 0 8px; }
+  #coach { flex: 0 0 auto; max-height: 38vh; overflow-y: auto; background: var(--bar); border-bottom: 1px solid var(--line); padding: 6px 10px; font-size: 13px; --tok: #2e9e49; }
+  #coach[hidden] { display: none; }
+  #coach .cHead { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  #coach .cHead strong { font-size: 14px; }
+  #cMeta { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  #coach .cGrow { flex: 1 1 auto; }
+  #coach .primary, #tpDlg .primary, #lsDlg .primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #coach p { margin: 6px 0; line-height: 1.5; }
+  #coach code, .cCode { font: 12.5px ui-monospace, Menlo, Consolas, monospace; background: var(--bg); border-radius: 4px; padding: 0 4px; }
+  .cCode { display: block; padding: 6px 10px; margin: 6px 0; white-space: pre; overflow-x: auto; }
+  .cOk { color: var(--tok); font-weight: 700; } .cBad { color: var(--err); font-weight: 700; } .cNote { color: var(--muted); }
+  @media (max-width: 700px) { #coach { max-height: 42vh; } }
   #exDlg { max-width: min(92vw, 520px); }
   #exLang { width: 100%; font: inherit; padding: 8px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
   #exList { height: min(50vh, 420px); overflow-y: auto; margin: 0 0 10px; }
@@ -846,6 +883,9 @@
     <button id="fmtBtn" type="button">Format</button>
     <button id="saBtn" type="button" title="Search and replace in all tabs">Find in tabs</button>
     <button id="exBtn" type="button" title="Ready-made programs for every language" aria-haspopup="dialog">Examples</button>
+    <button id="tpBtn" type="button" title="Test cases: expected output, Run all, pass or fail with a diff" aria-haspopup="dialog">Tests</button>
+    <button id="chBtn" type="button" title="Coding challenges: easy, medium and hard, checked automatically" aria-haspopup="dialog">Challenges</button>
+    <button id="lsBtn" type="button" title="Python lessons with automatic checks" aria-haspopup="dialog">Lessons</button>
     <button id="shareBtn" type="button" title="Share a link to this code: no server, no account" aria-haspopup="dialog">Share</button>
     <button id="fsBtn" type="button" title="Files: open a folder from your computer, or open files" aria-controls="fsSide" aria-expanded="false">Files</button>
     <button id="download">Download</button>
@@ -874,6 +914,18 @@
   <span id="dbgStatus" role="status" aria-live="polite"></span>
   <span id="dbgMode" title=""></span>
 </div>
+<section id="coach" aria-label="Lesson or challenge" hidden>
+  <div class="cHead">
+    <strong id="cTitle"></strong><span id="cMeta"></span><span class="cGrow"></span>
+    <button id="cCheck" type="button" class="primary" title="Run the tests on this tab">Check my code</button>
+    <button id="cHint" type="button" hidden>Hint</button>
+    <button id="cTests" type="button">Tests</button>
+    <button id="cNext" type="button" hidden>Next</button>
+    <button id="cToggle" type="button" aria-expanded="true" aria-controls="cBody">Hide</button>
+  </div>
+  <div id="cBody"></div>
+  <div id="cRes" role="status" aria-live="polite"></div>
+</section>
 <div id="setPanel" role="group" aria-label="Editor settings" hidden>
   <div class="setHead"><b>Editor settings</b><button id="setClose" type="button" aria-label="Close settings" title="Close (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button></div>
   <div class="setSec" role="group" aria-labelledby="layLbl">
@@ -1018,6 +1070,35 @@
   <p id="exMsg" role="status"></p>
   <div id="exList"></div>
   <button type="button" id="exClose">Close</button>
+</dialog>
+<dialog id="tpDlg" aria-labelledby="tpTitle">
+  <h2 id="tpTitle">Tests</h2>
+  <p id="tpFor" class="muted"></p>
+  <p><label>Time limit for each test <input type="number" id="tpLimit" min="1" max="60" step="1" value="5" inputmode="numeric"> seconds</label></p>
+  <div id="tpList"></div>
+  <p id="tpSum" role="status"></p>
+  <button type="button" id="tpAdd">Add test</button> <button type="button" id="tpFromIn" title="New test that starts with the text of the Input box">Add from Input box</button>
+  <button type="button" id="tpRun" class="primary">Run all tests</button> <button type="button" id="tpStop" disabled>Stop</button> <button type="button" id="tpClose">Close</button>
+</dialog>
+<dialog id="chDlg" aria-labelledby="chTitle">
+  <h2 id="chTitle">Challenges</h2>
+  <div class="chRow">
+    <input type="text" id="chSearch" placeholder="Search challenges" aria-label="Search challenges" autocomplete="off">
+    <select id="chLevel" aria-label="Difficulty"><option value="">All levels</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select>
+    <select id="chLang" aria-label="Language for the new tab"><option value="py">Python</option><option value="js">JavaScript</option></select>
+    <label><input type="checkbox" id="chHide"> Hide solved</label>
+  </div>
+  <p id="chMsg" role="status"></p>
+  <div id="chList"></div>
+  <p id="chProg" role="status"></p>
+  <button type="button" id="chReset">Reset progress</button> <button type="button" id="chClose">Close</button>
+</dialog>
+<dialog id="lsDlg" aria-labelledby="lsTitle">
+  <h2 id="lsTitle">Python lessons</h2>
+  <p id="lsProg" role="status"></p>
+  <p id="lsMsg" role="status"></p>
+  <div id="lsList"></div>
+  <button type="button" id="lsGo" class="primary">Start lesson 1</button> <button type="button" id="lsClose">Close</button>
 </dialog>
 <dialog id="palDlg" aria-label="Command palette">
   <div class="palBox">
@@ -6039,6 +6120,13 @@ export function drawPickups(ctx) {
   const FKEY = "pyro-files";
   let fileSeq = 0;
   function newFileId() { return "f" + Date.now().toString(36) + (fileSeq++).toString(36) + Math.random().toString(36).slice(2, 6); }
+  function cleanTests(t) {   // Phase 3: the tests saved with a tab (also used for lessons and challenges)
+    if (!t || !Array.isArray(t.cases)) return null;
+    const s = (x) => String(x == null ? "" : x).slice(0, 20000);
+    const o = { limit: Math.max(1, Math.min(60, Math.round(Number(t.limit)) || 5)), cases: t.cases.slice(0, 50).filter((c) => c && typeof c === "object").map((c) => (c.hidden ? { input: s(c.input), expected: s(c.expected), hidden: true } : { input: s(c.input), expected: s(c.expected) })) };
+    if (Array.isArray(t.rules)) { const r = t.rules.slice(0, 10).filter((x) => x && typeof x.re === "string" && x.re.length < 200).map((x) => (x.not ? { re: x.re, msg: s(x.msg).slice(0, 200), not: true } : { re: x.re, msg: s(x.msg).slice(0, 200) })); if (r.length) o.rules = r; }
+    return o;
+  }
   let files = [{ id: newFileId(), name: "main.py", code: DEFAULT_CODE, stdin: "" }], active = 0;
   try {
     const s = JSON.parse(localStorage.getItem(FKEY) || "null");
@@ -6046,6 +6134,9 @@ export function drawPickups(ctx) {
       files = s.files.map((f) => {
         const o = { id: newFileId(), name: String(f.name || "main.py"), code: String(f.code || ""), stdin: String(f.stdin || "") };
         if (Array.isArray(f.bps)) { const b = f.bps.filter((x) => x && Number.isInteger(x.line) && x.line > 0).slice(0, 200).map((x) => ({ line: x.line, cond: typeof x.cond === "string" ? x.cond.slice(0, 300) : "" })); if (b.length) o.bps = b; }   // Phase 11: breakpoints
+        { const tt = cleanTests(f.tests); if (tt) o.tests = tt; }   // Phase 3: test cases saved per tab
+        if (typeof f.ch === "string" && /^[a-z0-9-]{1,40}$/.test(f.ch)) o.ch = f.ch;   // Phase 3/4: this tab is a challenge or a lesson
+        if (typeof f.ls === "string" && /^[a-z0-9-]{1,40}$/.test(f.ls)) o.ls = f.ls;
         if (f.ro === true) o.ro = true;   // Phase 7: a read-only shared tab stays read-only until Fork
         if (typeof f.cid === "string" && /^[A-Za-z0-9_-]{4,40}$/.test(f.cid)) o.cid = f.cid;   // Phase 8: the tab's id in the cloud and in the history
         if (typeof f.sid === "string" && /^[0-9a-f]{8}:\d{1,2}$/.test(f.sid)) o.sid = f.sid;
@@ -7079,6 +7170,7 @@ export function drawPickups(ctx) {
     } else if (m.type === "out") {
       if (!run) return;
       if (m.err) { run.err = true; if (run.errText.length < 4000) run.errText += m.text; }
+      if (run.cap) { const c = run.cap; if (c.n < 1000000) { (m.err ? c.err : c.out).push(m.text); c.n += m.text.length; } else c.cut = true; return; }   // Phase 3: a test run keeps its output here, not in the console
       write(m.text, m.err ? "err" : "", id);
     } else if (m.type === "input") {
       if (!run) return;
@@ -7088,6 +7180,7 @@ export function drawPickups(ctx) {
       markTabs();
     } else if (m.type === "done") {
       if (!run) return;
+      if (run.cap) { run.cap.done = true; run.cap.ms = run.t0 ? Date.now() - run.t0 : 0; delete runs[id]; if (slot.owner === id) slot.owner = null; syncInput(); pump(); return; }   // Phase 3: a test run ends quietly
       write("--- finished" + (run.startedAt ? " in " + ((performance.now() - run.startedAt) / 1000).toFixed(2) + " s" : "") + " ---\n", "info", id);
       delete runs[id];
       if (slot.owner === id) slot.owner = null;
@@ -11410,11 +11503,371 @@ box-shadow|Shadow
     $("saBtn").onclick = openSearch; $("saPrev").onclick = saPreview; $("saGo").onclick = saReplace; $("saClose").onclick = () => $("saDlg").close();
     for (const id of ["saFind", "saRepl", "saCase", "saRe"]) $(id).addEventListener("input", () => { $("saGo").disabled = true; saHits = null; });
 
+    /* ----- Phase 3 + 4: test cases, challenges, lessons ----- */
+    // Per tab: files[i].tests = { limit, cases: [{ input, expected, hidden? }], rules? }, saved with the tab on this device.
+    // A test run is an ordinary run with its own hidden id: same workers, same stdin feeding, but its output is kept in run.cap
+    // (see onMsg) instead of the console, so the console of the tab never changes. Lessons and challenges reuse it.
+    const TESTS = (() => {
+      const PKEY = "cronoff-progress", LIM = 5;
+      const UI_LANG = "en";   // the language of lesson and challenge text; English is the fallback until Phase 5 adds the picker
+      const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+      const progress = () => { try { const p = JSON.parse(localStorage.getItem(PKEY) || "null"); return { ch: (p && p.ch) || {}, ls: (p && p.ls) || {} }; } catch { return { ch: {}, ls: {} }; } };
+      const saveProgress = (p) => { try { localStorage.setItem(PKEY, JSON.stringify(p)); } catch {} };
+      const markDone = (kind, id) => { const p = progress(); if (p[kind][id]) return false; p[kind][id] = Date.now(); saveProgress(p); return true; };
+      const testable = () => { const k = curKey(); return !!(k && LANGS[k] && !LANGS[k].remote && !LANGS[k].preview && !LANGS[k].assets); };
+      const norm = (s) => String(s || "").replace(/\r\n?/g, "\n").split("\n").map((l) => l.replace(/\s+$/, "")).join("\n").replace(/\n+$/, "");
+      const testsOf = (f, make) => { if (!f.tests && make) f.tests = { limit: LIM, cases: [] }; return f.tests; };
+      const locked = (f) => !!(f.ch || f.ls);                    // lessons and challenges keep their own tests
+      const codeOf = (f) => (f.id === tid() ? codeEl.value : f.code);
+      let seq = 0, busy = false, abort = false;
+
+      /* ---- the diff ---- */
+      function lineDiff(exp, got) {
+        const a = exp.split("\n"), b = got.split("\n");
+        if (a.length > 300 || b.length > 300) {
+          let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
+          return [{ t: " ", s: "(" + i + " matching lines)" }].concat(i < a.length ? [{ t: "-", s: a[i] }] : [], i < b.length ? [{ t: "+", s: b[i] }] : []);
+        }
+        const n = a.length, m = b.length, L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+        for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+        const out = []; let i = 0, j = 0;
+        while (i < n && j < m) {
+          if (a[i] === b[j]) { out.push({ t: " ", s: a[i] }); i++; j++; }
+          else if (L[i + 1][j] >= L[i][j + 1]) out.push({ t: "-", s: a[i++] });
+          else out.push({ t: "+", s: b[j++] });
+        }
+        while (i < n) out.push({ t: "-", s: a[i++] });
+        while (j < m) out.push({ t: "+", s: b[j++] });
+        return out;
+      }
+      function drawDiff(box, exp, got) {
+        const rows = lineDiff(exp, got), wrap = mk("div", "tDiff");
+        wrap.append(mk("div", "tKey", "- expected     + your output"));
+        let shown = 0;
+        for (let i = 0; i < rows.length && shown < 60; i++) {
+          if (rows[i].t === " " && i > 0 && i < rows.length - 1 && rows[i - 1].t === " " && rows[i + 1].t === " " && rows.length > 14) continue;   // long equal stretches are folded
+          wrap.append(mk("div", "tRow tRow" + (rows[i].t === " " ? "S" : rows[i].t === "-" ? "M" : "P"), (rows[i].t === " " ? "  " : rows[i].t + " ") + (rows[i].s === "" ? "(empty line)" : rows[i].s))); shown++;
+        }
+        if (shown >= 60) wrap.append(mk("div", "tKey", "... more lines not shown"));
+        box.append(wrap);
+      }
+
+      /* ---- one run ---- */
+      function runOne(f, input, limit) {
+        return new Promise((done) => {
+          const id = "t" + (++seq), k = langOf(f.name), code = codeOf(f), cap = { out: [], err: [], n: 0, cut: false, done: false, ms: 0 };
+          runs[id] = { startedAt: performance.now(), dbg: null, key: k, input: false, ctl: null, slot: null, err: false, errText: "", errLine: 0, errFile: "", code, cap,
+                       stdinLines: stdinLinesOf(input) || [], stdinPos: 0, stdinWarned: false,
+                       project: settings.linkTabs ? files.map((x) => ({ name: x.name, code: x.id === f.id ? code : x.code })) : [] };
+          queue.push(id); pump();
+          const t0 = performance.now();
+          const iv = setInterval(() => {
+            const r = runs[id];
+            let st = "";
+            if (!r) st = cap.done ? "done" : "lost";
+            else if (abort) st = "stopped";
+            else if (r.t0 && Date.now() - r.t0 > limit * 1000) st = "timeout";
+            else if (!r.t0 && performance.now() - t0 > 180000) st = "noload";
+            if (!st) return;
+            clearInterval(iv);
+            const lost = st === "lost" ? bufOf(id).items.filter((x) => x.cls !== "info").map((x) => x.text).join("") : "";
+            if (runs[id]) stopRun(id, true);
+            delete bufs[id]; delete tabMark[id]; delete runErr[id];
+            done({ st, out: cap.out.join(""), err: cap.err.join("") || lost, ms: cap.ms || Math.round(performance.now() - t0), cut: cap.cut });
+          }, 40);
+        });
+      }
+      function judge(c, r, limit) {
+        const res = { ms: r.ms, got: norm(r.out), err: r.err, exp: norm(c.expected), hidden: !!c.hidden };
+        if (r.st === "timeout") res.state = "timeout";
+        else if (r.st === "stopped") res.state = "stopped";
+        else if (r.st === "noload" || r.st === "lost") res.state = "noload";
+        else if (res.got === res.exp) res.state = "pass";
+        else if (/Traceback|Error|Exception/.test(r.err)) res.state = "error";
+        else res.state = "fail";
+        res.limit = limit;
+        return res;
+      }
+      const stripComments = (k, code) => (k === "py" ? code.replace(/#.*$/gm, "") : code);
+      function ruleProblems(f) {
+        const t = f.tests, bad = [];
+        if (!t || !t.rules) return bad;
+        const code = stripComments(langOf(f.name), codeOf(f));
+        for (const r of t.rules) { let hit = false; try { hit = new RegExp(r.re).test(code); } catch {} if (r.not ? hit : !hit) bad.push(r.msg); }
+        return bad;
+      }
+      // Runs every test of a tab one after the other. onStep(i, state) lets the screen follow along.
+      async function runSuite(f, onStep) {
+        const t = testsOf(f), limit = t.limit || LIM, results = [];
+        busy = true; abort = false;
+        try {
+          for (let i = 0; i < t.cases.length; i++) {
+            if (abort) { results.push({ state: "stopped", hidden: !!t.cases[i].hidden, ms: 0, limit }); continue; }
+            if (onStep) onStep(i, "running");
+            const r = await runOne(f, t.cases[i].input, limit), res = judge(t.cases[i], r, limit);
+            results.push(res);
+            if (onStep) onStep(i, res.state, res);
+          }
+        } finally { busy = false; }
+        const rules = ruleProblems(f), all = results.length > 0 && results.every((x) => x.state === "pass") && !rules.length;
+        return { results, rules, all, passed: results.filter((x) => x.state === "pass").length };
+      }
+      const LABEL = { pass: "PASS", fail: "FAIL", error: "ERROR", timeout: "TIME LIMIT", stopped: "STOPPED", noload: "NOT RUN", running: "running..." };
+      function detail(box, c, res) {
+        box.textContent = "";
+        if (!res || res.state === "running") return;
+        if (res.state === "pass") return;
+        if (res.state === "timeout") { box.append(mk("p", "tNote", "The program ran for more than " + res.limit + " seconds and was stopped. Is there a loop that never ends?")); return; }
+        if (res.state === "noload") { box.append(mk("p", "tNote", "The program could not start. " + (res.err ? res.err.slice(0, 400) : "Check your connection and try again."))); return; }
+        if (res.state === "stopped") return;
+        if (res.hidden) { box.append(mk("p", "tNote", "This hidden test failed. Check special cases: zero, one item, negative numbers, repeated values, big numbers.")); if (res.err) box.append(mk("pre", "tErr", res.err.slice(0, 600))); return; }
+        drawDiff(box, res.exp, res.got);
+        if (res.err) box.append(mk("pre", "tErr", res.err.slice(0, 800)));
+      }
+
+      /* ---- the Tests window ---- */
+      const dlg = $("tpDlg"), listEl = $("tpList"), sumEl = $("tpSum");
+      let last = {};   // tab id -> results of the last run (not saved)
+      function drawCases() {
+        const f = files[active], t = testsOf(f, true), lock = locked(f), R = last[f.id] || [];
+        listEl.textContent = "";
+        $("tpFor").textContent = f.name + (f.ch ? " \u00b7 challenge" : f.ls ? " \u00b7 lesson" : "");
+        $("tpLimit").value = t.limit || LIM; $("tpLimit").disabled = lock;
+        $("tpAdd").disabled = $("tpFromIn").disabled = lock || t.cases.length >= 50;
+        if (!t.cases.length) listEl.append(mk("p", "tNote", "No tests yet. Press Add test, type what the program should read (Input) and what it should print (Expected output), then Run all tests."));
+        t.cases.forEach((c, i) => {
+          const row = mk("div", "tpCase"), head = mk("div", "tpHead"), badge = mk("span", "tpBadge"), res = mk("div", "tpRes");
+          head.append(mk("strong", "", (c.hidden ? "Hidden test " : "Test ") + (i + 1)), badge);
+          const st = R[i] && R[i].state; badge.textContent = st ? LABEL[st] + (R[i].ms ? " \u00b7 " + R[i].ms + " ms" : "") : ""; badge.className = "tpBadge " + (st || "");
+          const one = mk("button", "", "Run"); one.type = "button"; one.title = "Run only this test";
+          one.onclick = () => runSome([i]);
+          head.append(mk("span", "tGrow"), one);
+          if (!lock) { const del = mk("button", "", "Delete"); del.type = "button"; del.setAttribute("aria-label", "Delete test " + (i + 1)); del.onclick = () => { t.cases.splice(i, 1); (last[f.id] || []).splice(i, 1); saveFiles(); drawCases(); }; head.append(del); }
+          row.append(head);
+          if (!c.hidden) {
+            for (const [key, label] of [["input", "Input (what the program reads)"], ["expected", "Expected output"]]) {
+              const lab = mk("label", "", label), ta = mk("textarea"); ta.rows = 2; ta.value = c[key]; ta.spellcheck = false; ta.readOnly = lock;
+              ta.oninput = () => { c[key] = ta.value.slice(0, 20000); saveFiles(); };
+              lab.append(ta); row.append(lab);
+            }
+          }
+          row.append(res); detail(res, c, R[i]); listEl.append(row);
+        });
+        const R2 = last[f.id];
+        sumEl.textContent = R2 && R2.length ? R2.filter((x) => x && x.state === "pass").length + " of " + t.cases.length + " tests passed" : "";
+      }
+      async function runSome(idx) {
+        const f = files[active];
+        if (busy) return;
+        if (!testable()) { sumEl.textContent = "Tests work for languages that run in the browser (not HTML, CSS or server languages)."; return; }
+        const t = testsOf(f, true);
+        if (!t.cases.length) { sumEl.textContent = "Add a test first."; return; }
+        const keep = last[f.id] && last[f.id].length === t.cases.length ? last[f.id] : (last[f.id] = t.cases.map(() => null));
+        $("tpRun").disabled = true; $("tpStop").disabled = false; sumEl.textContent = "Running...";
+        const sub = { tests: { limit: t.limit, cases: idx.map((i) => t.cases[i]), rules: t.rules }, id: f.id, name: f.name, code: f.code, ch: f.ch, ls: f.ls };
+        const out = await runSuite(sub, (n, st, res) => { keep[idx[n]] = res || { state: st, ms: 0 }; if (dlg.open) drawCases(); });
+        $("tpRun").disabled = false; $("tpStop").disabled = true;
+        if (idx.length === t.cases.length) afterSuite(f, out);
+        if (dlg.open) drawCases();
+      }
+      function openTests() {
+        if (!testable()) return;
+        testsOf(files[active], true);
+        drawCases(); $("tpRun").disabled = busy; $("tpStop").disabled = !busy;
+        if (!dlg.open) dlg.showModal();
+      }
+      $("tpBtn").onclick = openTests;
+      $("tpClose").onclick = () => dlg.close();
+      $("tpStop").onclick = () => { abort = true; };
+      $("tpRun").onclick = () => runSome(testsOf(files[active], true).cases.map((_, i) => i));
+      $("tpAdd").onclick = () => { const t = testsOf(files[active], true); if (t.cases.length < 50) { t.cases.push({ input: "", expected: "" }); saveFiles(); drawCases(); } };
+      $("tpFromIn").onclick = () => { const t = testsOf(files[active], true); if (t.cases.length < 50) { t.cases.push({ input: files[active].stdin || "", expected: "" }); saveFiles(); drawCases(); } };
+      $("tpLimit").onchange = () => { const t = testsOf(files[active], true), n = Math.max(1, Math.min(60, Math.round(Number($("tpLimit").value)) || LIM)); t.limit = n; $("tpLimit").value = n; saveFiles(); };
+      dlg.addEventListener("close", () => { if (busy) abort = true; });
+
+      /* ---- the lesson / challenge strip under the toolbar ---- */
+      const coach = $("coach"), cBody = $("cBody"), cRes = $("cRes");
+      const data = { ls: null, ch: null, lsT: null, chT: null };
+      const FILES = { ls: ["/lessons.json", "/lessons.", "lessons"], ch: ["/challenges.json", "/challenges.", "challenges"] };
+      async function getJson(u) { const r = await fetch(u); if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }
+      async function load(kind) {
+        if (data[kind] && data[kind + "T"]) return true;
+        try {
+          const f = FILES[kind];
+          data[kind] = (await getJson(f[0]))[f[2]];
+          try { data[kind + "T"] = await getJson(f[1] + UI_LANG + ".json"); } catch { data[kind + "T"] = await getJson(f[1] + "en.json"); }
+          return true;
+        } catch { return false; }
+      }
+      const find = (kind, id) => (data[kind] || []).find((x) => x.id === id);
+      const text = (kind, id) => (data[kind + "T"] && data[kind + "T"][id]) || { title: id, text: "", body: "", task: "", hint: "" };
+      function blocks(box, src) {   // tiny format: blank line between paragraphs, ``` fences for code, `x` for inline code
+        box.textContent = "";
+        const segs = String(src || "").split("```");
+        segs.forEach((seg, i) => {
+          if (i % 2 === 1) { box.append(mk("pre", "cCode", seg.replace(/^\n|\n$/g, ""))); return; }
+          for (const p of seg.split(/\n\s*\n/)) {
+            if (!p.trim()) continue;
+            const para = mk("p");
+            p.trim().split("`").forEach((s, j) => para.append(j % 2 ? mk("code", "", s) : document.createTextNode(s)));
+            box.append(para);
+          }
+        });
+      }
+      let shownFor = "", hintOn = false;
+      function coachSync() {
+        const f = files[active], kind = f.ls ? "ls" : f.ch ? "ch" : "";
+        $("tpBtn").disabled = !testable();
+        $("tpBtn").title = testable() ? "Test cases: expected output, Run all, pass or fail with a diff" : "Tests work for languages that run in the browser (not HTML, CSS or server languages)";
+        if (!kind) { coach.hidden = true; shownFor = ""; return; }
+        coach.hidden = false;
+        const key = f.id + kind + (f.ls || f.ch);
+        if (key === shownFor) return;
+        shownFor = key; hintOn = false;
+        load(kind).then((ok) => {
+          if (shownFor !== key) return;
+          const id = f.ls || f.ch, it = find(kind, id), tx = text(kind, id);
+          const list = data[kind] || [], n = list.findIndex((x) => x.id === id) + 1;
+          $("cTitle").textContent = (kind === "ls" ? "Lesson " + n + " of " + list.length + ": " : "Challenge: ") + (ok ? tx.title : id);
+          $("cMeta").textContent = kind === "ch" && it ? it.level : "";
+          cBody.textContent = "";
+          if (!ok) { cBody.append(mk("p", "", "Could not load the text. Connect once, then it works offline.")); }
+          else if (kind === "ls") {
+            const b = mk("div"); blocks(b, tx.body); cBody.append(b);
+            const task = mk("p", "cTask"); task.append(mk("strong", "", "Your task: "), document.createTextNode(tx.task)); cBody.append(task);
+            const hint = mk("p", "cHint", "Hint: " + tx.hint); hint.id = "cHintP"; hint.hidden = true; cBody.append(hint);
+          } else { const b = mk("div"); blocks(b, tx.text + "\n\nRead the input with " + (langOf(f.name) === "js" ? "`prompt()` and print with `console.log`." : "`input()` and print with `print`.") + " Print only the answer, no extra words. The first two tests are shown; the others are hidden."); cBody.append(b); }
+          $("cHint").hidden = kind !== "ls";
+          $("cNext").hidden = true;
+          coachResult(f);
+        });
+      }
+      function coachResult(f) {
+        const o = last["c:" + f.id]; cRes.textContent = "";
+        const kind = f.ls ? "ls" : "ch", id = f.ls || f.ch;
+        const done = !!progress()[kind][id];
+        $("cNext").hidden = !done;
+        if (done) cRes.append(mk("p", "cOk", kind === "ls" ? "Lesson complete." : "Solved."));
+        if (!o) return;
+        const bad = o.results.filter((x) => x.state !== "pass");
+        cRes.append(mk("p", o.all ? "cOk" : "cBad", o.passed + " of " + o.results.length + " tests passed."));
+        o.rules.forEach((m) => cRes.append(mk("p", "cBad", m)));
+        const first = bad[0];
+        if (first) { const c = f.tests.cases[o.results.indexOf(first)], box = mk("div"); cRes.append(box); if (c) { cRes.insertBefore(mk("p", "cNote", "First failing test: " + (first.hidden ? "a hidden test" : "Input " + JSON.stringify(c.input))), box); } detail(box, c || {}, first); }
+      }
+      async function check() {
+        const f = files[active], kind = f.ls ? "ls" : f.ch ? "ch" : "";
+        if (!kind || busy || !testable()) return;
+        $("cCheck").disabled = true; cRes.textContent = ""; cRes.append(mk("p", "cNote", "Checking..."));
+        const it = (await load(kind), find(kind, f.ls || f.ch));
+        if (it) f.tests = tests4(kind, it, f.tests && f.tests.limit);   // always the current tests, not an old saved copy
+        const out = await runSuite(f);
+        last["c:" + f.id] = out; last[f.id] = out.results;
+        if (out.all) markDone(kind, f.ls || f.ch);
+        saveFiles(); $("cCheck").disabled = false; coachResult(f);
+        if (dlg.open) drawCases();
+      }
+      function afterSuite(f, out) {
+        if (f.ls || f.ch) { last["c:" + f.id] = out; if (out.all) markDone(f.ls ? "ls" : "ch", f.ls || f.ch); coachResult(f); }
+      }
+      $("cCheck").onclick = check;
+      $("cTests").onclick = openTests;
+      $("cHint").onclick = () => { const p = $("cHintP"); if (p) p.hidden = !p.hidden; };
+      $("cToggle").onclick = () => { const open = cBody.hidden; cBody.hidden = cRes.hidden = !open; $("cToggle").textContent = open ? "Hide" : "Show"; $("cToggle").setAttribute("aria-expanded", String(open)); };
+      $("cNext").onclick = () => { const f = files[active], kind = f.ls ? "ls" : "ch", list = data[kind] || [], i = list.findIndex((x) => x.id === (f.ls || f.ch)); const nx = list[i + 1]; if (nx) (kind === "ls" ? openLesson(nx.id) : openChallenge(nx.id, langOf(f.name) === "js" ? "js" : "py")); else { cRes.append(mk("p", "cOk", "That was the last one. Well done!")); } };
+      new MutationObserver(coachSync).observe(tabsEl, { childList: true, subtree: true });
+
+      /* ---- open a lesson / challenge in a NEW tab (an existing tab of the same one is reused, never overwritten) ---- */
+      const tests4 = (kind, it, limit) => ({ limit: limit || LIM, cases: it.tests.map((c) => ({ input: c.input, expected: c.expected, hidden: c.hidden ? true : undefined })),
+        rules: [].concat((it.require || []).map((re, i) => ({ re, msg: (text("ls", it.id).needs || [])[i] || "Your code is missing something this lesson asks for." })),
+                                                (it.forbid || []).map((re, i) => ({ re, not: true, msg: (text("ls", it.id).avoid || [])[i] || "Your code uses something this lesson asks you not to use." }))) });
+      function openLesson(id) {
+        load("ls").then((ok) => {
+          const it = find("ls", id); if (!ok || !it) return;
+          let i = files.findIndex((f) => f.ls === id);
+          if (i < 0) {
+            if (files.length >= MAX_TABS) { $("lsMsg").textContent = "All " + MAX_TABS + " tabs are in use. Close one, then try again."; return; }
+            files.push({ id: newFileId(), name: uniqueName(id.replace(/-/g, "_") + ".py", -1), code: it.starter.py, stdin: "", ls: id, tests: tests4("ls", it) });
+            i = files.length - 1;
+          }
+          $("lsDlg").open && $("lsDlg").close();
+          shownFor = ""; switchTo(i); coachSync();
+        });
+      }
+      function openChallenge(id, lang) {
+        load("ch").then((ok) => {
+          const it = find("ch", id); if (!ok || !it) return;
+          const ext = lang === "js" ? "js" : "py";
+          let i = files.findIndex((f) => f.ch === id && langOf(f.name) === ext);
+          if (i < 0) {
+            if (files.length >= MAX_TABS) { $("chMsg").textContent = "All " + MAX_TABS + " tabs are in use. Close one, then try again."; return; }
+            files.push({ id: newFileId(), name: uniqueName(id.replace(/-/g, "_") + "." + ext, -1), code: it.starter[ext], stdin: "", ch: id, tests: tests4("ch", it) });
+            i = files.length - 1;
+          }
+          $("chDlg").open && $("chDlg").close();
+          shownFor = ""; switchTo(i); coachSync();
+        });
+      }
+      function drawLessons() {
+        const box = $("lsList"), p = progress().ls, list = data.ls || [];
+        box.textContent = "";
+        let nextId = "";
+        list.forEach((it, i) => {
+          const b = mk("button"), tx = text("ls", it.id); b.type = "button";
+          b.append(mk("span", "", (i + 1) + ". " + tx.title), mk("small", "", p[it.id] ? "\u2713 done" : ""));
+          if (!p[it.id] && !nextId) nextId = it.id;
+          b.onclick = () => openLesson(it.id); box.append(b);
+        });
+        $("lsProg").textContent = list.length ? Object.keys(p).filter((x) => list.some((l) => l.id === x)).length + " of " + list.length + " lessons done" : "";
+        $("lsGo").hidden = !nextId; $("lsGo").onclick = () => openLesson(nextId);
+        $("lsGo").textContent = list.length && nextId !== list[0].id ? "Continue with the next lesson" : "Start lesson 1";
+      }
+      async function openLessons() {
+        $("lsMsg").textContent = ""; $("lsDlg").showModal();
+        if (!(await load("ls"))) { $("lsMsg").textContent = "Could not load the lessons. Connect once, then they work offline."; return; }
+        drawLessons();
+      }
+      function drawChallenges() {
+        const box = $("chList"), p = progress().ch, q = $("chSearch").value.trim().toLowerCase(), lv = $("chLevel").value, hide = $("chHide").checked, list = data.ch || [];
+        box.textContent = "";
+        for (const it of list) {
+          const tx = text("ch", it.id);
+          if (lv && it.level !== lv) continue;
+          if (hide && p[it.id]) continue;
+          if (q && !(tx.title + " " + tx.text + " " + it.level).toLowerCase().includes(q)) continue;
+          const b = mk("button"); b.type = "button";
+          b.append(mk("span", "", (p[it.id] ? "\u2713 " : "") + tx.title), mk("small", "", it.level));
+          b.onclick = () => openChallenge(it.id, $("chLang").value); box.append(b);
+        }
+        if (list.length && !box.firstChild) box.textContent = "No challenges match. Change the search or the filters.";
+        $("chProg").textContent = list.length ? Object.keys(p).filter((x) => list.some((l) => l.id === x)).length + " of " + list.length + " solved" : "";
+      }
+      async function openChallenges() {
+        $("chMsg").textContent = ""; $("chDlg").showModal();
+        if (!(await load("ch"))) { $("chMsg").textContent = "Could not load the challenges. Connect once, then they work offline."; return; }
+        drawChallenges();
+      }
+      $("lsBtn").onclick = openLessons; $("lsClose").onclick = () => $("lsDlg").close();
+      $("chBtn").onclick = openChallenges; $("chClose").onclick = () => $("chDlg").close();
+      for (const id of ["chSearch", "chLevel", "chHide"]) $(id).addEventListener("input", drawChallenges);
+      $("chReset").onclick = async () => {
+        const ok = typeof uiConfirm === "function" ? await uiConfirm("Your solved challenges and finished lessons on this device will be forgotten.", "Reset progress?", "Reset", true) : true;
+        if (!ok) return; saveProgress({ ch: {}, ls: {} }); drawChallenges(); if ($("lsDlg").open) drawLessons(); coachSync(); const f = files[active]; if (f.ls || f.ch) coachResult(f);
+      };
+      coachSync();
+      return { openTests, runAll: () => $("tpRun").click(), openLessons, openChallenges, check, testable, inCoach: () => { const f = files[active]; return !!(f.ls || f.ch); }, hasCases: () => { const t = files[active].tests; return !!(t && t.cases.length); }, run: () => { openTests(); setTimeout(() => $("tpRun").click(), 0); } };
+    })();
+
     /* ----- the commands ----- */
     // def = default shortcut, aliases = extra shortcuts that always work (not changeable), enabled() greys a command out.
     const CMDS = [
       { id: "format", label: "Format code", title: "Format code", group: "Editor", def: "", kw: "prettier beautify indent tidy", enabled: () => !fmtBtn.disabled, run: () => formatCode() },
       { id: "replaceAll", label: "Search and replace in all tabs", title: "Search and replace in all tabs", group: "Editor", def: "", kw: "find replace regex case files", run: () => openSearch() },
+      { id: "tests", label: "Open tests", title: "Open tests", group: "Run", def: "", kw: "test cases expected output pass fail check diff", enabled: () => TESTS.testable(), run: () => TESTS.openTests() },
+      { id: "runTests", label: "Run all tests", title: "Run all tests", group: "Run", def: "", kw: "check pass fail expected", enabled: () => TESTS.testable() && TESTS.hasCases(), run: () => TESTS.run() },
+      { id: "challenges", label: "Challenges", title: "Challenges", group: "Tabs", def: "", kw: "practice puzzles easy medium hard exercise solve", run: () => TESTS.openChallenges() },
+      { id: "lessons", label: "Python lessons", title: "Python lessons", group: "Tabs", def: "", kw: "learn tutorial course beginner teach", run: () => TESTS.openLessons() },
+      { id: "checkLesson", label: "Check my code (lesson or challenge)", title: "Check my code", group: "Run", def: "", kw: "lesson challenge tests pass", enabled: () => TESTS.inCoach() && TESTS.testable(), run: () => TESTS.check() },
       { id: "examples", label: "Examples gallery", title: "Examples gallery", group: "Tabs", def: "", kw: "sample demo learn", run: () => openExamples() },
       { id: "templates", label: "New from template", title: "New from template", group: "Tabs", def: "", kw: "example starter gallery game", enabled: () => files.length < MAX_TABS, level: templateLevel },
       { id: "findAll", label: "Search all tabs", title: "Search all tabs", group: "Editor", def: "", kw: "find files project text", level: findLevel },

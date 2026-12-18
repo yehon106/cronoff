@@ -1,0 +1,126 @@
+{
+ "add-two": {
+  "title": "Add two numbers",
+  "text": "Read two integers on one line, separated by a space. Print their sum."
+ },
+ "even-odd": {
+  "title": "Even or odd",
+  "text": "Read an integer. Print `even` if it is even, otherwise `odd`."
+ },
+ "greet": {
+  "title": "Greeting",
+  "text": "Read a name (one line). Print `Hello, NAME!` with the name in place of NAME."
+ },
+ "count-up": {
+  "title": "Count up",
+  "text": "Read n (1 to 100). Print the numbers from 1 to n, one per line."
+ },
+ "reverse-text": {
+  "title": "Reverse the text",
+  "text": "Read one line of text. Print it backwards."
+ },
+ "max-of-three": {
+  "title": "Largest of three",
+  "text": "Read three integers on one line. Print the largest one."
+ },
+ "digit-sum": {
+  "title": "Sum of digits",
+  "text": "Read a non-negative integer. Print the sum of its digits."
+ },
+ "count-vowels": {
+  "title": "Count the vowels",
+  "text": "Read one line of text. Print how many vowels (a, e, i, o, u, upper or lower case) it has."
+ },
+ "times-table": {
+  "title": "Times table",
+  "text": "Read n. Print `n x i = result` for i from 1 to 10, one line each. Example line: `7 x 3 = 21`."
+ },
+ "leap-year": {
+  "title": "Leap year",
+  "text": "Read a year. Print `leap` if it is a leap year, otherwise `common`. Leap years divide by 4, except years that divide by 100 but not by 400."
+ },
+ "fizzbuzz": {
+  "title": "FizzBuzz",
+  "text": "Read n. For each number from 1 to n print `Fizz` if it divides by 3, `Buzz` if it divides by 5, `FizzBuzz` if both, otherwise the number."
+ },
+ "palindrome": {
+  "title": "Palindrome check",
+  "text": "Read one line. Ignore case and everything that is not a letter or digit. Print `yes` if the rest reads the same backwards, otherwise `no`."
+ },
+ "prime-check": {
+  "title": "Prime or not",
+  "text": "Read n (1 to 1000000). Print `prime` if n is prime, otherwise `not prime`."
+ },
+ "factorial": {
+  "title": "Factorial",
+  "text": "Read n (0 to 20). Print n factorial (n!)."
+ },
+ "fibonacci": {
+  "title": "Fibonacci number",
+  "text": "Read n (1 to 50). Print the n-th Fibonacci number. The sequence starts 1, 1, 2, 3, 5."
+ },
+ "word-frequency": {
+  "title": "Word frequency",
+  "text": "Read one line. Split it on spaces, ignore case, and print each word with its count as `word count`. Sort by count (highest first), then alphabetically."
+ },
+ "gcd": {
+  "title": "Greatest common divisor",
+  "text": "Read two integers on one line. Print their greatest common divisor."
+ },
+ "anagram": {
+  "title": "Anagram check",
+  "text": "Read two lines. Ignore case and spaces. Print `yes` if the letters of both lines are the same, otherwise `no`."
+ },
+ "caesar": {
+  "title": "Caesar cipher",
+  "text": "Read a shift k (0 to 25), then a line of text. Move every letter k places forward in the alphabet (z wraps to a). Keep the case. Leave other characters as they are."
+ },
+ "second-largest": {
+  "title": "Second largest",
+  "text": "Read n, then a line with n integers. Print the second largest distinct value. There are at least two distinct values."
+ },
+ "to-binary": {
+  "title": "To binary",
+  "text": "Read a non-negative integer. Print it in binary, without any prefix."
+ },
+ "reverse-words": {
+  "title": "Reverse the words",
+  "text": "Read one line of words separated by single spaces. Print the words in reverse order, separated by single spaces."
+ },
+ "brackets": {
+  "title": "Balanced brackets",
+  "text": "Read one line made only of `()[]{}`. Print `balanced` if every bracket is closed in the right order, otherwise `unbalanced`."
+ },
+ "roman": {
+  "title": "Roman numerals",
+  "text": "Read an integer from 1 to 3999. Print it as a Roman numeral."
+ },
+ "pair-count": {
+  "title": "Pairs with a given sum",
+  "text": "Read n, then a line with n integers, then a target. Print how many pairs of positions i < j have values that add up to the target."
+ },
+ "longest-unique": {
+  "title": "Longest unique stretch",
+  "text": "Read one line. Print the length of the longest run of characters in a row that contains no repeated character."
+ },
+ "prime-factors": {
+  "title": "Prime factors",
+  "text": "Read n (2 to 1000000000000). Print its prime factors from smallest to largest, joined by ` * `. A factor that repeats is written `p^e`. Examples: `2^2 * 3` for 12, `7` for 7."
+ },
+ "spiral": {
+  "title": "Spiral matrix",
+  "text": "Read n (1 to 8). Print an n by n grid filled with 1 to n*n in a clockwise spiral, starting at the top left. Separate numbers in a row with single spaces."
+ },
+ "coin-change": {
+  "title": "Fewest coins",
+  "text": "Read an amount, then a line of coin values (each can be used many times). Print the smallest number of coins that make the amount exactly, or -1 if that is impossible."
+ },
+ "n-queens": {
+  "title": "N queens",
+  "text": "Read n (1 to 8). Print how many ways n queens can be placed on an n by n board so that none attack each other."
+ },
+ "longest-increasing": {
+  "title": "Longest increasing run",
+  "text": "Read n, then a line with n integers. Print the length of the longest strictly increasing subsequence (the numbers do not have to be next to each other)."
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "hello": {
+  "title": "Say hello",
+  "body": "A program is a list of instructions. The computer runs them from top to bottom.\n\n`print()` shows text on the screen. The text goes inside quotes:\n\n```\nprint(\"Hi there\")\n```\n\nText in quotes is called a string.",
+  "task": "Change the program so it prints exactly `Hello, Cronoff!`",
+  "hint": "Only the words inside the quotes need to change. Keep the capital letters and the punctuation."
+ },
+ "variables": {
+  "title": "Variables",
+  "body": "A variable is a name that holds a value. You make one with `=`:\n\n```\ncolor = \"blue\"\nlevel = 3\n```\n\nYou can give `print()` several things, separated by commas. It puts a space between them.",
+  "task": "The program should print `Ada is 36`. Fix the value of `age`.",
+  "hint": "Change the `0` after `age =` to `36`. Do not change the print line."
+ },
+ "math": {
+  "title": "Doing math",
+  "body": "Python can calculate. The signs are `+` add, `-` subtract, `*` multiply and `/` divide. Brackets work like in school.\n\n```\nprint(2 + 3 * 4)\n```\n\nThis prints 14, because multiplying comes first.",
+  "task": "Print `a` times `b`, plus 3. Use the variables, not the finished number.",
+  "hint": "Write `print(a * b + 3)` under the comment.",
+  "needs": [
+   "Use the variables, like a * b."
+  ]
+ },
+ "strings": {
+  "title": "Working with text",
+  "body": "Strings have methods: small tools you call with a dot.\n\n```\nword = \"cat\"\nprint(word.upper())\nprint(len(word))\n```\n\n`.upper()` makes capitals. `len()` counts the characters.",
+  "task": "Print `word` in capital letters, then print how many letters it has. Two lines.",
+  "hint": "Use `word.upper()` for the first line and `len(word)` for the second.",
+  "needs": [
+   "Use .upper().",
+   "Use len()."
+  ]
+ },
+ "input": {
+  "title": "Asking the user",
+  "body": "`input()` waits for the person to type a line and gives it back as a string.\n\n```\nname = input()\nprint(\"Hi \" + name)\n```\n\nIn Cronoff, the checker types the lines for you. When you press Run yourself, use the Input box under the editor.",
+  "task": "Read a name with `input()` and print `Hello, NAME!`.",
+  "hint": "Put `input()` after `name =`. The `+` joins strings together.",
+  "needs": [
+   "Use input()."
+  ]
+ },
+ "if-else": {
+  "title": "Making decisions",
+  "body": "`if` runs code only when something is true. `elif` tries another test. `else` runs when nothing matched. The lines inside are indented by 4 spaces.\n\n```\nif n > 10:\n    print(\"big\")\nelse:\n    print(\"small\")\n```\n\nComparisons: `==` equal, `!=` not equal, `<` `>` `<=` `>=`.",
+  "task": "Read a number. Print `positive`, `negative` or `zero`.",
+  "hint": "You need `if`, `elif` and `else`. Compare with 0.",
+  "needs": [
+   "Use if."
+  ]
+ },
+ "for-loop": {
+  "title": "Repeating with for",
+  "body": "A `for` loop repeats code. `range(1, 4)` gives 1, 2, 3 (the end number is not included).\n\n```\nfor i in range(1, 4):\n    print(i)\n```\n\nThe variable `i` takes each value in turn.",
+  "task": "Use a `for` loop to print the numbers 1 to 5, one per line.",
+  "hint": "`range(1, 6)` stops before 6.",
+  "needs": [
+   "Use a for loop.",
+   "Use range()."
+  ]
+ },
+ "accumulate": {
+  "title": "Adding things up",
+  "body": "A loop can build a result. Start a total at 0 and add to it each time:\n\n```\ntotal = 0\nfor i in range(1, 4):\n    total = total + i\n```\n\nAfter the loop, `total` is 6.",
+  "task": "Read `n`. Print the sum of 1 + 2 + ... + n.",
+  "hint": "Loop with `range(1, n + 1)`, and add `i` to `total` each time.",
+  "needs": [
+   "Use a loop."
+  ]
+ },
+ "while-loop": {
+  "title": "Repeating with while",
+  "body": "`while` repeats as long as a test stays true. Change something inside the loop, or it never ends.\n\n```\nn = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\n```",
+  "task": "Read `n`. Count down from `n` to 1, one number per line, then print `Liftoff!`.",
+  "hint": "Print `n`, then subtract 1, while `n > 0`. Print `Liftoff!` after the loop, not inside it.",
+  "needs": [
+   "Use a while loop."
+  ]
+ },
+ "lists": {
+  "title": "Lists",
+  "body": "A list holds many values in order. Count from 0. `-1` is the last one.\n\n```\nitems = [\"a\", \"b\"]\nitems.append(\"c\")\nprint(items[0], len(items))\n```",
+  "task": "Add `\"cherry\"` to `fruits`. Then print how many fruits there are, and print the last one.",
+  "hint": "`fruits.append(\"cherry\")`, then `len(fruits)` and `fruits[-1]`.",
+  "needs": [
+   "Use .append()."
+  ]
+ },
+ "list-max": {
+  "title": "Looping over a list",
+  "body": "`for item in my_list:` visits every value. Remember the best so far in a variable.\n\n```\nbest = nums[0]\nfor x in nums:\n    if x > best:\n        best = x\n```",
+  "task": "Read numbers on one line. Print the largest one. Do it with a loop, not with `max()`.",
+  "hint": "Start with `best = nums[0]`. Update it when you see something bigger.",
+  "needs": [
+   "Use a for loop."
+  ],
+  "avoid": [
+   "Do not use max()."
+  ]
+ },
+ "functions": {
+  "title": "Functions",
+  "body": "A function is a named block of code. `def` makes one. `return` sends a value back.\n\n```\ndef double(x):\n    return x * 2\n\nprint(double(4))\n```",
+  "task": "Finish `square` so it returns `x` times itself.",
+  "hint": "Replace `pass` with `return x * x`.",
+  "needs": [
+   "Use return."
+  ]
+ },
+ "parameters": {
+  "title": "More than one parameter",
+  "body": "A function can take several inputs, called parameters. Separate them with commas.\n\n```\ndef add(a, b):\n    return a + b\n```",
+  "task": "Finish `area` so it returns the area of a rectangle (width times height).",
+  "hint": "`return width * height`",
+  "needs": [
+   "Use return."
+  ]
+ },
+ "dicts": {
+  "title": "Dictionaries",
+  "body": "A dictionary stores pairs: a key and its value. Look a value up by its key.\n\n```\nages = {\"Ann\": 31}\nprint(ages[\"Ann\"])\nprint(ages.get(\"Zed\", \"?\"))\n```\n\n`.get(key, other)` gives `other` when the key is missing, instead of an error.",
+  "task": "Read a name. Print that person's age from `ages`, or `unknown` if the name is not there.",
+  "hint": "`ages.get(name, \"unknown\")` does it in one line."
+ },
+ "split-join": {
+  "title": "Splitting and joining",
+  "body": "`.split()` cuts a string into a list of words. `\"-\".join(words)` glues a list back together with `-` between the words.\n\n```\nwords = \"a b c\".split()\nprint(\"-\".join(words))\n```",
+  "task": "Read a sentence. Print how many words it has, then the words joined with `-`.",
+  "hint": "Two lines: `len(words)` and `\"-\".join(words)`.",
+  "needs": [
+   "Use .split().",
+   "Use .join()."
+  ]
+ },
+ "try-except": {
+  "title": "Handling errors",
+  "body": "Some things can fail, like `int(\"abc\")`. `try` runs code, and `except` catches the error so the program keeps going.\n\n```\ntry:\n    n = int(text)\nexcept ValueError:\n    print(\"oops\")\n```",
+  "task": "Read a line. Print `number` if it is a whole number, otherwise `not a number`.",
+  "hint": "Try `int(text)`. If it raises `ValueError`, print `not a number`.",
+  "needs": [
+   "Use try.",
+   "Use except."
+  ]
+ },
+ "comprehension": {
+  "title": "List comprehensions",
+  "body": "A list comprehension builds a list in one line.\n\n```\ndoubles = [x * 2 for x in range(1, 4)]\nprint(doubles)\n```\n\nThis prints `[2, 4, 6]`.",
+  "task": "Read `n`. Print a list of the squares of 1 to n, using a list comprehension.",
+  "hint": "`[i * i for i in range(1, n + 1)]`",
+  "needs": [
+   "Use a list comprehension: [ ... for ... in ... ]."
+  ]
+ },
+ "classes": {
+  "title": "Classes",
+  "body": "A class is a blueprint for objects. `__init__` runs when you make one. `self` is the object itself.\n\n```\nclass Cat:\n    def __init__(self, name):\n        self.name = name\n\n    def hi(self):\n        print(self.name)\n```",
+  "task": "Finish `speak` so it prints `NAME says woof!`, using the dog's name.",
+  "hint": "Replace `pass` with `print(self.name, \"says woof!\")`.",
+  "needs": [
+   "Use self.name."
+  ]
+ }
+}
