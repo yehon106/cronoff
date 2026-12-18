@@ -194,6 +194,14 @@
   dialog a.btn { flex: 1 1 140px; text-align: center; text-decoration: none; font: inherit; font-weight: 600; font-size: 13px; padding: 9px 10px; border-radius: 6px; border: 1px solid var(--line); color: var(--ink); background: transparent; }
   dialog a.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
   #acctBtn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #saDlg { max-width: min(92vw, 640px); }
+  #saList { height: min(40vh, 320px); overflow-y: auto; margin: 6px 0 10px; font: 12px/1.5 monospace; white-space: pre-wrap; word-break: break-all; }
+  #fmtBtn:disabled { opacity: .5; }
+  #exDlg { max-width: min(92vw, 520px); }
+  #exLang { width: 100%; font: inherit; padding: 8px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+  #exList { height: min(50vh, 420px); overflow-y: auto; margin: 0 0 10px; }
+  #exList button { display: flex; justify-content: space-between; gap: 12px; width: 100%; text-align: left; margin: 0 0 4px; }
+  #exList small { color: var(--muted); white-space: nowrap; }
   dialog { background: var(--bar); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; max-width: min(92vw, 400px); width: 100%; }
   dialog::backdrop { background: rgba(0, 0, 0, .6); }
   dialog h2 { margin: 0 0 6px; font-size: 18px; }
@@ -835,6 +843,9 @@
   <button id="stop" disabled>Stop</button>
   <div class="hbtns">
     <button id="palBtn" type="button" title="Command palette (Ctrl+K)" aria-label="Command palette" aria-haspopup="dialog">Commands</button>
+    <button id="fmtBtn" type="button">Format</button>
+    <button id="saBtn" type="button" title="Search and replace in all tabs">Find in tabs</button>
+    <button id="exBtn" type="button" title="Ready-made programs for every language" aria-haspopup="dialog">Examples</button>
     <button id="shareBtn" type="button" title="Share a link to this code: no server, no account" aria-haspopup="dialog">Share</button>
     <button id="fsBtn" type="button" title="Files: open a folder from your computer, or open files" aria-controls="fsSide" aria-expanded="false">Files</button>
     <button id="download">Download</button>
@@ -991,6 +1002,23 @@
 <nav id="lyBar" aria-label="Panels" hidden></nav>
 
 <noscript><main style="padding:24px;font-family:system-ui,sans-serif;color:#e3e8ef;background:#14171c"><h1>Cronoff - free online code runner</h1><p>Cronoff runs Python, JavaScript, TypeScript, SQL, Lua, Ruby and C/C++ in your browser and works offline. It needs JavaScript turned on.</p><p><a href="/about.html" style="color:#19b5c8">About Cronoff</a> &middot; <a href="/python-runner.html" style="color:#19b5c8">Python runner</a></p></main></noscript>
+<dialog id="saDlg" aria-labelledby="saTitle">
+  <h2 id="saTitle">Search and replace in all tabs</h2>
+  <input type="text" id="saFind" placeholder="Find" aria-label="Find" autocomplete="off">
+  <input type="text" id="saRepl" placeholder="Replace with" aria-label="Replace with" autocomplete="off">
+  <label><input type="checkbox" id="saCase"> Match case</label> <label><input type="checkbox" id="saRe"> Regex</label>
+  <p id="saMsg" role="status"></p>
+  <div id="saList"></div>
+  <button type="button" id="saPrev">Preview</button> <button type="button" id="saGo" disabled>Replace all</button> <button type="button" id="saClose">Close</button>
+</dialog>
+<dialog id="exDlg" aria-labelledby="exTitle">
+  <h2 id="exTitle">Examples</h2>
+  <input type="text" id="exSearch" placeholder="Search examples" aria-label="Search examples" autocomplete="off">
+  <select id="exLang" aria-label="Filter by language"></select>
+  <p id="exMsg" role="status"></p>
+  <div id="exList"></div>
+  <button type="button" id="exClose">Close</button>
+</dialog>
 <dialog id="palDlg" aria-label="Command palette">
   <div class="palBox">
     <div class="palTop">
@@ -11239,9 +11267,155 @@ box-shadow|Shadow
       for (let m; (m = re.exec(t)); ) if (at >= m.index && at <= m.index + m[0].length) { goLine(Number(m[1] || m[2])); return; }
     });
 
+    /* ----- examples gallery (examples.json) ----- */
+    let examples = null;
+    function drawExamples() {
+      const q = $("exSearch").value.trim().toLowerCase(), only = $("exLang").value, list = $("exList");
+      list.textContent = "";
+      for (const k in LANGS) {
+        if (only && k !== only) continue;
+        for (const ex of (examples && examples[k]) || []) {
+          if (q && !(ex.title + " " + LANGS[k].name + " " + ex.code).toLowerCase().includes(q)) continue;
+          const b = document.createElement("button"), t = document.createElement("span"), l = document.createElement("small");
+          b.type = "button";
+          t.textContent = ex.title;
+          l.textContent = LANGS[k].name + (LANGS[k].remote ? " (needs internet)" : "");
+          b.append(t, l);
+          b.onclick = () => openExample(k, ex);
+          list.append(b);
+        }
+      }
+      if (examples && !list.firstChild) list.textContent = "No examples match. Try another search or language.";
+    }
+    function openExample(k, ex) {
+      if (files.length >= MAX_TABS) { $("exMsg").textContent = "All " + MAX_TABS + " tabs are in use. Close one, then try again."; return; }
+      const ext = LANGS[k].exts[0], base = k === "java" ? "Main" : ex.title.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+      files.push({ id: newFileId(), name: uniqueName(base + "." + ext, -1), code: ex.code, stdin: ex.stdin || "" });
+      $("exDlg").close();
+      switchTo(files.length - 1);
+    }
+    async function openExamples() {
+      const sel = $("exLang");
+      if (!sel.options.length) {
+        sel.add(new Option("All languages", ""));
+        for (const k in LANGS) sel.add(new Option(LANGS[k].name, k));
+      }
+      $("exMsg").textContent = "";
+      $("exDlg").showModal();
+      drawExamples();
+      if (examples) return;
+      try {
+        const r = await fetch("/examples.json");
+        if (!r.ok) throw new Error(r.status);
+        examples = await r.json();
+      } catch (e) { $("exMsg").textContent = "Could not load the examples. Connect once, then they work offline."; }
+      drawExamples();
+    }
+    $("exBtn").onclick = openExamples;
+    $("exClose").onclick = () => $("exDlg").close();
+    $("exSearch").oninput = drawExamples;
+    $("exLang").onchange = drawExamples;
+
+    /* ----- format code (local formatters in vendor/) ----- */
+    const FMT = { py: 1, js: 1, ts: 1, html: 1, css: 1, sql: 1 };
+    const FMT_NO = "Formatting supports Python, JavaScript, TypeScript, HTML, CSS and SQL only";
+    const loadJs = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => no(new Error("Could not load " + src + ". Connect once, then it works offline.")); document.head.append(s); });
+    let ruff = null, pret = null, sqlf = null;
+    async function formatText(k, code) {
+      if (k === "py") {
+        if (!ruff) {
+          const m = await import("/vendor/ruff/ruff_wasm.js");
+          await m.default({ module_or_path: "/vendor/ruff/ruff_wasm_bg.wasm" });
+          ruff = new m.Workspace(m.Workspace.defaultSettings(), m.PositionEncoding.Utf16);
+        }
+        return ruff.format(code);
+      }
+      if (k === "sql") {
+        if (!sqlf) { await loadJs("/vendor/sqlformatter/sql-formatter.min.js"); sqlf = window.sqlFormatter; }
+        return sqlf.format(code, { language: "sqlite", tabWidth: 2, keywordCase: "upper" }) + "\n";
+      }
+      if (!pret) { for (const f of ["standalone", "babel", "estree", "html", "postcss"]) await loadJs("/vendor/prettier/" + f + ".js"); pret = true; }
+      const parser = { js: "babel", ts: "babel-ts", html: "html", css: "css" }[k];
+      return prettier.format(code, { parser, plugins: Object.values(prettierPlugins) });
+    }
+    const fmtBtn = $("fmtBtn");
+    let fmtBusy = false;
+    function syncFmt() {
+      const k = curKey(), ok = !!(k && FMT[k]) && !files[active].ro;
+      fmtBtn.disabled = !ok || fmtBusy;
+      fmtBtn.title = ok ? "Format this tab (one Undo restores the code)" : FMT_NO;
+    }
+    async function formatCode() {
+      const k = curKey();
+      if (!k || !FMT[k] || files[active].ro || fmtBusy) return;
+      fmtBusy = true; syncFmt();
+      const id = tid(), old = codeEl.value;
+      try {
+        const out = await formatText(k, old);
+        if (tid() === id && codeEl.value === old && out !== old) {
+          const v = curEd.view;
+          if (v) v.dispatch({ changes: { from: 0, to: old.length, insert: out }, selection: { anchor: Math.min(v.state.selection.main.head, out.length) }, userEvent: "input.format", scrollIntoView: true });
+          else { codeEl.setSelectionRange(0, old.length); codeEl.insertText(out); }
+        }
+      } catch (e) { write("[Format failed: " + String(e && e.message || e).split("\n")[0] + "]\n", "info", id); }
+      fmtBusy = false; syncFmt();
+    }
+    fmtBtn.onclick = formatCode;
+    setInterval(syncFmt, 400); syncFmt();
+
+    /* ----- search and replace in all tabs ----- */
+    let saHits = null;
+    function saPlan() {
+      const q = $("saFind").value, rep = $("saRepl").value;
+      if (!q) return { err: "Type what to find." };
+      let re;
+      try { re = new RegExp($("saRe").checked ? q : q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gm" + ($("saCase").checked ? "" : "i")); } catch (e) { return { err: "Bad regex: " + e.message }; }
+      const plain = !$("saRe").checked, hits = [];
+      files.forEach((f, i) => {
+        if (f.ro) return;
+        let n = 0;
+        const out = f.code.replace(re, (...a) => { n++; return plain ? rep : a[0].replace(new RegExp(re.source, re.flags.replace("g", "")), rep); });
+        if (n) hits.push({ i, n, out, lines: f.code.split("\n").map((l, k) => [k + 1, l, l.replace(re, (...a) => (plain ? rep : a[0].replace(new RegExp(re.source, re.flags.replace("g", "")), rep)))]).filter((x) => x[1] !== x[2]) });
+      });
+      return { hits };
+    }
+    function saPreview() {
+      const p = saPlan(), list = $("saList"); list.textContent = ""; saHits = null; $("saGo").disabled = true;
+      if (p.err) { $("saMsg").textContent = p.err; return; }
+      const total = p.hits.reduce((t, h) => t + h.n, 0);
+      $("saMsg").textContent = total ? total + " match" + (total > 1 ? "es" : "") + " in " + p.hits.length + " tab" + (p.hits.length > 1 ? "s" : "") + ". Check them, then click Replace all." : "No matches.";
+      let shown = 0;
+      for (const h of p.hits) for (const [ln, a, b] of h.lines) { if (shown++ < 200) list.append(document.createTextNode(files[h.i].name + ":" + ln + "\n  - " + a.trim() + "\n  + " + b.trim() + "\n")); }
+      if (shown > 200) list.append(document.createTextNode("...and " + (shown - 200) + " more lines"));
+      if (total) { saHits = p.hits; $("saGo").disabled = false; }
+    }
+    function saReplace() {
+      if (!saHits) return;
+      const p = saPlan(), cur = files[active];
+      if (p.err) return;
+      let n = 0;
+      for (const h of p.hits) {
+        n += h.n;
+        if (files[h.i] === cur) {
+          const v = curEd.view, old = codeEl.value;
+          if (v) v.dispatch({ changes: { from: 0, to: old.length, insert: h.out }, selection: { anchor: 0 }, userEvent: "input.replace" });
+          else { codeEl.setSelectionRange(0, old.length); codeEl.insertText(h.out); }
+        } else files[h.i].code = h.out;
+      }
+      saveFiles(); shown[0] = null; shown[1] = null; switchTo(files.indexOf(cur));
+      $("saMsg").textContent = "Replaced " + n + ". In the open tab, Undo restores it.";
+      $("saList").textContent = ""; $("saGo").disabled = true; saHits = null;
+    }
+    function openSearch() { $("saMsg").textContent = ""; $("saList").textContent = ""; $("saGo").disabled = true; saHits = null; $("saDlg").showModal(); $("saFind").focus(); }
+    $("saBtn").onclick = openSearch; $("saPrev").onclick = saPreview; $("saGo").onclick = saReplace; $("saClose").onclick = () => $("saDlg").close();
+    for (const id of ["saFind", "saRepl", "saCase", "saRe"]) $(id).addEventListener("input", () => { $("saGo").disabled = true; saHits = null; });
+
     /* ----- the commands ----- */
     // def = default shortcut, aliases = extra shortcuts that always work (not changeable), enabled() greys a command out.
     const CMDS = [
+      { id: "format", label: "Format code", title: "Format code", group: "Editor", def: "", kw: "prettier beautify indent tidy", enabled: () => !fmtBtn.disabled, run: () => formatCode() },
+      { id: "replaceAll", label: "Search and replace in all tabs", title: "Search and replace in all tabs", group: "Editor", def: "", kw: "find replace regex case files", run: () => openSearch() },
+      { id: "examples", label: "Examples gallery", title: "Examples gallery", group: "Tabs", def: "", kw: "sample demo learn", run: () => openExamples() },
       { id: "templates", label: "New from template", title: "New from template", group: "Tabs", def: "", kw: "example starter gallery game", enabled: () => files.length < MAX_TABS, level: templateLevel },
       { id: "findAll", label: "Search all tabs", title: "Search all tabs", group: "Editor", def: "", kw: "find files project text", level: findLevel },
       { id: "timeLimit", label: "Run time limit", title: "Run time limit", group: "Run", def: "", kw: "timeout infinite loop stop", level: limitLevel },
