@@ -324,7 +324,7 @@ public class MainActivity extends Activity {
 const site = path.join(app, "assets", "site");
 fs.mkdirSync(site, { recursive: true });
 const { listSiteFiles } = require(path.join(root, "local-server", "site-files.js"));
-for (const name of listSiteFiles(root)) fs.copyFileSync(path.join(root, name), path.join(site, name));
+for (const name of listSiteFiles(root)) { fs.mkdirSync(path.dirname(path.join(site, name)), { recursive: true }); fs.copyFileSync(path.join(root, name), path.join(site, name)); }   // names like i18n/en.json sit in a folder
 const iconDir = path.join(app, "res", "mipmap-xxxhdpi");
 fs.mkdirSync(iconDir, { recursive: true });
 fs.copyFileSync(path.join(root, "icon-192.png"), path.join(iconDir, "ic_launcher.png"));

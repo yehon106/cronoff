@@ -822,6 +822,13 @@
     body.debugging #keybar { display: none !important; }
     #dbgPanel { height: 46%; }
   }
+
+  /* Phase 5 (interface languages): Hebrew, Arabic and Persian mirror the page (html[dir="rtl"], set by i18n.js). Code, the editor, the output and the panel layout always stay left-to-right. */
+  html[dir="rtl"] #lyRoot, html[dir="rtl"] .cm-editor, html[dir="rtl"] #out, html[dir="rtl"] #inputEl, html[dir="rtl"] #stdinBox, html[dir="rtl"] textarea.mono,
+  html[dir="rtl"] pre, html[dir="rtl"] code, html[dir="rtl"] kbd, html[dir="rtl"] #histDiff, html[dir="rtl"] #shUrl, html[dir="rtl"] #watchIn, html[dir="rtl"] #uiInput,
+  html[dir="rtl"] #saFind, html[dir="rtl"] #saRepl, html[dir="rtl"] #saList, html[dir="rtl"] #tpList textarea, html[dir="rtl"] #fsTree, html[dir="rtl"] #serverUrl,
+  html[dir="rtl"] #pkgName, html[dir="rtl"] #dbgVars, html[dir="rtl"] #dbgStack { direction: ltr; text-align: left; }
+  html[dir="rtl"] #langPick, html[dir="rtl"] #langPick option { direction: ltr; text-align: left; }
 </style>
 <script>
 /* Cronoff Phase 3: theme, font and contrast are applied here, in <head>, so the page never flashes the wrong colours.
@@ -869,131 +876,137 @@
   apply();
 })();
 </script>
+<script src="/i18n.js"></script>
 </head>
 <body>
 <header>
-  <div class="brand"><span class="dot" aria-hidden="true"></span>Cronoff<small>Code runner &middot; online/offline</small></div>
-  <span class="by" title="Made by yehon106">by yehon106</span>
-  <select id="lang" aria-label="Language" title="Change language (renames the file extension)"><option value="" disabled hidden>Language</option></select>
-  <button id="run" disabled>Run</button>
-  <button id="dbgBtn" type="button" disabled title="Debugging supports Python and JavaScript only">Debug</button>
-  <button id="stop" disabled>Stop</button>
+  <div class="brand"><span class="dot" aria-hidden="true"></span>Cronoff<small data-i18n="ui.code_runner_online_offline">Code runner &middot; online/offline</small></div>
+  <span class="by" title="Made by yehon106" data-i18n-title="ui.made_by_yehon106">by yehon106</span>
+  <select id="lang" aria-label="Language" title="Change language (renames the file extension)" data-i18n-title="ui.change_language_renames_the_file_extensi" data-i18n-aria-label="ui.language"><option value="" disabled hidden data-i18n="ui.language">Language</option></select>
+  <button id="run" disabled data-i18n="ui.run">Run</button>
+  <button id="dbgBtn" type="button" disabled title="Debugging supports Python and JavaScript only" data-i18n="ui.debug" data-i18n-title="ui.debugging_supports_python_and_javascript">Debug</button>
+  <button id="stop" disabled data-i18n="ui.stop">Stop</button>
   <div class="hbtns">
-    <button id="palBtn" type="button" title="Command palette (Ctrl+K)" aria-label="Command palette" aria-haspopup="dialog">Commands</button>
-    <button id="fmtBtn" type="button">Format</button>
-    <button id="saBtn" type="button" title="Search and replace in all tabs">Find in tabs</button>
-    <button id="exBtn" type="button" title="Ready-made programs for every language" aria-haspopup="dialog">Examples</button>
-    <button id="tpBtn" type="button" title="Test cases: expected output, Run all, pass or fail with a diff" aria-haspopup="dialog">Tests</button>
-    <button id="chBtn" type="button" title="Coding challenges: easy, medium and hard, checked automatically" aria-haspopup="dialog">Challenges</button>
-    <button id="lsBtn" type="button" title="Python lessons with automatic checks" aria-haspopup="dialog">Lessons</button>
-    <button id="shareBtn" type="button" title="Share a link to this code: no server, no account" aria-haspopup="dialog">Share</button>
-    <button id="fsBtn" type="button" title="Files: open a folder from your computer, or open files" aria-controls="fsSide" aria-expanded="false">Files</button>
-    <button id="download">Download</button>
-    <button id="pkgBtn" title="Install Python packages (micropip) and save JavaScript packages (npm via esm.sh) for offline use">Packages</button>
-    <button id="splitBtn" title="Split the editor in two (Ctrl+\)" aria-pressed="false">Split</button>
-    <button id="rotate" title="Move the console: bottom or right">Console: Bottom</button>
-    <button id="reset">Reset</button>
-    <button id="resetAll" title="Delete every tab and start over with one empty main.py">Reset all</button>
-    <button id="installBtn" title="Get Cronoff as a real app for Windows, Mac, Linux or Android, or add it to this browser">Get the app</button>
-    <button id="acctBtn" title="Log in (optional): save your tabs online" hidden>Log in</button>
-    <button id="gear" title="Editor settings" aria-label="Editor settings" aria-haspopup="true" aria-expanded="false" aria-controls="setPanel">&#9881;&#xFE0E;</button>
+    <button id="palBtn" type="button" title="Command palette (Ctrl+K)" aria-label="Command palette" aria-haspopup="dialog" data-i18n="ui.commands" data-i18n-title="ui.command_palette_ctrl_k" data-i18n-aria-label="ui.command_palette">Commands</button>
+    <button id="fmtBtn" type="button" data-i18n="ui.format">Format</button>
+    <button id="saBtn" type="button" title="Search and replace in all tabs" data-i18n="ui.find_in_tabs" data-i18n-title="ui.search_and_replace_in_all_tabs">Find in tabs</button>
+    <button id="exBtn" type="button" title="Ready-made programs for every language" aria-haspopup="dialog" data-i18n="ui.examples" data-i18n-title="ui.ready_made_programs_for_every_language">Examples</button>
+    <button id="tpBtn" type="button" title="Test cases: expected output, Run all, pass or fail with a diff" aria-haspopup="dialog" data-i18n="ui.tests" data-i18n-title="ui.test_cases_expected_output_run_all">Tests</button>
+    <button id="chBtn" type="button" title="Coding challenges: easy, medium and hard, checked automatically" aria-haspopup="dialog" data-i18n="ui.challenges" data-i18n-title="ui.coding_challenges_easy_medium_and_hard">Challenges</button>
+    <button id="lsBtn" type="button" title="Python lessons with automatic checks" aria-haspopup="dialog" data-i18n="ui.lessons" data-i18n-title="ui.python_lessons_with_automatic_checks">Lessons</button>
+    <button id="shareBtn" type="button" title="Share a link to this code: no server, no account" aria-haspopup="dialog" data-i18n="ui.share" data-i18n-title="ui.share_a_link_to_this_code">Share</button>
+    <button id="fsBtn" type="button" title="Files: open a folder from your computer, or open files" aria-controls="fsSide" aria-expanded="false" data-i18n="ui.files" data-i18n-title="ui.files_open_a_folder_from_your">Files</button>
+    <button id="download" data-i18n="ui.download">Download</button>
+    <button id="pkgBtn" title="Install Python packages (micropip) and save JavaScript packages (npm via esm.sh) for offline use" data-i18n="ui.packages" data-i18n-title="ui.install_python_packages_micropip_and_sav">Packages</button>
+    <button id="splitBtn" title="Split the editor in two (Ctrl+\)" aria-pressed="false" data-i18n="ui.split" data-i18n-title="ui.split_the_editor_in_two_ctrl">Split</button>
+    <button id="rotate" title="Move the console: bottom or right" data-i18n="ui.console_bottom" data-i18n-title="ui.move_the_console_bottom_or_right">Console: Bottom</button>
+    <button id="reset" data-i18n="ui.reset">Reset</button>
+    <button id="resetAll" title="Delete every tab and start over with one empty main.py" data-i18n="ui.reset_all" data-i18n-title="ui.delete_every_tab_and_start_over">Reset all</button>
+    <button id="installBtn" title="Get Cronoff as a real app for Windows, Mac, Linux or Android, or add it to this browser" data-i18n="ui.get_the_app" data-i18n-title="ui.get_cronoff_as_a_real_app">Get the app</button>
+    <button id="acctBtn" title="Log in (optional): save your tabs online" hidden data-i18n="ui.log_in" data-i18n-title="ui.log_in_optional_save_your_tabs">Log in</button>
+    <button id="gear" title="Editor settings" aria-label="Editor settings" aria-haspopup="true" aria-expanded="false" aria-controls="setPanel" data-i18n-title="ui.editor_settings" data-i18n-aria-label="ui.editor_settings">&#9881;&#xFE0E;</button>
   </div>
-  <span aria-live="polite"><button id="saveStat" type="button" class="saveStat saved" hidden title="Saved on this device. Click for version history." aria-haspopup="dialog">Saved</button></span>
-  <span id="status">Loading Cronoff...</span>
-  <span id="smartEl" role="status" title="Which engine gives code suggestions for this tab">Smart completion: basic</span>
-  <button id="retryBtn" hidden title="Try loading this language again">Try again</button>
+  <span aria-live="polite"><button id="saveStat" type="button" class="saveStat saved" hidden title="Saved on this device. Click for version history." aria-haspopup="dialog" data-i18n="ui.saved" data-i18n-title="ui.saved_on_this_device_click_for">Saved</button></span>
+  <span id="status" data-i18n="ui.loading_cronoff">Loading Cronoff...</span>
+  <span id="smartEl" role="status" title="Which engine gives code suggestions for this tab" data-i18n="ui.smart_completion_basic" data-i18n-title="ui.which_engine_gives_code_suggestions_for">Smart completion: basic</span>
+  <button id="retryBtn" hidden title="Try loading this language again" data-i18n="ui.try_again" data-i18n-title="ui.try_loading_this_language_again">Try again</button>
 </header>
-<div id="dbgBar" role="toolbar" aria-label="Debugger controls">
-  <button id="dbgContinue" type="button" title="Continue to the next breakpoint (F8)" disabled>Continue<kbd>F8</kbd></button>
-  <button id="dbgOver" type="button" title="Step over: run this line (F10)" disabled>Step over<kbd>F10</kbd></button>
-  <button id="dbgIn" type="button" title="Step in: go into the call on this line (F11)" disabled>Step in<kbd>F11</kbd></button>
-  <button id="dbgOut" type="button" title="Step out: run until this function returns (Shift+F11)" disabled>Step out<kbd>&#8679;F11</kbd></button>
-  <button id="dbgRestart" type="button" title="Stop and start again (Ctrl+Shift+F5)">Restart</button>
-  <button id="dbgStop" type="button" title="Stop debugging (Shift+F5)">Stop<kbd>&#8679;F5</kbd></button>
+<div id="dbgBar" role="toolbar" aria-label="Debugger controls" data-i18n-aria-label="ui.debugger_controls">
+  <button id="dbgContinue" type="button" title="Continue to the next breakpoint (F8)" disabled data-i18n-title="ui.continue_to_the_next_breakpoint_f8"><span data-i18n="ui.continue">Continue</span><kbd>F8</kbd></button>
+  <button id="dbgOver" type="button" title="Step over: run this line (F10)" disabled data-i18n-title="ui.step_over_run_this_line_f10"><span data-i18n="ui.step_over">Step over</span><kbd>F10</kbd></button>
+  <button id="dbgIn" type="button" title="Step in: go into the call on this line (F11)" disabled data-i18n-title="ui.step_in_go_into_the_call"><span data-i18n="ui.step_in">Step in</span><kbd>F11</kbd></button>
+  <button id="dbgOut" type="button" title="Step out: run until this function returns (Shift+F11)" disabled data-i18n-title="ui.step_out_run_until_this_function"><span data-i18n="ui.step_out">Step out</span><kbd>&#8679;F11</kbd></button>
+  <button id="dbgRestart" type="button" title="Stop and start again (Ctrl+Shift+F5)" data-i18n="ui.restart" data-i18n-title="ui.stop_and_start_again_ctrl_shift">Restart</button>
+  <button id="dbgStop" type="button" title="Stop debugging (Shift+F5)" data-i18n-title="ui.stop_debugging_shift_f5"><span data-i18n="ui.stop">Stop</span><kbd>&#8679;F5</kbd></button>
   <span class="dbgSep"></span>
   <span id="dbgStatus" role="status" aria-live="polite"></span>
   <span id="dbgMode" title=""></span>
 </div>
-<section id="coach" aria-label="Lesson or challenge" hidden>
+<section id="coach" aria-label="Lesson or challenge" hidden data-i18n-aria-label="ui.lesson_or_challenge">
   <div class="cHead">
     <strong id="cTitle"></strong><span id="cMeta"></span><span class="cGrow"></span>
-    <button id="cCheck" type="button" class="primary" title="Run the tests on this tab">Check my code</button>
-    <button id="cHint" type="button" hidden>Hint</button>
-    <button id="cTests" type="button">Tests</button>
-    <button id="cNext" type="button" hidden>Next</button>
-    <button id="cToggle" type="button" aria-expanded="true" aria-controls="cBody">Hide</button>
+    <button id="cCheck" type="button" class="primary" title="Run the tests on this tab" data-i18n="ui.check_my_code" data-i18n-title="ui.run_the_tests_on_this_tab">Check my code</button>
+    <button id="cHint" type="button" hidden data-i18n="ui.hint">Hint</button>
+    <button id="cTests" type="button" data-i18n="ui.tests">Tests</button>
+    <button id="cNext" type="button" hidden data-i18n="ui.next">Next</button>
+    <button id="cToggle" type="button" aria-expanded="true" aria-controls="cBody" data-i18n="ui.hide">Hide</button>
   </div>
   <div id="cBody"></div>
   <div id="cRes" role="status" aria-live="polite"></div>
 </section>
-<div id="setPanel" role="group" aria-label="Editor settings" hidden>
-  <div class="setHead"><b>Editor settings</b><button id="setClose" type="button" aria-label="Close settings" title="Close (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button></div>
+<div id="setPanel" role="group" aria-label="Editor settings" hidden data-i18n-aria-label="ui.editor_settings">
+  <div class="setHead"><b data-i18n="ui.editor_settings">Editor settings</b><button id="setClose" type="button" aria-label="Close settings" title="Close (Esc)" data-i18n-title="ui.close_esc" data-i18n-aria-label="ui.close_settings"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button></div>
+  <div class="setSec" role="group" aria-labelledby="langLbl">
+    <div class="setLbl" id="langLbl" data-i18n="settings.interface_language">Interface language</div>
+    <div class="setRow"><select id="langPick" aria-labelledby="langLbl"><option value="auto" data-i18n="lang.auto">Automatic (browser language)</option></select></div>
+    <div class="setHint" data-i18n="settings.interface_language_hint">Menus and messages change. Code, the editor and the output stay as they are.</div>
+  </div>
   <div class="setSec" role="group" aria-labelledby="layLbl">
-    <div class="setLbl" id="layLbl">Layout</div>
-    <div class="setRow"><span id="layPresetLbl">Preset</span> <select id="layPreset" aria-labelledby="layPresetLbl"><option value="default">Default</option><option value="focus">Focus (editor only)</option><option value="side">Side-by-side (editor | output)</option><option value="debug">Debug (editor + variables + call stack)</option><option value="stacked">Stacked (phone)</option><option value="custom" hidden>Custom</option></select> <button id="layReset" type="button" title="Go back to the default layout">Reset layout</button></div>
-    <div class="setHint" id="layHint">Drag a panel title onto another panel to dock it.</div>
-    <div class="setHint">Ctrl+\ splits or joins. Ctrl+1 / Ctrl+2 (or Alt+1 / Alt+2) pick a pane.</div>
+    <div class="setLbl" id="layLbl" data-i18n="ui.layout">Layout</div>
+    <div class="setRow"><span id="layPresetLbl" data-i18n="ui.preset">Preset</span> <select id="layPreset" aria-labelledby="layPresetLbl"><option value="default" data-i18n="ui.default">Default</option><option value="focus" data-i18n="ui.focus_editor_only">Focus (editor only)</option><option value="side" data-i18n="ui.side_by_side_editor_output">Side-by-side (editor | output)</option><option value="debug" data-i18n="ui.debug_editor_variables_call_stack">Debug (editor + variables + call stack)</option><option value="stacked" data-i18n="ui.stacked_phone">Stacked (phone)</option><option value="custom" hidden data-i18n="ui.custom">Custom</option></select> <button id="layReset" type="button" title="Go back to the default layout" data-i18n="ui.reset_layout" data-i18n-title="ui.go_back_to_the_default_layout">Reset layout</button></div>
+    <div class="setHint" id="layHint" data-i18n="ui.drag_a_panel_title_onto_another">Drag a panel title onto another panel to dock it.</div>
+    <div class="setHint" data-i18n="ui.ctrl_splits_or_joins_ctrl_1">Ctrl+\ splits or joins. Ctrl+1 / Ctrl+2 (or Alt+1 / Alt+2) pick a pane.</div>
   </div>
   <div class="setSec" role="group" aria-labelledby="keysLbl">
-    <div class="setLbl" id="keysLbl">Keys</div>
-    <div class="setRow"><span id="kmLbl">Keymap</span> <select id="kmSel" aria-labelledby="kmLbl"><option value="default">Default</option><option value="vim">Vim</option><option value="emacs">Emacs</option></select></div>
+    <div class="setLbl" id="keysLbl" data-i18n="ui.keys">Keys</div>
+    <div class="setRow"><span id="kmLbl" data-i18n="ui.keymap">Keymap</span> <select id="kmSel" aria-labelledby="kmLbl"><option value="default" data-i18n="ui.default">Default</option><option value="vim">Vim</option><option value="emacs">Emacs</option></select></div>
     <div class="setHint" id="kmHint"></div>
     <details id="keysDet">
-      <summary>Keyboard shortcuts</summary>
+      <summary data-i18n="ui.keyboard_shortcuts">Keyboard shortcuts</summary>
       <ul id="keysList"></ul>
       <div id="keyWarn" role="alert" hidden></div>
-      <div class="setHint" id="keysHint">Press a shortcut button, then the new keys. Backspace clears it, Esc cancels.</div>
-      <div class="setRow"><button id="keysReset" type="button">Reset to defaults</button></div>
+      <div class="setHint" id="keysHint" data-i18n="ui.press_a_shortcut_button_then_the">Press a shortcut button, then the new keys. Backspace clears it, Esc cancels.</div>
+      <div class="setRow"><button id="keysReset" type="button" data-i18n="ui.reset_to_defaults">Reset to defaults</button></div>
     </details>
   </div>
   <div class="setSec" role="group" aria-labelledby="lookLbl">
-    <div class="setLbl" id="lookLbl">Look</div>
-    <div id="themeGrid" role="radiogroup" aria-label="Theme"></div>
-    <div class="setRow"><span id="fontLbl">Font</span> <select id="fontSel" aria-labelledby="fontLbl"><option value="jetbrains">JetBrains Mono</option><option value="fira">Fira Code</option><option value="cascadia">Cascadia Code</option><option value="system">System monospace</option></select></div>
-    <div class="setRow"><span id="fsLbl">Size</span> <input id="fsRange" type="range" min="10" max="28" step="1" aria-labelledby="fsLbl"> <output id="fsOut" for="fsRange">15 px</output> <button id="fsReset" type="button" title="Back to the default size">Default</button></div>
-    <label title="Joins characters such as -&gt; =&gt; != &gt;= into one symbol (Fira Code, JetBrains Mono and Cascadia Code only). The text you type does not change."><input type="checkbox" data-set="ligatures"> Font ligatures</label>
+    <div class="setLbl" id="lookLbl" data-i18n="ui.look">Look</div>
+    <div id="themeGrid" role="radiogroup" aria-label="Theme" data-i18n-aria-label="ui.theme"></div>
+    <div class="setRow"><span id="fontLbl" data-i18n="ui.font">Font</span> <select id="fontSel" aria-labelledby="fontLbl"><option value="jetbrains">JetBrains Mono</option><option value="fira">Fira Code</option><option value="cascadia">Cascadia Code</option><option value="system" data-i18n="ui.system_monospace">System monospace</option></select></div>
+    <div class="setRow"><span id="fsLbl" data-i18n="ui.size">Size</span> <input id="fsRange" type="range" min="10" max="28" step="1" aria-labelledby="fsLbl"> <output id="fsOut" for="fsRange">15 px</output> <button id="fsReset" type="button" title="Back to the default size" data-i18n="ui.default" data-i18n-title="ui.back_to_the_default_size">Default</button></div>
+    <label title="Joins characters such as -&gt; =&gt; != &gt;= into one symbol (Fira Code, JetBrains Mono and Cascadia Code only). The text you type does not change." data-i18n-title="ui.joins_characters_such_as_into_one"><input type="checkbox" data-set="ligatures"> <span data-i18n="ui.font_ligatures">Font ligatures</span></label>
     <pre id="fontPrev" class="mono" aria-hidden="true">if a != b and c >= 1:  x -> y  =></pre>
-    <label title="Black or white background, text at 7:1 contrast or better, thick focus rings, and shapes or underlines next to colours."><input type="checkbox" id="hcOn"> High contrast</label>
-    <div class="setHint" id="hcHint">Follows your device setting until you change it here.</div>
+    <label title="Black or white background, text at 7:1 contrast or better, thick focus rings, and shapes or underlines next to colours." data-i18n-title="ui.black_or_white_background_text_at"><input type="checkbox" id="hcOn"> <span data-i18n="ui.high_contrast">High contrast</span></label>
+    <div class="setHint" id="hcHint" data-i18n="ui.follows_your_device_setting_until_you">Follows your device setting until you change it here.</div>
   </div>
   <div class="setSec" role="group" aria-labelledby="ghLbl" id="ghSec">
     <div class="setLbl" id="ghLbl">GitHub</div>
-    <div class="setHint" id="ghStatus" role="status">Not connected. You can still load a gist.</div>
-    <div class="setRow"><button id="ghConnect" type="button" aria-haspopup="dialog">Connect GitHub</button> <button id="ghDisconnect" type="button" hidden title="Delete the token from this browser">Disconnect</button></div>
-    <div class="setRow"><button id="ghSetGist" type="button" aria-haspopup="dialog">Push to Gist</button> <button id="ghSetRepo" type="button" aria-haspopup="dialog">Push to repo</button> <button id="ghSetLoad" type="button" aria-haspopup="dialog">Load Gist</button></div>
+    <div class="setHint" id="ghStatus" role="status" data-i18n="ui.not_connected_you_can_still_load">Not connected. You can still load a gist.</div>
+    <div class="setRow"><button id="ghConnect" type="button" aria-haspopup="dialog" data-i18n="ui.connect_github">Connect GitHub</button> <button id="ghDisconnect" type="button" hidden title="Delete the token from this browser" data-i18n="ui.disconnect" data-i18n-title="ui.delete_the_token_from_this_browser">Disconnect</button></div>
+    <div class="setRow"><button id="ghSetGist" type="button" aria-haspopup="dialog" data-i18n="ui.push_to_gist">Push to Gist</button> <button id="ghSetRepo" type="button" aria-haspopup="dialog" data-i18n="ui.push_to_repo">Push to repo</button> <button id="ghSetLoad" type="button" aria-haspopup="dialog" data-i18n="ui.load_gist">Load Gist</button></div>
   </div>
-  <label title="On: every tab can use the others. Python: import utils (utils.py). JavaScript and TypeScript: import / export or require(&quot;./utils.js&quot;). Lua: require(&quot;utils&quot;). Other tabs' files (text, json) can be opened too in Python. Off: each tab runs alone."><input type="checkbox" data-set="linkTabs"> Tabs work together (import each other)</label>
-  <button id="gameBtn" title="Adds 7 tabs: a complete little game (Star Dodger) built from several files that import each other. Run the game.js tab.">Add the example game (7 tabs)</button>
-  <label title="Typing ( [ { or a quote adds the closing one"><input type="checkbox" data-set="autoClose"> Auto-close brackets and quotes</label>
-  <label title="Off (default): Enter leaves the closers we added on the same line and starts a new line below. On: Enter deletes the closers we added."><input type="checkbox" data-set="enterRemoves"> Enter removes our closer</label>
-  <label title="Underline problems such as unmatched brackets and unclosed strings in red, with a message bar under the editor"><input type="checkbox" data-set="markers"> Red markers</label>
-  <label title="How many programs may run at the same time in different tabs. More runs need more memory; phones are held to 2."><span>Runs at once</span> <select id="maxRuns" aria-label="Runs at once"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
-  <label title="Enter keeps the indent (and adds 4 after a line ending in : or an opening bracket). In Python, Enter on if/for/def/else... with no colon adds the colon. Backspace in leading spaces removes 4. Tab and Shift+Tab indent and un-indent."><input type="checkbox" data-set="autoIndent"> Auto-indent</label>
-  <label title="While you type, a list of suggestions appears (words from your file and other tabs, built-in names, what is inside a module after a dot, HTML tags). Tab or Enter after using the arrows picks one. Ctrl+Space opens it any time."><input type="checkbox" data-set="suggest"> Autocomplete suggestions</label>
-  <label title="Uses Jedi inside the Python runner for suggestions that know your code, signature help while typing ( and hover docs. Loaded the first time you edit Python, never at start-up. Saved for offline use in its own cache, which is deleted when you turn this off."><input type="checkbox" data-set="pySmart"> Python smart completion (adds ~15 MB to offline cache)</label>
-  <label title="When you finish a word that is a typo we are sure about (pritn, retrun, teh, recieve), it is fixed for you. Backspace right after puts back what you typed. Your own names are never touched."><input type="checkbox" data-set="autocorrect"> Auto-correct typos</label>
-  <label title="Type for, if, def, class... and press Tab to get the whole pattern with places to fill in (Tab moves between them)."><input type="checkbox" data-set="snippets"> Patterns (for, if, def...)</label>
-  <label title="Optional. Leave empty to use this site's own code server. To use the server on your own computer from this page, type its address, for example http://localhost:3000 (see the local server guide)."><span>Code server address</span> <input id="serverUrl" type="text" placeholder="(this site)" spellcheck="false" autocapitalize="off" style="width:150px"></label>
+  <label title="On: every tab can use the others. Python: import utils (utils.py). JavaScript and TypeScript: import / export or require(&quot;./utils.js&quot;). Lua: require(&quot;utils&quot;). Other tabs' files (text, json) can be opened too in Python. Off: each tab runs alone."><input type="checkbox" data-set="linkTabs"> <span data-i18n="ui.tabs_work_together_import_each_other">Tabs work together (import each other)</span></label>
+  <button id="gameBtn" title="Adds 7 tabs: a complete little game (Star Dodger) built from several files that import each other. Run the game.js tab." data-i18n="ui.add_the_example_game_7_tabs" data-i18n-title="ui.adds_7_tabs_a_complete_little">Add the example game (7 tabs)</button>
+  <label title="Typing ( [ { or a quote adds the closing one" data-i18n-title="ui.typing_or_a_quote_adds_the"><input type="checkbox" data-set="autoClose"> <span data-i18n="ui.auto_close_brackets_and_quotes">Auto-close brackets and quotes</span></label>
+  <label title="Off (default): Enter leaves the closers we added on the same line and starts a new line below. On: Enter deletes the closers we added." data-i18n-title="ui.off_default_enter_leaves_the_closers"><input type="checkbox" data-set="enterRemoves"> <span data-i18n="ui.enter_removes_our_closer">Enter removes our closer</span></label>
+  <label title="Underline problems such as unmatched brackets and unclosed strings in red, with a message bar under the editor" data-i18n-title="ui.underline_problems_such_as_unmatched_bra"><input type="checkbox" data-set="markers"> <span data-i18n="ui.red_markers">Red markers</span></label>
+  <label title="How many programs may run at the same time in different tabs. More runs need more memory; phones are held to 2." data-i18n-title="ui.how_many_programs_may_run_at"><span data-i18n="ui.runs_at_once">Runs at once</span> <select id="maxRuns" aria-label="Runs at once" data-i18n-aria-label="ui.runs_at_once"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+  <label title="Enter keeps the indent (and adds 4 after a line ending in : or an opening bracket). In Python, Enter on if/for/def/else... with no colon adds the colon. Backspace in leading spaces removes 4. Tab and Shift+Tab indent and un-indent."><input type="checkbox" data-set="autoIndent"> <span data-i18n="ui.auto_indent">Auto-indent</span></label>
+  <label title="While you type, a list of suggestions appears (words from your file and other tabs, built-in names, what is inside a module after a dot, HTML tags). Tab or Enter after using the arrows picks one. Ctrl+Space opens it any time."><input type="checkbox" data-set="suggest"> <span data-i18n="ui.autocomplete_suggestions">Autocomplete suggestions</span></label>
+  <label title="Uses Jedi inside the Python runner for suggestions that know your code, signature help while typing ( and hover docs. Loaded the first time you edit Python, never at start-up. Saved for offline use in its own cache, which is deleted when you turn this off."><input type="checkbox" data-set="pySmart"> <span data-i18n="ui.python_smart_completion_adds_15_mb">Python smart completion (adds ~15 MB to offline cache)</span></label>
+  <label title="When you finish a word that is a typo we are sure about (pritn, retrun, teh, recieve), it is fixed for you. Backspace right after puts back what you typed. Your own names are never touched."><input type="checkbox" data-set="autocorrect"> <span data-i18n="ui.auto_correct_typos">Auto-correct typos</span></label>
+  <label title="Type for, if, def, class... and press Tab to get the whole pattern with places to fill in (Tab moves between them)." data-i18n-title="ui.type_for_if_def_class_and"><input type="checkbox" data-set="snippets"> <span data-i18n="ui.patterns_for_if_def">Patterns (for, if, def...)</span></label>
+  <label title="Optional. Leave empty to use this site's own code server. To use the server on your own computer from this page, type its address, for example http://localhost:3000 (see the local server guide)."><span data-i18n="ui.code_server_address">Code server address</span> <input id="serverUrl" type="text" placeholder="(this site)" spellcheck="false" autocapitalize="off" style="width:150px" data-i18n-placeholder="ui.this_site"></label>
   <a href="/about.html" target="_blank" rel="noopener" style="font-size:12px;color:var(--accent)">About Cronoff</a>
   <div style="font-size:11px;opacity:.6">Editor build: codemirror-6</div>
 </div>
 <div id="fsShell">
-<aside id="fsSide" aria-label="Files">
-  <div class="fsHead"><b id="fsTitle">Files</b><button id="fsHide" class="iconbtn" type="button" aria-label="Hide the Files sidebar" title="Hide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button></div>
+<aside id="fsSide" aria-label="Files" data-i18n-aria-label="ui.files">
+  <div class="fsHead"><b id="fsTitle" data-i18n="ui.files">Files</b><button id="fsHide" class="iconbtn" type="button" aria-label="Hide the Files sidebar" title="Hide" data-i18n-title="ui.hide" data-i18n-aria-label="ui.hide_the_files_sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button></div>
   <div id="fsMode" role="status"></div>
-  <div id="fsReconnect" hidden><span id="fsRecName"></span><button id="fsRecBtn" type="button" class="primary">Allow access</button><button id="fsRecForget" type="button">Forget folder</button></div>
-  <div id="fsTools" role="toolbar" aria-label="File actions">
-    <button id="fsOpenDir" type="button">Open folder</button>
-    <button id="fsOpenFiles" type="button">Open files</button>
-    <button id="fsNewFile" type="button" hidden>New file</button>
-    <button id="fsNewDir" type="button" hidden>New folder</button>
-    <button id="fsRefresh" type="button" hidden>Refresh</button>
-    <button id="fsSaveAll" type="button">Save all</button>
-    <button id="fsDlFile" type="button">Download file</button>
-    <button id="fsDlZip" type="button">Download all as zip</button>
-    <button id="fsClose" type="button" hidden>Close folder</button>
+  <div id="fsReconnect" hidden><span id="fsRecName"></span><button id="fsRecBtn" type="button" class="primary" data-i18n="ui.allow_access">Allow access</button><button id="fsRecForget" type="button" data-i18n="ui.forget_folder">Forget folder</button></div>
+  <div id="fsTools" role="toolbar" aria-label="File actions" data-i18n-aria-label="ui.file_actions">
+    <button id="fsOpenDir" type="button" data-i18n="ui.open_folder">Open folder</button>
+    <button id="fsOpenFiles" type="button" data-i18n="ui.open_files">Open files</button>
+    <button id="fsNewFile" type="button" hidden data-i18n="ui.new_file">New file</button>
+    <button id="fsNewDir" type="button" hidden data-i18n="ui.new_folder">New folder</button>
+    <button id="fsRefresh" type="button" hidden data-i18n="ui.refresh">Refresh</button>
+    <button id="fsSaveAll" type="button" data-i18n="ui.save_all">Save all</button>
+    <button id="fsDlFile" type="button" data-i18n="ui.download_file">Download file</button>
+    <button id="fsDlZip" type="button" data-i18n="ui.download_all_as_zip">Download all as zip</button>
+    <button id="fsClose" type="button" hidden data-i18n="ui.close_folder">Close folder</button>
   </div>
-  <div id="fsTree" role="tree" aria-label="Files"></div>
+  <div id="fsTree" role="tree" aria-label="Files" data-i18n-aria-label="ui.files"></div>
   <input id="fsInput" type="file" multiple hidden>
 </aside>
 <main id="main" data-layout="bottom">
@@ -1001,115 +1014,115 @@
   <section id="editorSec">
     <div id="shareBar" role="status" hidden>
       <span id="shMsg" class="shMsg"></span>
-      <button id="shRun" type="button" class="primary" hidden>Run</button>
-      <button id="shFork" type="button" hidden title="Make your own editable copy of this tab">Fork</button>
-      <button id="shDismiss" type="button" hidden aria-label="Dismiss this message" title="Dismiss">&times;</button>
+      <button id="shRun" type="button" class="primary" hidden data-i18n="ui.run">Run</button>
+      <button id="shFork" type="button" hidden title="Make your own editable copy of this tab" data-i18n="ui.fork" data-i18n-title="ui.make_your_own_editable_copy_of">Fork</button>
+      <button id="shDismiss" type="button" hidden aria-label="Dismiss this message" title="Dismiss" data-i18n-title="ui.dismiss" data-i18n-aria-label="ui.dismiss_this_message">&times;</button>
     </div>
     <div class="tab" id="tabs" role="tablist"></div>
     <div class="editor" id="editorArea" data-split="none">
       <div class="pane focus" id="pane1" data-pane="0">
-        <div class="paneHead"><span class="paneNum" aria-hidden="true">1</span><span class="paneName"></span><button type="button" class="paneX" title="Close this pane" aria-label="Close pane 1">&times;</button></div>
+        <div class="paneHead"><span class="paneNum" aria-hidden="true">1</span><span class="paneName"></span><button type="button" class="paneX" title="Close this pane" aria-label="Close pane 1" data-i18n-title="ui.close_this_pane" data-i18n-aria-label="ui.close_pane_1">&times;</button></div>
         <div class="codewrap"><div id="cm" class="mono"></div></div>
       </div>
-      <div id="paneDiv" role="separator" tabindex="0" aria-label="Drag to resize the two panes (arrow keys also work)"></div>
+      <div id="paneDiv" role="separator" tabindex="0" aria-label="Drag to resize the two panes (arrow keys also work)" data-i18n-aria-label="ui.drag_to_resize_the_two_panes"></div>
       <div class="pane" id="pane2" data-pane="1">
-        <div class="paneHead"><span class="paneNum" aria-hidden="true">2</span><span class="paneName"></span><button type="button" class="paneX" title="Close this pane" aria-label="Close pane 2">&times;</button></div>
+        <div class="paneHead"><span class="paneNum" aria-hidden="true">2</span><span class="paneName"></span><button type="button" class="paneX" title="Close this pane" aria-label="Close pane 2" data-i18n-title="ui.close_this_pane" data-i18n-aria-label="ui.close_pane_2">&times;</button></div>
         <div class="codewrap"><div id="cm2" class="mono"></div></div>
       </div>
     </div>
-    <button id="probBar" hidden title="Click to jump to the problem"></button>
-    <div id="keybar" role="toolbar" aria-label="Quick keys"></div>
+    <button id="probBar" hidden title="Click to jump to the problem" data-i18n-title="ui.click_to_jump_to_the_problem"></button>
+    <div id="keybar" role="toolbar" aria-label="Quick keys" data-i18n-aria-label="ui.quick_keys"></div>
   </section>
   <div id="stdinPanel">
-      <div class="stdinHead"><label for="stdinBox">Input (stdin)</label><span id="stdinHint"></span><button id="stdinClear" type="button" title="Empty the input box">Clear</button></div>
-      <textarea id="stdinBox" rows="2" placeholder="One line per input() / cin / gets / io.read. Leave empty to type input while the program runs." aria-label="Program input (stdin)" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+      <div class="stdinHead"><label for="stdinBox" data-i18n="ui.input_stdin">Input (stdin)</label><span id="stdinHint"></span><button id="stdinClear" type="button" title="Empty the input box" data-i18n="ui.clear" data-i18n-title="ui.empty_the_input_box">Clear</button></div>
+      <textarea id="stdinBox" rows="2" placeholder="One line per input() / cin / gets / io.read. Leave empty to type input while the program runs." aria-label="Program input (stdin)" spellcheck="false" autocomplete="off" autocapitalize="off" data-i18n-placeholder="ui.one_line_per_input_cin_gets" data-i18n-aria-label="ui.program_input_stdin"></textarea>
     </div>
-    <div id="dbgPanel" data-wide="0" aria-label="Debugger panels">
-      <div id="dbgTabs" role="tablist" aria-label="Debugger panels"><button type="button" role="tab" data-dp="vars" aria-selected="true">Variables</button><button type="button" role="tab" data-dp="stack" aria-selected="false">Call stack</button><button type="button" role="tab" data-dp="watch" aria-selected="false">Watch</button><button type="button" role="tab" data-dp="bps" aria-selected="false">Breakpoints</button></div>
+    <div id="dbgPanel" data-wide="0" aria-label="Debugger panels" data-i18n-aria-label="ui.debugger_panels">
+      <div id="dbgTabs" role="tablist" aria-label="Debugger panels" data-i18n-aria-label="ui.debugger_panels"><button type="button" role="tab" data-dp="vars" aria-selected="true" data-i18n="ui.variables">Variables</button><button type="button" role="tab" data-dp="stack" aria-selected="false" data-i18n="ui.call_stack">Call stack</button><button type="button" role="tab" data-dp="watch" aria-selected="false" data-i18n="ui.watch">Watch</button><button type="button" role="tab" data-dp="bps" aria-selected="false" data-i18n="ui.breakpoints">Breakpoints</button></div>
       <div id="dbgGrid">
-        <section data-dp="vars" class="sel" aria-label="Variables"><div class="dbgHead">Variables</div><div class="dbgBody" id="dbgVars"></div></section>
-        <section data-dp="stack" aria-label="Call stack"><div class="dbgHead">Call stack</div><div class="dbgBody" id="dbgStack"></div></section>
-        <section data-dp="watch" aria-label="Watch expressions"><div class="dbgHead">Watch</div><div id="watchAdd"><input id="watchIn" type="text" placeholder="Add expression, press Enter" aria-label="Add a watch expression" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div class="dbgBody" id="dbgWatch"></div></section>
-        <section data-dp="bps" aria-label="Breakpoints"><div class="dbgHead">Breakpoints<button type="button" id="bpClear" title="Remove every breakpoint">Remove all</button></div><div class="dbgBody" id="dbgBps"></div></section>
+        <section data-dp="vars" class="sel" aria-label="Variables" data-i18n-aria-label="ui.variables"><div class="dbgHead" data-i18n="ui.variables">Variables</div><div class="dbgBody" id="dbgVars"></div></section>
+        <section data-dp="stack" aria-label="Call stack" data-i18n-aria-label="ui.call_stack"><div class="dbgHead" data-i18n="ui.call_stack">Call stack</div><div class="dbgBody" id="dbgStack"></div></section>
+        <section data-dp="watch" aria-label="Watch expressions" data-i18n-aria-label="ui.watch_expressions"><div class="dbgHead" data-i18n="ui.watch">Watch</div><div id="watchAdd"><input id="watchIn" type="text" placeholder="Add expression, press Enter" aria-label="Add a watch expression" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-placeholder="ui.add_expression_press_enter" data-i18n-aria-label="ui.add_a_watch_expression"></div><div class="dbgBody" id="dbgWatch"></div></section>
+        <section data-dp="bps" aria-label="Breakpoints" data-i18n-aria-label="ui.breakpoints"><div class="dbgHead">Breakpoints<button type="button" id="bpClear" title="Remove every breakpoint" data-i18n="ui.remove_all" data-i18n-title="ui.remove_every_breakpoint">Remove all</button></div><div class="dbgBody" id="dbgBps"></div></section>
       </div>
     </div>
-  <section id="vizSec" aria-label="Output">
+  <section id="vizSec" aria-label="Output" data-i18n-aria-label="ui.output">
     <div id="pvWrap"></div>
-    <div id="gfxWrap"><canvas id="gfx" width="640" height="480" tabindex="0" aria-label="Graphics window"></canvas></div>
-    <div class="vizEmpty">HTML pages and graphics show here when you run them.</div>
+    <div id="gfxWrap"><canvas id="gfx" width="640" height="480" tabindex="0" aria-label="Graphics window" data-i18n-aria-label="ui.graphics_window"></canvas></div>
+    <div class="vizEmpty" data-i18n="ui.html_pages_and_graphics_show_here">HTML pages and graphics show here when you run them.</div>
   </section>
   <section id="outSec">
-    <div id="lyStash"><button id="copyOut" title="Copy the output text">Copy</button><button id="clear">Clear</button></div>
+    <div id="lyStash"><button id="copyOut" title="Copy the output text" data-i18n="ui.copy" data-i18n-title="ui.copy_the_output_text">Copy</button><button id="clear" data-i18n="ui.clear">Clear</button></div>
     <pre id="out" class="mono" aria-live="polite"></pre>
     <div id="inputRow" class="mono">
       <span>input:</span>
-      <input id="inputEl" class="mono" autocomplete="off" spellcheck="false" aria-label="Input">
-      <button id="send">Send</button>
+      <input id="inputEl" class="mono" autocomplete="off" spellcheck="false" aria-label="Input" data-i18n-aria-label="ui.input">
+      <button id="send" data-i18n="ui.send">Send</button>
     </div>
   </section>
 </div>
-<div id="resizer" role="separator" aria-label="Drag to resize" hidden></div>
+<div id="resizer" role="separator" aria-label="Drag to resize" hidden data-i18n-aria-label="ui.drag_to_resize"></div>
 </main>
 </div>
-<nav id="lyBar" aria-label="Panels" hidden></nav>
+<nav id="lyBar" aria-label="Panels" hidden data-i18n-aria-label="ui.panels"></nav>
 
-<noscript><main style="padding:24px;font-family:system-ui,sans-serif;color:#e3e8ef;background:#14171c"><h1>Cronoff - free online code runner</h1><p>Cronoff runs Python, JavaScript, TypeScript, SQL, Lua, Ruby and C/C++ in your browser and works offline. It needs JavaScript turned on.</p><p><a href="/about.html" style="color:#19b5c8">About Cronoff</a> &middot; <a href="/python-runner.html" style="color:#19b5c8">Python runner</a></p></main></noscript>
+<noscript><main style="padding:24px;font-family:system-ui,sans-serif;color:#e3e8ef;background:#14171c"><h1>Cronoff - free online code runner</h1><p data-i18n="ui.cronoff_runs_python_javascript_typescrip">Cronoff runs Python, JavaScript, TypeScript, SQL, Lua, Ruby and C/C++ in your browser and works offline. It needs JavaScript turned on.</p><p><a href="/about.html" style="color:#19b5c8">About Cronoff</a> &middot; <a href="/python-runner.html" style="color:#19b5c8">Python runner</a></p></main></noscript>
 <dialog id="saDlg" aria-labelledby="saTitle">
-  <h2 id="saTitle">Search and replace in all tabs</h2>
-  <input type="text" id="saFind" placeholder="Find" aria-label="Find" autocomplete="off">
-  <input type="text" id="saRepl" placeholder="Replace with" aria-label="Replace with" autocomplete="off">
-  <label><input type="checkbox" id="saCase"> Match case</label> <label><input type="checkbox" id="saRe"> Regex</label>
+  <h2 id="saTitle" data-i18n="ui.search_and_replace_in_all_tabs">Search and replace in all tabs</h2>
+  <input type="text" id="saFind" placeholder="Find" aria-label="Find" autocomplete="off" data-i18n-placeholder="ui.find" data-i18n-aria-label="ui.find">
+  <input type="text" id="saRepl" placeholder="Replace with" aria-label="Replace with" autocomplete="off" data-i18n-placeholder="ui.replace_with" data-i18n-aria-label="ui.replace_with">
+  <label><input type="checkbox" id="saCase"> <span data-i18n="ui.match_case">Match case</span></label> <label><input type="checkbox" id="saRe"> <span data-i18n="ui.regex">Regex</span></label>
   <p id="saMsg" role="status"></p>
   <div id="saList"></div>
-  <button type="button" id="saPrev">Preview</button> <button type="button" id="saGo" disabled>Replace all</button> <button type="button" id="saClose">Close</button>
+  <button type="button" id="saPrev" data-i18n="ui.preview">Preview</button> <button type="button" id="saGo" disabled data-i18n="ui.replace_all">Replace all</button> <button type="button" id="saClose" data-i18n="ui.close">Close</button>
 </dialog>
 <dialog id="exDlg" aria-labelledby="exTitle">
-  <h2 id="exTitle">Examples</h2>
-  <input type="text" id="exSearch" placeholder="Search examples" aria-label="Search examples" autocomplete="off">
-  <select id="exLang" aria-label="Filter by language"></select>
+  <h2 id="exTitle" data-i18n="ui.examples">Examples</h2>
+  <input type="text" id="exSearch" placeholder="Search examples" aria-label="Search examples" autocomplete="off" data-i18n-placeholder="ui.search_examples" data-i18n-aria-label="ui.search_examples">
+  <select id="exLang" aria-label="Filter by language" data-i18n-aria-label="ui.filter_by_language"></select>
   <p id="exMsg" role="status"></p>
   <div id="exList"></div>
-  <button type="button" id="exClose">Close</button>
+  <button type="button" id="exClose" data-i18n="ui.close">Close</button>
 </dialog>
 <dialog id="tpDlg" aria-labelledby="tpTitle">
-  <h2 id="tpTitle">Tests</h2>
+  <h2 id="tpTitle" data-i18n="ui.tests">Tests</h2>
   <p id="tpFor" class="muted"></p>
-  <p><label>Time limit for each test <input type="number" id="tpLimit" min="1" max="60" step="1" value="5" inputmode="numeric"> seconds</label></p>
+  <p><label><span data-i18n="ui.time_limit_for_each_test">Time limit for each test</span> <input type="number" id="tpLimit" min="1" max="60" step="1" value="5" inputmode="numeric"> <span data-i18n="ui.seconds">seconds</span></label></p>
   <div id="tpList"></div>
   <p id="tpSum" role="status"></p>
-  <button type="button" id="tpAdd">Add test</button> <button type="button" id="tpFromIn" title="New test that starts with the text of the Input box">Add from Input box</button>
-  <button type="button" id="tpRun" class="primary">Run all tests</button> <button type="button" id="tpStop" disabled>Stop</button> <button type="button" id="tpClose">Close</button>
+  <button type="button" id="tpAdd" data-i18n="ui.add_test">Add test</button> <button type="button" id="tpFromIn" title="New test that starts with the text of the Input box" data-i18n="ui.add_from_input_box" data-i18n-title="ui.new_test_that_starts_with_the">Add from Input box</button>
+  <button type="button" id="tpRun" class="primary" data-i18n="ui.run_all_tests">Run all tests</button> <button type="button" id="tpStop" disabled data-i18n="ui.stop">Stop</button> <button type="button" id="tpClose" data-i18n="ui.close">Close</button>
 </dialog>
 <dialog id="chDlg" aria-labelledby="chTitle">
-  <h2 id="chTitle">Challenges</h2>
+  <h2 id="chTitle" data-i18n="ui.challenges">Challenges</h2>
   <div class="chRow">
-    <input type="text" id="chSearch" placeholder="Search challenges" aria-label="Search challenges" autocomplete="off">
-    <select id="chLevel" aria-label="Difficulty"><option value="">All levels</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select>
-    <select id="chLang" aria-label="Language for the new tab"><option value="py">Python</option><option value="js">JavaScript</option></select>
-    <label><input type="checkbox" id="chHide"> Hide solved</label>
+    <input type="text" id="chSearch" placeholder="Search challenges" aria-label="Search challenges" autocomplete="off" data-i18n-placeholder="ui.search_challenges" data-i18n-aria-label="ui.search_challenges">
+    <select id="chLevel" aria-label="Difficulty" data-i18n-aria-label="ui.difficulty"><option value="" data-i18n="ui.all_levels">All levels</option><option value="easy" data-i18n="ui.easy">Easy</option><option value="medium" data-i18n="ui.medium">Medium</option><option value="hard" data-i18n="ui.hard">Hard</option></select>
+    <select id="chLang" aria-label="Language for the new tab" data-i18n-aria-label="ui.language_for_the_new_tab"><option value="py">Python</option><option value="js">JavaScript</option></select>
+    <label><input type="checkbox" id="chHide"> <span data-i18n="ui.hide_solved">Hide solved</span></label>
   </div>
   <p id="chMsg" role="status"></p>
   <div id="chList"></div>
   <p id="chProg" role="status"></p>
-  <button type="button" id="chReset">Reset progress</button> <button type="button" id="chClose">Close</button>
+  <button type="button" id="chReset" data-i18n="ui.reset_progress">Reset progress</button> <button type="button" id="chClose" data-i18n="ui.close">Close</button>
 </dialog>
 <dialog id="lsDlg" aria-labelledby="lsTitle">
-  <h2 id="lsTitle">Python lessons</h2>
+  <h2 id="lsTitle" data-i18n="ui.python_lessons">Python lessons</h2>
   <p id="lsProg" role="status"></p>
   <p id="lsMsg" role="status"></p>
   <div id="lsList"></div>
-  <button type="button" id="lsGo" class="primary">Start lesson 1</button> <button type="button" id="lsClose">Close</button>
+  <button type="button" id="lsGo" class="primary" data-i18n="ui.start_lesson_1">Start lesson 1</button> <button type="button" id="lsClose" data-i18n="ui.close">Close</button>
 </dialog>
-<dialog id="palDlg" aria-label="Command palette">
+<dialog id="palDlg" aria-label="Command palette" data-i18n-aria-label="ui.command_palette">
   <div class="palBox">
     <div class="palTop">
       <span id="palCrumb" hidden></span>
-      <input id="palIn" type="text" role="combobox" aria-expanded="true" aria-controls="palList" aria-autocomplete="list" aria-label="Type a command" placeholder="Type a command..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
-      <button id="palClose" type="button" aria-label="Close the command palette" title="Close (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true" width="14" height="14"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
+      <input id="palIn" type="text" role="combobox" aria-expanded="true" aria-controls="palList" aria-autocomplete="list" aria-label="Type a command" placeholder="Type a command..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" data-i18n-placeholder="ui.type_a_command" data-i18n-aria-label="ui.type_a_command2">
+      <button id="palClose" type="button" aria-label="Close the command palette" title="Close (Esc)" data-i18n-title="ui.close_esc" data-i18n-aria-label="ui.close_the_command_palette"><svg viewBox="0 0 16 16" aria-hidden="true" width="14" height="14"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
     </div>
-    <ul id="palList" role="listbox" aria-label="Commands"></ul>
-    <div id="palEmpty" hidden>No matching command</div>
-    <div class="palHint" aria-hidden="true">&uarr;&darr; choose &middot; Enter run &middot; Esc close</div>
+    <ul id="palList" role="listbox" aria-label="Commands" data-i18n-aria-label="ui.commands"></ul>
+    <div id="palEmpty" hidden data-i18n="ui.no_matching_command">No matching command</div>
+    <div class="palHint" aria-hidden="true" data-i18n="ui.choose_enter_run_esc_close">&uarr;&darr; choose &middot; Enter run &middot; Esc close</div>
     <div id="palCount" class="srOnly" aria-live="polite"></div>
   </div>
 </dialog>
@@ -1120,84 +1133,85 @@
   <div class="row"><button id="uiNo"></button><button id="uiOk" class="primary"></button></div>
 </dialog>
 <dialog id="shareDlg" aria-labelledby="shTitle">
-  <h2 id="shTitle">Share</h2>
-  <p>Anyone with the link can see this code. Nothing is uploaded: the code is inside the link itself.</p>
+  <h2 id="shTitle" data-i18n="ui.share">Share</h2>
+  <p data-i18n="ui.anyone_with_the_link_can_see">Anyone with the link can see this code. Nothing is uploaded: the code is inside the link itself.</p>
   <div id="shScope" hidden>
-    <div class="shLbl" id="shScopeLbl">What to share</div>
-    <div class="row seg" role="group" aria-labelledby="shScopeLbl"><button id="shScopeOne" type="button" aria-pressed="true">Share this tab</button><button id="shScopeAll" type="button" aria-pressed="false">Share all tabs</button></div>
+    <div class="shLbl" id="shScopeLbl" data-i18n="ui.what_to_share">What to share</div>
+    <div class="row seg" role="group" aria-labelledby="shScopeLbl"><button id="shScopeOne" type="button" aria-pressed="true" data-i18n="ui.share_this_tab">Share this tab</button><button id="shScopeAll" type="button" aria-pressed="false" data-i18n="ui.share_all_tabs">Share all tabs</button></div>
   </div>
-  <div class="shLbl" id="shModeLbl">How it opens</div>
-  <div class="row seg" role="group" aria-labelledby="shModeLbl"><button id="shModeRo" type="button" aria-pressed="true">Read-only</button><button id="shModeFork" type="button" aria-pressed="false">Forkable</button></div>
+  <div class="shLbl" id="shModeLbl" data-i18n="ui.how_it_opens">How it opens</div>
+  <div class="row seg" role="group" aria-labelledby="shModeLbl"><button id="shModeRo" type="button" aria-pressed="true" data-i18n="ui.read_only">Read-only</button><button id="shModeFork" type="button" aria-pressed="false" data-i18n="ui.forkable">Forkable</button></div>
   <p id="shModeHint"></p>
   <div id="shSize" role="status"></div>
   <div id="shWarn" role="alert" hidden></div>
-  <input id="shUrl" type="text" readonly hidden aria-label="Share link" spellcheck="false" autocomplete="off">
-  <div class="row"><button id="shClose" type="button">Close</button><button id="shDownload" type="button" hidden>Download as file</button><button id="shCopy" type="button" class="primary" disabled>Copy link</button><button id="shNative" type="button" hidden disabled>Share...</button></div>
+  <input id="shUrl" type="text" readonly hidden aria-label="Share link" spellcheck="false" autocomplete="off" data-i18n-aria-label="ui.share_link">
+  <div class="row"><button id="shClose" type="button" data-i18n="ui.close">Close</button><button id="shDownload" type="button" hidden data-i18n="ui.download_as_file">Download as file</button><button id="shCopy" type="button" class="primary" disabled data-i18n="ui.copy_link">Copy link</button><button id="shNative" type="button" hidden disabled data-i18n="ui.share2">Share...</button></div>
 </dialog>
 <section id="histDlg" role="region" aria-labelledby="histTitle">
-  <div class="histHead"><h2 id="histTitle">History</h2><button id="histClose" type="button" aria-label="Close history" title="Close">&times;</button></div>
+  <div class="histHead"><h2 id="histTitle" data-i18n="ui.history">History</h2><button id="histClose" type="button" aria-label="Close history" title="Close" data-i18n-title="ui.close" data-i18n-aria-label="ui.close_history">&times;</button></div>
   <p id="histNote"></p>
   <div class="histBody">
-    <div id="histList" role="listbox" aria-label="Versions"></div>
-    <div id="histDiff" aria-label="Changes between the chosen version and the current code"></div>
+    <div id="histList" role="listbox" aria-label="Versions" data-i18n-aria-label="ui.versions"></div>
+    <div id="histDiff" aria-label="Changes between the chosen version and the current code" data-i18n-aria-label="ui.changes_between_the_chosen_version_and"></div>
   </div>
-  <div class="row"><button id="histSave" type="button">Save version</button><button id="histDelete" type="button" disabled>Delete version</button><button id="histRestore" type="button" class="primary" disabled>Restore this version</button></div>
+  <div class="row"><button id="histSave" type="button" data-i18n="ui.save_version">Save version</button><button id="histDelete" type="button" disabled data-i18n="ui.delete_version">Delete version</button><button id="histRestore" type="button" class="primary" disabled data-i18n="ui.restore_this_version">Restore this version</button></div>
 </section>
 <dialog id="cfDlg" aria-labelledby="cfTitle">
-  <h2 id="cfTitle">Conflict</h2>
-  <p>A tab was changed on another device while it also had edits here. Choose what to keep for each tab.</p>
+  <h2 id="cfTitle" data-i18n="ui.conflict">Conflict</h2>
+  <p data-i18n="ui.a_tab_was_changed_on_another">A tab was changed on another device while it also had edits here. Choose what to keep for each tab.</p>
   <div id="cfList"></div>
-  <div class="row"><button id="cfClose" type="button">Decide later</button></div>
+  <div class="row"><button id="cfClose" type="button" data-i18n="ui.decide_later">Decide later</button></div>
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="instDlg" aria-labelledby="instTitle">
-  <h2 id="instTitle">Get Cronoff as an app</h2>
-  <p>A real app: its own window and icon. Python, JavaScript, HTML, SQL, Lua, Ruby and C/C++ work with <b>no internet at all</b>, and Java, C#, Go, Rust and Kotlin run on your computer when you have them installed.</p>
+  <h2 id="instTitle" data-i18n="ui.get_cronoff_as_an_app">Get Cronoff as an app</h2>
+  <p>A real app: its own window and icon. Python, JavaScript, HTML, SQL, Lua, Ruby and C/C++ work with <b data-i18n="ui.no_internet_at_all">no internet at all</b>, and Java, C#, Go, Rust and Kotlin run on your computer when you have them installed.</p>
   <div id="dlRow" class="row"></div>
   <p id="dlNote">The apps are not code-signed. Windows may say "Windows protected your PC": press More info, then Run anyway. On a Mac: right-click the app, then Open. On Linux: make the file executable, then run it. On Android: open the .apk and allow \"Install unknown apps\" for your browser when asked.</p>
-  <p><a id="dlAll" href="#" target="_blank" rel="noopener" style="color:var(--accent)">All downloads</a></p>
+  <p><a id="dlAll" href="#" target="_blank" rel="noopener" style="color:var(--accent)" data-i18n="ui.all_downloads">All downloads</a></p>
   <p id="instText"></p>
-  <div class="row"><button id="instBrowser" hidden title="Only a shortcut to the website: it still needs the website to open">Add to this browser instead</button><button id="instClose" class="primary">Close</button></div>
+  <div class="row"><button id="instBrowser" hidden title="Only a shortcut to the website: it still needs the website to open" data-i18n="ui.add_to_this_browser_instead" data-i18n-title="ui.only_a_shortcut_to_the_website">Add to this browser instead</button><button id="instClose" class="primary" data-i18n="ui.close">Close</button></div>
 </dialog>
 <dialog id="acct" aria-labelledby="acctTitle">
   <div id="acctOut">
-    <h2 id="acctTitle">Log in (optional)</h2>
-    <p>You never have to log in. An account only lets you save your tabs online and open them on another device.</p>
-    <div class="row" id="gRow" hidden><button id="acctGoogle" class="primary" title="Cronoff only asks Google for your name, never your email">Continue with Google</button></div>
-    <p id="gOr" hidden style="text-align:center">or use a name and password</p>
-    <div class="row seg"><button id="modeLogin" aria-pressed="true">Log in</button><button id="modeNew" aria-pressed="false">Create account</button></div>
-    <input id="acctName" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Name (3-20 letters, numbers, _)" aria-label="Account name">
-    <input id="acctPass" type="password" autocomplete="current-password" placeholder="Password (8 or more characters)" aria-label="Password">
-    <div class="row"><button id="acctGo" class="primary">Log in</button><button class="acctClose">Close</button></div>
+    <h2 id="acctTitle" data-i18n="ui.log_in_optional">Log in (optional)</h2>
+    <p data-i18n="ui.you_never_have_to_log_in">You never have to log in. An account only lets you save your tabs online and open them on another device.</p>
+    <div class="row" id="gRow" hidden><button id="acctGoogle" class="primary" title="Cronoff only asks Google for your name, never your email" data-i18n="ui.continue_with_google" data-i18n-title="ui.cronoff_only_asks_google_for_your">Continue with Google</button></div>
+    <p id="gOr" hidden style="text-align:center" data-i18n="ui.or_use_a_name_and_password">or use a name and password</p>
+    <div class="row seg"><button id="modeLogin" aria-pressed="true" data-i18n="ui.log_in">Log in</button><button id="modeNew" aria-pressed="false" data-i18n="ui.create_account">Create account</button></div>
+    <input id="acctName" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Name (3-20 letters, numbers, _)" aria-label="Account name" data-i18n-placeholder="ui.name_3_20_letters_numbers" data-i18n-aria-label="ui.account_name">
+    <input id="acctPass" type="password" autocomplete="current-password" placeholder="Password (8 or more characters)" aria-label="Password" data-i18n-placeholder="ui.password_8_or_more_characters" data-i18n-aria-label="ui.password">
+    <div class="row"><button id="acctGo" class="primary" data-i18n="ui.log_in">Log in</button><button class="acctClose" data-i18n="ui.close">Close</button></div>
   </div>
   <div id="acctIn" hidden>
-    <h2>Signed in as <span id="acctUser"></span></h2>
-    <p>Your tabs are only saved when you press Save.</p>
-    <div class="row"><button id="acctSave" class="primary">Save my tabs</button><button id="acctLoad">Open my saved tabs</button></div>
-    <div class="row"><button id="acctLogout">Log out</button><button class="acctClose">Close</button></div>
+    <h2><span data-i18n="ui.signed_in_as">Signed in as</span> <span id="acctUser"></span></h2>
+    <p data-i18n="ui.your_tabs_are_only_saved_when">Your tabs are only saved when you press Save.</p>
+    <div class="row"><button id="acctSave" class="primary" data-i18n="ui.save_my_tabs">Save my tabs</button><button id="acctLoad" data-i18n="ui.open_my_saved_tabs">Open my saved tabs</button></div>
+    <div class="row"><button id="acctLogout" data-i18n="ui.log_out">Log out</button><button class="acctClose" data-i18n="ui.close">Close</button></div>
   </div>
   <div id="acctMsg" role="status"></div>
 </dialog>
 <dialog id="pkgDlg" aria-labelledby="pkgTitle">
-  <h2 id="pkgTitle">Packages</h2>
+  <h2 id="pkgTitle" data-i18n="ui.packages">Packages</h2>
   <div class="row seg"><button id="pkgTabPy" type="button" aria-pressed="true">Python</button><button id="pkgTabJs" type="button" aria-pressed="false">JavaScript</button></div>
   <div id="pkgPy">
     <p>Pure-Python packages from PyPI (micropip) and Pyodide's own packages such as numpy. Installed packages load automatically in every Python run, and downloaded files are saved for offline use.</p>
-    <div class="pkgRow"><input id="pkgName" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="requests  or  numpy==1.26.4" aria-label="Python package name"><button id="pkgInstall" type="button" class="primary">Install</button></div>
-    <h3>Installed</h3>
+    <div class="pkgRow"><input id="pkgName" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="requests  or  numpy==1.26.4" aria-label="Python package name" data-i18n-aria-label="ui.python_package_name"><button id="pkgInstall" type="button" class="primary" data-i18n="ui.install">Install</button></div>
+    <h3 data-i18n="ui.installed">Installed</h3>
     <ul id="pkgList"></ul>
-    <div class="row"><button id="pkgRefresh" type="button" title="Ask the Python runner what is loaded right now (starts Python if needed)">Refresh list</button></div>
+    <div class="row"><button id="pkgRefresh" type="button" title="Ask the Python runner what is loaded right now (starts Python if needed)" data-i18n="ui.refresh_list" data-i18n-title="ui.ask_the_python_runner_what_is">Refresh list</button></div>
   </div>
   <div id="pkgJs" hidden>
     <p>In a .js or .ts tab just write <code>import _ from "lodash"</code> or <code>require("dayjs")</code>. Modules come from esm.sh and are saved for offline use after the first load.</p>
-    <div class="pkgRow"><input id="npmName" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="lodash  or  dayjs@1.11.10" aria-label="npm package name"><button id="npmAdd" type="button" class="primary">Save for offline</button></div>
-    <h3>Saved</h3>
+    <div class="pkgRow"><input id="npmName" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="lodash  or  dayjs@1.11.10" aria-label="npm package name" data-i18n-aria-label="ui.npm_package_name"><button id="npmAdd" type="button" class="primary" data-i18n="ui.save_for_offline">Save for offline</button></div>
+    <h3 data-i18n="ui.saved">Saved</h3>
     <ul id="npmList"></ul>
-    <div class="row"><button id="npmClear" type="button">Forget saved modules</button></div>
+    <div class="row"><button id="npmClear" type="button" data-i18n="ui.forget_saved_modules">Forget saved modules</button></div>
   </div>
   <div id="pkgMsg" role="status"></div>
-  <div class="row"><button id="pkgClose" type="button">Close</button></div>
+  <div class="row"><button id="pkgClose" type="button" data-i18n="ui.close">Close</button></div>
 </dialog>
+<script>CronoffI18n.start();   /* Phase 5: translate the page above before any program code runs */</script>
 <script id="w-common" type="text/plain">
 // Make sure every console method exists (some browsers or extensions remove some).
 for (const m of ["log", "info", "debug", "warn", "error", "trace", "group", "groupEnd", "groupCollapsed", "count", "countReset", "dir", "dirxml", "table", "time", "timeLog", "timeEnd", "assert", "clear"]) {
@@ -4898,13 +4912,13 @@ export function drawPickups(ctx) {
   park.id = "lyPark"; park.hidden = true; body.appendChild(park);
 
   const PANELS = {
-    editor:   { title: "Editor",   el: $("editorSec"), minW: 240, minH: 150 },
-    terminal: { title: "Terminal", el: $("outSec"),    minW: 160, minH: 90, acts: ["copyOut", "clear"], stash: $("lyStash") },
-    output:   { title: "Output",   el: $("vizSec"),    minW: 160, minH: 90 },
-    stdin:    { title: "Stdin",    el: $("stdinPanel"), minW: 160, minH: 100 },
-    debug:    { title: "Debug",    el: $("dbgPanel"), minW: 240, minH: 150 },
-    history:  { title: "History",  el: $("histDlg"),  minW: 240, minH: 150 },
-    sidebar:  { title: "Files",    el: $("fsSide"),   minW: 180, minH: 120 },
+    editor:   { get title() { return t("panel.editor", "Editor"); },   el: $("editorSec"), minW: 240, minH: 150 },
+    terminal: { get title() { return t("panel.terminal", "Terminal"); }, el: $("outSec"),    minW: 160, minH: 90, acts: ["copyOut", "clear"], stash: $("lyStash") },
+    output:   { get title() { return t("panel.output", "Output"); },   el: $("vizSec"),    minW: 160, minH: 90 },
+    stdin:    { get title() { return t("panel.stdin", "Stdin"); },    el: $("stdinPanel"), minW: 160, minH: 100 },
+    debug:    { get title() { return t("panel.debug", "Debug"); },    el: $("dbgPanel"), minW: 240, minH: 150 },
+    history:  { get title() { return t("panel.history", "History"); },  el: $("histDlg"),  minW: 240, minH: 150 },
+    sidebar:  { get title() { return t("panel.files", "Files"); },    el: $("fsSide"),   minW: 180, minH: 120 },
   };
   const IDS = Object.keys(PANELS);
   for (const id of IDS) { const p = PANELS[id]; if (p.acts) p.btns = p.acts.map($); }   // keep refs: they leave the document while a panel is being moved
@@ -5082,14 +5096,14 @@ export function drawPickups(ctx) {
       if (!a) return null;
       const el = mk("div", "lyLeaf");
       el._n = n; el.dataset.g = a;
-      el.setAttribute("role", "region"); el.setAttribute("aria-label", PANELS[a].title + " panel");
+      el.setAttribute("role", "region"); el.setAttribute("aria-label", t("panel.aria", "{name} panel", { name: PANELS[a].title }));
       const head = mk("div", "lyHead"), tabs = mk("div", "lyTabs");
       tabs.setAttribute("role", "tablist");
       for (const id of v) {
         const b = mk("button", "lyTab");
         b.type = "button"; b.dataset.p = id; b.textContent = PANELS[id].title;
         b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(id === a));
-        b.title = "Click to show. Drag to dock it somewhere else.";
+        b.title = t("panel.show_hint", "Click to show. Drag to dock it somewhere else.");
         wireTab(b, id, n);
         tabs.appendChild(b);
       }
@@ -5098,7 +5112,7 @@ export function drawPickups(ctx) {
       head.append(tabs, title, acts);
       if (closable(a)) {
         const x = mk("button", "lyX");
-        x.type = "button"; x.textContent = "\u00d7"; x.title = "Hide " + PANELS[a].title; x.setAttribute("aria-label", "Hide " + PANELS[a].title);
+        x.type = "button"; x.textContent = "\u00d7"; x.title = t("panel.hide", "Hide {name}", { name: PANELS[a].title }); x.setAttribute("aria-label", x.title);
         x.addEventListener("click", () => hidePanel(a));
         head.appendChild(x);
       }
@@ -5247,9 +5261,9 @@ export function drawPickups(ctx) {
     const narrow = isNarrow();
     bar.hidden = !narrow;
     if (!narrow) return;
-    const items = [["editor", "Editor"], ["terminal", "Terminal"], ["output", "Output"]];
-    if (vis("debug")) items.push(["debug", "Debug"]);
-    if (vis("history")) items.push(["history", "History"]);
+    const items = [["editor", PANELS.editor.title], ["terminal", PANELS.terminal.title], ["output", PANELS.output.title]];
+    if (vis("debug")) items.push(["debug", PANELS.debug.title]);
+    if (vis("history")) items.push(["history", PANELS.history.title]);
     const la = lowerActive();
     const btns = items.map(([id, label]) => {
       const b = mk("button");
@@ -5302,8 +5316,8 @@ export function drawPickups(ctx) {
       for (const o of sel.options) o.disabled = narrow && o.value !== "focus" && o.value !== "stacked" && o.value !== "custom";
       sel.value = narrow ? st.ph : st.preset;
       $("layHint").textContent = narrow
-        ? "Phone: choose Focus (editor only) or Stacked (editor on top, tabs below). Free docking is for bigger screens."
-        : "Drag a panel title onto another panel to dock it. Drag a divider to resize, double-click it to reset.";
+        ? window.t("layout.hint_phone", "Phone: choose Focus (editor only) or Stacked (editor on top, tabs below). Free docking is for bigger screens.")
+        : window.t("layout.hint_desktop", "Drag a panel title onto another panel to dock it. Drag a divider to resize, double-click it to reset.");
     }
   }
 
@@ -5482,11 +5496,11 @@ export function drawPickups(ctx) {
     const C = window.CM;
     if (!C) {
       const t = document.createElement("textarea");
-      t.className = "mono"; t.wrap = "off"; t.spellcheck = false; t.setAttribute("aria-label", "Code (Ctrl+Enter to run)");
-      t.placeholder = "Type or paste your code here. Ctrl+Enter runs it.";
+      t.className = "mono"; t.wrap = "off"; t.spellcheck = false; t.setAttribute("aria-label", window.t("editor.aria", "Code (Ctrl+Enter to run)"));
+      t.placeholder = window.t("editor.placeholder", "Type or paste your code here. Ctrl+Enter runs it.");
       t.style.cssText = "position:absolute;inset:0;width:100%;height:100%;margin:0;padding:14px;border:0;resize:none;background:transparent;color:var(--ink);white-space:pre;outline:none";
       host.appendChild(t);
-      const bar = $("probBar"); bar.textContent = "The editor file vendor/codemirror/cm.js did not load: using the basic editor. Reload the page."; bar.hidden = false;
+      const bar = $("probBar"); bar.textContent = window.t("editor.no_cm", "The editor file vendor/codemirror/cm.js did not load: using the basic editor. Reload the page."); bar.hidden = false;
       t.el = t; t.gutterWidth = 0; t.setLang = () => {}; t.setMarks = () => {}; t.reveal = (p) => t.setSelectionRange(p, p);
       Object.defineProperty(t, "hasFocus", { get: () => document.activeElement === t });
       t.coordsAtCaret = () => { const r = t.getBoundingClientRect(); return { left: r.left + 20, top: r.top + 20, bottom: r.top + 43 }; };
@@ -5711,8 +5725,8 @@ export function drawPickups(ctx) {
       C.EditorState.changeFilter.of(() => !roOn),
       bpGutter, bpField, dbgField, bpListener, C.lineNumbers(), markField, C.history(), C.indentUnit.of("    "), C.EditorState.tabSize.of(4),
       C.bracketMatching(), C.syntaxHighlighting(hl),
-      C.placeholder("Type or paste your code here. Ctrl+Enter runs it."),
-      C.EditorView.contentAttributes.of({ spellcheck: "false", autocapitalize: "off", autocorrect: "off", autocomplete: "off", enterkeyhint: "enter", "aria-label": "Code (Ctrl+Enter to run)" }),
+      C.placeholder(window.t("editor.placeholder", "Type or paste your code here. Ctrl+Enter runs it.")),
+      C.EditorView.contentAttributes.of({ spellcheck: "false", autocapitalize: "off", autocorrect: "off", autocomplete: "off", enterkeyhint: "enter", "aria-label": window.t("editor.aria", "Code (Ctrl+Enter to run)") }),
       C.Prec.highest(C.EditorView.domEventHandlers({
         // In Vim NORMAL / VISUAL mode and for Emacs chords the keymap engine gets the key first: auto-close, auto-indent, autocorrect and the suggestion list stay out.
         keydown(e) { if (kmMode === "vim" ? vimNormal() : keymapOwns(e)) return false; emit("keydown", withStop(e)); return e.defaultPrevented; },
@@ -6103,7 +6117,7 @@ export function drawPickups(ctx) {
   }
   const uiConfirm = (text, title, okLabel, danger) => uiDialog({ text, title, ok: okLabel || "OK", cancel: "Cancel", danger }).then((r) => r.ok);
   const uiAlert = (text, title) => uiDialog({ text, title }).then(() => {});
-  const uiPrompt = (text, title, hint) => uiDialog({ text, title, input: hint || "Type here", cancel: "Cancel" }).then((r) => (r.ok ? r.value : null));
+  const uiPrompt = (text, title, hint) => uiDialog({ text, title, input: hint || t("dlg.type_here", "Type here"), cancel: t("dlg.cancel", "Cancel") }).then((r) => (r.ok ? r.value : null));
 
     // Two editors (pane 1 and pane 2). `codeEl` is whichever one has focus, so every other part of the page keeps talking to one editor.
   const eds = [makeEditor($("cm")), makeEditor($("cm2"))];
@@ -6155,7 +6169,7 @@ export function drawPickups(ctx) {
   function updateDots() {   // the unsaved dot on the tabs, without redrawing them
     for (const t of tabsEl.querySelectorAll(".ftab[data-fid]")) {
       const f = files.find((x) => x.id === t.dataset.fid), has = t.querySelector(".udot");
-      if (isDirty(f) && !has) { const u = document.createElement("span"); u.className = "udot"; u.title = "Unsaved changes"; u.setAttribute("role", "img"); u.setAttribute("aria-label", "Unsaved changes"); const lb = t.querySelector(":scope > span:not([class])"); if (lb) lb.after(u); else t.appendChild(u); }
+      if (isDirty(f) && !has) { const u = document.createElement("span"); u.className = "udot"; u.title = window.t("tab.unsaved", "Unsaved changes"); u.setAttribute("role", "img"); u.setAttribute("aria-label", u.title); const lb = t.querySelector(":scope > span:not([class])"); if (lb) lb.after(u); else t.appendChild(u); }
       else if (!isDirty(f) && has) has.remove();
     }
     const F = window.CronoffFS; if (F) F.refresh();
@@ -6652,10 +6666,10 @@ export function drawPickups(ctx) {
       refresh();
     }
     areaEl.dataset.split = sp;
-    $("rotate").textContent = "Console: " + (dock === "right" ? "Right" : "Bottom");
-    $("rotate").setAttribute("aria-label", "Console position: " + dock + ". Click to move it to the " + (dock === "right" ? "bottom" : "right") + ".");
+    $("rotate").textContent = dock === "right" ? t("ui.console_right", "Console: Right") : t("ui.console_bottom", "Console: Bottom");
+    $("rotate").setAttribute("aria-label", t("layout.console_position", "Console position: {now}. Click to move it to the {next}.", { now: dock === "right" ? t("pos.right", "right") : t("pos.bottom", "bottom"), next: dock === "right" ? t("pos.bottom", "bottom") : t("pos.right", "right") }));
     $("splitBtn").setAttribute("aria-pressed", String(sp !== "none"));
-    $("splitBtn").textContent = sp === "none" ? "Split" : "Unsplit";
+    $("splitBtn").textContent = sp === "none" ? t("ui.split", "Split") : t("ui.unsplit", "Unsplit");
     if (sp !== "none") {
       const o = 1 - focus;
       if (!(pane[o] >= 0 && pane[o] < files.length) || pane[o] === pane[focus]) { pane[o] = otherPick(pane[focus]); shown[o] = null; }   // coming back from a phone-sized window
@@ -6831,9 +6845,9 @@ export function drawPickups(ctx) {
   async function closeTab(i) {
     if (files.length < 2) return;
     const f = files[i];
-    const closeMsg = f.src && isDirty(f) ? '"' + f.name + '" has unsaved changes. They will be lost' + (f.src === "folder" ? " (the file in the folder stays as it was last saved)." : ".")
-      : f.src === "folder" ? '"' + f.name + '" closes here. The file stays in the folder.' : '"' + f.name + '" and its code will be deleted.';
-    if (!(await uiConfirm(closeMsg, "Close this tab?", "Close tab", true))) return;
+    const closeMsg = f.src && isDirty(f) ? (f.src === "folder" ? t("tab.close_dirty_folder", '"{name}" has unsaved changes. They will be lost (the file in the folder stays as it was last saved).', { name: f.name }) : t("tab.close_dirty", '"{name}" has unsaved changes. They will be lost.', { name: f.name }))
+      : f.src === "folder" ? t("tab.close_folder", '"{name}" closes here. The file stays in the folder.', { name: f.name }) : t("tab.close_delete", '"{name}" and its code will be deleted.', { name: f.name });
+    if (!(await uiConfirm(closeMsg, t("tab.close_title", "Close this tab?"), t("tab.close_ok", "Close tab"), true))) return;
     i = files.indexOf(f);
     if (i < 0 || files.length < 2) return;
     stopRun(files[i].id, true);
@@ -6854,7 +6868,7 @@ export function drawPickups(ctx) {
     inp.id = "fnameInput";
     inp.value = files[i].name;
     inp.maxLength = 60;
-    inp.setAttribute("aria-label", "File name");
+    inp.setAttribute("aria-label", t("tab.file_name", "File name"));
     label.replaceWith(inp);
     inp.focus();
     inp.select();
@@ -6890,7 +6904,7 @@ export function drawPickups(ctx) {
       if (state) {
         const ind = document.createElement("span");
         ind.className = "ind " + state;
-        ind.title = { input: "Waiting for your input", wait: "Waiting for a free run slot", run: "Running", err: "Finished with errors" }[state];
+        ind.title = { input: window.t("tab.state_input", "Waiting for your input"), wait: window.t("tab.state_wait", "Waiting for a free run slot"), run: window.t("tab.state_run", "Running"), err: window.t("tab.state_err", "Finished with errors") }[state];
         t.appendChild(ind);
       }
       t.dataset.fid = f.id;
@@ -6898,13 +6912,13 @@ export function drawPickups(ctx) {
       label.textContent = f.name;
       label.title = (f.path ? f.path + (i === active ? " (click to rename the file)" : "") : i === active ? "Click to rename" : f.name);
       t.appendChild(label);
-      if (isDirty(f)) { const u = document.createElement("span"); u.className = "udot"; u.title = "Unsaved changes"; u.setAttribute("role", "img"); u.setAttribute("aria-label", "Unsaved changes"); t.appendChild(u); }
+      if (isDirty(f)) { const u = document.createElement("span"); u.className = "udot"; u.title = window.t("tab.unsaved", "Unsaved changes"); u.setAttribute("role", "img"); u.setAttribute("aria-label", u.title); t.appendChild(u); }
       if (files.length > 1) {
         const x = document.createElement("button");
         x.className = "x";
         x.textContent = "\u00d7";
         x.title = "Close";
-        x.setAttribute("aria-label", "Close " + f.name);
+        x.setAttribute("aria-label", window.t("tab.close_named", "Close {name}", { name: f.name }));
         x.addEventListener("click", (e) => { e.stopPropagation(); closeTab(i); });
         t.appendChild(x);
       }
@@ -6921,8 +6935,8 @@ export function drawPickups(ctx) {
     const plus = document.createElement("button");
     plus.id = "newTab";
     plus.textContent = "+";
-    plus.title = "New file";
-    plus.setAttribute("aria-label", "New file");
+    plus.title = t("ui.new_file", "New file");
+    plus.setAttribute("aria-label", t("ui.new_file", "New file"));
     plus.disabled = files.length >= MAX_TABS;
     plus.addEventListener("click", addTab);
     tabsEl.appendChild(plus);
@@ -7026,7 +7040,7 @@ export function drawPickups(ctx) {
     langSel.disabled = !!run;
     const rem = k && LANGS[k].remote, noWorker = k && (LANGS[k].preview || LANGS[k].assets);
     stdinPanel.hidden = !!noWorker;
-    $("stdinHint").textContent = rem ? "sent to the code server when you press Run" : "Run reads one line per input. Empty: type it while the program runs.";
+    $("stdinHint").textContent = rem ? window.t("stdin.remote", "sent to the code server when you press Run") : window.t("stdin.hint", "Run reads one line per input. Empty: type it while the program runs.");
     runBtn.disabled = !!run || (rem ? (!serverReady || (!serverLocal && !navigator.onLine)) : noWorker ? false : !langOk);
     stopBtn.disabled = !run;
     let t;
@@ -7036,14 +7050,14 @@ export function drawPickups(ctx) {
     else if (rem) t = navigator.onLine ? nm + " \u00b7 runs on the code server (needs internet)" : nm + " needs internet (code server). You are offline.";
     else if (run && !run.slot && !run.ctl) t = nm + " is waiting for a free run slot (" + maxRun() + " at once). Press Stop to cancel.";
     else if (run && run.slot && run.slot.state !== "ready") t = "Starting a new " + nm + " runner...";
-    else if (!crossOriginIsolated) t = "Missing vercel.json headers. Upload vercel.json and redeploy.";
-    else if (!k) t = "Unknown file type. Rename it to " + EXT_LIST + ".";
-    else if (!r || r.state === "loading") t = "Loading " + nm + "...";
+    else if (!crossOriginIsolated) t = window.t("status.no_headers", "Missing vercel.json headers. Upload vercel.json and redeploy.");
+    else if (!k) t = window.t("status.unknown_type", "Unknown file type. Rename it to {list}.", { list: EXT_LIST });
+    else if (!r || r.state === "loading") t = window.t("status.loading_lang", "Loading {name}...", { name: nm });
     else if (r.state === "fail") {
       const why = String(r.error || "").split("\n")[0].replace(/^(Uncaught )?Error: /, "").slice(0, 150);
-      t = "Could not load " + nm + (why ? " (" + why + ")" : "") + ". " + ((r.tries || 0) < 5 ? "Trying again..." : "Press Try again.");
+      t = window.t("status.load_failed", "Could not load {name}.", { name: nm }) + (why ? " (" + why + ")" : "") + " " + ((r.tries || 0) < 5 ? window.t("status.trying_again", "Trying again...") : window.t("status.press_try_again", "Press Try again."));
     }
-    else t = r.label + (offline[k] ? " \u00b7 offline ready" : "");
+    else t = r.label + (offline[k] ? " \u00b7 " + window.t("status.offline_ready", "offline ready") : "");
     statusEl.textContent = t;
     statusEl.dataset.src = (r && r.src) || "";
     retryBtn.hidden = !(r && r.state === "fail" && !noWorker && !rem);
@@ -7139,7 +7153,7 @@ export function drawPickups(ctx) {
       if (curKey() === key) askCheck(codeEl.value);
     } else if (m.type === "fail") {
       slot.state = "fail"; slot.error = m.text || "";
-      if (curKey() === key && pool[key] && pool[key][0] === slot && (slot.tries || 0) === 0) write("Could not load " + LANGS[key].name + ":\n" + String(m.text || "").slice(0, 2500) + "\n", "err");   // the details, so the cause can be seen
+      if (curKey() === key && pool[key] && pool[key][0] === slot && (slot.tries || 0) === 0) write(t("status.load_failed_detail", "Could not load {name}:", { name: LANGS[key].name }) + "\n" + String(m.text || "").slice(0, 2500) + "\n", "err");   // the details, so the cause can be seen
       if (pool[key] && pool[key][0] === slot) {          // the first worker tries again by itself: 3 s, 6 s, 12 s, 24 s, 30 s
         slot.tries = (slot.tries || 0) + 1;
         clearTimeout(slot.retryT);
@@ -7151,7 +7165,7 @@ export function drawPickups(ctx) {
       slot.owner = null;
       if (orun) {
         delete runs[oid]; dropFromQueue(oid);
-        write("Failed to load " + LANGS[key].name + ". Check your connection and reload.\n", "err", oid);
+        write(t("status.failed_load", "Failed to load {name}. Check your connection and reload.", { name: LANGS[key].name }) + "\n", "err", oid);
         tabMark[oid] = "err";
       }
       pump();
@@ -7205,7 +7219,7 @@ export function drawPickups(ctx) {
     if (gfxOwner === id) return true;
     if (!gfxOwner || !runs[gfxOwner]) { gfxOwner = id; return true; }
     // Second graphics program: refuse it with a clear message (text-only programs are never blocked).
-    write("This program draws in the graphics window, which another tab is using right now. Stop that tab first, then run this one again.\n", "err", id);
+    write(t("run.gfx_busy", "This program draws in the graphics window, which another tab is using right now. Stop that tab first, then run this one again.") + "\n", "err", id);
     tabMark[id] = "err";
     stopRun(id, true);
     return false;
@@ -7246,7 +7260,7 @@ export function drawPickups(ctx) {
     queue.push(id);
     pump();
     const run = runs[id];
-    if (run && !run.slot) write("Waiting for a free run slot (" + maxRun() + " programs at once)...\n", "info", id);
+    if (run && !run.slot) write(t("run.wait_slot", "Waiting for a free run slot ({n} programs at once)...", { n: maxRun() }) + "\n", "info", id);
     else if (run && run.slot.state !== "ready") write("Starting a new " + LANGS[k].name + " runner...\n", "info", id);
     syncInput(); updateUI();
   }
@@ -7296,7 +7310,7 @@ export function drawPickups(ctx) {
     gfxWrap.style.display = "none";
     const c = document.createElement("canvas");
     c.id = "gfx"; c.width = 640; c.height = 480; c.tabIndex = 0;
-    c.setAttribute("aria-label", "Graphics window");
+    c.setAttribute("aria-label", t("ui.graphics_window", "Graphics window"));
     gfxWrap.replaceChildren(c);
     gfxEl = c; gctx = null; offc = null;
     picQ = Promise.resolve(); picW = 0; picH = 0;
@@ -7448,19 +7462,19 @@ export function drawPickups(ctx) {
   function runPreview(id) {
     const f = files.find((x) => x.id === id);
     const code = codeOfTab(f);
-    if (!code.trim()) { write("Nothing to run.\n", "info", id); return; }
+    if (!code.trim()) { write(window.t("run.nothing", "Nothing to run.") + "\n", "info", id); return; }
     const t = settings.linkTabs ? inlineTabs(code) : { html: code, n: 0 };
     const dt = /^\s*<!doctype[^>]*>/i.exec(t.html), cut = dt ? dt[0].length : 0;
     const fr = document.createElement("iframe");
     fr.setAttribute("sandbox", "allow-scripts allow-modals allow-forms allow-popups allow-pointer-lock allow-downloads");
-    fr.title = "Preview of " + f.name;
+    fr.title = window.t("run.preview_of", "Preview of {name}", { name: f.name });
     fr.srcdoc = t.html.slice(0, cut) + PV_HOOK + t.html.slice(cut);
     fr.dataset.inlined = String(t.n);
     if (previews[id]) previews[id].remove();
     previews[id] = fr;
     pvWrap.appendChild(fr);
     showPreview();
-    write("Preview opened. console.log and errors from the page show here.\n", "info", id);
+    write(window.t("run.preview_opened", "Preview opened. console.log and errors from the page show here.") + "\n", "info", id);
     if (window.CronoffSync) window.CronoffSync.snapshotRun(id);
   }
   function showPreview() {
@@ -7488,7 +7502,7 @@ export function drawPickups(ctx) {
     runs[id] = { key: k, input: false, ctl, t0: Date.now() };
     if (canvasFree()) { gfxReset(false); sndReset(); gfxOwner = null; }
     syncInput(); updateUI(); markTabs();
-    write("Running " + L.name + (serverLocal ? " on this computer..." : " on the code server...") + "\n", "info", id);
+    write((serverLocal ? t("run.running_local", "Running {name} on this computer...", { name: L.name }) : t("run.running_server", "Running {name} on the code server...", { name: L.name })) + "\n", "info", id);
     try {
       const access = localStorage.getItem("cronoff-access") || "";
       const r = await fetch(serverBase() + "/api/run", {
@@ -7499,11 +7513,11 @@ export function drawPickups(ctx) {
       const j = await r.json().catch(() => ({}));
       clearOut(id);
       if (r.status === 401) {
-        const c = await uiPrompt("This code server needs an access code.", "Access code", "Access code");
-        if (c) { localStorage.setItem("cronoff-access", c); write("Saved. Press Run again.\n", "info", id); }
-        else write("Access code needed.\n", "err", id);
+        const c = await uiPrompt(t("run.access_needs", "This code server needs an access code."), t("run.access_code", "Access code"), t("run.access_code", "Access code"));
+        if (c) { localStorage.setItem("cronoff-access", c); write(t("run.saved_press_run", "Saved. Press Run again.") + "\n", "info", id); }
+        else write(t("run.access_needed", "Access code needed.") + "\n", "err", id);
       } else if (!r.ok) {
-        write((j.message || "The code server could not run this (" + r.status + ").") + "\n", "err", id);
+        write((j.message || t("run.server_failed", "The code server could not run this ({status}).", { status: r.status })) + "\n", "err", id);
       } else {
         if (j.stdout) write(j.stdout.endsWith("\n") ? j.stdout : j.stdout + "\n", "", id);
         if (j.stderr) write(j.stderr.endsWith("\n") ? j.stderr : j.stderr + "\n", "err", id);
@@ -7514,7 +7528,7 @@ export function drawPickups(ctx) {
     } catch (e) {
       if (e && e.name === "AbortError") return;
       clearOut(id);
-      write(serverBase() ? "Could not reach the code server at " + serverBase() + ". Is the local server running (START-CRONOFF)?\n" : navigator.onLine || serverLocal ? "Could not reach the code server.\n" : L.name + " needs internet. You are offline.\n", "err", id);
+      write(serverBase() ? t("run.no_server_at", "Could not reach the code server at {url}. Is the local server running (START-CRONOFF)?", { url: serverBase() }) + "\n" : navigator.onLine || serverLocal ? t("run.no_server", "Could not reach the code server.") + "\n" : t("run.needs_internet", "{name} needs internet. You are offline.", { name: L.name }) + "\n", "err", id);
     } finally {
       if (runs[id] && runs[id].ctl === ctl) { delete runs[id]; syncInput(); updateUI(); markTabs(); }
     }
@@ -7576,7 +7590,7 @@ export function drawPickups(ctx) {
       try { ok = document.execCommand("copy"); } catch (x) {}
       t.remove();
     }
-    btn.textContent = ok ? "Copied" : "Copy failed";
+    btn.textContent = ok ? t("out.copied", "Copied") : t("out.copy_failed", "Copy failed");
     setTimeout(() => { btn.textContent = "Copy"; }, 1200);
   });
   $("reset").addEventListener("click", () => {
@@ -7587,7 +7601,7 @@ export function drawPickups(ctx) {
   });
   // Reset all: every tab, its output and its run are removed; one empty main.py is left (the same state as a first visit).
   $("resetAll").addEventListener("click", async () => {
-    if (!(await uiConfirm("Every tab and its code will be deleted and replaced by one empty main.py. This cannot be undone.", "Reset all?", "Reset all", true))) return;
+    if (!(await uiConfirm(t("reset.text", "Every tab and its code will be deleted and replaced by one empty main.py. This cannot be undone."), t("reset.title", "Reset all?"), t("ui.reset_all", "Reset all"), true))) return;
     for (const f of files) {
       stopRun(f.id, true);
       delete bufs[f.id]; delete runErr[f.id]; delete tabMark[f.id];
@@ -8692,7 +8706,7 @@ box-shadow|Shadow
       const el = $("smartEl");
       if (!el || !files[active]) return;
       const k = curKey(), e = engine(k);
-      el.textContent = "Smart completion: " + (e === "jedi" ? "Jedi" : e === "typescript" ? "TypeScript" : "basic");
+      el.textContent = e === "jedi" ? t("complete.jedi", "Smart completion: Jedi") : e === "typescript" ? t("complete.ts", "Smart completion: TypeScript") : t("ui.smart_completion_basic", "Smart completion: basic");
       let why;
       if (k === "py") why = !settings.pySmart ? "Python smart completion is off (Settings). Basic suggestions: keywords, snippets and words from your tabs. Hover docs are off."
         : st.jedi === "failed" ? "Jedi could not load (" + st.jediWhy + "). Basic suggestions. Turn the setting off and on to try again."
@@ -9215,8 +9229,8 @@ box-shadow|Shadow
   $("gameBtn").addEventListener("click", () => {
     const parts = [...document.querySelectorAll("script[data-game]")];
     const clash = parts.map((el) => el.dataset.game).filter((n) => files.some((f) => f.name.toLowerCase() === n.toLowerCase()));
-    if (clash.length) { uiAlert("These tabs already exist: " + clash.join(", ") + ". Rename or close them first, because the game files import each other by name.", "Cannot add the game"); return; }
-    if (files.length + parts.length > MAX_TABS) { uiAlert("The example game needs " + parts.length + " tabs and there is room for " + (MAX_TABS - files.length) + ". Close some tabs first.", "Not enough tabs"); return; }
+    if (clash.length) { uiAlert(t("game.clash", "These tabs already exist: {names}. Rename or close them first, because the game files import each other by name.", { names: clash.join(", ") }), t("game.cannot_add", "Cannot add the game")); return; }
+    if (files.length + parts.length > MAX_TABS) { uiAlert(t("game.no_room", "The example game needs {need} tabs and there is room for {room}. Close some tabs first.", { need: parts.length, room: MAX_TABS - files.length }), t("game.not_enough", "Not enough tabs")); return; }
     for (const el of parts) files.push({ id: newFileId(), name: el.dataset.game, code: el.textContent.replace(/^\n/, ""), stdin: "" });
     settings.linkTabs = true;
     setPanel.querySelectorAll("input[data-set]").forEach((cb) => { cb.checked = !!settings[cb.dataset.set]; });
@@ -9276,11 +9290,11 @@ box-shadow|Shadow
       const b = document.createElement("button");
       b.type = "button"; b.className = "thCard"; b.dataset.id = t.id;
       b.setAttribute("role", "radio");
-      if (t.id === "system") { b.title = "Follow the light or dark setting of your device"; b.innerHTML = '<span class="thCode thSplit" aria-hidden="true"><span class="thHalf" data-th="dark">' + SAMPLE + '</span><span class="thHalf" data-th="light">' + SAMPLE + '</span></span>'; }
+      if (t.id === "system") { b.title = window.t("theme.system_hint", "Follow the light or dark setting of your device"); b.innerHTML = '<span class="thCode thSplit" aria-hidden="true"><span class="thHalf" data-th="dark">' + SAMPLE + '</span><span class="thHalf" data-th="light">' + SAMPLE + '</span></span>'; }
       else { b.dataset.th = t.id; b.innerHTML = '<span class="thCode" aria-hidden="true">' + SAMPLE + '</span>'; }
       const nm = document.createElement("span"); nm.className = "thName";
       const ck = document.createElement("span"); ck.className = "thCheck"; ck.setAttribute("aria-hidden", "true");
-      nm.append(ck, t.name); b.append(nm);
+      nm.append(ck, t.id === "system" ? window.t("theme.system", "System") : t.id === "dark" ? window.t("theme.dark", "Dark") : t.id === "light" ? window.t("theme.light", "Light") : t.name); b.append(nm);
       b.addEventListener("click", () => choose(t.id));
       b.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { L.preview(t.id); } });   // live preview while the mouse is over a card
       grid.appendChild(b); cards.push(b);
@@ -9438,7 +9452,7 @@ box-shadow|Shadow
   serverInput.value = settings.serverUrl || "";
   serverInput.addEventListener("change", () => {
     let v = serverInput.value.trim().replace(/\/+$/, "");
-    if (v && !/^https?:\/\/[^\s\/]+(:\d+)?$/.test(v)) { serverInput.value = ""; v = ""; uiAlert("Type the address like this: http://localhost:3000", "Wrong address"); }
+    if (v && !/^https?:\/\/[^\s\/]+(:\d+)?$/.test(v)) { serverInput.value = ""; v = ""; uiAlert(t("server.wrong_address_text", "Type the address like this: http://localhost:3000"), t("server.wrong_address", "Wrong address")); }
     settings.serverUrl = v;
     try { localStorage.setItem(SKEY, JSON.stringify(settings)); } catch {}
     checkServer();
@@ -9460,9 +9474,9 @@ box-shadow|Shadow
   function installHelp() {
     const ua = navigator.userAgent;
     if (/Android/.test(ua)) return "Android: press \"Download for Android\", open the file, and allow installing from this browser if Android asks. Or, for only a shortcut: browser menu, \"Install app\".";
-    if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "On this iPhone or iPad: tap the Share button, then \"Add to Home Screen\".";
-    if (/Firefox/.test(ua)) return "Firefox on a computer cannot add web apps to the computer. Use the download above, or open Cronoff in Chrome or Edge.";
-    if (/Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua)) return "To add only a shortcut in Safari on a Mac: File menu, then \"Add to Dock\".";
+    if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return t("install.ios", 'On this iPhone or iPad: tap the Share button, then "Add to Home Screen".');
+    if (/Firefox/.test(ua)) return t("install.firefox", "Firefox on a computer cannot add web apps to the computer. Use the download above, or open Cronoff in Chrome or Edge.");
+    if (/Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua)) return t("install.safari", 'To add only a shortcut in Safari on a Mac: File menu, then "Add to Dock".');
     return "";
   }
   function showAppDialog() {
@@ -9475,7 +9489,7 @@ box-shadow|Shadow
     for (const [name, file, mine] of items) {
       const a = document.createElement("a");
       a.className = "btn" + (mine ? " primary" : ""); a.href = base + "/download/" + file; a.rel = "noopener";
-      a.textContent = "Download for " + name; row.appendChild(a);
+      a.textContent = t("install.download_for", "Download for {name}", { name: name }); row.appendChild(a);
     }
     row.hidden = $("dlNote").hidden = ios;
     $("dlAll").href = base;
@@ -9501,12 +9515,12 @@ box-shadow|Shadow
     return { ok: r.ok, status: r.status, j: await r.json().catch(() => ({})) };
   }
   function acctView() {
-    acctBtn.textContent = me || "Log in";
+    acctBtn.textContent = me || t("ui.log_in", "Log in");
     $("acctOut").hidden = !!me; $("acctIn").hidden = !me;
     $("acctUser").textContent = me || "";
     const reg = acctMode === "new";
     $("modeLogin").setAttribute("aria-pressed", String(!reg)); $("modeNew").setAttribute("aria-pressed", String(reg));
-    $("acctGo").textContent = reg ? "Create account" : "Log in";
+    $("acctGo").textContent = reg ? t("ui.create_account", "Create account") : t("ui.log_in", "Log in");
     $("acctPass").autocomplete = reg ? "new-password" : "current-password";
   }
   async function loadMe() {
@@ -9525,7 +9539,7 @@ box-shadow|Shadow
   const loginParam = new URLSearchParams(location.search).get("login");
   if (loginParam) {
     history.replaceState(null, "", location.pathname);
-    if (loginParam !== "google") setTimeout(() => { say(loginParam === "off" ? "Google sign-in is not set up on this site." : "Google sign-in did not work. Try again.", false); acctDlg.showModal(); }, 600);
+    if (loginParam !== "google") setTimeout(() => { say(loginParam === "off" ? t("acct.google_off", "Google sign-in is not set up on this site.") : t("acct.google_fail", "Google sign-in did not work. Try again."), false); acctDlg.showModal(); }, 600);
   }
   acctBtn.addEventListener("click", () => { say(""); acctView(); acctDlg.showModal(); });
   acctDlg.querySelectorAll(".acctClose").forEach((b) => b.addEventListener("click", () => acctDlg.close()));
@@ -9533,12 +9547,12 @@ box-shadow|Shadow
   $("modeNew").addEventListener("click", () => { acctMode = "new"; say(""); acctView(); });
   async function submitAcct() {
     const name = $("acctName").value.trim(), password = $("acctPass").value;
-    if (!name || !password) { say("Type a name and a password."); return; }
-    say("Please wait...", true);
+    if (!name || !password) { say(t("acct.need_both", "Type a name and a password.")); return; }
+    say(t("acct.wait", "Please wait..."), true);
     const r = await api("/api/auth", "POST", { action: acctMode === "new" ? "register" : "login", username: name, password }).catch(() => null);
-    if (!r || !r.ok) { say((r && r.j.error) || "Could not reach the account service."); return; }
+    if (!r || !r.ok) { say((r && r.j.error) || t("acct.unreachable", "Could not reach the account service.")); return; }
     me = r.j.user; $("acctPass").value = ""; say(""); acctView();
-    say(acctMode === "new" ? "Account created. You are logged in." : "Logged in.", true);
+    say(acctMode === "new" ? t("acct.created", "Account created. You are logged in.") : t("acct.logged_in", "Logged in."), true);
     if (window.CronoffSync) window.CronoffSync.userChanged();
   }
   $("acctGo").addEventListener("click", submitAcct);
@@ -9547,22 +9561,22 @@ box-shadow|Shadow
   $("acctSave").addEventListener("click", async () => {     // Phase 8: the same sync that runs by itself
     say("Saving...", true);
     const r = await window.CronoffSync.syncNow({});
-    say(r.ok ? "Saved " + files.length + " tab" + (files.length === 1 ? "" : "s") + "." : r.msg || "Could not save.", !!r.ok);
+    say(r.ok ? t("acct.saved_tabs", "Saved tabs: {n}.", { n: files.length }) : r.msg || t("acct.save_failed", "Could not save."), !!r.ok);
   });
   $("acctLoad").addEventListener("click", async () => {
     say("Loading...", true);
     const r = await api("/api/files", "GET").catch(() => null);
-    if (!r || !r.ok) { say((r && r.j.error) || "Could not load.");  return; }
+    if (!r || !r.ok) { say((r && r.j.error) || t("acct.load_failed", "Could not load."));  return; }
     const got = (r.j.files || []).slice(0, MAX_TABS);
-    if (!got.length) { say("You have not saved any tabs yet."); return; }
-    if (!(await uiConfirm("Your " + files.length + " open tab" + (files.length === 1 ? "" : "s") + " will be replaced by the " + got.length + " saved tab" + (got.length === 1 ? "" : "s") + ".", "Replace your tabs?", "Replace", true))) { say(""); return; }
+    if (!got.length) { say(t("acct.none_saved", "You have not saved any tabs yet.")); return; }
+    if (!(await uiConfirm(t("acct.replace_text", "Your open tabs ({open}) will be replaced by the saved tabs ({saved}).", { open: files.length, saved: got.length }), t("acct.replace_title", "Replace your tabs?"), t("acct.replace_ok", "Replace"), true))) { say(""); return; }
     for (const id of Object.keys(runs)) stopRun(id, true);
     files = got.map((f) => ({ id: newFileId(), cid: f.cid, name: String(f.name), code: String(f.code), stdin: String(f.stdin || "") }));
     active = 0;
     codeEl.value = files[0].code;
     switchTo(0);
     window.CronoffSync.afterReplace(got);
-    say("Opened " + files.length + " tab" + (files.length === 1 ? "" : "s") + ".", true);
+    say(t("acct.opened_tabs", "Opened tabs: {n}.", { n: files.length }), true);
   });
   loadMe();
 
@@ -9607,7 +9621,7 @@ box-shadow|Shadow
     function fmt(t) {
       const d = new Date(t), n = new Date(), y = new Date(n); y.setDate(n.getDate() - 1);
       const hm = pad(d.getHours()) + ":" + pad(d.getMinutes());
-      return d.toDateString() === n.toDateString() ? "Today " + hm : d.toDateString() === y.toDateString() ? "Yesterday " + hm : d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + " " + hm;
+      return d.toDateString() === n.toDateString() ? window.t("time.today", "Today {time}", { time: hm }) : d.toDateString() === y.toDateString() ? window.t("time.yesterday", "Yesterday {time}", { time: hm }) : d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + " " + hm;
     }
     const toastEl = $("toast"); let toastT = 0;
     function toast(text) {
@@ -9641,11 +9655,11 @@ box-shadow|Shadow
       else if (hasCloudWork() && (offlineFlag || !navigator.onLine)) s = "offline";
       stat.hidden = false;
       stat.className = "saveStat " + s;
-      stat.textContent = s === "saving" ? "Saving..." : s === "offline" ? "Offline, will sync" : s === "conflict" ? "Conflict" + (nc > 1 ? " (" + nc + ")" : "") : "Saved";
-      stat.title = s === "conflict" ? "A tab changed on another device while it had unsynced edits here. Click to choose."
-        : s === "offline" ? (lastErr ? lastErr + " " : "") + "Saved on this device. It will sync when the connection returns. Click for version history."
-        : !user ? "Saved on this device." + (accountsOn() ? " Cloud sync needs sign-in." : "") + " Click for version history."
-        : "Saved" + (lastSync ? " and synced at " + pad(new Date(lastSync).getHours()) + ":" + pad(new Date(lastSync).getMinutes()) : "") + ". Click for version history.";
+      stat.textContent = s === "saving" ? t("sync.saving", "Saving...") : s === "offline" ? t("sync.offline", "Offline, will sync") : s === "conflict" ? t("ui.conflict", "Conflict") + (nc > 1 ? " (" + nc + ")" : "") : t("ui.saved", "Saved");
+      stat.title = s === "conflict" ? t("sync.title_conflict", "A tab changed on another device while it had unsynced edits here. Click to choose.")
+        : s === "offline" ? (lastErr ? lastErr + " " : "") + t("sync.title_offline", "Saved on this device. It will sync when the connection returns. Click for version history.")
+        : !user ? (accountsOn() ? t("sync.title_local_signin", "Saved on this device. Cloud sync needs sign-in. Click for version history.") : t("sync.title_local", "Saved on this device. Click for version history."))
+        : lastSync ? t("sync.title_synced", "Saved and synced at {time}. Click for version history.", { time: pad(new Date(lastSync).getHours()) + ":" + pad(new Date(lastSync).getMinutes()) }) : t("sync.title_saved", "Saved. Click for version history.");
       return s;
     }
 
@@ -9748,14 +9762,14 @@ box-shadow|Shadow
     }
     async function saveVersion() {
       const f = files[active];
-      if (!f || f.ro) { toast("Shared read-only tabs have no history."); return; }
-      const label = await uiPrompt("Name this version if you like (you can leave it empty).", "Save version", "Label, for example: works before refactor");
+      if (!f || f.ro) { toast(t("hist.readonly", "Shared read-only tabs have no history.")); return; }
+      const label = await uiPrompt(t("hist.name_text", "Name this version if you like (you can leave it empty)."), t("ui.save_version", "Save version"), t("hist.name_hint", "Label, for example: works before refactor"));
       if (label === null) return;
       const g = files.find((x) => x === f);
       if (!g) return;
       flush();
       addVersion(g.cid, g.name, g.code, "manual", String(label).trim().slice(0, 60), true);
-      toast("Version saved");
+      toast(t("hist.saved", "Version saved"));
       setState();
       if (histDlg.open) renderHist();
     }
@@ -9825,7 +9839,7 @@ box-shadow|Shadow
       const dels = Object.keys(meta.pend).map((cid) => ({ cid, base: meta.pend[cid] }));
       if (!sendFiles.length && !dels.length) return true;
       const r = await api("/api/files", "PUT", { files: sendFiles, del: dels });
-      if (!r.ok) { lastErr = r.j.error || "The cloud did not accept the save."; return false; }
+      if (!r.ok) { lastErr = r.j.error || t("sync.err_save", "The cloud did not accept the save."); return false; }
       for (const o of r.j.files || []) {
         const st = S[o.cid]; if (!st) continue;
         st.rev = o.rev; if (sent[o.cid]) st.base = sent[o.cid];
@@ -9877,8 +9891,8 @@ box-shadow|Shadow
     async function cycle() {
       const who = user;
       const r = await api("/api/files", "GET");
-      if (r.status === 401) { lastErr = "Your login ended. Log in again."; return false; }
-      if (!r.ok) { lastErr = r.j.error || "The cloud is not available."; return false; }
+      if (r.status === 401) { lastErr = t("sync.err_login", "Your login ended. Log in again."); return false; }
+      if (!r.ok) { lastErr = r.j.error || t("sync.err_cloud", "The cloud is not available."); return false; }
       if (user !== who) return true;
       mergePull(r.j.files || []);
       if (!(await push())) return false;
@@ -9887,9 +9901,9 @@ box-shadow|Shadow
     }
     async function syncNow(o) {
       o = o || {};
-      if (!ready) return { ok: false, msg: "Not ready yet." };
-      if (!user) { if (o.manual) toast(accountsOn() ? "Cloud sync needs sign-in." : "Cloud sync is not set up on this site."); return { ok: false, msg: "Log in first." }; }
-      if (busy) { again = true; return { ok: false, msg: "Already syncing." }; }
+      if (!ready) return { ok: false, msg: t("sync.not_ready", "Not ready yet.") };
+      if (!user) { if (o.manual) toast(accountsOn() ? t("sync.needs_signin", "Cloud sync needs sign-in.") : t("sync.not_setup", "Cloud sync is not set up on this site.")); return { ok: false, msg: t("sync.log_in_first", "Log in first.") }; }
+      if (busy) { again = true; return { ok: false, msg: t("sync.already", "Already syncing.") }; }
       flush(); clearTimeout(cloudTimer); cloudTimer = 0;
       if (!navigator.onLine) { offlineFlag = true; lastErr = ""; setState(); if (o.manual) toast("Offline: it will sync when the connection returns."); return { ok: false, msg: "Offline." }; }
       busy = true; setState();
@@ -9899,7 +9913,7 @@ box-shadow|Shadow
       if (ok) { lastErr = ""; lastSync = Date.now(); }
       setState();
       if (again) { again = false; scheduleCloud(800); }
-      if (o.manual) toast(ok ? (conflictCids().length ? "Synced, with a conflict to resolve." : "Synced") : "Could not sync" + (lastErr ? ": " + lastErr : ". Will retry."));
+      if (o.manual) toast(ok ? (conflictCids().length ? t("sync.synced_conflict", "Synced, with a conflict to resolve.") : t("sync.synced", "Synced")) : lastErr ? t("sync.failed_why", "Could not sync: {why}", { why: lastErr }) : t("sync.failed_retry", "Could not sync. Will retry."));
       if (!ok) scheduleCloud(30000);
       announce();
       return { ok, msg: lastErr };
@@ -9957,7 +9971,7 @@ box-shadow|Shadow
         const h = document.createElement("b"); h.textContent = f.name; box.appendChild(h);
         const p = document.createElement("p"); p.textContent = "The cloud copy is newer, and this tab has edits that are not synced. Nothing was overwritten."; box.appendChild(p);
         const row = document.createElement("div"); row.className = "row";
-        for (const [how, label, title] of [["mine", "Keep mine", "Replace the cloud copy with this tab. The cloud copy stays in the history."], ["cloud", "Keep cloud", "Take the cloud copy. Your edits stay in the history."], ["both", "Keep both (new tab)", "Keep this tab, and open the cloud copy in a new tab."]]) {
+        for (const [how, label, title] of [["mine", t("sync.keep_mine", "Keep mine"), t("sync.keep_mine_hint", "Replace the cloud copy with this tab. The cloud copy stays in the history.")], ["cloud", t("sync.keep_cloud", "Keep cloud"), t("sync.keep_cloud_hint", "Take the cloud copy. Your edits stay in the history.")], ["both", t("sync.keep_both", "Keep both (new tab)"), t("sync.keep_both_hint", "Keep this tab, and open the cloud copy in a new tab.")]]) {
           const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.title = title;
           if (how === "mine") b.className = "primary";
           b.addEventListener("click", async () => { if (await resolve(cid, how)) renderConflicts(); });
@@ -9972,7 +9986,7 @@ box-shadow|Shadow
       if (!st || !st.cf || !f) { if (st) st.cf = null; return true; }
       const c = st.cf.cloud, cc = { name: c.name, code: c.code, stdin: c.stdin || "" };
       if (how === "both") {
-        if (files.length >= MAX_TABS) { await uiAlert("Close a tab first: " + MAX_TABS + " tabs are open.", "No room for a new tab"); return false; }
+        if (files.length >= MAX_TABS) { await uiAlert(t("sync.no_room_text", "Close a tab first: {n} tabs are open.", { n: MAX_TABS }), t("sync.no_room", "No room for a new tab")); return false; }
         const [b, e] = splitExt(c.name);
         const nf = { id: newFileId(), cid: newCid(), name: uniqueName((b.slice(0, 40) + "_cloud" + e).slice(0, 60), -1), code: cc.code, stdin: cc.stdin };
         files.push(nf); known.add(nf.cid); seen[nf.cid] = cur(nf);
@@ -9999,9 +10013,9 @@ box-shadow|Shadow
     let hist = { cid: "", sel: "", mv: null };
     const KIND = { auto: "Auto", run: "Run", manual: "Saved", restore: "Safety", cloud: "Cloud" };
     function noteText() {
-      if (!user) return accountsOn() ? "Cloud sync needs sign-in. Versions are kept on this device." : "Versions are kept on this device.";
+      if (!user) return accountsOn() ? t("hist.note_signin", "Cloud sync needs sign-in. Versions are kept on this device.") : t("hist.note_local", "Versions are kept on this device.");
       if (offlineFlag || !navigator.onLine) return "Offline: versions will sync when the connection returns.";
-      return "Versions sync with your account.";
+      return t("hist.note_synced", "Versions sync with your account.");
     }
     function renderHist() {
       const f = fileByCid(hist.cid);
@@ -10013,7 +10027,7 @@ box-shadow|Shadow
       histList.textContent = "";
       if (!list.length) {
         const e = document.createElement("p"); e.className = "histEmpty";
-        e.textContent = "No versions yet. They are saved every 5 minutes of editing, after every successful Run, and when you use Save version.";
+        e.textContent = t("hist.none", "No versions yet. They are saved every 5 minutes of editing, after every successful Run, and when you use Save version.");
         histList.appendChild(e);
       }
       for (const v of list) {
@@ -10060,7 +10074,7 @@ box-shadow|Shadow
     }
     async function openHistory() {
       const f = files[active];
-      if (!f || f.ro) { toast("Shared read-only tabs have no history."); return; }
+      if (!f || f.ro) { toast(t("hist.readonly", "Shared read-only tabs have no history.")); return; }
       flush();
       if (!f.cid) return;
       hist.cid = f.cid; hist.sel = "";
@@ -10072,7 +10086,7 @@ box-shadow|Shadow
     histRestore.addEventListener("click", () => {
       const f = fileByCid(hist.cid), v = (V[hist.cid] || []).find((x) => x.id === hist.sel);
       if (!f || !v || f.ro) return;
-      if (f.code === v.code) { toast("The code is already this version."); return; }
+      if (f.code === v.code) { toast(t("hist.same", "The code is already this version.")); return; }
       addVersion(f.cid, f.name, f.code, "restore", "Before restoring " + fmt(v.t), false);   // the code about to be replaced is saved first
       f.code = v.code;
       shown[0] = null; shown[1] = null; switchTo(active);
@@ -10083,7 +10097,7 @@ box-shadow|Shadow
     histDelete.addEventListener("click", async () => {
       const v = (V[hist.cid] || []).find((x) => x.id === hist.sel);
       if (!v) return;
-      if (!(await uiConfirm("This version (" + fmt(v.t) + ") will be deleted" + (user ? " here and in your account" : "") + ".", "Delete version?", "Delete", true))) return;
+      if (!(await uiConfirm(user ? t("hist.delete_account", "This version ({when}) will be deleted here and in your account.", { when: fmt(v.t) }) : t("hist.delete_text", "This version ({when}) will be deleted.", { when: fmt(v.t) }), t("hist.delete_title", "Delete version?"), t("hist.delete_ok", "Delete"), true))) return;
       dropVersion(hist.cid, v.id);
       if (histDlg.open) renderHist();
     });
@@ -10157,7 +10171,7 @@ box-shadow|Shadow
     const li = document.createElement("li");
     const a = document.createElement("span"); a.className = "nm"; a.textContent = name; li.appendChild(a);
     if (note) { const n = document.createElement("span"); n.className = "nt"; n.textContent = note; li.appendChild(n); }
-    if (onRemove) { const b = document.createElement("button"); b.type = "button"; b.textContent = "Remove"; b.setAttribute("aria-label", "Remove " + name); b.disabled = pkgBusy; b.addEventListener("click", onRemove); li.appendChild(b); }
+    if (onRemove) { const b = document.createElement("button"); b.type = "button"; b.textContent = t("pkg.remove", "Remove"); b.setAttribute("aria-label", t("pkg.remove_named", "Remove {name}", { name: name })); b.disabled = pkgBusy; b.addEventListener("click", onRemove); li.appendChild(b); }
     ul.appendChild(li);
   }
   function renderPy() {
@@ -10180,16 +10194,16 @@ box-shadow|Shadow
   }
   // Python runner that is free for a package job (starts it when needed).
   async function pySlot() {
-    if (!crossOriginIsolated) throw new Error("This page is not cross-origin isolated, so Python cannot start (see the status bar).");
+    if (!crossOriginIsolated) throw new Error(t("pkg.not_isolated", "This page is not cross-origin isolated, so Python cannot start (see the status bar)."));
     if (!pool.py || !pool.py[0] || !pool.py[0].worker) startRt("py");
     const x = pool.py[0];
     for (let i = 0; i < 720 && x.state !== "ready"; i++) {
       if (x.state === "fail" && (x.tries || 0) > 5) throw new Error("Python could not start: " + String(x.error || "").split("\n")[0].slice(0, 150));
-      if (i === 0) pkgSay("Starting Python ...");
+      if (i === 0) pkgSay(t("pkg.starting", "Starting Python ..."));
       await new Promise((r) => setTimeout(r, 250));
     }
     if (x.state !== "ready") throw new Error("Python did not start in time. Check the status bar at the top.");
-    if (x.owner) throw new Error("Python is running a program right now. Wait for it to finish or press Stop, then try again.");
+    if (x.owner) throw new Error(t("pkg.busy", "Python is running a program right now. Wait for it to finish or press Stop, then try again."));
     return x;
   }
   async function pkgOp(msg) {
@@ -10213,9 +10227,9 @@ box-shadow|Shadow
   }
   $("pkgInstall").addEventListener("click", () => {
     const spec = pkgName.value.trim();
-    if (!PY_SPEC.test(spec) || spec.length > 100) { pkgSay("Type a package name, for example requests or numpy==1.26.4."); return; }
+    if (!PY_SPEC.test(spec) || spec.length > 100) { pkgSay(t("pkg.need_name", "Type a package name, for example requests or numpy==1.26.4.")); return; }
     pkgRun(async () => {
-      pkgSay("Working ...");
+      pkgSay(t("pkg.working", "Working ..."));
       const r = await pkgOp({ action: "install", spec });
       if (r.error) { pkgSay(r.error); return; }
       absorb(r.list);
@@ -10223,7 +10237,7 @@ box-shadow|Shadow
       if (i >= 0) pyPkgs[i] = spec; else pyPkgs.push(spec);
       saveList(PYKEY, pyPkgs);
       pkgName.value = "";
-      pkgSay("Installed " + spec + ". It loads in every Python run now, and works offline once downloaded.", true);
+      pkgSay(t("pkg.installed", "Installed {name}. It loads in every Python run now, and works offline once downloaded.", { name: spec }), true);
     });
   });
   pkgName.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("pkgInstall").click(); } });
@@ -10231,7 +10245,7 @@ box-shadow|Shadow
     pkgRun(async () => {
       pyPkgs = pyPkgs.filter((x) => x !== spec); saveList(PYKEY, pyPkgs);
       try { const r = await pkgOp({ action: "remove", spec }); if (!r.error) absorb(r.list); } catch (e) {}   // best effort: the list is what counts
-      pkgSay("Removed " + spec + ".", true);
+      pkgSay(t("pkg.removed", "Removed {name}.", { name: spec }), true);
     });
   }
   $("pkgRefresh").addEventListener("click", () => pkgRun(async () => {
@@ -10252,21 +10266,21 @@ box-shadow|Shadow
   }
   $("npmAdd").addEventListener("click", () => {
     const spec = npmName.value.trim();
-    if (!NPM_SPEC.test(spec) || spec.length > 100) { pkgSay("Type an npm package name, for example lodash or dayjs@1.11.10."); return; }
+    if (!NPM_SPEC.test(spec) || spec.length > 100) { pkgSay(t("pkg.need_npm", "Type an npm package name, for example lodash or dayjs@1.11.10.")); return; }
     pkgRun(async () => {
-      pkgSay("Loading " + spec + " from esm.sh ...");
+      pkgSay(t("pkg.loading_npm", "Loading {name} from esm.sh ...", { name: spec }));
       const r = await npmPreload(spec);
       if (!r.ok) { pkgSay(navigator.onLine ? "Cannot load \"" + spec + "\" from esm.sh: " + String(r.error || "").slice(0, 200) : "You are offline, and \"" + spec + "\" was not saved yet."); return; }
       if (!npmSaved.includes(spec)) { npmSaved.push(spec); saveList(NPMKEY, npmSaved); }
       npmName.value = "";
-      pkgSay("Saved " + spec + ". It now works offline.", true);
+      pkgSay(t("pkg.saved_npm", "Saved {name}. It now works offline.", { name: spec }), true);
     });
   });
   npmName.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("npmAdd").click(); } });
   $("npmClear").addEventListener("click", () => pkgRun(async () => {
     try { await caches.delete("cronoff-esm-v1"); } catch (e) {}
     npmSaved = []; saveList(NPMKEY, npmSaved);
-    pkgSay("Forgot all saved modules. They download again the next time they are used.", true);
+    pkgSay(t("pkg.forgot", "Forgot all saved modules. They download again the next time they are used."), true);
   }));
   function pkgTab(js) {
     $("pkgPy").hidden = js; $("pkgJs").hidden = !js;
@@ -10357,7 +10371,7 @@ box-shadow|Shadow
       tree = mkNode(h, "", "directory", null); tree.open = true;
       try { await loadDir(tree); } catch (e) { await uiAlert(whyFs(e), "Could not read the folder"); }
       render(); renderTabs();
-      if (!quiet) say("Opened folder " + rootName);
+      if (!quiet) say(t("fs.opened", "Opened folder {name}", { name: rootName }));
     }
     function detachAll() {
       let n = 0;
@@ -10383,14 +10397,14 @@ box-shadow|Shadow
       saveFiles();
     }
     async function closeFolder() {
-      if (!root && !pending) { say("No folder is open."); return; }
+      if (!root && !pending) { say(t("fs.no_folder_open", "No folder is open.")); return; }
       const dirty = files.filter((f) => f.src === "folder" && isDirty(f)).length;
       if (dirty && !(await uiConfirm(dirty + " tab" + (dirty === 1 ? " has" : "s have") + " unsaved changes. They stay open as loose copies and are not written to the folder.", "Close the folder?", "Close folder", true))) return;
       detachAll();
       root = null; pending = null; tree = null; perm = "none"; sel = ""; mcache.clear();
       try { await idbDel("root"); } catch {}
       saveFiles(); render(); renderTabs();
-      say("Folder closed");
+      say(t("fs.closed", "Folder closed"));
     }
     async function reconnect() {          // one click after a reload: ask the browser again for the remembered folder
       if (!pending) return;
@@ -10438,10 +10452,10 @@ box-shadow|Shadow
       if (!f || f.src !== "folder") return false;
       if (!root) {
         if (pending) { showSide(true); await uiAlert('The folder "' + pending.name + '" needs your permission again. Press Allow access in the Files sidebar, then save.', "Allow access first"); }
-        else await uiAlert("The folder for this file is not open. Use Open Folder.", "No folder");
+        else await uiAlert(t("fs.folder_not_open", "The folder for this file is not open. Use Open Folder."), t("fs.no_folder", "No folder"));
         return false;
       }
-      if (!(await ensureWrite(true))) { await uiAlert("The browser did not give write access to the folder. Press Allow access in the Files sidebar and try again.", "Not saved"); return false; }
+      if (!(await ensureWrite(true))) { await uiAlert(t("fs.no_write", "The browser did not give write access to the folder. Press Allow access in the Files sidebar and try again."), t("fs.not_saved", "Not saved")); return false; }
       try {
         let fh = null;
         try { fh = await handleAt(f.path, false); } catch (e) { if (!e || e.name !== "NotFoundError") throw e; }
@@ -10456,17 +10470,17 @@ box-shadow|Shadow
         f.saved = f.code; f.mtime = (await fh.getFile()).lastModified;
         mcache.delete(f.path);
         saveFiles(); updateDots(); render();
-        say("Saved " + f.path);
+        say(t("fs.saved", "Saved {name}", { name: f.path }));
         return true;
       } catch (e) { await uiAlert(whyFs(e, f.path), "Not saved"); return false; }
     }
     async function saveAll() {
       if (root) {
         const list = files.filter((f) => f.src === "folder" && isDirty(f));
-        if (!list.length) { say("Nothing to save: no tab has unsaved changes."); return; }
+        if (!list.length) { say(t("fs.nothing_to_save", "Nothing to save: no tab has unsaved changes.")); return; }
         let n = 0;
         for (const f of list) if (await saveTab(f)) n++;
-        say("Saved " + n + " of " + list.length + " file" + (list.length === 1 ? "" : "s") + " to the folder");
+        say(t("fs.saved_n", "Saved {n} of {total} files to the folder", { n: n, total: list.length }));
         return;
       }
       if (pending) { showSide(true); say('Press Allow access for "' + pending.name + '" first.'); return; }
@@ -10476,7 +10490,7 @@ box-shadow|Shadow
 
     /* ----- new file / folder, rename, delete (inside the opened folder) ----- */
     async function needWrite() {
-      if (!root) { showSide(true); await uiAlert(HAS_FSA ? "Open a folder first (Open folder)." : "This browser cannot edit real folders. Use Open files, then Download.", "No folder"); return false; }
+      if (!root) { showSide(true); await uiAlert(HAS_FSA ? t("fs.open_first", "Open a folder first (Open folder).") : t("fs.no_support", "This browser cannot edit real folders. Use Open files, then Download."), t("fs.no_folder", "No folder")); return false; }
       if (!(await ensureWrite(true))) { await uiAlert("The browser did not give write access to the folder. Press Allow access in the Files sidebar.", "No access"); return false; }
       return true;
     }
@@ -10709,7 +10723,7 @@ box-shadow|Shadow
     }
     function dotEl(f) {
       const u = document.createElement("span");
-      u.className = "udot"; u.title = "Unsaved changes"; u.setAttribute("role", "img"); u.setAttribute("aria-label", "Unsaved changes");
+      u.className = "udot"; u.title = t("tab.unsaved", "Unsaved changes"); u.setAttribute("role", "img"); u.setAttribute("aria-label", u.title);
       return u;
     }
     function rowEl(label, depth, o) {
@@ -10748,7 +10762,7 @@ box-shadow|Shadow
         const own = files.map((f, i) => [f, i]).filter(([f]) => f.src === "file");
         if (!own.length) {
           const p = document.createElement("div"); p.className = "fsEmpty";
-          p.textContent = hasRoot ? "" : HAS_FSA ? "No folder open." : "No files opened yet. Press Open files.";
+          p.textContent = hasRoot ? "" : HAS_FSA ? t("fs.none_open", "No folder open.") : t("fs.no_files", "No files opened yet. Press Open files.");
           treeEl.appendChild(p);
         }
         own.forEach(([f, i], n) => {
@@ -10767,9 +10781,9 @@ box-shadow|Shadow
         const r = rowEl(c.name, depth, { dir: c.kind === "directory", open: c.open, cur: c.path === curPath, sel: c.path === sel, dirty, first: n === 0, title: c.path });
         r.dataset.path = c.path;
         const acts = document.createElement("span"); acts.className = "acts";
-        if (c.kind === "directory") acts.appendChild(actBtn("+", "New file in " + c.name, () => newEntry("file", c)));
-        acts.appendChild(actBtn("\u270E", "Rename " + c.name, () => renameNode(c)));
-        acts.appendChild(actBtn("\u00D7", "Delete " + c.name, () => deleteNode(c)));
+        if (c.kind === "directory") acts.appendChild(actBtn("+", t("fs.new_file_in", "New file in {name}", { name: c.name }), () => newEntry("file", c)));
+        acts.appendChild(actBtn("\u270E", t("fs.rename_named", "Rename {name}", { name: c.name }), () => renameNode(c)));
+        acts.appendChild(actBtn("\u00D7", t("fs.delete_named", "Delete {name}", { name: c.name }), () => deleteNode(c)));
         r.appendChild(acts);
         r.addEventListener("click", () => activate(c));
         treeEl.appendChild(r);
@@ -10868,7 +10882,7 @@ box-shadow|Shadow
       if (S && !runs[S.id]) { end(); return; }                 // the run vanished (runtime failed, tab closed, worker restarted)
       const k = curKey();
       btn.disabled = !canStart();
-      btn.title = !OK(k) ? "Debugging supports Python and JavaScript only" : S ? "A debug session is open" : runs[tid()] ? "Wait for the current run to finish" : "Debug this tab: breakpoints and stepping (F5)";
+      btn.title = !OK(k) ? t("ui.debugging_supports_python_and", "Debugging supports Python and JavaScript only") : S ? t("dbg.session_open", "A debug session is open") : runs[tid()] ? t("dbg.wait_run", "Wait for the current run to finish") : t("dbg.title", "Debug this tab: breakpoints and stepping (F5)");
     }
 
     /* ----- breakpoints ----- */
@@ -10892,7 +10906,7 @@ box-shadow|Shadow
     });
     async function condMenu(ed, line) {
       const cur = ed.getBps().find((b) => b.line === line);
-      const r = await uiDialog({ title: "Breakpoint on line " + line, text: "Stop here only when this expression is true. Leave it empty for a normal breakpoint.", input: "for example  i == 5", value: cur ? cur.cond || "" : "", ok: "Save", cancel: "Cancel" });
+      const r = await uiDialog({ title: t("dbg.bp_title", "Breakpoint on line {line}", { line: line }), text: t("dbg.bp_text", "Stop here only when this expression is true. Leave it empty for a normal breakpoint."), input: t("dbg.bp_hint", "for example  i == 5"), value: cur ? cur.cond || "" : "", ok: t("dlg.save", "Save"), cancel: t("dlg.cancel", "Cancel") });
       if (!r.ok) return;
       ed.toggleBp(line, r.value.trim());
     }
@@ -11059,8 +11073,8 @@ box-shadow|Shadow
       if (!on) { statusT.textContent = ""; modeT.textContent = ""; return; }
       let t;
       if (S.stopping) t = "Stopping...";
-      else if (S.status === "starting") t = "Starting the debugger...";
-      else if (S.status === "running") t = "Running... (output keeps streaming below)";
+      else if (S.status === "starting") t = window.t("dbg.starting", "Starting the debugger...");
+      else if (S.status === "running") t = window.t("dbg.running", "Running... (output keeps streaming below)");
       else {
         const m = S.pause || {};
         const why = { breakpoint: "at a breakpoint", step: "after a step", entry: "on the first line", exception: "on an exception", debugger: "on a debugger statement" }[S.reason] || "";
@@ -11070,8 +11084,8 @@ box-shadow|Shadow
         if (S.long) t += " \u00b7 paused for over 5 minutes, still waiting";
       }
       statusT.textContent = t; statusT.title = t;
-      modeT.textContent = S.mode === "sab" ? "Shared-memory mode" : "Limited mode";
-      modeT.title = S.mode === "sab" ? "The program sleeps while paused (this page is cross-origin isolated). Every step works." : (S.note || "This page is not cross-origin isolated, so the debugger pauses with await instead.");
+      modeT.textContent = S.mode === "sab" ? window.t("dbg.mode_sab", "Shared-memory mode") : window.t("dbg.mode_limited", "Limited mode");
+      modeT.title = S.mode === "sab" ? window.t("dbg.mode_sab_hint", "The program sleeps while paused (this page is cross-origin isolated). Every step works.") : (S.note || window.t("dbg.mode_limited_hint", "This page is not cross-origin isolated, so the debugger pauses with await instead."));
     }
     function groupHead(t) { return el("div", "dgrp", t); }
     function rowFor(e, level, path, flash, watch) {
@@ -11109,7 +11123,7 @@ box-shadow|Shadow
           if (e.r && S.open.has(path)) expand(row);
         }
       }
-      if (!any) b.appendChild(el("div", "dbgNone", "No variables yet."));
+      if (!any) b.appendChild(el("div", "dbgNone", t("dbg.no_vars", "No variables yet.")));
     }
     function expand(row) {
       const ref = +row.dataset.ref;
@@ -11178,7 +11192,7 @@ box-shadow|Shadow
     function renderWatch() {
       const b = body.watch;
       b.textContent = "";
-      if (!watches.length) { b.appendChild(el("div", "dbgNone", "No watch expressions. Type one above and press Enter.")); return; }
+      if (!watches.length) { b.appendChild(el("div", "dbgNone", t("dbg.no_watch", "No watch expressions. Type one above and press Enter."))); return; }
       watches.forEach((w, n) => {
         const res = S && S.status === "paused" ? (S.watchRes || []).find((x) => x.expr === w) : null;
         const row = res ? rowFor(Object.assign({}, res, { n: w }), 0, "watch|" + w, false, true) : rowFor({ n: w, t: "", v: S ? (S.status === "paused" ? "..." : "not paused") : "not debugging", r: 0 }, 0, "watch|" + w, false, true);
@@ -11227,7 +11241,7 @@ box-shadow|Shadow
           b.appendChild(r);
         }
       }
-      if (!n) b.appendChild(el("div", "dbgNone", "No breakpoints. Click the space left of a line number to add one; right-click or long-press for a condition."));
+      if (!n) b.appendChild(el("div", "dbgNone", t("dbg.no_bps", "No breakpoints. Click the space left of a line number to add one; right-click or long-press for a condition.")));
     }
     $("bpClear").addEventListener("click", clearAll);
     function renderAll() { renderBar(); renderVars(); renderStack(); renderWatch(); renderBps(); if (!S) return; }
@@ -11283,12 +11297,12 @@ box-shadow|Shadow
       saveFiles();                                // the copy in this browser is kept anyway
       if (me) {                                   // logged in: the tabs go to the account
         const r = await saveTabsOnline();
-        flash(r && r.ok ? "Saved " + files.length + " tab" + (files.length === 1 ? "" : "s") + " online" : (r && r.j && r.j.error) || "Could not save online");
+        flash(r && r.ok ? t("save.online", "Saved tabs online: {n}", { n: files.length }) : (r && r.j && r.j.error) || t("save.online_failed", "Could not save online"));
         return;
       }
       $("download").click();                      // not logged in: download this file
       if (cur && cur.src === "file" && F) F.markSaved(cur);
-      flash("Saved " + files[active].name + " to your downloads");
+      flash(t("save.download", "Saved {name} to your downloads", { name: files[active].name }));
     }
     const setFont = (n) => { settings.fontSize = n; persist(); look.apply(); };
     const clampFont = (n) => Math.max(10, Math.min(28, n));
@@ -11378,7 +11392,7 @@ box-shadow|Shadow
           list.append(b);
         }
       }
-      if (examples && !list.firstChild) list.textContent = "No examples match. Try another search or language.";
+      if (examples && !list.firstChild) list.textContent = t("ex.none", "No examples match. Try another search or language.");
     }
     function openExample(k, ex) {
       if (files.length >= MAX_TABS) { $("exMsg").textContent = "All " + MAX_TABS + " tabs are in use. Close one, then try again."; return; }
@@ -11390,7 +11404,7 @@ box-shadow|Shadow
     async function openExamples() {
       const sel = $("exLang");
       if (!sel.options.length) {
-        sel.add(new Option("All languages", ""));
+        sel.add(new Option(t("ex.all_languages", "All languages"), ""));
         for (const k in LANGS) sel.add(new Option(LANGS[k].name, k));
       }
       $("exMsg").textContent = "";
@@ -11411,7 +11425,7 @@ box-shadow|Shadow
 
     /* ----- format code (local formatters in vendor/) ----- */
     const FMT = { py: 1, js: 1, ts: 1, html: 1, css: 1, sql: 1 };
-    const FMT_NO = "Formatting supports Python, JavaScript, TypeScript, HTML, CSS and SQL only";
+    const FMT_NO = t("fmt.unsupported", "Formatting supports Python, JavaScript, TypeScript, HTML, CSS and SQL only");
     const loadJs = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => no(new Error("Could not load " + src + ". Connect once, then it works offline.")); document.head.append(s); });
     let ruff = null, pret = null, sqlf = null;
     async function formatText(k, code) {
@@ -11460,7 +11474,7 @@ box-shadow|Shadow
     let saHits = null;
     function saPlan() {
       const q = $("saFind").value, rep = $("saRepl").value;
-      if (!q) return { err: "Type what to find." };
+      if (!q) return { err: t("sa.need_query", "Type what to find.") };
       let re;
       try { re = new RegExp($("saRe").checked ? q : q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gm" + ($("saCase").checked ? "" : "i")); } catch (e) { return { err: "Bad regex: " + e.message }; }
       const plain = !$("saRe").checked, hits = [];
@@ -11476,7 +11490,7 @@ box-shadow|Shadow
       const p = saPlan(), list = $("saList"); list.textContent = ""; saHits = null; $("saGo").disabled = true;
       if (p.err) { $("saMsg").textContent = p.err; return; }
       const total = p.hits.reduce((t, h) => t + h.n, 0);
-      $("saMsg").textContent = total ? total + " match" + (total > 1 ? "es" : "") + " in " + p.hits.length + " tab" + (p.hits.length > 1 ? "s" : "") + ". Check them, then click Replace all." : "No matches.";
+      $("saMsg").textContent = total ? t("sa.found", "Matches: {total} in {tabs} tabs. Check them, then click Replace all.", { total: total, tabs: p.hits.length }) : t("sa.none", "No matches.");
       let shown = 0;
       for (const h of p.hits) for (const [ln, a, b] of h.lines) { if (shown++ < 200) list.append(document.createTextNode(files[h.i].name + ":" + ln + "\n  - " + a.trim() + "\n  + " + b.trim() + "\n")); }
       if (shown > 200) list.append(document.createTextNode("...and " + (shown - 200) + " more lines"));
@@ -11617,10 +11631,10 @@ box-shadow|Shadow
         box.textContent = "";
         if (!res || res.state === "running") return;
         if (res.state === "pass") return;
-        if (res.state === "timeout") { box.append(mk("p", "tNote", "The program ran for more than " + res.limit + " seconds and was stopped. Is there a loop that never ends?")); return; }
-        if (res.state === "noload") { box.append(mk("p", "tNote", "The program could not start. " + (res.err ? res.err.slice(0, 400) : "Check your connection and try again."))); return; }
+        if (res.state === "timeout") { box.append(mk("p", "tNote", t("tests.timeout", "The program ran for more than {n} seconds and was stopped. Is there a loop that never ends?", { n: res.limit }))); return; }
+        if (res.state === "noload") { box.append(mk("p", "tNote", t("tests.noload", "The program could not start.") + " " + (res.err ? res.err.slice(0, 400) : t("tests.noload_hint", "Check your connection and try again.")))); return; }
         if (res.state === "stopped") return;
-        if (res.hidden) { box.append(mk("p", "tNote", "This hidden test failed. Check special cases: zero, one item, negative numbers, repeated values, big numbers.")); if (res.err) box.append(mk("pre", "tErr", res.err.slice(0, 600))); return; }
+        if (res.hidden) { box.append(mk("p", "tNote", t("tests.hidden", "This hidden test failed. Check special cases: zero, one item, negative numbers, repeated values, big numbers."))); if (res.err) box.append(mk("pre", "tErr", res.err.slice(0, 600))); return; }
         drawDiff(box, res.exp, res.got);
         if (res.err) box.append(mk("pre", "tErr", res.err.slice(0, 800)));
       }
@@ -11634,7 +11648,7 @@ box-shadow|Shadow
         $("tpFor").textContent = f.name + (f.ch ? " \u00b7 challenge" : f.ls ? " \u00b7 lesson" : "");
         $("tpLimit").value = t.limit || LIM; $("tpLimit").disabled = lock;
         $("tpAdd").disabled = $("tpFromIn").disabled = lock || t.cases.length >= 50;
-        if (!t.cases.length) listEl.append(mk("p", "tNote", "No tests yet. Press Add test, type what the program should read (Input) and what it should print (Expected output), then Run all tests."));
+        if (!t.cases.length) listEl.append(mk("p", "tNote", window.t("tests.none", "No tests yet. Press Add test, type what the program should read (Input) and what it should print (Expected output), then Run all tests.")));
         t.cases.forEach((c, i) => {
           const row = mk("div", "tpCase"), head = mk("div", "tpHead"), badge = mk("span", "tpBadge"), res = mk("div", "tpRes");
           head.append(mk("strong", "", (c.hidden ? "Hidden test " : "Test ") + (i + 1)), badge);
@@ -11642,10 +11656,10 @@ box-shadow|Shadow
           const one = mk("button", "", "Run"); one.type = "button"; one.title = "Run only this test";
           one.onclick = () => runSome([i]);
           head.append(mk("span", "tGrow"), one);
-          if (!lock) { const del = mk("button", "", "Delete"); del.type = "button"; del.setAttribute("aria-label", "Delete test " + (i + 1)); del.onclick = () => { t.cases.splice(i, 1); (last[f.id] || []).splice(i, 1); saveFiles(); drawCases(); }; head.append(del); }
+          if (!lock) { const del = mk("button", "", window.t("dlg.delete", "Delete")); del.type = "button"; del.setAttribute("aria-label", window.t("tests.delete_n", "Delete test {n}", { n: i + 1 })); del.onclick = () => { t.cases.splice(i, 1); (last[f.id] || []).splice(i, 1); saveFiles(); drawCases(); }; head.append(del); }
           row.append(head);
           if (!c.hidden) {
-            for (const [key, label] of [["input", "Input (what the program reads)"], ["expected", "Expected output"]]) {
+            for (const [key, label] of [["input", window.t("tests.input_label", "Input (what the program reads)")], ["expected", window.t("tests.expected_label", "Expected output")]]) {
               const lab = mk("label", "", label), ta = mk("textarea"); ta.rows = 2; ta.value = c[key]; ta.spellcheck = false; ta.readOnly = lock;
               ta.oninput = () => { c[key] = ta.value.slice(0, 20000); saveFiles(); };
               lab.append(ta); row.append(lab);
@@ -11659,9 +11673,9 @@ box-shadow|Shadow
       async function runSome(idx) {
         const f = files[active];
         if (busy) return;
-        if (!testable()) { sumEl.textContent = "Tests work for languages that run in the browser (not HTML, CSS or server languages)."; return; }
+        if (!testable()) { sumEl.textContent = window.t("tests.unsupported", "Tests work for languages that run in the browser (not HTML, CSS or server languages)."); return; }
         const t = testsOf(f, true);
-        if (!t.cases.length) { sumEl.textContent = "Add a test first."; return; }
+        if (!t.cases.length) { sumEl.textContent = window.t("tests.add_first", "Add a test first."); return; }
         const keep = last[f.id] && last[f.id].length === t.cases.length ? last[f.id] : (last[f.id] = t.cases.map(() => null));
         $("tpRun").disabled = true; $("tpStop").disabled = false; sumEl.textContent = "Running...";
         const sub = { tests: { limit: t.limit, cases: idx.map((i) => t.cases[i]), rules: t.rules }, id: f.id, name: f.name, code: f.code, ch: f.ch, ls: f.ls };
@@ -11718,7 +11732,7 @@ box-shadow|Shadow
       function coachSync() {
         const f = files[active], kind = f.ls ? "ls" : f.ch ? "ch" : "";
         $("tpBtn").disabled = !testable();
-        $("tpBtn").title = testable() ? "Test cases: expected output, Run all, pass or fail with a diff" : "Tests work for languages that run in the browser (not HTML, CSS or server languages)";
+        $("tpBtn").title = testable() ? t("ui.test_cases_expected_output_run", "Test cases: expected output, Run all, pass or fail with a diff") : t("tests.unsupported_short", "Tests work for languages that run in the browser (not HTML, CSS or server languages)");
         if (!kind) { coach.hidden = true; shownFor = ""; return; }
         coach.hidden = false;
         const key = f.id + kind + (f.ls || f.ch);
@@ -11728,13 +11742,13 @@ box-shadow|Shadow
           if (shownFor !== key) return;
           const id = f.ls || f.ch, it = find(kind, id), tx = text(kind, id);
           const list = data[kind] || [], n = list.findIndex((x) => x.id === id) + 1;
-          $("cTitle").textContent = (kind === "ls" ? "Lesson " + n + " of " + list.length + ": " : "Challenge: ") + (ok ? tx.title : id);
+          $("cTitle").textContent = (kind === "ls" ? t("coach.lesson_n", "Lesson {n} of {total}: ", { n: n, total: list.length }) : t("coach.challenge", "Challenge: ")) + (ok ? tx.title : id);
           $("cMeta").textContent = kind === "ch" && it ? it.level : "";
           cBody.textContent = "";
-          if (!ok) { cBody.append(mk("p", "", "Could not load the text. Connect once, then it works offline.")); }
+          if (!ok) { cBody.append(mk("p", "", t("coach.no_text", "Could not load the text. Connect once, then it works offline."))); }
           else if (kind === "ls") {
             const b = mk("div"); blocks(b, tx.body); cBody.append(b);
-            const task = mk("p", "cTask"); task.append(mk("strong", "", "Your task: "), document.createTextNode(tx.task)); cBody.append(task);
+            const task = mk("p", "cTask"); task.append(mk("strong", "", t("coach.task", "Your task: ")), document.createTextNode(tx.task)); cBody.append(task);
             const hint = mk("p", "cHint", "Hint: " + tx.hint); hint.id = "cHintP"; hint.hidden = true; cBody.append(hint);
           } else { const b = mk("div"); blocks(b, tx.text + "\n\nRead the input with " + (langOf(f.name) === "js" ? "`prompt()` and print with `console.log`." : "`input()` and print with `print`.") + " Print only the answer, no extra words. The first two tests are shown; the others are hidden."); cBody.append(b); }
           $("cHint").hidden = kind !== "ls";
@@ -11747,13 +11761,13 @@ box-shadow|Shadow
         const kind = f.ls ? "ls" : "ch", id = f.ls || f.ch;
         const done = !!progress()[kind][id];
         $("cNext").hidden = !done;
-        if (done) cRes.append(mk("p", "cOk", kind === "ls" ? "Lesson complete." : "Solved."));
+        if (done) cRes.append(mk("p", "cOk", kind === "ls" ? t("coach.lesson_done", "Lesson complete.") : t("coach.solved", "Solved.")));
         if (!o) return;
         const bad = o.results.filter((x) => x.state !== "pass");
         cRes.append(mk("p", o.all ? "cOk" : "cBad", o.passed + " of " + o.results.length + " tests passed."));
         o.rules.forEach((m) => cRes.append(mk("p", "cBad", m)));
         const first = bad[0];
-        if (first) { const c = f.tests.cases[o.results.indexOf(first)], box = mk("div"); cRes.append(box); if (c) { cRes.insertBefore(mk("p", "cNote", "First failing test: " + (first.hidden ? "a hidden test" : "Input " + JSON.stringify(c.input))), box); } detail(box, c || {}, first); }
+        if (first) { const c = f.tests.cases[o.results.indexOf(first)], box = mk("div"); cRes.append(box); if (c) { cRes.insertBefore(mk("p", "cNote", t("coach.first_fail", "First failing test: ") + (first.hidden ? t("coach.hidden_test", "a hidden test") : t("coach.input", "Input") + " " + JSON.stringify(c.input))), box); } detail(box, c || {}, first); }
       }
       async function check() {
         const f = files[active], kind = f.ls ? "ls" : f.ch ? "ch" : "";
@@ -11774,7 +11788,7 @@ box-shadow|Shadow
       $("cTests").onclick = openTests;
       $("cHint").onclick = () => { const p = $("cHintP"); if (p) p.hidden = !p.hidden; };
       $("cToggle").onclick = () => { const open = cBody.hidden; cBody.hidden = cRes.hidden = !open; $("cToggle").textContent = open ? "Hide" : "Show"; $("cToggle").setAttribute("aria-expanded", String(open)); };
-      $("cNext").onclick = () => { const f = files[active], kind = f.ls ? "ls" : "ch", list = data[kind] || [], i = list.findIndex((x) => x.id === (f.ls || f.ch)); const nx = list[i + 1]; if (nx) (kind === "ls" ? openLesson(nx.id) : openChallenge(nx.id, langOf(f.name) === "js" ? "js" : "py")); else { cRes.append(mk("p", "cOk", "That was the last one. Well done!")); } };
+      $("cNext").onclick = () => { const f = files[active], kind = f.ls ? "ls" : "ch", list = data[kind] || [], i = list.findIndex((x) => x.id === (f.ls || f.ch)); const nx = list[i + 1]; if (nx) (kind === "ls" ? openLesson(nx.id) : openChallenge(nx.id, langOf(f.name) === "js" ? "js" : "py")); else { cRes.append(mk("p", "cOk", t("coach.last", "That was the last one. Well done!"))); } };
       new MutationObserver(coachSync).observe(tabsEl, { childList: true, subtree: true });
 
       /* ---- open a lesson / challenge in a NEW tab (an existing tab of the same one is reused, never overwritten) ---- */
@@ -11820,7 +11834,7 @@ box-shadow|Shadow
         });
         $("lsProg").textContent = list.length ? Object.keys(p).filter((x) => list.some((l) => l.id === x)).length + " of " + list.length + " lessons done" : "";
         $("lsGo").hidden = !nextId; $("lsGo").onclick = () => openLesson(nextId);
-        $("lsGo").textContent = list.length && nextId !== list[0].id ? "Continue with the next lesson" : "Start lesson 1";
+        $("lsGo").textContent = list.length && nextId !== list[0].id ? t("ls.continue", "Continue with the next lesson") : t("ui.start_lesson_1", "Start lesson 1");
       }
       async function openLessons() {
         $("lsMsg").textContent = ""; $("lsDlg").showModal();
@@ -11839,7 +11853,7 @@ box-shadow|Shadow
           b.append(mk("span", "", (p[it.id] ? "\u2713 " : "") + tx.title), mk("small", "", it.level));
           b.onclick = () => openChallenge(it.id, $("chLang").value); box.append(b);
         }
-        if (list.length && !box.firstChild) box.textContent = "No challenges match. Change the search or the filters.";
+        if (list.length && !box.firstChild) box.textContent = t("ch.none", "No challenges match. Change the search or the filters.");
         $("chProg").textContent = list.length ? Object.keys(p).filter((x) => list.some((l) => l.id === x)).length + " of " + list.length + " solved" : "";
       }
       async function openChallenges() {
@@ -11851,7 +11865,7 @@ box-shadow|Shadow
       $("chBtn").onclick = openChallenges; $("chClose").onclick = () => $("chDlg").close();
       for (const id of ["chSearch", "chLevel", "chHide"]) $(id).addEventListener("input", drawChallenges);
       $("chReset").onclick = async () => {
-        const ok = typeof uiConfirm === "function" ? await uiConfirm("Your solved challenges and finished lessons on this device will be forgotten.", "Reset progress?", "Reset", true) : true;
+        const ok = typeof uiConfirm === "function" ? await uiConfirm(t("ch.reset_text", "Your solved challenges and finished lessons on this device will be forgotten."), t("ch.reset_title", "Reset progress?"), t("ui.reset", "Reset"), true) : true;
         if (!ok) return; saveProgress({ ch: {}, ls: {} }); drawChallenges(); if ($("lsDlg").open) drawLessons(); coachSync(); const f = files[active]; if (f.ls || f.ch) coachResult(f);
       };
       coachSync();
@@ -11890,7 +11904,7 @@ box-shadow|Shadow
       { id: "theme", label: "Change theme", title: "Change theme", group: "Look", def: "Alt+T", kw: "colors dark light", level: themeLevel },
       { id: "fontSize", label: "Change font size", title: "Change font size", group: "Look", def: "Alt+Z", kw: "text zoom bigger smaller", level: fontLevel },
       { id: "split", label: "Toggle split", title: "Toggle split", group: "Layout", def: "Mod+\\", kw: "panes side by side two editors", enabled: () => !isNarrow(), run: () => { toggleSplit(); codeEl.focus(); } },
-      { id: "dock", label: "Dock console", title: () => "Dock console " + (dockNow() === "right" ? "at the bottom" : "on the right"), group: "Layout", def: "Alt+Shift+D", kw: "output move rotate", enabled: () => !isNarrow(),
+      { id: "dock", label: "Dock console", title: () => (dockNow() === "right" ? t("cmd.dock.bottom", "Dock console at the bottom") : t("cmd.dock.right", "Dock console on the right")), group: "Layout", def: "Alt+Shift+D", kw: "output move rotate", enabled: () => !isNarrow(),
         run: () => { window.CronoffLayout.toggleDock(); applyLayout(); } },
       { id: "layDefault", label: "Layout: Default", title: "Layout: Default", group: "Layout", def: "", kw: "preset panels editor output", enabled: () => !isNarrow(), run: () => window.CronoffLayout.preset("default") },
       { id: "layFocus", label: "Layout: Focus", title: "Layout: Focus", group: "Layout", def: "", kw: "preset editor only zen", run: () => window.CronoffLayout.preset("focus") },
@@ -11906,8 +11920,8 @@ box-shadow|Shadow
       { id: "settings", label: "Open Settings", title: "Open Settings", group: "Open", def: "Mod+,", kw: "options preferences keymap vim emacs", run: () => { setPanelOpen(true); $("setClose").focus(); } },
       { id: "clear", label: "Clear console", title: "Clear console", group: "Output", def: "Alt+C", kw: "output empty wipe", run: () => clearOut(tid()) },
       { id: "save", label: "Save", title: "Save", group: "File", def: "Mod+S", kw: "download store write disk", run: () => saveCmd() },
-      { id: "saveAll", label: "Save All", title: () => (window.CronoffFS.hasFolder() ? "Save All" : "Save All (download as zip)"), group: "File", def: "Mod+Shift+S", kw: "every tabs files write disk zip", run: () => window.CronoffFS.saveAll() },
-      { id: "openFolder", label: "Open Folder", title: () => (window.CronoffFS.canFolder() ? "Open Folder" : "Open Files (this browser cannot open folders)"), group: "File", def: "", kw: "directory project files sidebar disk computer", run: () => window.CronoffFS.openFolder() },
+      { id: "saveAll", label: "Save All", title: () => (window.CronoffFS.hasFolder() ? t("cmd.saveAll", "Save All") : t("cmd.saveAll.zip", "Save All (download as zip)")), group: "File", def: "Mod+Shift+S", kw: "every tabs files write disk zip", run: () => window.CronoffFS.saveAll() },
+      { id: "openFolder", label: "Open Folder", title: () => (window.CronoffFS.canFolder() ? t("cmd.openFolder", "Open Folder") : t("cmd.openFolder.files", "Open Files (this browser cannot open folders)")), group: "File", def: "", kw: "directory project files sidebar disk computer", run: () => window.CronoffFS.openFolder() },
       { id: "closeFolder", label: "Close Folder", title: "Close Folder", group: "File", def: "", kw: "directory project forget sidebar", enabled: () => window.CronoffFS.hasFolder(), run: () => window.CronoffFS.closeFolder() },
       { id: "share", label: "Share", title: "Share", group: "File", def: "", kw: "link url copy fork read-only send tab code", run: () => window.CronoffShare.open() },
       { id: "ghConnect", label: "Connect GitHub", title: "Connect GitHub", group: "GitHub", def: "", kw: "git account token sign in login oauth disconnect", enabled: () => !!window.CronoffGitHub, run: () => window.CronoffGitHub.open("connect") },
@@ -11922,14 +11936,16 @@ box-shadow|Shadow
     const CD = () => window.CronoffDebug;
     const byId = Object.create(null);
     CMDS.forEach((c) => { byId[c.id] = c; });
-    const titleOf = (c) => (typeof c.title === "function" ? c.title() : c.title);
+    const titleOf = (c) => (typeof c.title === "function" ? c.title() : t("cmd." + c.id, c.title));
+    const labelOf = (c) => (typeof c.title === "function" ? t("cmd." + c.id + ".label", c.label) : c.label === c.title ? t("cmd." + c.id, c.title) : t("cmd." + c.id + ".label", c.label));
+    const groupOf = (c) => t("group." + c.group, c.group);
     const bindOf = (c) => (Object.prototype.hasOwnProperty.call(custom, c.id) ? custom[c.id] : c.def) || "";
     let byCombo = new Map();
     function rebuild() {
       byCombo = new Map();
       for (const c of CMDS) { for (const a of c.aliases || []) if (!byCombo.has(a)) byCombo.set(a, c); }
       for (const c of CMDS) { const b = bindOf(c); if (b && !byCombo.has(b)) byCombo.set(b, c); }
-      palBtn.title = "Command palette (" + (fmtCombo(bindOf(byId.palette)) || "F1") + ")";
+      palBtn.title = t("palette.button", "Command palette ({keys})", { keys: fmtCombo(bindOf(byId.palette)) || "F1" });
     }
     function remember(id) { recent = [id].concat(recent.filter((x) => x !== id)).slice(0, 8); saveJson(RKEY, recent); }
     function runCmd(c) {                          // from a shortcut
@@ -11975,7 +11991,7 @@ box-shadow|Shadow
     /* ----- the palette ----- */
     let pal = { level: null, rows: [], sel: -1, chosen: false };
     const rootItems = () => CMDS.filter((c) => !c.hidden).map((c) => ({
-      cmd: c, label: titleOf(c), extra: c.group + " " + (c.kw || ""), group: c.group, combo: bindOf(c), more: !!c.level, enabled: c.enabled ? !!c.enabled() : true,
+      cmd: c, label: titleOf(c), extra: c.group + " " + (c.kw || ""), group: groupOf(c), combo: bindOf(c), more: !!c.level, enabled: c.enabled ? !!c.enabled() : true,
     }));
     function rowsFor(query) {
       const items = pal.level ? pal.level.items.map((it, n) => ({ it, label: it.label, extra: "", enabled: true, current: !!it.current, order: n })) : rootItems().map((r, n) => Object.assign(r, { order: n }));
@@ -12016,7 +12032,7 @@ box-shadow|Shadow
         palList.appendChild(li);
       });
       palEmpty.hidden = pal.rows.length > 0;
-      palCount.textContent = pal.rows.length ? pal.rows.length + (pal.rows.length === 1 ? " result" : " results") : "No matching command";
+      palCount.textContent = pal.rows.length ? t("pal.results", "Results: {n}", { n: pal.rows.length }) : t("ui.no_matching_command", "No matching command");
       let first = prev ? pal.rows.indexOf(prev) : -1;
       if (first < 0) first = pal.rows.findIndex((r) => r.enabled);
       if (pal.level && !palIn.value.trim()) { const c = pal.rows.findIndex((r) => r.current); if (c >= 0) first = c; }   // a sub-list starts on what is in use now
@@ -12040,8 +12056,8 @@ box-shadow|Shadow
     function crumb() {
       palCrumb.hidden = !pal.level;
       palCrumb.textContent = pal.level ? pal.level.title + " \u203A" : "";
-      palIn.placeholder = pal.level ? "Type to filter..." : "Type a command...";
-      palIn.setAttribute("aria-label", pal.level ? pal.level.title + ": type to filter" : "Type a command");
+      palIn.placeholder = pal.level ? t("pal.filter", "Type to filter...") : t("ui.type_a_command", "Type a command...");
+      palIn.setAttribute("aria-label", pal.level ? t("pal.filter_aria", "{title}: type to filter", { title: pal.level.title }) : t("pal.command_aria", "Type a command"));
     }
     function openLevel(cmd) {
       pal.level = Object.assign({ cmd, title: titleOf(cmd) }, cmd.level());
@@ -12111,15 +12127,15 @@ box-shadow|Shadow
 
     /* ----- keymap choice ----- */
     const HINTS = {
-      default: "The editor as it always was.",
-      vim: "Starts in NORMAL mode: press i to type, Esc to leave INSERT. :w saves, :run runs. Ctrl+letter keys that Vim uses stay with Vim in NORMAL mode.",
-      emacs: "Ctrl and Alt keys that Emacs uses (such as Ctrl+K kill-line and Ctrl+S search) belong to Emacs while you type; the palette still opens with F1.",
+      get default() { return t("keymap.hint_default", "The editor as it always was."); },
+      get vim() { return t("keymap.hint_vim", "Starts in NORMAL mode: press i to type, Esc to leave INSERT. :w saves, :run runs. Ctrl+letter keys that Vim uses stay with Vim in NORMAL mode."); },
+      get emacs() { return t("keymap.hint_emacs", "Ctrl and Alt keys that Emacs uses (such as Ctrl+K kill-line and Ctrl+S search) belong to Emacs while you type; the palette still opens with F1."); },
     };
     const hasEngines = !!(window.CM && window.CM.vim && window.CM.emacs);
     function applyKeymap() {
       eds.forEach((x) => x.setKeymap(settings.keymap));
       kmSel.value = eds[0].keymapMode;
-      let h = hasEngines ? HINTS[eds[0].keymapMode] : "Vim and Emacs need the editor file vendor/codemirror/cm.js, which did not load.";
+      let h = hasEngines ? HINTS[eds[0].keymapMode] : t("keymap.no_engines", "Vim and Emacs need the editor file vendor/codemirror/cm.js, which did not load.");
       if (hasEngines && coarseMq.matches && eds[0].keymapMode !== "default") h += " They work best with a physical keyboard.";
       kmHint.textContent = h;
       document.body.dataset.keymap = eds[0].keymapMode;
@@ -12137,10 +12153,10 @@ box-shadow|Shadow
       keysList.textContent = "";
       for (const c of CMDS) {
         const li = document.createElement("li");
-        const nm = document.createElement("span"); nm.textContent = c.label;
+        const nm = document.createElement("span"); nm.textContent = labelOf(c);
         const b = document.createElement("button"); b.type = "button"; b.className = "keyBtn" + (bindOf(c) ? "" : " none"); b.dataset.id = c.id;
         b.textContent = shown(c);
-        b.setAttribute("aria-label", c.label + " shortcut: " + (bindOf(c) ? fmtCombo(bindOf(c)) : "none") + ". Press to change.");
+        b.setAttribute("aria-label", t("keys.shortcut_aria", "{name} shortcut: {keys}. Press to change.", { name: labelOf(c), keys: bindOf(c) ? fmtCombo(bindOf(c)) : t("keys.none", "none") }));
         b.addEventListener("click", () => startRec(c, b));
         b.addEventListener("keydown", (e) => onRecKey(e, c, b));
         b.addEventListener("blur", (e) => { if (rec && rec.btn === b && !(keyWarn.contains(e.relatedTarget))) endRec(); });
@@ -12173,7 +12189,7 @@ box-shadow|Shadow
       setBinding(c, combo);
       const n = notes(combo, c);
       endRec();
-      warnText("", (combo ? fmtCombo(combo) + " saved for " + c.label + "." : c.label + " has no shortcut now.") + (n ? " " + n : ""), true);
+      warnText("", (combo ? t("keys.saved_for", "{keys} saved for {name}.", { keys: fmtCombo(combo), name: labelOf(c) }) : t("keys.no_shortcut", "{name} has no shortcut now.", { name: labelOf(c) })) + (n ? " " + n : ""), true);
       const b = keysList.querySelector('[data-id="' + c.id + '"]'); if (b) b.focus();
     }
     function onRecKey(e, c, b) {
@@ -12195,7 +12211,7 @@ box-shadow|Shadow
         const fixed = (other.aliases || []).includes(combo);
         const w = warnText("", fmtCombo(combo) + " is already used by " + other.label + (fixed ? " and cannot be taken from it." : "."));
         if (!fixed) {
-          const rep = document.createElement("button"); rep.type = "button"; rep.textContent = "Use it for " + c.label;
+          const rep = document.createElement("button"); rep.type = "button"; rep.textContent = t("keys.use_it_for", "Use it for {name}", { name: labelOf(c) });
           rep.title = "Take it from " + other.label + " (which then has no shortcut)";
           const no = document.createElement("button"); no.type = "button"; no.textContent = "Cancel";
           rep.addEventListener("pointerdown", (ev) => ev.preventDefault()); no.addEventListener("pointerdown", (ev) => ev.preventDefault());
@@ -12444,14 +12460,14 @@ box-shadow|Shadow
     const MODE_KEY = "cronoff-share-mode";
     const PUBLIC_SITE = "https://cronoff.vercel.app";   // links made inside the desktop or Android app point here: the address those apps run on means nothing to other people
     const MSG = {
-      empty: "The link has no code in it. It was probably cut off. Ask for the whole link again.",
-      short: "The link looks cut off: the end of it is missing. Copy the whole link and open it again.",
-      chars: "The link has characters in it that do not belong there, so a chat or email app probably changed it. Ask for the link again, or ask for the code as a file.",
-      damaged: "The link is damaged, so the code inside could not be unpacked. Ask for a new link.",
-      version: "This link was made by a newer version of Cronoff. Reload the page to update, then open the link again.",
-      big: "The code inside this link is too big to open (more than 2 MB).",
-      shape: "The link opened, but it does not hold code that Cronoff understands.",
-      format: "This is not a Cronoff share link.",
+      get empty() { return t("share.err_empty", "The link has no code in it. It was probably cut off. Ask for the whole link again."); },
+      get short() { return t("share.err_short", "The link looks cut off: the end of it is missing. Copy the whole link and open it again."); },
+      get chars() { return t("share.err_chars", "The link has characters in it that do not belong there, so a chat or email app probably changed it. Ask for the link again, or ask for the code as a file."); },
+      get damaged() { return t("share.err_damaged", "The link is damaged, so the code inside could not be unpacked. Ask for a new link."); },
+      get version() { return t("share.err_version", "This link was made by a newer version of Cronoff. Reload the page to update, then open the link again."); },
+      get big() { return t("share.err_big", "The code inside this link is too big to open (more than 2 MB)."); },
+      get shape() { return t("share.err_shape", "The link opened, but it does not hold code that Cronoff understands."); },
+      get format() { return t("share.err_format", "This is not a Cronoff share link."); },
     };
     const fail = (code) => { const e = new Error(code); e.shareCode = code; return e; };
     const noted = new Set();                        // ids of tabs that still show "Shared code. Check it before you run it."
@@ -12524,7 +12540,7 @@ box-shadow|Shadow
     }
     function add(data, sid) {
       const have = files.findIndex((f) => f.sid && f.sid.slice(0, 8) === sid);   // the same link again (reload): show the tab that is already there
-      if (have >= 0) { problem = null; noted.add(files[have].id); switchTo(have); sync(); toast("That shared code is already open."); return; }
+      if (have >= 0) { problem = null; noted.add(files[have].id); switchTo(have); sync(); toast(t("share.already_open", "That shared code is already open.")); return; }
       const room = MAX_TABS - files.length;
       if (room < 1) { problem = { kind: "err", text: "Could not open the shared link. " + MAX_TABS + " tabs are already open. Close one, then open the link again." }; sync(); return; }
       const src = data.t.slice(0, room), first = files.length;
@@ -12560,7 +12576,7 @@ box-shadow|Shadow
       stdinBox.readOnly = ro; $("stdinClear").disabled = ro; $("reset").disabled = ro;
       if (ro) langSel.disabled = true;
       const note = !!(f && noted.has(f.id)), kind = problem ? problem.kind : note || ro ? "info" : "";
-      const text = problem ? problem.text : [note ? "Shared code. Check it before you run it." : "", ro ? (note ? "Read-only: you can run it but not change it. Fork to edit." : "Read-only shared code: you can run it but not change it. Fork to edit it.") : ""].filter(Boolean).join(" ");
+      const text = problem ? problem.text : [note ? t("share.check_first", "Shared code. Check it before you run it.") : "", ro ? (note ? t("share.ro_short", "Read-only: you can run it but not change it. Fork to edit.") : t("share.ro_long", "Read-only shared code: you can run it but not change it. Fork to edit it.")) : ""].filter(Boolean).join(" ");
       const off = runBtn.disabled, s = [kind, text, note, ro, off].join("|");
       if (s === sig) return;
       sig = s;
@@ -12568,7 +12584,7 @@ box-shadow|Shadow
       bar.classList.toggle("err", kind === "err" || kind === "warn");
       bar.setAttribute("role", kind === "err" ? "alert" : "status");
       msgEl.textContent = text;
-      btnRun.hidden = !(note && !problem); btnRun.disabled = off; btnRun.title = off ? "Waiting for the language to load" : "Run this code";
+      btnRun.hidden = !(note && !problem); btnRun.disabled = off; btnRun.title = off ? t("share.wait_lang", "Waiting for the language to load") : t("share.run_this", "Run this code");
       btnFork.hidden = !(ro && !problem);
       btnX.hidden = !(problem || note);
     }
@@ -12594,7 +12610,7 @@ box-shadow|Shadow
     let link = "", seq = 0;
     try { const m = localStorage.getItem(MODE_KEY); if (m === "r" || m === "f") st.mode = m; } catch {}
     const nativeShare = () => typeof navigator.share === "function" && matchMedia("(pointer: coarse)").matches;
-    const HINT = { r: "Opens in a viewer. They can run the code but not change it, and can press Fork to get their own editable copy.", f: "Opens as a normal editable tab for them. Nothing they change reaches you." };
+    const HINT = { r: t("share.hint_ro", "Opens in a viewer. They can run the code but not change it, and can press Fork to get their own editable copy."), f: t("share.hint_fork", "Opens as a normal editable tab for them. Nothing they change reaches you.") };
     const press = (id, on) => { const b = $(id); b.setAttribute("aria-pressed", on ? "true" : "false"); };
     async function refreshDlg() {
       const my = ++seq;
@@ -12603,19 +12619,19 @@ box-shadow|Shadow
       $("shModeHint").textContent = HINT[st.mode];
       urlEl.hidden = true;
       link = ""; btnCopy.disabled = btnNative.disabled = true;
-      sizeEl.textContent = "Building the link...";
+      sizeEl.textContent = t("share.building", "Building the link...");
       let url;
       try { url = await makeLink(st.scope, st.mode); }
-      catch (e) { console.error(e); if (my === seq) { sizeEl.textContent = "Could not build the link."; } return; }
+      catch (e) { console.error(e); if (my === seq) { sizeEl.textContent = t("share.build_failed", "Could not build the link."); } return; }
       if (my !== seq) return;
       link = url;
       const n = url.length, long = n > MAX_LINK;
-      sizeEl.textContent = "Link length: " + n.toLocaleString("en-US") + " characters." + (st.scope === "all" ? " (" + files.length + " tabs)" : "");
+      sizeEl.textContent = t("share.length", "Link length: {n} characters.", { n: n.toLocaleString("en-US") }) + (st.scope === "all" ? " " + t("share.tabs_count", "({n} tabs)", { n: files.length }) : "");
       warnEl.hidden = !long;
-      if (long) warnEl.textContent = "This link is over " + MAX_LINK.toLocaleString("en-US") + " characters. Chat apps, email and some browsers cut links that long. Download the code as a file instead.";
+      if (long) warnEl.textContent = t("share.too_long", "This link is over {n} characters. Chat apps, email and some browsers cut links that long. Download the code as a file instead.", { n: MAX_LINK.toLocaleString("en-US") });
       btnDl.hidden = !long;
-      btnDl.textContent = st.scope === "all" ? "Download all as zip" : "Download as file";
-      btnCopy.textContent = long ? "Copy link anyway" : "Copy link";
+      btnDl.textContent = st.scope === "all" ? t("ui.download_all_as_zip", "Download all as zip") : t("ui.download_as_file", "Download as file");
+      btnCopy.textContent = long ? t("share.copy_anyway", "Copy link anyway") : t("ui.copy_link", "Copy link");
       btnNative.hidden = !nativeShare();
       btnCopy.disabled = btnNative.disabled = false;
       btnDl.classList.toggle("primary", long);
@@ -12635,7 +12651,7 @@ box-shadow|Shadow
     }
     function manual() {                              // copying was refused: show the link so it can be copied by hand
       urlEl.value = link; urlEl.hidden = false; urlEl.focus(); urlEl.select();
-      sizeEl.textContent = "Your browser did not allow copying. Copy the link below by hand.";
+      sizeEl.textContent = t("share.copy_blocked", "Your browser did not allow copying. Copy the link below by hand.");
     }
     function openDlg() {
       if (dlg.open) return;
