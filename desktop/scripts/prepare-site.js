@@ -9,7 +9,7 @@ fs.rmSync(server, { recursive: true, force: true });
 fs.mkdirSync(site, { recursive: true });
 fs.mkdirSync(server, { recursive: true });
 const { listSiteFiles } = require(path.join(root, "local-server", "site-files.js"));
-for (const name of listSiteFiles(root)) fs.copyFileSync(path.join(root, name), path.join(site, name));
+for (const name of listSiteFiles(root)) { fs.mkdirSync(path.dirname(path.join(site, name)), { recursive: true }); fs.copyFileSync(path.join(root, name), path.join(site, name)); }   // names like i18n/en.json sit in a folder
 fs.mkdirSync(path.resolve(__dirname, "..", "build"), { recursive: true });
 fs.copyFileSync(path.join(root, "icon-512.png"), path.resolve(__dirname, "..", "build", "icon.png"));   // the app icon is the site icon
 for (const f of ["cronoff-server.js", "get-vendor.js"]) fs.copyFileSync(path.join(root, "local-server", f), path.join(server, f));
