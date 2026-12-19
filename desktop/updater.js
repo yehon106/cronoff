@@ -9,7 +9,7 @@ const fs = require("fs"), path = require("path"), crypto = require("crypto");
 
 const APP_API = 1;                                    // the version of the app's own (native) part; the site says which one it needs
 const MAX_FILE = 30 * 1024 * 1024;
-const SAFE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
+const SAFE = /^(?:i18n\/)?[A-Za-z0-9][A-Za-z0-9._-]*$/;   // a plain file name, or one inside i18n/ (the interface language files)
 const sha = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
 const readJson = (f) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return null; } };
 
@@ -52,8 +52,8 @@ async function checkForUpdate({ siteUrl, bundledDir, dataDir, allowLocalHttp }) 
       let data = null;
       const old = path.join(curOverlay, name);
       if (fs.existsSync(old)) { const d = fs.readFileSync(old); if (sha(d) === meta.sha256) data = d; }
-      if (!data) { data = await getBuf(base + "/" + encodeURIComponent(name), MAX_FILE); if (sha(data) !== meta.sha256) throw new Error("the downloaded " + name + " does not match its hash; refusing to use it"); }
-      fs.writeFileSync(path.join(tmp, name), data);
+      if (!data) { data = await getBuf(base + "/" + name.split("/").map(encodeURIComponent).join("/"), MAX_FILE); if (sha(data) !== meta.sha256) throw new Error("the downloaded " + name + " does not match its hash; refusing to use it"); }
+      fs.mkdirSync(path.dirname(path.join(tmp, name)), { recursive: true }); fs.writeFileSync(path.join(tmp, name), data);
     }
     fs.writeFileSync(path.join(tmp, "app-manifest.json"), JSON.stringify(remote));
   } catch (e) {
