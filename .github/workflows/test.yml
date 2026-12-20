@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - run: npm install --no-save playwright@1.63.0
+      - run: npm install --no-save playwright@1.63.0 aedes ws
       - run: npx playwright install --with-deps chromium
       - run: |
           node local-server/cronoff-server.js --port 3000 &
@@ -40,3 +40,4 @@ jobs:
 
           node tests/smoke.mjs
           node tests/tests-challenges.mjs
+          node tests/collab.mjs

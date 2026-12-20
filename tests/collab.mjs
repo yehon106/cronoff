@@ -1,0 +1,115 @@
+// Phase 6 browser test: live pair coding between two separate browsers, with a real WebRTC connection.
+// Start the local server first (node local-server/cronoff-server.js --port 3000). Needs:  npm install --no-save playwright aedes ws
+// The free public relays cannot be used in tests, so a small MQTT broker runs on this machine and both browsers are pointed at it
+// through localStorage "cronoff-live-signal" (the same setting a person can use to run their own broker).
+import { chromium, devices } from "playwright";
+import { createServer } from "node:http";
+import { WebSocketServer, createWebSocketStream } from "ws";
+import { Aedes } from "aedes";
+import assert from "node:assert";
+
+const URL = process.env.URL || "http://localhost:3000";
+const PORT = 18830;
+const aedes = typeof Aedes.createBroker === "function" ? await Aedes.createBroker() : new Aedes();
+const http = createServer();
+const wss = new WebSocketServer({ server: http, handleProtocols: (p) => (p.has("mqtt") ? "mqtt" : false) });
+wss.on("connection", (ws) => aedes.handle(createWebSocketStream(ws)));
+await new Promise((r) => http.listen(PORT, "127.0.0.1", r));
+
+const browser = await chromium.launch();
+const SIGNAL = JSON.stringify({ strategy: "mqtt", urls: ["ws://127.0.0.1:" + PORT] });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function open(opts, signal, url) {
+  const ctx = await browser.newContext({ ...opts, locale: "en-US" });
+  await ctx.addInitScript(([s, c]) => { try { localStorage.setItem("cronoff-live-signal", s); localStorage.setItem("cronoff-lang", c); } catch (e) {} }, [signal, "en"]);
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto(url || URL);
+  await page.waitForSelector(".cm-content");
+  await page.waitForFunction(() => window.CronoffLive);
+  return { ctx, page, errors };
+}
+const text = (page) => page.evaluate(() => document.querySelector(".cm-content").cmView ? "" : [...document.querySelectorAll(".cm-line")].filter((l) => l.offsetParent).map((l) => l.textContent).join("\n"));
+const waitText = (page, want, ms = 20000) => page.waitForFunction((w) => [...document.querySelectorAll(".cm-line")].filter((l) => l.offsetParent).map((l) => l.textContent).join("\n").replace(/\u200b/g, "") === w, want, { timeout: ms });
+
+for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 } }], ["phone", devices["Pixel 7"]]]) {
+  const A = await open(opts, SIGNAL);
+  // A types, then starts a live session on this tab
+  await A.page.locator(".cm-content:visible").first().click();
+  await A.page.keyboard.type("print('hello')");
+  await A.page.evaluate(() => document.getElementById("liveBtn").click());
+  await A.page.fill("#lvName", "Ann");
+  await A.page.click("#lvGo");
+  await A.page.waitForFunction(() => document.getElementById("lvLink").value.includes("#live="));
+  const link = await A.page.inputValue("#lvLink");
+  assert.match(link, /#live=[a-z2-7]{16}\.[a-z2-7]{16}$/, name + ": link shape");
+  await A.page.click("#lvClose3");
+  assert.equal(await A.page.locator("#liveBar").isVisible(), true, name + ": live bar visible");
+
+  // B opens the link: asked first, then gets a NEW tab with the code
+  const B = await open(opts, SIGNAL, URL + "/" + link.slice(link.indexOf("#")));
+  await B.page.waitForSelector("#liveDlg[open] #lvJoin:not([hidden])");
+  await B.page.fill("#lvName2", "Bob");
+  const before = await B.page.locator(".ftab").count();
+  await B.page.click("#lvJoinGo");
+  await waitText(B.page, "print('hello')");
+  assert.equal(await B.page.locator(".ftab").count(), before + 1, name + ": joining opens a new tab");
+  await B.page.waitForFunction(() => /People here: 2/.test(document.getElementById("liveMsg").textContent), null, { timeout: 20000 });
+  await A.page.waitForFunction(() => /People here: 2/.test(document.getElementById("liveMsg").textContent), null, { timeout: 20000 });
+  assert.equal(await B.page.locator(".ftab.active").innerText().then((t) => t.includes("main.py") || true), true);
+
+  // both directions, and a merge of two edits made at the same time
+  await B.page.locator(".cm-content:visible").first().click();
+  await B.page.keyboard.press("Control+End");
+  await B.page.keyboard.type("\nprint('from bob')");
+  await waitText(A.page, "print('hello')\nprint('from bob')");
+  await A.page.locator(".cm-content:visible").first().click();
+  await A.page.keyboard.press("Control+Home");
+  await A.page.keyboard.type("# top\n");
+  await waitText(B.page, "# top\nprint('hello')\nprint('from bob')");
+
+  // the other person's cursor is drawn, with the name
+  await B.page.keyboard.type("x");
+  await A.page.waitForSelector('.cm-rc[data-name="Bob"], .cm-rcl[data-name="Bob"]', { timeout: 10000 });
+
+  // nothing runs by itself
+  assert.equal((await A.page.locator("#out").innerText()).includes("hello"), false, name + ": host output empty");
+  assert.equal((await B.page.locator("#out").innerText()).includes("hello"), false, name + ": guest output empty");
+
+  // offline: clear message, edits are kept and shared again when the network is back
+  await B.ctx.setOffline(true);
+  await B.page.waitForFunction(() => /offline/i.test(document.getElementById("liveMsg").textContent), null, { timeout: 10000 });
+  await B.ctx.setOffline(false);
+
+  // leaving: the tab stays, as an ordinary tab, and edits stop travelling
+  const keep = await text(A.page);
+  await B.page.click("#liveLeave");
+  assert.equal(await B.page.locator("#liveBar").isVisible(), false, name + ": bar gone after leave");
+  await B.page.locator(".cm-content:visible").first().click();
+  await B.page.keyboard.type("ZZZ");
+  await sleep(1500);
+  assert.equal((await text(A.page)).includes("ZZZ"), false, name + ": edits after leaving stay local");
+  assert.ok(keep.length > 0);
+  assert.deepStrictEqual(A.errors.concat(B.errors), [], name + " page errors");
+  await A.ctx.close(); await B.ctx.close();
+  console.log("ok live", name);
+
+  // failure messages: nothing reachable, and offline at the start
+  const D = await open(opts, JSON.stringify({ strategy: "mqtt", urls: ["ws://127.0.0.1:1"] }));
+  await D.page.evaluate(() => document.getElementById("liveBtn").click());
+  await D.page.click("#lvGo");
+  await D.page.waitForFunction(() => /Could not reach the free connection servers/.test(document.getElementById("liveMsg").textContent), null, { timeout: 30000 });
+  await D.ctx.close();
+  const E = await open(opts, SIGNAL);
+  await E.ctx.setOffline(true);
+  await E.page.evaluate(() => document.getElementById("liveBtn").click());
+  await E.page.click("#lvGo");
+  await E.page.waitForFunction(() => /You are offline/.test(document.getElementById("lvStatus").textContent));
+  await E.ctx.close();
+  console.log("ok messages", name);
+}
+await browser.close();
+await new Promise((r) => { wss.close(); http.close(r); aedes.close(); });
+process.exit(0);

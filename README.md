@@ -26,6 +26,7 @@ The code-server languages run on the site's code server, or on **your own comput
 - **Share links**: the Share button (or the palette command Share) puts the code, language and Input of one tab or all tabs into the link itself (compressed, after the `#`). No server, no account. *Read-only* links open in a viewer that can Run but not edit (with a Fork button); *Forkable* links open as normal editable tabs. A shared link is never run automatically, and links over 8,000 characters offer a file download instead.
 - **Autosave and history**: every tab is saved on your device 1.5 seconds after you stop typing (the chip in the header says *Saving...*, *Saved* or *Offline, will sync*). When you are logged in, changes are also synced to your account and queued while offline. If a tab changed on another device while it had unsynced edits here, nothing is overwritten: you choose *keep mine*, *keep cloud* or *keep both (new tab)*. Versions are saved every 5 minutes of editing, after every successful Run and with **Save Version**; the **History** panel (click the chip, or the palette) shows a side-by-side diff with Restore and Delete. Palette: Save Version, Open History, Sync Now.
 - **Step debugger** for Python and JavaScript: click the space left of a line number to set a breakpoint (right-click or long-press for a condition), press **Debug** (F5), then Continue (F8), Step over (F10), Step in (F11), Step out (Shift+F11), Stop (Shift+F5). Variables, call stack, watch expressions and a breakpoint list sit above the output. Breakpoints are saved with the tab. Without cross-origin isolation it falls back to a limited mode and says so.
+- **Live pair coding**: the Live button starts a session on the current tab and gives a link; the other person joins and you both edit the same tab with each other's cursors visible. Yjs over WebRTC through free public relays, no server of ours, never auto-runs (every person runs the code on their own device). See `SETUP-LIVE.md`.
 - **Optional log in** (name and password, or Google) to save your tabs online. Nobody has to log in.
 - **No tracking.** Cronoff does not count visits or runs.
 
@@ -52,6 +53,7 @@ The code-server languages run on the site's code server, or on **your own comput
 index.html, about.html, python-runner.html, sw.js, manifest.json, icons    the website
 jscpp.js, ts.js, scheme.js, prolog.js                                      language engines
 github.js, api/github.js, SETUP-GITHUB.md                                  GitHub: Gist and repository push (Phase 9)
+collab.js, collab-lib.js, SETUP-LIVE.md, vendor/collab/                    Live pair coding (Phase 6)
 vercel.json                                                                hosting settings
 api/            log in, saved tabs, Google, code server, sitemap           (Vercel runs these)
 local-server/   Cronoff on your PC, the language file downloader
