@@ -176,6 +176,33 @@
   #shSize { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
   #shWarn { margin: 8px 0 0; padding: 8px 10px; font-size: 12.5px; line-height: 1.4; color: var(--ink); border: 1px solid var(--err); border-radius: 6px; }
   #shUrl { font-size: 12px; }
+  /* Phase 6: live pair coding */
+  #liveBar { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 12px; font-size: 12.5px; color: var(--ink); background: var(--bar); border-bottom: 1px solid var(--line); border-left: 3px solid var(--accent); }
+  #liveBar[hidden] { display: none; }
+  #liveBar[data-kind="err"] { border-left-color: var(--err); }
+  #liveBar[data-kind="warn"] { border-left-color: #d9a400; }
+  #liveBar[data-kind="ok"] { border-left-color: #3b8c3a; }
+  #liveBar .liveMsg { flex: 1 1 200px; min-width: 0; line-height: 1.35; }
+  #liveBar .livePeople { display: flex; flex-wrap: wrap; gap: 4px; }
+  #liveBar button { padding: 4px 12px; font-size: 12.5px; }
+  #liveBar .liveWarn { flex: 1 1 100%; color: var(--muted); font-size: 11.5px; }
+  .liveChip { display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border: 1px solid var(--rc); border-radius: 999px; font-size: 11.5px; max-width: 160px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .liveChip i { width: 8px; height: 8px; border-radius: 50%; background: var(--rc); flex: 0 0 auto; }
+  .ftab .liveDot { width: 7px; height: 7px; border-radius: 50%; background: #3b8c3a; display: inline-block; margin-inline-end: 5px; }
+  .cm-rc { box-shadow: -2px 0 0 var(--rc); position: relative; }
+  .cm-rc-end { box-shadow: 2px 0 0 var(--rc); }
+  .cm-rc::after { content: attr(data-name); position: absolute; left: 0; bottom: 100%; z-index: 5; padding: 0 4px; border-radius: 3px 3px 3px 0; font: 600 10px/14px system-ui, sans-serif; white-space: nowrap; color: #fff; background: var(--rc); pointer-events: none; animation: rcfade 3s forwards; }
+  .cm-rc-end::after { left: auto; right: 0; }
+  .cm-rsel { background: color-mix(in srgb, var(--rc) 28%, transparent); }
+  .cm-rcl::before { content: "\200b"; border-left: 2px solid var(--rc); }
+  @keyframes rcfade { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .cm-rc::after { animation: none; opacity: 0; } }
+  #lvStatus { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+  #lvStatus[data-kind="err"] { color: var(--ink); padding: 8px 10px; border: 1px solid var(--err); border-radius: 6px; }
+  #lvLink { font-size: 12px; width: 100%; box-sizing: border-box; }
+  #liveDlg input[type=text] { width: 100%; box-sizing: border-box; }
+  #liveDlg .lvWarn { font-size: 12.5px; line-height: 1.4; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; }
+  html[dir="rtl"] #lvLink { direction: ltr; text-align: left; }
   #toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 90; max-width: min(92vw, 420px); padding: 9px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 600; text-align: center; background: var(--ink); color: var(--bg); box-shadow: 0 6px 20px rgba(0, 0, 0, .4); pointer-events: none; opacity: 0; transition: opacity .15s; }
   #toast.show { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
@@ -895,6 +922,7 @@
     <button id="chBtn" type="button" title="Coding challenges: easy, medium and hard, checked automatically" aria-haspopup="dialog" data-i18n="ui.challenges" data-i18n-title="ui.coding_challenges_easy_medium_and_hard">Challenges</button>
     <button id="lsBtn" type="button" title="Python lessons with automatic checks" aria-haspopup="dialog" data-i18n="ui.lessons" data-i18n-title="ui.python_lessons_with_automatic_checks">Lessons</button>
     <button id="shareBtn" type="button" title="Share a link to this code: no server, no account" aria-haspopup="dialog" data-i18n="ui.share" data-i18n-title="ui.share_a_link_to_this_code">Share</button>
+    <button id="liveBtn" type="button" title="Edit one tab together with someone else" aria-haspopup="dialog" data-i18n="live.btn" data-i18n-title="live.btn_title">Live</button>
     <button id="fsBtn" type="button" title="Files: open a folder from your computer, or open files" aria-controls="fsSide" aria-expanded="false" data-i18n="ui.files" data-i18n-title="ui.files_open_a_folder_from_your">Files</button>
     <button id="download" data-i18n="ui.download">Download</button>
     <button id="pkgBtn" title="Install Python packages (micropip) and save JavaScript packages (npm via esm.sh) for offline use" data-i18n="ui.packages" data-i18n-title="ui.install_python_packages_micropip_and_sav">Packages</button>
@@ -1017,6 +1045,13 @@
       <button id="shRun" type="button" class="primary" hidden data-i18n="ui.run">Run</button>
       <button id="shFork" type="button" hidden title="Make your own editable copy of this tab" data-i18n="ui.fork" data-i18n-title="ui.make_your_own_editable_copy_of">Fork</button>
       <button id="shDismiss" type="button" hidden aria-label="Dismiss this message" title="Dismiss" data-i18n-title="ui.dismiss" data-i18n-aria-label="ui.dismiss_this_message">&times;</button>
+    </div>
+    <div id="liveBar" role="status" hidden>
+      <span id="liveMsg" class="liveMsg"></span>
+      <span id="livePeople" class="livePeople"></span>
+      <button id="liveCopy" type="button" data-i18n="ui.copy_link">Copy link</button>
+      <button id="liveLeave" type="button" data-i18n="live.leave">Leave</button>
+      <span class="liveWarn" data-i18n="live.bar_warn">Anyone with the link can change this code. Check it before you run it.</span>
     </div>
     <div class="tab" id="tabs" role="tablist"></div>
     <div class="editor" id="editorArea" data-split="none">
@@ -1146,6 +1181,33 @@
   <div id="shWarn" role="alert" hidden></div>
   <input id="shUrl" type="text" readonly hidden aria-label="Share link" spellcheck="false" autocomplete="off" data-i18n-aria-label="ui.share_link">
   <div class="row"><button id="shClose" type="button" data-i18n="ui.close">Close</button><button id="shDownload" type="button" hidden data-i18n="ui.download_as_file">Download as file</button><button id="shCopy" type="button" class="primary" disabled data-i18n="ui.copy_link">Copy link</button><button id="shNative" type="button" hidden disabled data-i18n="ui.share2">Share...</button></div>
+</dialog>
+<dialog id="liveDlg" aria-labelledby="lvTitle">
+  <h2 id="lvTitle" data-i18n="live.dlg_title">Live pair coding</h2>
+  <div id="lvStart">
+    <p data-i18n="live.intro">Edit this tab together with someone else and see each other's cursors. The code goes straight between your devices. Each person runs the code on their own device, and nothing runs by itself.</p>
+    <p class="lvWarn" data-i18n="live.warn">Anyone with the link can join and change this code. Share the link only with people you trust, and check the code before you run it.</p>
+    <label class="shLbl" for="lvName" data-i18n="live.name_label">Your name</label>
+    <input id="lvName" type="text" maxlength="24" autocomplete="off" spellcheck="false">
+    <div class="row"><button id="lvClose" type="button" data-i18n="ui.close">Close</button><button id="lvGo" type="button" class="primary" data-i18n="live.start">Start live session</button></div>
+    <label class="shLbl" for="lvPaste" data-i18n="live.paste">Have a link? Paste it here</label>
+    <div class="row"><input id="lvPaste" type="text" autocomplete="off" spellcheck="false"><button id="lvPasteGo" type="button" data-i18n="live.join">Join</button></div>
+  </div>
+  <div id="lvJoin" hidden>
+    <p data-i18n="live.join_text">Someone invited you to edit a tab together. You will get a new tab, and the others will see your name and cursor.</p>
+    <p class="lvWarn" data-i18n="live.warn">Anyone with the link can join and change this code. Share the link only with people you trust, and check the code before you run it.</p>
+    <label class="shLbl" for="lvName2" data-i18n="live.name_label">Your name</label>
+    <input id="lvName2" type="text" maxlength="24" autocomplete="off" spellcheck="false">
+    <div class="row"><button id="lvJoinCancel" type="button" data-i18n="live.cancel">Cancel</button><button id="lvJoinGo" type="button" class="primary" data-i18n="live.join">Join</button></div>
+  </div>
+  <div id="lvRun" hidden>
+    <label class="shLbl" for="lvLink" data-i18n="live.link_label">Link to share</label>
+    <input id="lvLink" type="text" readonly spellcheck="false" autocomplete="off">
+    <p class="lvWarn" data-i18n="live.warn">Anyone with the link can join and change this code. Share the link only with people you trust, and check the code before you run it.</p>
+    <div id="lvRelays" role="status"></div>
+    <div class="row"><button id="lvClose3" type="button" data-i18n="ui.close">Close</button><button id="lvLeave" type="button" data-i18n="live.leave">Leave</button><button id="lvCopy" type="button" class="primary" data-i18n="ui.copy_link">Copy link</button></div>
+  </div>
+  <div id="lvStatus" role="status"></div>
 </dialog>
 <section id="histDlg" role="region" aria-labelledby="histTitle">
   <div class="histHead"><h2 id="histTitle" data-i18n="ui.history">History</h2><button id="histClose" type="button" aria-label="Close history" title="Close" data-i18n-title="ui.close" data-i18n-aria-label="ui.close_history">&times;</button></div>
@@ -5720,6 +5782,8 @@ export function drawPickups(ctx) {
 
     let roOn = false;                                       // Phase 7: a read-only shared tab (typing, paste, drop and our own edits are all refused)
     const roC = new C.Compartment();
+    const liveC = new C.Compartment();                      // Phase 6: live pair coding adds its extensions here
+    let liveExt = [];
     const roExt = () => [C.EditorView.editable.of(!roOn), C.EditorState.readOnly.of(roOn)];
     const exts = [
       C.EditorState.changeFilter.of(() => !roOn),
@@ -5735,7 +5799,7 @@ export function drawPickups(ctx) {
       C.keymap.of(C.historyKeymap.concat(keys)),
       C.EditorView.updateListener.of(onUpdate),
     ];
-    const makeState = (text) => C.EditorState.create({ doc: text, selection: { anchor: text.length }, extensions: [exts, langC.of(langExt(curKey)), kmC.of(kmExt(kmMode)), roC.of(roExt())] });
+    const makeState = (text) => C.EditorState.create({ doc: text, selection: { anchor: text.length }, extensions: [exts, langC.of(langExt(curKey)), kmC.of(kmExt(kmMode)), roC.of(roExt()), liveC.of(liveExt)] });
     const view = new C.EditorView({ state: makeState(""), parent: host });
     view.scrollDOM.addEventListener("scroll", () => emit("scroll", { type: "scroll" }));
 
@@ -5814,6 +5878,14 @@ export function drawPickups(ctx) {
         view.dispatch({ effects: roC.reconfigure(roExt()), annotations: PROG.of(true) });
       },
       get readOnly() { return roOn; },
+      setLiveExt(ext) {                                                             // Phase 6
+        liveExt = ext || [];
+        view.dispatch({ effects: liveC.reconfigure(liveExt), annotations: PROG.of(true) });
+      },
+      liveApply(changes, ann) {                                                     // Phase 6: a change from another person: no undo entry, no input event
+        const Tr = view.state.update({}).constructor;
+        view.dispatch({ changes, annotations: [PROG.of(true), ann.of(true), Tr.addToHistory.of(false)] });
+      },
       setLang(k) {
         if (k === curKey) return;
         curKey = k;
@@ -6850,6 +6922,7 @@ export function drawPickups(ctx) {
     if (!(await uiConfirm(closeMsg, t("tab.close_title", "Close this tab?"), t("tab.close_ok", "Close tab"), true))) return;
     i = files.indexOf(f);
     if (i < 0 || files.length < 2) return;
+    if (window.CronoffLive) window.CronoffLive.tabClosing(files[i].id);   // Phase 6: closing a live tab leaves the session
     stopRun(files[i].id, true);
     delete bufs[files[i].id]; delete runErr[files[i].id];
     if (previews[files[i].id]) { previews[files[i].id].remove(); delete previews[files[i].id]; }
@@ -6911,6 +6984,7 @@ export function drawPickups(ctx) {
       const label = document.createElement("span");
       label.textContent = f.name;
       label.title = (f.path ? f.path + (i === active ? " (click to rename the file)" : "") : i === active ? "Click to rename" : f.name);
+      if (window.CronoffLive && window.CronoffLive.isLive(f.id)) { const lv = document.createElement("span"); lv.className = "liveDot"; lv.title = window.t("live.tab_live", "Live tab"); lv.setAttribute("role", "img"); lv.setAttribute("aria-label", lv.title); t.appendChild(lv); }
       t.appendChild(label);
       if (isDirty(f)) { const u = document.createElement("span"); u.className = "udot"; u.title = window.t("tab.unsaved", "Unsaved changes"); u.setAttribute("role", "img"); u.setAttribute("aria-label", u.title); t.appendChild(u); }
       if (files.length > 1) {
@@ -11924,6 +11998,8 @@ box-shadow|Shadow
       { id: "openFolder", label: "Open Folder", title: () => (window.CronoffFS.canFolder() ? t("cmd.openFolder", "Open Folder") : t("cmd.openFolder.files", "Open Files (this browser cannot open folders)")), group: "File", def: "", kw: "directory project files sidebar disk computer", run: () => window.CronoffFS.openFolder() },
       { id: "closeFolder", label: "Close Folder", title: "Close Folder", group: "File", def: "", kw: "directory project forget sidebar", enabled: () => window.CronoffFS.hasFolder(), run: () => window.CronoffFS.closeFolder() },
       { id: "share", label: "Share", title: "Share", group: "File", def: "", kw: "link url copy fork read-only send tab code", run: () => window.CronoffShare.open() },
+      { id: "live", label: "Live pair coding", title: "Live pair coding", group: "File", def: "", kw: "together collaborate room cursor invite friend share edit realtime", run: () => $("liveBtn").click() },
+      { id: "liveLeave", label: "Leave live session", title: "Leave live session", group: "File", def: "", kw: "stop end disconnect together", enabled: () => !!(window.CronoffLive && window.CronoffLive.active()), run: () => window.CronoffLive.leave() },
       { id: "ghConnect", label: "Connect GitHub", title: "Connect GitHub", group: "GitHub", def: "", kw: "git account token sign in login oauth disconnect", enabled: () => !!window.CronoffGitHub, run: () => window.CronoffGitHub.open("connect") },
       { id: "ghGist", label: "Push to Gist", title: "Push to Gist", group: "GitHub", def: "", kw: "github upload save secret public share tab", enabled: () => !!window.CronoffGitHub, run: () => window.CronoffGitHub.open("gist") },
       { id: "ghRepo", label: "Push to Repo", title: "Push to Repo", group: "GitHub", def: "", kw: "github repository commit branch pull request upload", enabled: () => !!window.CronoffGitHub, run: () => window.CronoffGitHub.open("repo") },
@@ -12692,6 +12768,66 @@ box-shadow|Shadow
     };
   })();
 
+  /* ---------- Phase 6: what collab.js (live pair coding) needs from the editor ---------- */
+  window.CronoffLiveHost = {
+    S: () => ({
+      connecting: t("live.connecting", "Connecting..."),
+      s_offline: t("live.s_offline", "You are offline. Your changes stay on this device and are shared again when you are back online."),
+      s_people: (n) => t("live.s_people", "People here: {n}", { n }),
+      s_waiting_host: t("live.s_waiting_host", "Waiting for others. Send them the link."),
+      s_waiting_guest: t("live.s_waiting_guest", "Looking for the person who invited you. They need to keep Cronoff open."),
+      err_relays: t("live.err_relays", "Could not reach the free connection servers. They may be blocked on this network, or down. Try another network or try again later."),
+      err_peer: t("live.err_peer", "Found the other person but could not connect directly. Some networks and firewalls block this. Try another network."),
+      err_offline_start: t("live.err_offline_start", "You are offline. Live editing needs the internet to find the other person. Connect and try again."),
+      err_nowebrtc: t("live.err_nowebrtc", "This browser cannot do live editing (it needs WebRTC and a secure page)."),
+      err_lib: t("live.err_lib", "Could not load the live editing code. Check your connection and try again."),
+      err_busy: t("live.err_busy", "You are already in a live session. Leave it first."),
+      err_ro: t("live.err_ro", "A read-only tab cannot be shared live. Press Fork first."),
+      err_big: t("live.err_big", "The shared code is too big for live editing. Live editing stopped; this tab keeps what you have."),
+      err_tabs: t("live.err_tabs", "There is no room for a new tab. Close a tab and try again."),
+      err_full: t("live.err_full", "This live session is full."),
+      err_link: t("live.err_link", "This live link is not valid. Ask for a new one."),
+      guest: (n) => t("live.guest", "Guest {n}", { n }),
+      you: t("live.you", "You"),
+      relays: (n) => t("live.relays", "Connection servers reachable: {n}", { n }),
+      joined: (name) => t("live.joined", "{name} joined", { name }),
+      left: (name) => t("live.left", "{name} left", { name }),
+      left_you: t("live.left_you", "You left the live session. This tab is now only yours."),
+      copied: t("live.copied", "Link copied"),
+      copy_blocked: t("share.copy_blocked", "Your browser did not allow copying. Copy the link below by hand."),
+    }),
+    find: (id) => files.find((f) => f.id === id) || null,
+    active: () => (files[active] ? { id: files[active].id, name: files[active].name, ro: !!files[active].ro, code: codeEl.value } : null),
+    editors: () => eds.map((ed, n) => ({ ed, id: shown[n] })),
+    newTab: (name, code) => {
+      if (files.length >= MAX_TABS) return null;
+      const f = { id: newFileId(), name: uniqueName(cleanName(name, "x.py") || "live.py", -1), code: code || "", stdin: "" };
+      files.push(f);
+      switchTo(files.length - 1);
+      return f.id;
+    },
+    setCode: (id, text) => {                      // the tab's saved text follows what the shared text says
+      const i = files.findIndex((f) => f.id === id);
+      if (i < 0) return;
+      files[i].code = text;
+      saveFiles(); updateDots();
+      if (i === active) refresh();
+    },
+    renameTab: (id, name) => {
+      const i = files.findIndex((f) => f.id === id);
+      if (i < 0) return;
+      const n = cleanName(String(name), files[i].name);
+      if (!n || n === files[i].name) return;
+      files[i].name = uniqueName(n, i);
+      saveFiles(); renderTabs(); refresh(); syncLang(); updatePaneHeads();
+    },
+    renderTabs: () => renderTabs(),
+    setLiveExt: (ext) => eds.forEach((ed) => ed.setLiveExt(ext)),
+    toast: (m) => window.CronoffShare.toast(m),
+    baseUrl: () => window.CronoffShare._t.baseUrl(),
+  };
+  $("liveBtn").addEventListener("click", () => { if (window.CronoffLive) window.CronoffLive.open(); else window.CronoffShare.toast(t("live.err_lib", "Could not load the live editing code. Check your connection and try again.")); });
+
   /* ---------- Phase 9: what github.js (GitHub: Gist and repository push) needs from the editor ---------- */
   window.CronoffHost = {
     tabCount: () => files.length,
@@ -12717,5 +12853,6 @@ box-shadow|Shadow
   }
 </script>
 <script src="/github.js" defer></script>
+<script src="/collab.js" defer></script>
 </body>
 </html>
