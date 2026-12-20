@@ -5,7 +5,7 @@ const root = path.resolve(__dirname, "..", ".."), site = path.resolve(__dirname,
 fs.rmSync(site, { recursive: true, force: true });
 fs.mkdirSync(site, { recursive: true });
 const { listSiteFiles } = require(path.join(root, "local-server", "site-files.js"));
-for (const name of listSiteFiles(root)) fs.copyFileSync(path.join(root, name), path.join(site, name));
+for (const name of listSiteFiles(root)) { fs.mkdirSync(path.dirname(path.join(site, name)), { recursive: true }); fs.copyFileSync(path.join(root, name), path.join(site, name)); }   // names like i18n/en.json sit in a folder
 fs.cpSync(path.join(root, "vendor"), path.join(site, "vendor"), { recursive: true });
 fs.mkdirSync(path.resolve(__dirname, "..", "src-tauri"), { recursive: true });
 fs.copyFileSync(path.join(root, "icon-512.png"), path.resolve(__dirname, "..", "src-tauri", "app-icon.png"));
