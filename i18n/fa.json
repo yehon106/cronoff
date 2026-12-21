@@ -538,7 +538,7 @@
  "live.s_waiting_host": "Waiting for others. Send them the link.",
  "live.s_waiting_guest": "Looking for the person who invited you. They need to keep Cronoff open.",
  "live.err_relays": "Could not reach the free connection servers. They may be blocked on this network, or down. Try another network or try again later.",
- "live.err_peer": "Found the other person but could not connect directly. Some networks and firewalls block this. Try another network.",
+ "live.err_peer": "طرف مقابل پیدا شد اما اتصال مستقیم برقرار نشد. تلاش دوباره را بزنید. اگر باز هم نشد، شبکه یکی از دستگاه‌ها را عوض کنید (مثلاً از Wi-Fi به داده تلفن).",
  "live.err_offline_start": "You are offline. Live editing needs the internet to find the other person. Connect and try again.",
  "live.err_nowebrtc": "This browser cannot do live editing (it needs WebRTC and a secure page).",
  "live.err_lib": "Could not load the live editing code. Check your connection and try again.",
@@ -640,5 +640,10 @@
  "live.paste_big": "اضافه نشد: متن مشترک حداکثر {max} نویسه جا دارد. ارتباط هیچ‌کس قطع نشد.",
  "live.over_copy": "برای اشتراک‌گذاری بیش از حد بزرگ است (سقف {max} نویسه). متن کامل شما در زبانه‌ای جدید است.",
  "live.msg_big": "یک به‌روزرسانی برای ارسال بیش از حد بزرگ بود. دیگران آن را دریافت نکردند.",
- "live.msg_big_in": "به‌روزرسانی فرد دیگری بیش از حد بزرگ بود و اعمال نشد."
+ "live.msg_big_in": "به‌روزرسانی فرد دیگری بیش از حد بزرگ بود و اعمال نشد.",
+ "live.err_nobody": "کسی پاسخ نداد. ممکن است پیوند اشتباه یا قدیمی باشد، یا طرف مقابل Cronoff را بسته باشد. تلاش دوباره را بزنید یا پیوند تازه بخواهید.",
+ "live.err_flood": "کسی خیلی زیاد و خیلی سریع فرستاد و از شما قطع شد.",
+ "live.stopped": "پیوستن متوقف شد.",
+ "live.retry": "تلاش دوباره",
+ "live.privacy": "دیگران در این نشست می‌توانند نشانی IP شما را ببینند. سرورهای رایگان اتصال نشانی IP، نام اتاق هش‌شده و زمان را می‌بینند، نه کد شما را. ویرایش‌های آنها در زبانه شما ذخیره می‌شود و اگر همگام‌سازی ابری روشن باشد، به حساب شما بارگذاری می‌شود."
 }

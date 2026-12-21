@@ -538,7 +538,7 @@
  "live.s_waiting_host": "Waiting for others. Send them the link.",
  "live.s_waiting_guest": "Looking for the person who invited you. They need to keep Cronoff open.",
  "live.err_relays": "Could not reach the free connection servers. They may be blocked on this network, or down. Try another network or try again later.",
- "live.err_peer": "Found the other person but could not connect directly. Some networks and firewalls block this. Try another network.",
+ "live.err_peer": "Diğer kişi bulundu ama doğrudan bağlanılamadı. Yeniden dene’ye basın. Yine olmazsa bir cihazda ağı değiştirin (örneğin Wi-Fi’dan mobil veriye).",
  "live.err_offline_start": "You are offline. Live editing needs the internet to find the other person. Connect and try again.",
  "live.err_nowebrtc": "This browser cannot do live editing (it needs WebRTC and a secure page).",
  "live.err_lib": "Could not load the live editing code. Check your connection and try again.",
@@ -640,5 +640,10 @@
  "live.paste_big": "Eklenmedi: paylaşılan metin en fazla {max} karakter alabilir. Kimsenin bağlantısı kesilmedi.",
  "live.over_copy": "Paylaşmak için çok büyük (sınır {max} karakter). Metnin tamamı yeni bir sekmede.",
  "live.msg_big": "Bir güncelleme gönderilemeyecek kadar büyüktü. Diğerleri almadı.",
- "live.msg_big_in": "Başka birinin güncellemesi çok büyüktü ve uygulanmadı."
+ "live.msg_big_in": "Başka birinin güncellemesi çok büyüktü ve uygulanmadı.",
+ "live.err_nobody": "Kimse yanıt vermedi. Bağlantı yanlış veya eski olabilir ya da diğer kişi Cronoff’u kapattı. Yeniden dene’ye basın veya yeni bir bağlantı isteyin.",
+ "live.err_flood": "Biri çok hızlı ve çok fazla veri gönderdi ve sizden ayrıldı.",
+ "live.stopped": "Katılma durduruldu.",
+ "live.retry": "Yeniden dene",
+ "live.privacy": "Oturumdaki diğerleri IP adresinizi görebilir. Ücretsiz bağlantı sunucuları IP adresinizi, karma oda adını ve zamanı görür, kodunuzu görmez. Onların düzenlemeleri sekmenize kaydedilir ve bulut eşitleme açıksa hesabınıza yüklenir."
 }

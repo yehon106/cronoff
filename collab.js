@@ -12,7 +12,9 @@
   if (!H) return;
   const $ = (id) => document.getElementById(id);
   const APP_ID = "cronoff-live-v1";
-  const LIB_URL = "/collab-lib.js";
+  const LIB_URL = new URL("collab-lib.js", (document.currentScript && document.currentScript.src) || location.href).href;
+  const LIB_VERSION = "1";                   // must match window.CronoffCollabLib.version (vendor/collab/entry.src.js)
+  const LIB_WAIT_MS = 30000;
   const NAME_KEY = "cronoff-live-name";      // the name others see
   const SIGNAL_KEY = "cronoff-live-signal";  // advanced: {"strategy":"mqtt","urls":["wss://my-broker/mqtt"]} (also used by the tests)
   const MAX_CHARS = 400000;                  // the shared text may not grow past this
@@ -20,17 +22,27 @@
   const HARD_CHARS = MAX_CHARS * 10;         // only a hostile peer gets this far: protect this device
   const MAX_USERS = 8;
   const NORELAY_MS = 12000;                  // no relay answered after this long: say so
+  // a number a test can set in localStorage (milliseconds or a count); ignored unless it is a positive whole number
+  const knob = (k, d) => { try { const n = +localStorage.getItem(k); return Number.isInteger(n) && n > 0 ? n : d; } catch { return d; } };
+  const JOIN_MS = () => knob("cronoff-live-timeout", 30000);       // a guest who reaches nobody for this long is told why
+  const MAX_PEOPLE = () => Math.min(MAX_USERS, knob("cronoff-live-max", MAX_USERS));
+  // free STUN only (no TURN): these replace the library's default list, so its servers are kept here too
+  const ICE = ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302", "stun:stun.cloudflare.com:3478", "stun:stun.nextcloud.com:443", "stun:global.stun.twilio.com:3478"].map((urls) => ({ urls }));
+  // flood limit per connection: a burst, then a steady rate
+  const MSG_BURST = 600, MSG_RATE = 120, BYTE_BURST = 4 * MAX_MSG, BYTE_RATE = 2 * 1024 * 1024, FLOOD_DROPS = 3000;
   const ALPHA = "abcdefghijklmnopqrstuvwxyz234567";
   const COLORS = ["#e6194b", "#3b8c3a", "#3a6fe0", "#d9730d", "#9b2fb5", "#0a8a8a", "#a8651f", "#c2185b", "#5c6bc0", "#00838f"];
-  const LINK_RE = /#live=([a-z2-7]{16})\.([a-z2-7]{16})/i;
-  const MSG_SV = 0, MSG_UPDATE = 1, MSG_AWARE = 2;
+  const LINK_RE = /^#live=([a-z2-7]{16})\.([a-z2-7]{16})$/i;
+  const MSG_SV = 0, MSG_UPDATE = 1, MSG_AWARE = 2, MSG_HELLO = 3, MSG_FULL = 4;
 
   let S = null;            // the one live session (one tab at a time), or null
   let libPromise = null;
   let pendingJoin = null;  // a link waiting for the person to press Join
+  let waiting = null;      // set while the library loads, so it can be cancelled
 
   const rnd = (n) => { const a = new Uint8Array(n); crypto.getRandomValues(a); let s = ""; for (let i = 0; i < n; i++) s += ALPHA[a[i] & 31]; return s; };
-  const cleanName = (s) => String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 24);
+  // no control, bidi-override or invisible characters (they can make one name look like another); cut by whole characters
+  const cleanName = (s) => Array.from(String(s == null ? "" : s).normalize("NFC").replace(/[\u0000-\u001f\u007f-\u009f<>\u00ad\u061c\u200b\u200e\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g, "").replace(/\s+/g, " ").trim()).slice(0, 24).join("").trim();
   const validColor = (c) => (typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c) ? c : "");
   const myName = () => { try { return cleanName(localStorage.getItem(NAME_KEY)); } catch { return ""; } };
   const saveName = (n) => { try { localStorage.setItem(NAME_KEY, n); } catch {} };
@@ -46,13 +58,16 @@
 
   /* ---------- the libraries (Yjs, y-protocols, Trystero), loaded when first needed ---------- */
   function loadLib() {
-    if (window.CronoffCollabLib) return Promise.resolve(window.CronoffCollabLib);
     if (libPromise) return libPromise;
+    const ok = (l) => l && l.version === LIB_VERSION && l.Y && l.awareness && l.strategies;
     libPromise = new Promise((resolve, reject) => {
+      if (ok(window.CronoffCollabLib)) return resolve(window.CronoffCollabLib);
       const el = document.createElement("script");
+      const bad = (why) => { clearTimeout(timer); el.remove(); delete window.CronoffCollabLib; reject(new Error(why)); };
+      const timer = setTimeout(() => bad("collab-lib.js took too long"), LIB_WAIT_MS);
       el.src = LIB_URL;
-      el.onload = () => (window.CronoffCollabLib ? resolve(window.CronoffCollabLib) : reject(new Error("collab-lib.js did not define CronoffCollabLib")));
-      el.onerror = () => reject(new Error("collab-lib.js could not be loaded"));
+      el.onload = () => { clearTimeout(timer); ok(window.CronoffCollabLib) ? resolve(window.CronoffCollabLib) : bad("collab-lib.js is the wrong version"); };
+      el.onerror = () => bad("collab-lib.js could not be loaded");
       document.head.appendChild(el);
     }).catch((e) => { libPromise = null; throw e; });
     return libPromise;
@@ -60,18 +75,76 @@
 
   /* ---------- messages ---------- */
   const pack = (type, payload) => { const m = new Uint8Array(1 + payload.length); m[0] = type; m.set(payload, 1); return m; };
-  // send to everybody, or to everybody except the peer the news came from (so a device that can only reach one other device still gets everything)
+  /* One person can be reachable over all three relay kinds. Every connection says hello with that device's secret nonce,
+     so each message goes to each PERSON once, and nobody can speak as somebody else. */
+  const linkKey = (r, peerId) => r.name + ":" + peerId;
+  function eachLink() { const out = []; for (const r of S.rooms) for (const id of r.peers) out.push({ r, id, key: linkKey(r, id) }); return out; }
+  // send to every person once, except the person the news came from (so a device that can only reach one other device still gets the text)
   function broadcast(type, payload, exceptKey) {
     if (!S) return;
     const msg = pack(type, payload);
     if (msg.length > MAX_MSG) { H.toast(T().msg_big); return; }
-    for (const r of S.rooms) {
-      const targets = [...r.peers].filter((id) => r.name + ":" + id !== exceptKey);
-      if (!targets.length) continue;
-      try { r.act.send(msg, { target: targets }).catch(() => {}); } catch {}
+    const except = exceptKey && S.links.get(exceptKey), done = new Set(), byRoom = new Map();
+    for (const l of eachLink()) {
+      const p = S.links.get(l.key), who = (p && p.nonce) || l.key;
+      if (l.key === exceptKey || (except && except.nonce === who) || S.refused.has(who) || done.has(who)) continue;
+      done.add(who);
+      if (!byRoom.has(l.r)) byRoom.set(l.r, []);
+      byRoom.get(l.r).push(l.id);
     }
+    for (const [r, target] of byRoom) { try { r.act.send(msg, { target }).catch(() => {}); } catch {} }
   }
   function sendTo(r, peerId, type, payload) { if (payload.length >= MAX_MSG) { H.toast(T().msg_big); return; } try { r.act.send(pack(type, payload), { target: peerId }).catch(() => {}); } catch {} }
+  const ownAware = () => S.lib.awareness.encodeAwarenessUpdate(S.aw, [S.aw.clientID]);
+  function hello(r, peerId) { sendTo(r, peerId, MSG_HELLO, new TextEncoder().encode(JSON.stringify({ n: S.nonce, c: S.aw.clientID, h: S.role === "host" }))); }
+  function greet(r, peerId) { S.aw.setLocalState(S.aw.getLocalState()); sendTo(r, peerId, MSG_SV, S.lib.Y.encodeStateVector(S.ydoc)); sendTo(r, peerId, MSG_AWARE, ownAware()); }
+
+  // a connection tells who it is. Returns false when that person may not join this device.
+  function claim(r, peerId, nonce, cid, isHost) {
+    const key = linkKey(r, peerId);
+    if (S.links.has(key)) return !S.refused.has(S.links.get(key).nonce);
+    if (cid === S.aw.clientID) return false;
+    let known = false;
+    for (const p of S.links.values()) { if (p.nonce === nonce) known = true; else if (p.cid === cid) return false; }
+    if (!known && !S.refused.has(nonce)) {
+      const people = new Set([...S.links.values()].map((p) => p.nonce).filter((n) => !S.refused.has(n)));
+      if (people.size >= MAX_PEOPLE() - 1) S.refused.add(nonce);
+    }
+    S.links.set(key, { nonce, cid, host: !!isHost });
+    if (S.refused.has(nonce)) { if (S.role === "host") sendTo(r, peerId, MSG_FULL, new Uint8Array(0)); return false; }
+    if (!known) greet(r, peerId);
+    return true;
+  }
+
+  function dropLink(r, peerId) {
+    if (!S) return;
+    const key = linkKey(r, peerId), p = S.links.get(key);
+    r.peers.delete(peerId); S.links.delete(key); S.buckets.delete(key);
+    if (!p) return;
+    const other = eachLink().find((l) => (S.links.get(l.key) || {}).nonce === p.nonce);
+    if (other) greet(other.r, other.id);   // the same person is still here over another relay: catch up on anything lost
+    else { S.refused.delete(p.nonce); S.lib.awareness.removeAwarenessStates(S.aw, [p.cid], "gone"); }   // gone at once, no ghost cursor
+  }
+
+  // flood protection: false = drop this message. What was dropped is asked for again later (tick).
+  function allowed(key, size) {
+    const now = Date.now();
+    let b = S.buckets.get(key);
+    if (!b) S.buckets.set(key, (b = { n: MSG_BURST, bytes: BYTE_BURST, t: now, drops: 0 }));
+    const dt = (now - b.t) / 1000;
+    b.t = now; b.n = Math.min(MSG_BURST, b.n + dt * MSG_RATE); b.bytes = Math.min(BYTE_BURST, b.bytes + dt * BYTE_RATE);
+    if (b.n >= 1 && b.bytes >= size) { b.n -= 1; b.bytes -= size; return true; }
+    S.resync = true;
+    if (++b.drops === FLOOD_DROPS) { const p = S.links.get(key); if (p) { S.refused.add(p.nonce); S.lib.awareness.removeAwarenessStates(S.aw, [p.cid], "gone"); H.toast(T().err_flood); } }
+    return false;
+  }
+
+  // awareness is taken only from its owner, one person per connection: no invented people
+  function awarenessOwner(body) {
+    const dec = S.lib.decoding.createDecoder(body);
+    if (S.lib.decoding.readVarUint(dec) !== 1) return null;
+    return S.lib.decoding.readVarUint(dec);
+  }
 
   function onData(r, peerId, raw) {
     if (!S) return;
@@ -79,16 +152,27 @@
     try { d = raw instanceof Uint8Array ? raw : new Uint8Array(raw); } catch { return; }
     if (d.length < 1) return;
     if (d.length > MAX_MSG) { H.toast(T().msg_big_in); return; }
-    const type = d[0], body = d.subarray(1), key = r.name + ":" + peerId, L = S.lib;
+    const type = d[0], body = d.subarray(1), key = linkKey(r, peerId), L = S.lib;
+    if (!allowed(key, d.length)) return;
     try {
-      if (type === MSG_SV) {
+      const p = S.links.get(key);
+      if (p && S.refused.has(p.nonce)) return;
+      if (type === MSG_HELLO) {
+        const h = JSON.parse(new TextDecoder().decode(body.subarray(0, 200)));
+        if (typeof h.n === "string" && h.n.length === 16 && Number.isInteger(h.c)) claim(r, peerId, h.n, h.c, h.h);
+      } else if (type === MSG_FULL) {
+        if (S.role === "guest" && (!p || p.host)) fail(T().err_full, true);
+      } else if (type === MSG_SV) {
         sendTo(r, peerId, MSG_UPDATE, L.Y.encodeStateAsUpdate(S.ydoc, body));
       } else if (type === MSG_UPDATE) {
-        L.Y.applyUpdate(S.ydoc, body, { remote: true, key });
         S.synced = true;
+        L.Y.applyUpdate(S.ydoc, body, { remote: true, key });
         if (S.ytext.length > HARD_CHARS) fail(T().err_big);
       } else if (type === MSG_AWARE) {
-        L.awareness.applyAwarenessUpdate(S.aw, body, { remote: true, key });
+        const cid = awarenessOwner(body);
+        if (cid === null) return;
+        if (!p && !claim(r, peerId, "old:" + key, cid, false)) return;   // a device still on the previous version says no hello
+        if ((S.links.get(key) || {}).cid === cid) L.awareness.applyAwarenessUpdate(S.aw, body, { remote: true, key });
       }
     } catch (e) { console.warn("live: ignored a bad message", e); }
   }
@@ -147,32 +231,40 @@
       else if (op.delete) { changes.push({ from: pos, to: pos + op.delete }); pos += op.delete; }
       else if (typeof op.insert === "string") changes.push({ from: pos, insert: op.insert });
     }
-    const text = S.ytext.toString();
+    const me = S, len = S.ytext.length;
+    const whole = (view) => [{ from: 0, to: view.state.doc.length, insert: me.ytext.toString() }];
     for (const { ed } of editorsOfTab()) {
-      const view = ed.view;
       try {
         if (changes.length) ed.liveApply(changes, S.REMOTE);
-        if (view.state.doc.length !== text.length || view.state.doc.toString() !== text) ed.liveApply([{ from: 0, to: view.state.doc.length, insert: text }], S.REMOTE);   // never let the two drift apart
+        if (ed.view.state.doc.length !== len) ed.liveApply(whole(ed.view), S.REMOTE);   // never let the two drift apart
       } catch (e) {
-        try { ed.liveApply([{ from: 0, to: view.state.doc.length, insert: text }], S.REMOTE); } catch (e2) { console.error(e2); }
+        try { ed.liveApply(whole(ed.view), S.REMOTE); } catch (e2) { console.error(e2); }
       }
     }
-    H.setCode(S.fid, text);
+    // comparing and saving the whole text costs too much to do for every remote key
+    if (!me.saveT) me.saveT = setTimeout(() => flushRemote(me), 300);
     paintCursors();
+  }
+  function flushRemote(me) {
+    clearTimeout(me.saveT); me.saveT = 0;
+    const text = me.ytext.toString();
+    if (S === me) for (const { ed } of editorsOfTab()) if (ed.view.state.doc.toString() !== text) ed.liveApply([{ from: 0, to: ed.view.state.doc.length, insert: text }], me.REMOTE);
+    H.setCode(me.fid, text);
   }
 
   function paintCursors() {
     if (!S) return;
     const C = window.CM, Y = S.lib.Y, ranges = [];
-    const eds = editorsOfTab();
+    const eds = editorsOfTab(), shownPeople = people();
     S.aw.getStates().forEach((st, cid) => {
       if (cid === S.aw.clientID || !st || !st.cursor) return;
-      const u = peerInfo(cid, st);
+      const u = shownPeople.find((p) => p.id === cid) || peerInfo(cid, st);
       const absOf = (j) => { try { const a = Y.createAbsolutePositionFromRelativePosition(Y.createRelativePositionFromJSON(j), S.ydoc); return a && a.type === S.ytext ? a.index : null; } catch { return null; } };
       const head = absOf(st.cursor.h), anchor = absOf(st.cursor.a);
       if (head == null) return;
       ranges.push({ head, anchor: anchor == null ? head : anchor, u });
     });
+    for (const { ed, id } of H.editors()) if (id !== S.fid) { try { ed.view.dispatch({ effects: S.eff.of(window.CM.Decoration.none) }); } catch {} }
     for (const { ed } of eds) {
       const doc = ed.view.state.doc, len = doc.length, list = [];
       for (const r of ranges) {
@@ -198,6 +290,14 @@
   function people() {
     const out = [];
     S.aw.getStates().forEach((st, cid) => { if (st && st.user) out.push(Object.assign(peerInfo(cid, st), { me: cid === S.aw.clientID })); });
+    out.sort((a, b) => a.id - b.id);
+    const names = new Set(), colors = new Set();
+    for (const p of out) {
+      const base = p.name;
+      for (let n = 2; names.has(p.name.toLowerCase()); n++) p.name = base + " " + n;
+      if (colors.has(p.color)) p.color = COLORS.find((c) => !colors.has(c)) || p.color;
+      names.add(p.name.toLowerCase()); colors.add(p.color);
+    }
     out.sort((a, b) => (a.me ? -1 : b.me ? 1 : a.id - b.id));
     return out;
   }
@@ -206,18 +306,28 @@
   /* ---------- the session ---------- */
   async function begin(role, roomId, pass, name, silentDlg) {
     const t = T();
-    if (S) return say(t.err_busy, true);
+    if (S || waiting) return say(t.err_busy, true);
     if (!navigator.onLine) return say(t.err_offline_start, true);
     if (typeof RTCPeerConnection !== "function" || !window.crypto || !crypto.subtle) return say(t.err_nowebrtc, true);
     let L;
+    const ticket = (waiting = {});
+    setWaiting(true);
     say(t.connecting, false);
-    try { L = await loadLib(); } catch (e) { console.warn(e); return say(t.err_lib, true); }
+    try { L = await loadLib(); } catch (e) {
+      console.warn(e);
+      if (waiting !== ticket) return;
+      waiting = null; setWaiting(false);
+      if (role === "guest") pendingJoin = { roomId, pass };   // Join can be pressed again
+      return say(t.err_lib, true);
+    }
+    if (waiting !== ticket) return;   // cancelled
+    waiting = null; setWaiting(false);
     if (S) return say(t.err_busy, true);
     const C = window.CM, Y = L.Y;
     let fid, code = "", tabName = "";
     if (role === "host") {
       const f = H.active();
-      if (!f) return;
+      if (!f) return say(t.err_tabs, true);
       if (f.ro) return say(t.err_ro, true);
       if (f.code.length > MAX_CHARS) return say(t.err_big, true);
       fid = f.id; code = f.code; tabName = f.name;
@@ -239,7 +349,7 @@
     const ext = [field, C.EditorState.transactionFilter.of(capFilter), C.EditorView.updateListener.of(onViewUpdate)];
     const nm = cleanName(name) || myName() || t.guest(aw.clientID % 100);
     aw.setLocalStateField("user", { name: nm, color: COLORS[aw.clientID % COLORS.length] });
-    S = { role, roomId, pass, fid, lib: L, ydoc, ytext, ymeta, aw, LOCAL, REMOTE, eff, ext, rooms: [], state: "connecting", t0: Date.now(), synced: role === "host", mis: 0, relays: { open: 0, total: 0 }, peerFail: false, known: new Map(), curT: 0, err: "" };
+    S = { role, roomId, pass, fid, lib: L, ydoc, ytext, ymeta, aw, LOCAL, REMOTE, eff, ext, rooms: [], state: "connecting", t0: Date.now(), synced: role === "host", mis: 0, relays: { open: 0, total: 0 }, peerFail: false, nonce: rnd(16), links: new Map(), refused: new Set(), buckets: new Map(), resync: false, saveT: 0, shownKey: "", known: new Map(), curT: 0, err: "" };
     const me = S;
 
     ytext.observe((ev, tr) => {
@@ -250,10 +360,7 @@
     ydoc.on("update", (u, origin) => { if (S !== me) return; if (origin && origin.remote) broadcast(MSG_UPDATE, u, origin.key); else broadcast(MSG_UPDATE, u); });
     aw.on("update", ({ added, updated, removed }, origin) => {
       if (S !== me) return;
-      const ids = added.concat(updated, removed);
-      if (!ids.length) return;
-      const bytes = L.awareness.encodeAwarenessUpdate(aw, ids);
-      if (origin && origin.remote) broadcast(MSG_AWARE, bytes, origin.key); else broadcast(MSG_AWARE, bytes);
+      if (added.concat(updated, removed).includes(aw.clientID)) broadcast(MSG_AWARE, L.awareness.encodeAwarenessUpdate(aw, [aw.clientID]));
     });
     aw.on("change", ({ added, removed }) => {
       if (S !== me) return;
@@ -280,12 +387,12 @@
 
   // Join the free relays: all strategies at once, so both sides always find a common one (no need to agree on which).
   function joinRooms(me) {
-    const L = me.lib, Y = L.Y, ydoc = me.ydoc, aw = me.aw;
+    const L = me.lib;
     const ov = signalOverride(), names = ov ? [ov.strategy] : ["nostr", "mqtt", "torrent"];
     for (const name2 of names) {
       try {
         const lib = L.strategies[name2];
-        const cfg = { appId: APP_ID, password: me.pass, identity: "none", maxUsers: MAX_USERS, relayConfig: { warnOnRelayFailure: false } };
+        const cfg = { appId: APP_ID, password: me.pass, identity: "none", maxUsers: MAX_USERS, rtcConfig: { iceServers: ICE }, relayConfig: { warnOnRelayFailure: false } };
         if (ov) cfg.relayConfig.urls = ov.urls;
         const room = lib.joinRoom(cfg, me.roomId);
         const act = room.makeAction("y");
@@ -295,14 +402,13 @@
           if (S !== me) return;
           r.peers.add(peerId);
           me.peerFail = false;
-          sendTo(r, peerId, MSG_SV, Y.encodeStateVector(ydoc));
-          sendTo(r, peerId, MSG_AWARE, L.awareness.encodeAwarenessUpdate(aw, [aw.clientID]));
+          hello(r, peerId);
         });
-        room.onPeerLeave(({ peerId }) => { r.peers.delete(peerId); });
+        room.onPeerLeave(({ peerId }) => { if (S === me) dropLink(r, peerId); });
         room.onError((e) => {
           if (S !== me || !e) return;
           if (e.code === "peer-connect-failed") { me.peerFail = true; render(); }
-          else if (e.code === "room-full") fail(T().err_full);
+          else if (e.code === "room-full") fail(T().err_full, true);
         });
         me.rooms.push(r);
       } catch (e) { console.warn("live: relay strategy " + name2 + " did not start", e); }
@@ -310,20 +416,30 @@
     return me.rooms.length;
   }
   // The connection to the relays can go stale (phone asleep, network change). Start the relay part again; the text and the people stay.
-  function rejoin() {
-    if (!S) return;
-    const me = S;
-    for (const r of me.rooms) { try { r.room.leave(); } catch {} }
-    me.rooms = [];
+  async function rejoin() {
+    if (!S || S.rejoining) return;
+    const me = S, old = me.rooms;
+    me.rejoining = true;
+    me.rooms = []; me.links.clear(); me.buckets.clear(); me.peerFail = false;
     me.lastRejoin = Date.now();
+    // joining a room that is still closing hands back the dead one, so wait (but not for ever)
+    await Promise.race([Promise.allSettled(old.map((r) => r.room.leave())), new Promise((res) => setTimeout(res, 2000))]);
+    if (S !== me) return;
+    me.rejoining = false;
     if (!joinRooms(me)) fail(T().err_relays);
   }
+  // the Retry button: start the clock again and reconnect
+  function retry() { if (!S) return; S.t0 = Date.now(); S.lastRejoin = 0; rejoin(); render(); }
 
   function tick() {
     if (!S) return;
     const f = H.find(S.fid);
     if (!f) { leave({ silent: true }); return; }
     // keep the shared text equal to what is on screen, even after changes that do not come from typing (History restore, Format, replace in all tabs)
+    if (S.resync) { S.resync = false; for (const l of eachLink()) sendTo(l.r, l.id, MSG_SV, S.lib.Y.encodeStateVector(S.ydoc)); }
+    const shownKey = H.editors().map((e) => e.id).join();
+    if (shownKey !== S.shownKey) { S.shownKey = shownKey; paintCursors(); }
+    if (S.saveT) flushRemote(S);
     const eds = editorsOfTab(), cur = eds.length ? eds[0].ed.value : f.code, y = S.ytext.toString();
     if (cur !== y) {
       if (++S.mis >= 2) {
@@ -364,9 +480,11 @@
     }, S.LOCAL);
   }
 
-  function fail(msg) {   // the session cannot go on: stop, keep the text in the tab, say why
-    const had = !!S;
+  function fail(msg, canRetry) {   // the session cannot go on: stop, keep the text in the tab, say why
+    const had = !!S, again = canRetry && S && S.role === "guest" ? { roomId: S.roomId, pass: S.pass } : null;
     leave({ silent: true });
+    if (again) pendingJoin = again;
+    if (again) openDlg("join");
     say(msg, true);
     if (had) H.toast(msg);
   }
@@ -374,15 +492,26 @@
   function leave(opts) {
     if (!S) return;
     const s = S;
+    if (s.saveT) flushRemote(s);
+    try { s.aw.setLocalState(null); } catch {}   // tell the others at once, so no cursor stays behind
     S = null;
     clearInterval(s.timer); clearTimeout(s.curT);
     try { H.setLiveExt([]); } catch {}
-    for (const r of s.rooms) { try { r.room.leave(); } catch {} }
+    setTimeout(() => { for (const r of s.rooms) { try { r.room.leave(); } catch {} } }, 150);   // give the goodbye time to leave
     try { s.aw.destroy(); } catch {}
     try { s.ydoc.destroy(); } catch {}
+    const never = s.role === "guest" && !s.synced;
+    if (never) H.dropEmptyTab(s.fid);
     H.renderTabs();
+    say("", false);
     render();
-    if (!(opts && opts.silent)) H.toast(T().left_you);
+    if (!(opts && opts.silent)) H.toast(never ? T().stopped : T().left_you);
+  }
+  function cancelWaiting() { if (!waiting) return; waiting = null; setWaiting(false); say("", false); }
+  function setWaiting(on) {
+    const c = $("lvCancelWait");
+    if (c) c.hidden = !on;
+    for (const id of ["lvGo", "lvJoinGo", "lvPasteGo"]) $(id).disabled = on;
   }
 
   /* ---------- the bar above the tabs and the dialog ---------- */
@@ -392,8 +521,9 @@
     if (!navigator.onLine) return { kind: "warn", text: t.s_offline };
     const n = remoteCount();
     if (n > 0) return { kind: "ok", text: t.s_people(n + 1) };
-    if (S.relays.open === 0 && Date.now() - S.t0 > NORELAY_MS) return { kind: "err", text: t.err_relays };
-    if (S.peerFail) return { kind: "warn", text: t.err_peer };
+    if (S.role === "guest" && !S.synced && Date.now() - S.t0 > JOIN_MS()) return { kind: "err", text: S.peerFail ? t.err_peer : t.err_nobody, retry: true };
+    if (S.relays.open === 0 && Date.now() - S.t0 > NORELAY_MS) return { kind: "err", text: t.err_relays, retry: true };
+    if (S.peerFail) return { kind: "warn", text: t.err_peer, retry: true };
     if (S.relays.open === 0) return { kind: "", text: t.connecting };
     return { kind: "", text: S.role === "host" ? t.s_waiting_host : t.s_waiting_guest };
   }
@@ -403,12 +533,13 @@
     if (!bar) return;
     const t = T(), st = stateText();
     const list = S ? people() : [];
-    const key = [!!S, st.kind, st.text, list.map((p) => p.id + p.name + p.color).join(","), S && S.relays.open, S && S.relays.total, S && S.fid].join("|");
+    const key = [!!S, st.kind, st.text, list.map((p) => p.id + p.name + p.color).join(","), !!st.retry, S && S.relays.open, S && S.relays.total, S && S.fid].join("|");
     if (key === sig) return;
     sig = key;
     bar.hidden = !S;
     bar.dataset.kind = st.kind;
-    $("liveMsg").textContent = st.text;
+    if ($("liveMsg").textContent !== st.text) $("liveMsg").textContent = st.text;
+    $("liveRetry").hidden = !st.retry;
     const box = $("livePeople");
     box.textContent = "";
     for (const p of list) {
@@ -418,14 +549,15 @@
       chip.title = p.me ? t.you : p.name;
       const dot = document.createElement("i"); dot.setAttribute("aria-hidden", "true");
       chip.appendChild(dot);
-      chip.appendChild(document.createTextNode(p.me ? t.you + " (" + p.name + ")" : p.name));
+      const nameEl = document.createElement("bdi"); nameEl.textContent = p.name;
+      if (p.me) chip.append(t.you + " (", nameEl, ")"); else chip.appendChild(nameEl);
       box.appendChild(chip);
     }
     // the dialog's running view
     if ($("lvRun")) {
       $("lvLink").value = S ? linkOf(S) : "";
       $("lvRelays").textContent = S ? t.relays(S.relays.open) : "";
-      $("lvStatus").textContent = S ? st.text : $("lvStatus").textContent;
+      if (S) $("lvStatus").textContent = st.text;
     }
     H.renderTabs();
   }
@@ -475,7 +607,8 @@
   }
 
   function parseLink(text) {
-    const m = LINK_RE.exec(String(text || ""));
+    const str = String(text || ""), at = str.indexOf("#");   // a whole link, maybe with punctuation a chat app added
+    const m = at < 0 ? null : LINK_RE.exec(str.slice(at).replace(/[\s.,;:!?)\]>"']+$/, ""));
     return m ? { roomId: m[1].toLowerCase(), pass: m[2].toLowerCase() } : null;
   }
   function clearHash() { if (LINK_RE.test(location.hash)) { try { history.replaceState(null, "", location.pathname + location.search); } catch {} } }
@@ -497,9 +630,12 @@
       if (!p) return;
       const n = cleanName($("lvName2").value); saveName(n);
       pendingJoin = null;
-      begin("guest", p.roomId, p.pass, n);
+      begin("guest", p.roomId, p.pass, n).then(() => { if (!S && pendingJoin && $("liveDlg").open) openDlg("join"); });
     });
-    $("lvJoinCancel").addEventListener("click", () => { pendingJoin = null; $("liveDlg").close(); });
+    $("liveRetry").addEventListener("click", retry);
+    $("lvCancelWait").addEventListener("click", () => { cancelWaiting(); $("liveDlg").close(); });
+    window.addEventListener("pagehide", (e) => { if (S && !e.persisted) { try { S.aw.setLocalState(null); } catch {} for (const r of S.rooms) { try { r.room.leave(); } catch {} } } });
+    $("lvJoinCancel").addEventListener("click", () => { cancelWaiting(); pendingJoin = null; $("liveDlg").close(); });
     $("lvPasteGo").addEventListener("click", () => {
       const p = parseLink($("lvPaste").value);
       if (!p) { say(T().err_link, true); return; }
@@ -511,7 +647,7 @@
     $("liveCopy").addEventListener("click", copyLink);
     $("liveLeave").addEventListener("click", () => leave());
     $("liveDlg").addEventListener("click", (e) => { const r = $("liveDlg").getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) $("liveDlg").close(); });
-    $("liveDlg").addEventListener("close", () => { if (!S) pendingJoin = null; });
+    $("liveDlg").addEventListener("close", () => { cancelWaiting(); if (!S) pendingJoin = null; });
     window.addEventListener("hashchange", fromHash);
     window.addEventListener("online", () => { sig = ""; render(); if (S && remoteCount() === 0) rejoin(); });
     window.addEventListener("offline", () => { sig = ""; render(); });

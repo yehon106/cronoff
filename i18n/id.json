@@ -538,7 +538,7 @@
  "live.s_waiting_host": "Waiting for others. Send them the link.",
  "live.s_waiting_guest": "Looking for the person who invited you. They need to keep Cronoff open.",
  "live.err_relays": "Could not reach the free connection servers. They may be blocked on this network, or down. Try another network or try again later.",
- "live.err_peer": "Found the other person but could not connect directly. Some networks and firewalls block this. Try another network.",
+ "live.err_peer": "Orang lain ditemukan tetapi tidak bisa terhubung langsung. Tekan Coba lagi. Jika masih gagal, ganti jaringan di salah satu perangkat (misalnya dari Wi-Fi ke data seluler).",
  "live.err_offline_start": "You are offline. Live editing needs the internet to find the other person. Connect and try again.",
  "live.err_nowebrtc": "This browser cannot do live editing (it needs WebRTC and a secure page).",
  "live.err_lib": "Could not load the live editing code. Check your connection and try again.",
@@ -640,5 +640,10 @@
  "live.paste_big": "Tidak ditambahkan: teks bersama maksimal {max} karakter. Tidak ada yang terputus.",
  "live.over_copy": "Terlalu besar untuk dibagikan (batas {max} karakter). Teks lengkap Anda ada di tab baru.",
  "live.msg_big": "Sebuah pembaruan terlalu besar untuk dikirim. Yang lain tidak menerimanya.",
- "live.msg_big_in": "Pembaruan dari orang lain terlalu besar dan tidak diterapkan."
+ "live.msg_big_in": "Pembaruan dari orang lain terlalu besar dan tidak diterapkan.",
+ "live.err_nobody": "Tidak ada yang menjawab. Tautan mungkin salah atau lama, atau orang lain menutup Cronoff. Tekan Coba lagi atau minta tautan baru.",
+ "live.err_flood": "Seseorang mengirim terlalu banyak terlalu cepat dan diputus dari Anda.",
+ "live.stopped": "Berhenti bergabung.",
+ "live.retry": "Coba lagi",
+ "live.privacy": "Orang lain di sesi dapat melihat alamat IP Anda. Server koneksi gratis melihat IP Anda, nama ruang yang di-hash, dan waktu, bukan kode Anda. Suntingan mereka disimpan di tab Anda dan, jika sinkronisasi cloud aktif, diunggah ke akun Anda."
 }

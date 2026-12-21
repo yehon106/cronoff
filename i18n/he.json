@@ -538,7 +538,7 @@
  "live.s_waiting_host": "Waiting for others. Send them the link.",
  "live.s_waiting_guest": "Looking for the person who invited you. They need to keep Cronoff open.",
  "live.err_relays": "Could not reach the free connection servers. They may be blocked on this network, or down. Try another network or try again later.",
- "live.err_peer": "Found the other person but could not connect directly. Some networks and firewalls block this. Try another network.",
+ "live.err_peer": "האדם השני נמצא אך לא ניתן היה להתחבר ישירות. לחצו על ניסיון חוזר. אם זה עדיין נכשל, החליפו רשת באחד המכשירים (למשל מ-Wi-Fi לנתונים סלולריים).",
  "live.err_offline_start": "You are offline. Live editing needs the internet to find the other person. Connect and try again.",
  "live.err_nowebrtc": "This browser cannot do live editing (it needs WebRTC and a secure page).",
  "live.err_lib": "Could not load the live editing code. Check your connection and try again.",
@@ -640,5 +640,10 @@
  "live.paste_big": "לא נוסף: הטקסט המשותף מוגבל ל־{max} תווים. אף אחד לא נותק.",
  "live.over_copy": "גדול מדי לשיתוף (מגבלה: {max} תווים). הטקסט המלא שלך נמצא בכרטיסייה חדשה.",
  "live.msg_big": "עדכון היה גדול מדי לשליחה. האחרים לא קיבלו אותו.",
- "live.msg_big_in": "עדכון ממשתתף אחר היה גדול מדי ולא הוחל."
+ "live.msg_big_in": "עדכון ממשתתף אחר היה גדול מדי ולא הוחל.",
+ "live.err_nobody": "אף אחד לא ענה. ייתכן שהקישור שגוי או ישן, או שהאדם השני סגר את Cronoff. לחצו על ניסיון חוזר, או בקשו קישור חדש.",
+ "live.err_flood": "מישהו שלח יותר מדי מהר מדי ונותק מכם.",
+ "live.stopped": "ההצטרפות הופסקה.",
+ "live.retry": "ניסיון חוזר",
+ "live.privacy": "אחרים בשיחה יכולים לראות את כתובת ה-IP שלכם. שרתי החיבור החינמיים רואים את כתובת ה-IP, שם חדר מוצפן ואת הזמן, לא את הקוד. העריכות שלהם נשמרות בלשונית שלכם, ואם הסנכרון לענן פעיל, מועלות לחשבון שלכם."
 }

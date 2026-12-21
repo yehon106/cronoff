@@ -538,7 +538,7 @@
  "live.s_waiting_host": "Waiting for others. Send them the link.",
  "live.s_waiting_guest": "Looking for the person who invited you. They need to keep Cronoff open.",
  "live.err_relays": "Could not reach the free connection servers. They may be blocked on this network, or down. Try another network or try again later.",
- "live.err_peer": "Found the other person but could not connect directly. Some networks and firewalls block this. Try another network.",
+ "live.err_peer": "Die andere Person wurde gefunden, aber keine direkte Verbindung möglich. Tippe auf Erneut versuchen. Wenn es weiter scheitert, wechsle auf einem Gerät das Netzwerk (z. B. von WLAN zu mobilen Daten).",
  "live.err_offline_start": "You are offline. Live editing needs the internet to find the other person. Connect and try again.",
  "live.err_nowebrtc": "This browser cannot do live editing (it needs WebRTC and a secure page).",
  "live.err_lib": "Could not load the live editing code. Check your connection and try again.",
@@ -640,5 +640,10 @@
  "live.paste_big": "Nicht eingefügt: Der geteilte Text fasst höchstens {max} Zeichen. Niemand wurde getrennt.",
  "live.over_copy": "Zu groß zum Teilen (Grenze {max} Zeichen). Dein ganzer Text steht in einem neuen Tab.",
  "live.msg_big": "Eine Änderung war zu groß zum Senden. Die anderen haben sie nicht erhalten.",
- "live.msg_big_in": "Eine Änderung einer anderen Person war zu groß und wurde nicht übernommen."
+ "live.msg_big_in": "Eine Änderung einer anderen Person war zu groß und wurde nicht übernommen.",
+ "live.err_nobody": "Niemand hat geantwortet. Der Link ist vielleicht falsch oder alt, oder die andere Person hat Cronoff geschlossen. Tippe auf Erneut versuchen oder frage nach einem neuen Link.",
+ "live.err_flood": "Jemand hat zu viel zu schnell gesendet und wurde von dir getrennt.",
+ "live.stopped": "Beitritt abgebrochen.",
+ "live.retry": "Erneut versuchen",
+ "live.privacy": "Andere in der Sitzung können deine IP-Adresse sehen. Die kostenlosen Verbindungsserver sehen deine IP, einen gehashten Raumnamen und die Zeit, nicht deinen Code. Ihre Änderungen werden in deinem Tab gespeichert und bei aktiver Cloud-Synchronisierung in dein Konto hochgeladen."
 }

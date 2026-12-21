@@ -538,7 +538,7 @@
  "live.s_waiting_host": "Waiting for others. Send them the link.",
  "live.s_waiting_guest": "Looking for the person who invited you. They need to keep Cronoff open.",
  "live.err_relays": "Could not reach the free connection servers. They may be blocked on this network, or down. Try another network or try again later.",
- "live.err_peer": "Found the other person but could not connect directly. Some networks and firewalls block this. Try another network.",
+ "live.err_peer": "相手は見つかりましたが直接接続できませんでした。「再試行」を押してください。それでも失敗する場合は、片方の端末でネットワークを切り替えてください（例: Wi-Fi からモバイルデータへ）。",
  "live.err_offline_start": "You are offline. Live editing needs the internet to find the other person. Connect and try again.",
  "live.err_nowebrtc": "This browser cannot do live editing (it needs WebRTC and a secure page).",
  "live.err_lib": "Could not load the live editing code. Check your connection and try again.",
@@ -640,5 +640,10 @@
  "live.paste_big": "追加できません：共有テキストは最大 {max} 文字です。誰も切断されていません。",
  "live.over_copy": "共有するには大きすぎます（上限 {max} 文字）。全文は新しいタブにあります。",
  "live.msg_big": "更新が大きすぎて送信できませんでした。他の人には届いていません。",
- "live.msg_big_in": "他の人の更新が大きすぎたため、適用されませんでした。"
+ "live.msg_big_in": "他の人の更新が大きすぎたため、適用されませんでした。",
+ "live.err_nobody": "応答がありません。リンクが間違っているか古い、または相手が Cronoff を閉じた可能性があります。「再試行」を押すか、新しいリンクをもらってください。",
+ "live.err_flood": "大量のデータを速すぎる速度で送った相手を切断しました。",
+ "live.stopped": "参加を中止しました。",
+ "live.retry": "再試行",
+ "live.privacy": "セッションの他の参加者はあなたの IP アドレスを確認できます。無料の接続サーバーには IP、ハッシュ化されたルーム名、時刻が見えますが、コードは見えません。相手の編集はあなたのタブに保存され、クラウド同期がオンならアカウントにアップロードされます。"
 }

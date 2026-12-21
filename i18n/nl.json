@@ -538,7 +538,7 @@
  "live.s_waiting_host": "Waiting for others. Send them the link.",
  "live.s_waiting_guest": "Looking for the person who invited you. They need to keep Cronoff open.",
  "live.err_relays": "Could not reach the free connection servers. They may be blocked on this network, or down. Try another network or try again later.",
- "live.err_peer": "Found the other person but could not connect directly. Some networks and firewalls block this. Try another network.",
+ "live.err_peer": "De ander is gevonden, maar direct verbinden lukte niet. Druk op Opnieuw proberen. Lukt het nog niet, wissel dan op één apparaat van netwerk (bijvoorbeeld van wifi naar mobiele data).",
  "live.err_offline_start": "You are offline. Live editing needs the internet to find the other person. Connect and try again.",
  "live.err_nowebrtc": "This browser cannot do live editing (it needs WebRTC and a secure page).",
  "live.err_lib": "Could not load the live editing code. Check your connection and try again.",
@@ -640,5 +640,10 @@
  "live.paste_big": "Niet toegevoegd: de gedeelde tekst kan maximaal {max} tekens bevatten. Niemand is losgekoppeld.",
  "live.over_copy": "Te groot om te delen (limiet {max} tekens). Je volledige tekst staat in een nieuw tabblad.",
  "live.msg_big": "Een wijziging was te groot om te verzenden. De anderen hebben haar niet ontvangen.",
- "live.msg_big_in": "Een wijziging van iemand anders was te groot en is niet toegepast."
+ "live.msg_big_in": "Een wijziging van iemand anders was te groot en is niet toegepast.",
+ "live.err_nobody": "Niemand antwoordde. De link is misschien fout of oud, of de ander heeft Cronoff gesloten. Druk op Opnieuw proberen of vraag een nieuwe link.",
+ "live.err_flood": "Iemand stuurde te veel te snel en is van je losgekoppeld.",
+ "live.stopped": "Deelnemen gestopt.",
+ "live.retry": "Opnieuw proberen",
+ "live.privacy": "Anderen in de sessie kunnen je IP-adres zien. De gratis verbindingsservers zien je IP, een gehashte kamernaam en de tijd, niet je code. Hun wijzigingen worden in je tabblad opgeslagen en, als cloudsync aanstaat, naar je account geüpload."
 }

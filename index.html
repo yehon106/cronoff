@@ -187,6 +187,7 @@
   #liveBar button { padding: 4px 12px; font-size: 12.5px; }
   #liveBar .liveWarn { flex: 1 1 100%; color: var(--muted); font-size: 11.5px; }
   .liveChip { display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border: 1px solid var(--rc); border-radius: 999px; font-size: 11.5px; max-width: 160px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .liveChip bdi, .cm-rc::after { unicode-bidi: isolate; }
   .liveChip i { width: 8px; height: 8px; border-radius: 50%; background: var(--rc); flex: 0 0 auto; }
   .ftab .liveDot { width: 7px; height: 7px; border-radius: 50%; background: #3b8c3a; display: inline-block; margin-inline-end: 5px; }
   .cm-rc { box-shadow: -2px 0 0 var(--rc); position: relative; }
@@ -1051,9 +1052,10 @@
       <button id="shFork" type="button" hidden title="Make your own editable copy of this tab" data-i18n="ui.fork" data-i18n-title="ui.make_your_own_editable_copy_of">Fork</button>
       <button id="shDismiss" type="button" hidden aria-label="Dismiss this message" title="Dismiss" data-i18n-title="ui.dismiss" data-i18n-aria-label="ui.dismiss_this_message">&times;</button>
     </div>
-    <div id="liveBar" role="status" hidden>
-      <span id="liveMsg" class="liveMsg"></span>
+    <div id="liveBar" hidden>
+      <span id="liveMsg" class="liveMsg" role="status"></span>
       <span id="livePeople" class="livePeople"></span>
+      <button id="liveRetry" type="button" data-i18n="live.retry" hidden>Retry</button>
       <button id="liveCopy" type="button" data-i18n="ui.copy_link">Copy link</button>
       <button id="liveLeave" type="button" data-i18n="live.leave">Leave</button>
       <span class="liveWarn" data-i18n="live.bar_warn">Anyone with the link can change this code. Check it before you run it.</span>
@@ -1191,6 +1193,7 @@
   <h2 id="lvTitle" data-i18n="live.dlg_title">Live pair coding</h2>
   <div id="lvStart">
     <p data-i18n="live.intro">Edit this tab together with someone else and see each other's cursors. The code goes straight between your devices. Each person runs the code on their own device, and nothing runs by itself.</p>
+    <p class="lvWarn" data-i18n="live.privacy">Others in the session can see your IP address. The free connection servers see your IP address, a hashed room name and the time, not your code. Their edits are saved in your tab and, if cloud sync is on, uploaded to your account.</p>
     <p class="lvWarn" data-i18n="live.warn">Anyone with the link can join and change this code. Share the link only with people you trust, and check the code before you run it.</p>
     <label class="shLbl" for="lvName" data-i18n="live.name_label">Your name</label>
     <input id="lvName" type="text" maxlength="24" autocomplete="off" spellcheck="false">
@@ -1200,6 +1203,7 @@
   </div>
   <div id="lvJoin" hidden>
     <p data-i18n="live.join_text">Someone invited you to edit a tab together. You will get a new tab, and the others will see your name and cursor.</p>
+    <p class="lvWarn" data-i18n="live.privacy">Others in the session can see your IP address. The free connection servers see your IP address, a hashed room name and the time, not your code. Their edits are saved in your tab and, if cloud sync is on, uploaded to your account.</p>
     <p class="lvWarn" data-i18n="live.warn">Anyone with the link can join and change this code. Share the link only with people you trust, and check the code before you run it.</p>
     <label class="shLbl" for="lvName2" data-i18n="live.name_label">Your name</label>
     <input id="lvName2" type="text" maxlength="24" autocomplete="off" spellcheck="false">
@@ -1213,6 +1217,7 @@
     <div class="row"><button id="lvClose3" type="button" data-i18n="ui.close">Close</button><button id="lvLeave" type="button" data-i18n="live.leave">Leave</button><button id="lvCopy" type="button" class="primary" data-i18n="ui.copy_link">Copy link</button></div>
   </div>
   <div id="lvStatus" role="status"></div>
+  <div class="row"><button id="lvCancelWait" type="button" data-i18n="live.cancel" hidden>Cancel</button></div>
 </dialog>
 <section id="histDlg" role="region" aria-labelledby="histTitle">
   <div class="histHead"><h2 id="histTitle" data-i18n="ui.history">History</h2><button id="histClose" type="button" aria-label="Close history" title="Close" data-i18n-title="ui.close" data-i18n-aria-label="ui.close_history">&times;</button></div>
@@ -12899,7 +12904,10 @@ box-shadow|Shadow
       s_waiting_host: t("live.s_waiting_host", "Waiting for others. Send them the link."),
       s_waiting_guest: t("live.s_waiting_guest", "Looking for the person who invited you. They need to keep Cronoff open."),
       err_relays: t("live.err_relays", "Could not reach the free connection servers. They may be blocked on this network, or down. Try another network or try again later."),
-      err_peer: t("live.err_peer", "Found the other person but could not connect directly. Some networks and firewalls block this. Try another network."),
+      err_peer: t("live.err_peer", "Found the other person but could not connect directly. Press Retry. If it still fails, switch network on one device (for example from Wi-Fi to phone data)."),
+      err_nobody: t("live.err_nobody", "Nobody answered. The link may be wrong or old, or the other person closed Cronoff. Press Retry, or ask for a new link."),
+      err_flood: t("live.err_flood", "Someone sent too much too fast and was disconnected from you."),
+      stopped: t("live.stopped", "Stopped joining."),
       err_offline_start: t("live.err_offline_start", "You are offline. Live editing needs the internet to find the other person. Connect and try again."),
       err_nowebrtc: t("live.err_nowebrtc", "This browser cannot do live editing (it needs WebRTC and a secure page)."),
       err_lib: t("live.err_lib", "Could not load the live editing code. Check your connection and try again."),
@@ -12947,6 +12955,18 @@ box-shadow|Shadow
       files[i].name = uniqueName(n, i);
       saveFiles(); renderTabs(); refresh(); syncLang(); updatePaneHeads();
     },
+    dropEmptyTab: (id) => {                        // the tab made for a join that never happened
+      const i = files.findIndex((f) => f.id === id);
+      if (i < 0 || files.length < 2 || files[i].code) return;
+      delete bufs[id];
+      files.splice(i, 1);
+      if (i < active) active -= 1;
+      active = Math.min(active, files.length - 1);
+      if (curSplit() !== "none" && (pane[0] === i || pane[1] === i)) { L.split = "none"; pane[0] = active; pane[1] = -1; focus = 0; }
+      else for (let n = 0; n < 2; n++) if (pane[n] > i) pane[n] -= 1;
+      shown[0] = null; shown[1] = null;
+      switchTo(active); saveFiles();
+    },
     renderTabs: () => renderTabs(),
     setLiveExt: (ext) => eds.forEach((ed) => ed.setLiveExt(ext)),
     toast: (m) => window.CronoffShare.toast(m),
@@ -12979,6 +12999,6 @@ box-shadow|Shadow
   }
 </script>
 <script src="/github.js" defer></script>
-<script src="/collab.js" defer></script>
+<script src="collab.js" defer></script>
 </body>
 </html>

@@ -538,7 +538,7 @@
  "live.s_waiting_host": "Waiting for others. Send them the link.",
  "live.s_waiting_guest": "Looking for the person who invited you. They need to keep Cronoff open.",
  "live.err_relays": "Could not reach the free connection servers. They may be blocked on this network, or down. Try another network or try again later.",
- "live.err_peer": "Found the other person but could not connect directly. Some networks and firewalls block this. Try another network.",
+ "live.err_peer": "A outra pessoa foi encontrada, mas não foi possível conectar diretamente. Toque em Tentar novamente. Se ainda falhar, mude de rede em um aparelho (por exemplo, de Wi-Fi para dados móveis).",
  "live.err_offline_start": "You are offline. Live editing needs the internet to find the other person. Connect and try again.",
  "live.err_nowebrtc": "This browser cannot do live editing (it needs WebRTC and a secure page).",
  "live.err_lib": "Could not load the live editing code. Check your connection and try again.",
@@ -640,5 +640,10 @@
  "live.paste_big": "Não adicionado: o texto compartilhado aceita no máximo {max} caracteres. Ninguém foi desconectado.",
  "live.over_copy": "Grande demais para compartilhar (limite de {max} caracteres). Seu texto completo está em uma nova aba.",
  "live.msg_big": "Uma atualização era grande demais para enviar. Os outros não a receberam.",
- "live.msg_big_in": "Uma atualização de outra pessoa era grande demais e não foi aplicada."
+ "live.msg_big_in": "Uma atualização de outra pessoa era grande demais e não foi aplicada.",
+ "live.err_nobody": "Ninguém respondeu. O link pode estar errado ou antigo, ou a outra pessoa fechou o Cronoff. Toque em Tentar novamente ou peça um novo link.",
+ "live.err_flood": "Alguém enviou demais e rápido demais e foi desconectado de você.",
+ "live.stopped": "Entrada cancelada.",
+ "live.retry": "Tentar novamente",
+ "live.privacy": "Os outros na sessão podem ver seu endereço IP. Os servidores de conexão gratuitos veem seu IP, um nome de sala com hash e o horário, não seu código. As edições deles são salvas na sua aba e, se a sincronização na nuvem estiver ativa, enviadas para sua conta."
 }

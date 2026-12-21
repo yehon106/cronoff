@@ -538,7 +538,7 @@
  "live.s_waiting_host": "Waiting for others. Send them the link.",
  "live.s_waiting_guest": "Looking for the person who invited you. They need to keep Cronoff open.",
  "live.err_relays": "Could not reach the free connection servers. They may be blocked on this network, or down. Try another network or try again later.",
- "live.err_peer": "Found the other person but could not connect directly. Some networks and firewalls block this. Try another network.",
+ "live.err_peer": "L’autre personne a été trouvée, mais la connexion directe a échoué. Appuyez sur Réessayer. Si cela échoue encore, changez de réseau sur un appareil (par exemple du Wi-Fi aux données mobiles).",
  "live.err_offline_start": "You are offline. Live editing needs the internet to find the other person. Connect and try again.",
  "live.err_nowebrtc": "This browser cannot do live editing (it needs WebRTC and a secure page).",
  "live.err_lib": "Could not load the live editing code. Check your connection and try again.",
@@ -640,5 +640,10 @@
  "live.paste_big": "Non ajouté : le texte partagé contient au maximum {max} caractères. Personne n'a été déconnecté.",
  "live.over_copy": "Trop grand à partager (limite : {max} caractères). Votre texte complet est dans un nouvel onglet.",
  "live.msg_big": "Une mise à jour était trop grande pour être envoyée. Les autres ne l'ont pas reçue.",
- "live.msg_big_in": "Une mise à jour d'une autre personne était trop grande et n'a pas été appliquée."
+ "live.msg_big_in": "Une mise à jour d'une autre personne était trop grande et n'a pas été appliquée.",
+ "live.err_nobody": "Personne n’a répondu. Le lien est peut-être faux ou ancien, ou l’autre personne a fermé Cronoff. Appuyez sur Réessayer ou demandez un nouveau lien.",
+ "live.err_flood": "Quelqu’un a envoyé trop de données trop vite et a été déconnecté de vous.",
+ "live.stopped": "Tentative de connexion arrêtée.",
+ "live.retry": "Réessayer",
+ "live.privacy": "Les autres participants peuvent voir votre adresse IP. Les serveurs de connexion gratuits voient votre IP, un nom de salle haché et l’heure, pas votre code. Leurs modifications sont enregistrées dans votre onglet et, si la synchronisation cloud est activée, envoyées sur votre compte."
 }
