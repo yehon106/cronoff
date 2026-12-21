@@ -29,7 +29,7 @@ const bodyStart = html.indexOf("<body>"), bodyEnd = html.indexOf('<script id="w-
 const body = html.slice(bodyStart, bodyEnd);
 for (const m of body.matchAll(/<(\w+)((?:\s[^<>]*)?)>/g)) {
   const [tag, name, attrs] = [m[0], m[1], m[2]];
-  const own = /\sdata-i18n="([^"]+)"/.exec(attrs);
+  const own = /\sdata-i18n(?:-html)?="([^"]+)"/.exec(attrs);
   if (own) {
     const close = body.indexOf("</" + name + ">", m.index + tag.length);
     add(own[1], unescapeHtml(body.slice(m.index + tag.length, close)).trim(), "<" + name + ">");
@@ -84,6 +84,16 @@ const load = (code) => {
 };
 const ph = (s) => (String(s).match(/\{\w+\}/g) || []).sort().join(",");
 const tags = (s) => (String(s).match(/<\/?[a-z][^>]*>/gi) || []).join("");
+// Words that really are the same as English. Add a key here only after a person checked that the language uses the English word.
+const SAME_ALL = new Set(["ui.regex", "panel.stdin", "group.GitHub"]);
+const SAME_SOME = {
+  "live.btn": "de nl", "tests.test_n": "fr de it nl pl tr", "coach.hint_text": "nl",
+  "ui.debug": "it id", "ui.format": "id", "ui.tests": "fr de nl", "ui.hint": "nl", "ui.layout": "de pt", "ui.preset": "id", "ui.font": "id", "ui.fork": "it id vi",
+  "ui.input_stdin": "it", "ui.variables": "es fr", "ui.output": "it", "ui.input": "it", "ui.panels": "de", "ui.versions": "fr", "ui.conflict": "nl", "ui.password": "it",
+  "panel.editor": "es de it pt nl id", "panel.terminal": "es fr de pt nl pl tr id vi", "panel.output": "it", "panel.debug": "it id", "theme.system": "de", "coach.input": "it",
+  "group.Editor": "es de it pt nl id", "group.Tabs": "de", "group.General": "es", "group.Debug": "it id", "cmd.debug": "it id", "group.Layout": "de pt", "group.Output": "it", "group.File": "it id",
+};
+const mayMatch = (code, k) => SAME_ALL.has(k) || (SAME_SOME[k] || "").split(" ").includes(code);
 const en = load("en");
 if (en) {
   for (const [k, v] of expected) {
@@ -102,6 +112,9 @@ if (en) {
       if (ph(d[k]) !== ph(en[k])) { if (bad++ < 5) fail(`${code}.json "${k}" has placeholders ${ph(d[k]) || "(none)"} but English has ${ph(en[k]) || "(none)"}`); }
       if (tags(d[k]) !== tags(en[k])) { if (bad++ < 5) fail(`${code}.json "${k}" has different HTML tags than English`); }
     }
+    let same = 0;
+    for (const k of Object.keys(en)) if (d[k] === en[k] && !mayMatch(code, k)) { if (same++ < 5) fail(`${code}.json "${k}" is still English: ${JSON.stringify(en[k])}`); }
+    if (same > 5) fail(`${code}.json: ${same} untranslated keys in total`);
     for (const k of Object.keys(d)) if (!(k in en)) { if (extra++ < 5) fail(`${code}.json has "${k}" which English does not have`); }
     if (missing > 5) fail(`${code}.json: ${missing} keys missing in total`);
   }

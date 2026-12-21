@@ -53,11 +53,11 @@
   #scrim { display: none; }
   .sidehead { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
   .sidehead b { font-size: 15px; }
-  .sidehead .iconbtn { margin-left: auto; }
+  .sidehead .iconbtn { margin-inline-start: auto; }
   .sec { display: flex; flex-direction: column; gap: 2px; padding: 10px 8px; border-bottom: 1px solid var(--line); }
   .sec > h3 { margin: 0 4px 4px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   #secApp:not(:has(.sbtn:not([hidden]))) { display: none; }
-  .sbtn { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; border: 0; background: transparent; color: var(--ink); padding: 7px 8px; border-radius: var(--radius); font: inherit; font-size: 13px; font-weight: 500; text-decoration: none; cursor: pointer; }
+  .sbtn { display: flex; align-items: center; gap: 8px; width: 100%; text-align: start; border: 0; background: transparent; color: var(--ink); padding: 7px 8px; border-radius: var(--radius); font: inherit; font-size: 13px; font-weight: 500; text-decoration: none; cursor: pointer; }
   .sbtn:hover:not(:disabled) { background: rgba(127,127,127,.16); border: 0; }
   .sbtn[hidden] { display: none; }
   .sbtn.danger { color: var(--err); }
@@ -65,7 +65,7 @@
   .sidefoot { margin-top: auto; padding: 10px 14px; font-size: 11.5px; color: var(--muted); display: flex; flex-direction: column; gap: 2px; }
   #helpDlg { max-width: min(92vw, 520px); max-height: 85dvh; overflow-y: auto; }
   #helpDlg h3 { margin: 14px 0 4px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-  #helpDlg ul { margin: 4px 0; padding-left: 18px; color: var(--ink); font-size: 13px; line-height: 1.6; }
+  #helpDlg ul { margin: 4px 0; padding-inline-start: 18px; color: var(--ink); font-size: 13px; line-height: 1.6; }
   #helpDlg kbd { font: 600 11.5px ui-monospace, Menlo, Consolas, monospace; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
   #helpDlg a { color: var(--accent); }
   button { font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--ink); padding: 5px 12px; border-radius: var(--radius); }
@@ -76,7 +76,7 @@
   #lang { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--edit); border: 1px solid var(--line); border-radius: var(--radius); padding: 5px 8px; cursor: pointer; }
   #lang:disabled { opacity: .4; cursor: not-allowed; }
   #run { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); padding: 5px 18px; }
-  #status { margin-left: auto; font-size: 12.5px; color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #status { margin-inline-start: auto; font-size: 12.5px; color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   main { flex: 1; min-height: 0; display: flex; }
   main[data-layout="right"]  { flex-direction: row; }
@@ -160,12 +160,12 @@
   :is(#cm, #cm2) .tn { color: var(--n); } :is(#cm, #cm2) .tc { color: var(--c); font-style: italic; }
   :is(#cm, #cm2) .cm-matchingBracket { background: rgba(120,160,255,.25); outline: 1px solid rgba(120,160,255,.35); }
   :is(#cm, #cm2) .cm-nonmatchingBracket { color: var(--err); }
-  #probBar { flex: 0 0 auto; display: block; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 6px 14px; font-size: 12.5px; font-weight: 500; color: var(--err); background: var(--bar); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #probBar { flex: 0 0 auto; display: block; width: 100%; text-align: start; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 6px 14px; font-size: 12.5px; font-weight: 500; color: var(--err); background: var(--bar); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #probBar[hidden] { display: none; }
   /* ---------- Phase 7: share links ---------- */
-  #shareBar { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 12px; font-size: 12.5px; color: var(--ink); background: var(--bar); border-bottom: 1px solid var(--line); border-left: 3px solid var(--accent); }
+  #shareBar { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 12px; font-size: 12.5px; color: var(--ink); background: var(--bar); border-bottom: 1px solid var(--line); border-inline-start: 3px solid var(--accent); }
   #shareBar[hidden] { display: none; }
-  #shareBar.err { border-left-color: var(--err); }
+  #shareBar.err { border-inline-start-color: var(--err); }
   #shareBar .shMsg { flex: 1 1 220px; min-width: 0; line-height: 1.35; }
   #shareBar button { padding: 4px 12px; font-size: 12.5px; }
   #shareBar button[hidden] { display: none; }
@@ -177,11 +177,11 @@
   #shWarn { margin: 8px 0 0; padding: 8px 10px; font-size: 12.5px; line-height: 1.4; color: var(--ink); border: 1px solid var(--err); border-radius: 6px; }
   #shUrl { font-size: 12px; }
   /* Phase 6: live pair coding */
-  #liveBar { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 12px; font-size: 12.5px; color: var(--ink); background: var(--bar); border-bottom: 1px solid var(--line); border-left: 3px solid var(--accent); }
+  #liveBar { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 12px; font-size: 12.5px; color: var(--ink); background: var(--bar); border-bottom: 1px solid var(--line); border-inline-start: 3px solid var(--accent); }
   #liveBar[hidden] { display: none; }
-  #liveBar[data-kind="err"] { border-left-color: var(--err); }
-  #liveBar[data-kind="warn"] { border-left-color: #d9a400; }
-  #liveBar[data-kind="ok"] { border-left-color: #3b8c3a; }
+  #liveBar[data-kind="err"] { border-inline-start-color: var(--err); }
+  #liveBar[data-kind="warn"] { border-inline-start-color: #d9a400; }
+  #liveBar[data-kind="ok"] { border-inline-start-color: #3b8c3a; }
   #liveBar .liveMsg { flex: 1 1 200px; min-width: 0; line-height: 1.35; }
   #liveBar .livePeople { display: flex; flex-wrap: wrap; gap: 4px; }
   #liveBar button { padding: 4px 12px; font-size: 12.5px; }
@@ -212,7 +212,7 @@
   #saveWarn button { min-height: 36px; }
   @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
   html[data-contrast="high"] #toast { outline: 2px solid var(--bg); outline-offset: 2px; border: 2px solid var(--ink); }
-  html[data-contrast="high"] #shareBar { border-left-width: 6px; }
+  html[data-contrast="high"] #shareBar { border-inline-start-width: 6px; }
   #gear { padding: 7px 10px; line-height: 1; }
   #setPanel { position: fixed; z-index: 60; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; font-size: 13px; background: var(--bar); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.45); max-width: calc(100vw - 16px); max-height: calc(100dvh - 70px); overflow-y: auto; }
   #setPanel[hidden] { display: none !important; }
@@ -221,7 +221,7 @@
   #setPanel label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
   #setPanel input { accent-color: var(--accent); }
   #retryBtn { padding: 4px 10px; font-size: 12px; }
-  #fixNote { color: var(--accent); font-size: 12px; margin-left: 8px; }
+  #fixNote { color: var(--accent); font-size: 12px; margin-inline-start: 8px; }
   #installBtn { color: var(--accent); }
   dialog a.btn { flex: 1 1 140px; text-align: center; text-decoration: none; font: inherit; font-weight: 600; font-size: 13px; padding: 9px 10px; border-radius: 6px; border: 1px solid var(--line); color: var(--ink); background: transparent; }
   dialog a.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
@@ -232,7 +232,7 @@
   /* ---------- Phase 3 + 4: tests, challenges, lessons ---------- */
   #tpDlg, #lsDlg, #chDlg { max-width: min(94vw, 680px); --tok: #2e9e49; }
   #tpList, #lsList, #chList { max-height: min(50vh, 440px); overflow-y: auto; margin: 6px 0 10px; }
-  #lsList button, #chList button { display: flex; justify-content: space-between; gap: 12px; width: 100%; text-align: left; margin: 0 0 4px; }
+  #lsList button, #chList button { display: flex; justify-content: space-between; gap: 12px; width: 100%; text-align: start; margin: 0 0 4px; }
   #lsList small, #chList small { color: var(--muted); white-space: nowrap; }
   #chDlg input[type=text], #chDlg select, #tpLimit { font: inherit; padding: 8px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
   #chDlg .chRow { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; align-items: center; }
@@ -269,7 +269,7 @@
   #exDlg { max-width: min(92vw, 520px); }
   #exLang { width: 100%; font: inherit; padding: 8px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
   #exList { height: min(50vh, 420px); overflow-y: auto; margin: 0 0 10px; }
-  #exList button { display: flex; justify-content: space-between; gap: 12px; width: 100%; text-align: left; margin: 0 0 4px; }
+  #exList button { display: flex; justify-content: space-between; gap: 12px; width: 100%; text-align: start; margin: 0 0 4px; }
   #exList small { color: var(--muted); white-space: nowrap; }
   dialog { background: var(--bar); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; max-width: min(92vw, 400px); width: 100%; }
   dialog::backdrop { background: rgba(0, 0, 0, .6); }
@@ -286,7 +286,7 @@
   dialog .seg button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
   #acctMsg { min-height: 1.3em; font-size: 13px; color: var(--err); margin-top: 6px; }
   #acctMsg.ok { color: #68d391; }
-  #setPanel button { font: inherit; font-size: 12px; padding: 4px 8px; text-align: left; }
+  #setPanel button { font: inherit; font-size: 12px; padding: 4px 8px; text-align: start; }
   #setPanel select { font: inherit; background: var(--edit); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; }
   #stdinBox { display: none; width: 100%; box-sizing: border-box; resize: vertical; font: inherit; font-size: 13px; padding: 6px 10px; color: var(--ink); background: var(--edit); border: 0; border-bottom: 1px solid var(--line); outline: none; }
   #ac { position: fixed; z-index: 70; min-width: 230px; max-width: min(92vw, 400px); background: var(--bar); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 10px 28px rgba(0, 0, 0, .5); font: 13px/1.3 ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; overflow: hidden; }
@@ -355,7 +355,7 @@
     .brand { margin: 0; }
     #lang { flex: 0 1 auto; max-width: 38vw; }
     #run { padding: 5px 14px; }
-    #status { flex: 1 1 0; text-align: right; font-size: 12px; }
+    #status { flex: 1 1 0; text-align: end; font-size: 12px; }
     #d var(--line); color: var(--ink); background: transparent; }
   dialog a.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
   #acctBtn { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -374,7 +374,7 @@
   dialog .seg button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
   #acctMsg { min-height: 1.3em; font-size: 13px; color: var(--err); margin-top: 6px; }
   #acctMsg.ok { color: #68d391; }
-  #setPanel button { font: inherit; font-size: 12px; padding: 4px 8px; text-align: left; }
+  #setPanel button { font: inherit; font-size: 12px; padding: 4px 8px; text-align: start; }
   #setPanel select { font: inherit; background: var(--edit); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; }
   #stdinBox { display: none; width: 100%; box-sizing: border-box; resize: vertical; font: inherit; font-size: 13px; padding: 6px 10px; color: var(--ink); background: var(--edit); border: 0; border-bottom: 1px solid var(--line); outline: none; }
   #ac { position: fixed; z-index: 70; min-width: 230px; max-width: min(92vw, 400px); background: var(--bar); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 10px 28px rgba(0, 0, 0, .5); font: 13px/1.3 ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; overflow: hidden; }
@@ -438,7 +438,7 @@
     .by, .brand small { display: none; }
     #lang { flex: 0 1 auto; max-width: 40vw; }
     #run { padding: 7px 16px; }
-    #status { order: 1; flex: 1 1 0; min-width: 0; margin-left: 0; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+    #status { order: 1; flex: 1 1 0; min-width: 0; margin-inline-start: 0; text-align: end; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
     #retryBtn { order: 2; }
     .hbtns { display: flex; order: 3; flex: 1 1 100%; gap: 6px; overflow-x: auto; scrollbar-width: none; }
     .hbtns::-webkit-scrollbar { display: none; }
@@ -526,11 +526,11 @@
   #setPanel .setRow > span:first-child { flex: 0 0 auto; min-width: 64px; }
   #setPanel #fontSel { flex: 1 1 150px; min-width: 0; padding: 4px 6px; }
   #setPanel #fsRange { flex: 1 1 130px; min-width: 0; margin: 0; }
-  #setPanel #fsOut { flex: 0 0 auto; min-width: 42px; text-align: right; font-variant-numeric: tabular-nums; }
+  #setPanel #fsOut { flex: 0 0 auto; min-width: 42px; text-align: end; font-variant-numeric: tabular-nums; }
   #setPanel #fsReset { flex: 0 0 auto; }
   #fontPrev { margin: 0; padding: 6px 10px; background: var(--edit); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; white-space: pre; overflow: hidden; text-overflow: ellipsis; }
   #themeGrid { --sel-ring: var(--accent); display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 6px; min-width: min(330px, calc(100vw - 60px)); }
-  #setPanel .thCard { display: flex; flex-direction: column; padding: 0; overflow: hidden; text-align: left; border: 2px solid var(--app-line); border-radius: 8px; background: var(--app-bar); color: var(--app-ink); cursor: pointer; font-size: 12px; }
+  #setPanel .thCard { display: flex; flex-direction: column; padding: 0; overflow: hidden; text-align: start; border: 2px solid var(--app-line); border-radius: 8px; background: var(--app-bar); color: var(--app-ink); cursor: pointer; font-size: 12px; }
   #setPanel .thCard:hover { border-color: var(--app-muted); }
   #setPanel .thCard[aria-checked="true"] { border-color: var(--sel-ring); box-shadow: 0 0 0 1px var(--sel-ring); }
   .thCode { display: block; padding: 7px 8px; background: var(--edit); color: var(--ink); font: 500 11.5px/1.4 ui-monospace, Menlo, Consolas, monospace; white-space: nowrap; overflow: hidden; }
@@ -686,9 +686,9 @@
   .histBody { display: flex; gap: 10px; flex: 1 1 0; min-height: 0; }
   #histList { flex: 0 0 232px; overflow: auto; display: flex; flex-direction: column; gap: 3px; border: 1px solid var(--line); border-radius: 6px; padding: 4px; background: var(--edit); }
   #histList .histEmpty { padding: 8px; }
-  .hv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; text-align: left; width: 100%; font-weight: 500; padding: 6px 8px; border-radius: 6px; border: 1px solid transparent; flex: 0 0 auto; }
+  .hv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; text-align: start; width: 100%; font-weight: 500; padding: 6px 8px; border-radius: 6px; border: 1px solid transparent; flex: 0 0 auto; }
   .hv[aria-selected=true] { background: var(--accent); color: var(--accent-ink); }
-  .hvK { margin-left: auto; font-size: 11px; opacity: .8; }
+  .hvK { margin-inline-start: auto; font-size: 11px; opacity: .8; }
   .hvL { flex: 1 1 100%; font-size: 12px; opacity: .9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #histDiff { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 6px; background: var(--edit); overflow: hidden; }
   .histCap { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 4px 10px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); }
@@ -861,6 +861,9 @@
   html[dir="rtl"] #saFind, html[dir="rtl"] #saRepl, html[dir="rtl"] #saList, html[dir="rtl"] #tpList textarea, html[dir="rtl"] #fsTree, html[dir="rtl"] #serverUrl,
   html[dir="rtl"] #pkgName, html[dir="rtl"] #dbgVars, html[dir="rtl"] #dbgStack { direction: ltr; text-align: left; }
   html[dir="rtl"] #langPick, html[dir="rtl"] #langPick option { direction: ltr; text-align: left; }
+  /* Phase 7c: program data keeps its order ("2 3" must not show as "3 2"); mixed-language titles take their own direction. */
+  html[dir="rtl"] :is(#out, #inputEl, #stdinBox, #npmName, #acctName, #acctPass, #lvPaste, .cCode, #tpList pre) { direction: ltr; unicode-bidi: isolate; text-align: left; }
+  html[dir="rtl"] :is(#lsList span, #chList span, #exList span, #cTitle, #cBody p, #cBody li) { unicode-bidi: plaintext; }
 </style>
 <script>
 /* Cronoff Phase 3: theme, font and contrast are applied here, in <head>, so the page never flashes the wrong colours.
@@ -1021,7 +1024,7 @@
   <label title="When you finish a word that is a typo we are sure about (pritn, retrun, teh, recieve), it is fixed for you. Backspace right after puts back what you typed. Your own names are never touched."><input type="checkbox" data-set="autocorrect"> <span data-i18n="ui.auto_correct_typos">Auto-correct typos</span></label>
   <label title="Type for, if, def, class... and press Tab to get the whole pattern with places to fill in (Tab moves between them)." data-i18n-title="ui.type_for_if_def_class_and"><input type="checkbox" data-set="snippets"> <span data-i18n="ui.patterns_for_if_def">Patterns (for, if, def...)</span></label>
   <label title="Optional. Leave empty to use this site's own code server. To use the server on your own computer from this page, type its address, for example http://localhost:3000 (see the local server guide)."><span data-i18n="ui.code_server_address">Code server address</span> <input id="serverUrl" type="text" placeholder="(this site)" spellcheck="false" autocapitalize="off" style="width:150px" data-i18n-placeholder="ui.this_site"></label>
-  <a href="/about.html" target="_blank" rel="noopener" style="font-size:12px;color:var(--accent)">About Cronoff</a>
+  <a href="/about.html" target="_blank" rel="noopener" style="font-size:12px;color:var(--accent)" data-i18n="ui.about">About Cronoff</a>
   <div style="font-size:11px;opacity:.6">Editor build: codemirror-6</div>
 </div>
 <div id="fsShell">
@@ -1077,7 +1080,7 @@
   </section>
   <div id="stdinPanel">
       <div class="stdinHead"><label for="stdinBox" data-i18n="ui.input_stdin">Input (stdin)</label><span id="stdinHint"></span><button id="stdinClear" type="button" title="Empty the input box" data-i18n="ui.clear" data-i18n-title="ui.empty_the_input_box">Clear</button></div>
-      <textarea id="stdinBox" rows="2" placeholder="One line per input() / cin / gets / io.read. Leave empty to type input while the program runs." aria-label="Program input (stdin)" spellcheck="false" autocomplete="off" autocapitalize="off" data-i18n-placeholder="ui.one_line_per_input_cin_gets" data-i18n-aria-label="ui.program_input_stdin"></textarea>
+      <textarea id="stdinBox" dir="ltr" rows="2" placeholder="One line per input() / cin / gets / io.read. Leave empty to type input while the program runs." aria-label="Program input (stdin)" spellcheck="false" autocomplete="off" autocapitalize="off" data-i18n-placeholder="ui.one_line_per_input_cin_gets" data-i18n-aria-label="ui.program_input_stdin"></textarea>
     </div>
     <div id="dbgPanel" data-wide="0" aria-label="Debugger panels" data-i18n-aria-label="ui.debugger_panels">
       <div id="dbgTabs" role="tablist" aria-label="Debugger panels" data-i18n-aria-label="ui.debugger_panels"><button type="button" role="tab" data-dp="vars" aria-selected="true" data-i18n="ui.variables">Variables</button><button type="button" role="tab" data-dp="stack" aria-selected="false" data-i18n="ui.call_stack">Call stack</button><button type="button" role="tab" data-dp="watch" aria-selected="false" data-i18n="ui.watch">Watch</button><button type="button" role="tab" data-dp="bps" aria-selected="false" data-i18n="ui.breakpoints">Breakpoints</button></div>
@@ -1085,7 +1088,7 @@
         <section data-dp="vars" class="sel" aria-label="Variables" data-i18n-aria-label="ui.variables"><div class="dbgHead" data-i18n="ui.variables">Variables</div><div class="dbgBody" id="dbgVars"></div></section>
         <section data-dp="stack" aria-label="Call stack" data-i18n-aria-label="ui.call_stack"><div class="dbgHead" data-i18n="ui.call_stack">Call stack</div><div class="dbgBody" id="dbgStack"></div></section>
         <section data-dp="watch" aria-label="Watch expressions" data-i18n-aria-label="ui.watch_expressions"><div class="dbgHead" data-i18n="ui.watch">Watch</div><div id="watchAdd"><input id="watchIn" type="text" placeholder="Add expression, press Enter" aria-label="Add a watch expression" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-placeholder="ui.add_expression_press_enter" data-i18n-aria-label="ui.add_a_watch_expression"></div><div class="dbgBody" id="dbgWatch"></div></section>
-        <section data-dp="bps" aria-label="Breakpoints" data-i18n-aria-label="ui.breakpoints"><div class="dbgHead">Breakpoints<button type="button" id="bpClear" title="Remove every breakpoint" data-i18n="ui.remove_all" data-i18n-title="ui.remove_every_breakpoint">Remove all</button></div><div class="dbgBody" id="dbgBps"></div></section>
+        <section data-dp="bps" aria-label="Breakpoints" data-i18n-aria-label="ui.breakpoints"><div class="dbgHead"><span data-i18n="ui.breakpoints">Breakpoints</span><button type="button" id="bpClear" title="Remove every breakpoint" data-i18n="ui.remove_all" data-i18n-title="ui.remove_every_breakpoint">Remove all</button></div><div class="dbgBody" id="dbgBps"></div></section>
       </div>
     </div>
   <section id="vizSec" aria-label="Output" data-i18n-aria-label="ui.output">
@@ -1095,10 +1098,10 @@
   </section>
   <section id="outSec">
     <div id="lyStash"><button id="copyOut" title="Copy the output text" data-i18n="ui.copy" data-i18n-title="ui.copy_the_output_text">Copy</button><button id="clear" data-i18n="ui.clear">Clear</button></div>
-    <pre id="out" class="mono" aria-live="polite"></pre>
+    <pre id="out" dir="ltr" class="mono" aria-live="polite"></pre>
     <div id="inputRow" class="mono">
       <span>input:</span>
-      <input id="inputEl" class="mono" autocomplete="off" spellcheck="false" aria-label="Input" data-i18n-aria-label="ui.input">
+      <input id="inputEl" dir="ltr" class="mono" autocomplete="off" spellcheck="false" aria-label="Input" data-i18n-aria-label="ui.input">
       <button id="send" data-i18n="ui.send">Send</button>
     </div>
   </section>
@@ -1120,7 +1123,7 @@
 </dialog>
 <dialog id="exDlg" aria-labelledby="exTitle">
   <h2 id="exTitle" data-i18n="ui.examples">Examples</h2>
-  <input type="text" id="exSearch" placeholder="Search examples" aria-label="Search examples" autocomplete="off" data-i18n-placeholder="ui.search_examples" data-i18n-aria-label="ui.search_examples">
+  <input type="text" id="exSearch" dir="auto" placeholder="Search examples" aria-label="Search examples" autocomplete="off" data-i18n-placeholder="ui.search_examples" data-i18n-aria-label="ui.search_examples">
   <select id="exLang" aria-label="Filter by language" data-i18n-aria-label="ui.filter_by_language"></select>
   <p id="exMsg" role="status"></p>
   <div id="exList"></div>
@@ -1138,7 +1141,7 @@
 <dialog id="chDlg" aria-labelledby="chTitle">
   <h2 id="chTitle" data-i18n="ui.challenges">Challenges</h2>
   <div class="chRow">
-    <input type="text" id="chSearch" placeholder="Search challenges" aria-label="Search challenges" autocomplete="off" data-i18n-placeholder="ui.search_challenges" data-i18n-aria-label="ui.search_challenges">
+    <input type="text" id="chSearch" dir="auto" placeholder="Search challenges" aria-label="Search challenges" autocomplete="off" data-i18n-placeholder="ui.search_challenges" data-i18n-aria-label="ui.search_challenges">
     <select id="chLevel" aria-label="Difficulty" data-i18n-aria-label="ui.difficulty"><option value="" data-i18n="ui.all_levels">All levels</option><option value="easy" data-i18n="ui.easy">Easy</option><option value="medium" data-i18n="ui.medium">Medium</option><option value="hard" data-i18n="ui.hard">Hard</option></select>
     <select id="chLang" aria-label="Language for the new tab" data-i18n-aria-label="ui.language_for_the_new_tab"><option value="py">Python</option><option value="js">JavaScript</option></select>
     <label><input type="checkbox" id="chHide"> <span data-i18n="ui.hide_solved">Hide solved</span></label>
@@ -1196,7 +1199,7 @@
     <p class="lvWarn" data-i18n="live.privacy">Others in the session can see your IP address. The free connection servers see your IP address, a hashed room name and the time, not your code. Their edits are saved in your tab and, if cloud sync is on, uploaded to your account.</p>
     <p class="lvWarn" data-i18n="live.warn">Anyone with the link can join and change this code. Share the link only with people you trust, and check the code before you run it.</p>
     <label class="shLbl" for="lvName" data-i18n="live.name_label">Your name</label>
-    <input id="lvName" type="text" maxlength="24" autocomplete="off" spellcheck="false">
+    <input id="lvName" dir="auto" type="text" maxlength="24" autocomplete="off" spellcheck="false">
     <div class="row"><button id="lvClose" type="button" data-i18n="ui.close">Close</button><button id="lvGo" type="button" class="primary" data-i18n="live.start">Start live session</button></div>
     <label class="shLbl" for="lvPaste" data-i18n="live.paste">Have a link? Paste it here</label>
     <div class="row"><input id="lvPaste" type="text" autocomplete="off" spellcheck="false"><button id="lvPasteGo" type="button" data-i18n="live.join">Join</button></div>
@@ -1206,7 +1209,7 @@
     <p class="lvWarn" data-i18n="live.privacy">Others in the session can see your IP address. The free connection servers see your IP address, a hashed room name and the time, not your code. Their edits are saved in your tab and, if cloud sync is on, uploaded to your account.</p>
     <p class="lvWarn" data-i18n="live.warn">Anyone with the link can join and change this code. Share the link only with people you trust, and check the code before you run it.</p>
     <label class="shLbl" for="lvName2" data-i18n="live.name_label">Your name</label>
-    <input id="lvName2" type="text" maxlength="24" autocomplete="off" spellcheck="false">
+    <input id="lvName2" dir="auto" type="text" maxlength="24" autocomplete="off" spellcheck="false">
     <div class="row"><button id="lvJoinCancel" type="button" data-i18n="live.cancel">Cancel</button><button id="lvJoinGo" type="button" class="primary" data-i18n="live.join">Join</button></div>
   </div>
   <div id="lvRun" hidden>
@@ -1238,9 +1241,9 @@
 <div id="saveWarn" role="alert" hidden><span id="saveMsg"></span><button id="saveDownload" type="button" data-i18n="backup.download">Download all tabs</button><button id="saveClose" type="button" aria-label="Close" data-i18n-aria-label="ui.close">&times;</button></div>
 <dialog id="instDlg" aria-labelledby="instTitle">
   <h2 id="instTitle" data-i18n="ui.get_cronoff_as_an_app">Get Cronoff as an app</h2>
-  <p>A real app: its own window and icon. Python, JavaScript, HTML, SQL, Lua, Ruby and C/C++ work with <b data-i18n="ui.no_internet_at_all">no internet at all</b>, and Java, C#, Go, Rust and Kotlin run on your computer when you have them installed.</p>
+  <p data-i18n-html="install.real_app">A real app: its own window and icon. Python, JavaScript, HTML, SQL, Lua, Ruby and C/C++ work with <b>no internet at all</b>, and Java, C#, Go, Rust and Kotlin run on your computer when you have them installed.</p>
   <div id="dlRow" class="row"></div>
-  <p id="dlNote">The apps are not code-signed. Windows may say "Windows protected your PC": press More info, then Run anyway. On a Mac: right-click the app, then Open. On Linux: make the file executable, then run it. On Android: open the .apk and allow \"Install unknown apps\" for your browser when asked.</p>
+  <p id="dlNote" data-i18n="install.unsigned">The apps are not code-signed. Windows may say "Windows protected your PC": press More info, then Run anyway. On a Mac: right-click the app, then Open. On Linux: make the file executable, then run it. On Android: open the .apk and allow "Install unknown apps" for your browser when asked.</p>
   <p><a id="dlAll" href="#" target="_blank" rel="noopener" style="color:var(--accent)" data-i18n="ui.all_downloads">All downloads</a></p>
   <p id="instText"></p>
   <div class="row"><button id="instBrowser" hidden title="Only a shortcut to the website: it still needs the website to open" data-i18n="ui.add_to_this_browser_instead" data-i18n-title="ui.only_a_shortcut_to_the_website">Add to this browser instead</button><button id="instClose" class="primary" data-i18n="ui.close">Close</button></div>
@@ -6152,7 +6155,7 @@ export function drawPickups(ctx) {
   }
   function showBar() {
     const q = problems[barIdx % problems.length];
-    barEl.textContent = "Line " + q.line + ": " + q.msg + (problems.length > 1 ? "   (" + (barIdx % problems.length + 1) + " of " + problems.length + ", click for next)" : "");
+    barEl.textContent = window.t("bar.line", "Line {n}: {msg}", { n: q.line, msg: q.msg }) + (problems.length > 1 ? "   " + window.t("bar.more", "({i} of {n}, click for next)", { i: barIdx % problems.length + 1, n: problems.length }) : "");
     barEl.hidden = false;
   }
   barEl.addEventListener("click", () => {
@@ -6817,6 +6820,7 @@ export function drawPickups(ctx) {
     return codeEl.gutterWidth + 28 + Math.ceil((longest + 1) * w) + 17;
   }
   // Shortest the editor may get: tall enough to show every line.
+  if (window.CronoffI18n) window.CronoffI18n.onChange(() => { applyLayout(); renderTabs(); if (problems.length) showBar(); });
   function neededEditorH() {
     const lh = parseFloat(getComputedStyle(codeEl.el).lineHeight) || 23.2;
     const lines = codeEl.value.split("\n").length;
@@ -7086,7 +7090,7 @@ export function drawPickups(ctx) {
       t.dataset.fid = f.id;
       const label = document.createElement("span");
       label.textContent = f.name;
-      label.title = (f.path ? f.path + (i === active ? " (click to rename the file)" : "") : i === active ? "Click to rename" : f.name);
+      label.title = (f.path ? f.path + (i === active ? " " + window.t("tab.rename_file", "(click to rename the file)") : "") : i === active ? window.t("tab.rename", "Click to rename") : f.name);
       if (window.CronoffLive && window.CronoffLive.isLive(f.id)) { const lv = document.createElement("span"); lv.className = "liveDot"; lv.title = window.t("live.tab_live", "Live tab"); lv.setAttribute("role", "img"); lv.setAttribute("aria-label", lv.title); t.appendChild(lv); }
       t.appendChild(label);
       if (isDirty(f)) { const u = document.createElement("span"); u.className = "udot"; u.title = window.t("tab.unsaved", "Unsaved changes"); u.setAttribute("role", "img"); u.setAttribute("aria-label", u.title); t.appendChild(u); }
@@ -9655,12 +9659,13 @@ box-shadow|Shadow
   window.addEventListener("appinstalled", () => { installEvent = null; instBtn.hidden = true; });
   function installHelp() {
     const ua = navigator.userAgent;
-    if (/Android/.test(ua)) return "Android: press \"Download for Android\", open the file, and allow installing from this browser if Android asks. Or, for only a shortcut: browser menu, \"Install app\".";
+    if (/Android/.test(ua)) return t("install.android", 'Android: press "Download for Android", open the file, and allow installing from this browser if Android asks. Or, for only a shortcut: browser menu, "Install app".');
     if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return t("install.ios", 'On this iPhone or iPad: tap the Share button, then "Add to Home Screen".');
     if (/Firefox/.test(ua)) return t("install.firefox", "Firefox on a computer cannot add web apps to the computer. Use the download above, or open Cronoff in Chrome or Edge.");
     if (/Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua)) return t("install.safari", 'To add only a shortcut in Safari on a Mac: File menu, then "Add to Dock".');
     return "";
   }
+  if (window.CronoffI18n) window.CronoffI18n.onChange(() => { if ($("instDlg").open) $("instText").textContent = installHelp(); });
   function showAppDialog() {
     const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
     const base = "https://github.com/" + DESKTOP_REPO + "/releases/latest";
@@ -9803,7 +9808,7 @@ box-shadow|Shadow
     function fmt(t) {
       const d = new Date(t), n = new Date(), y = new Date(n); y.setDate(n.getDate() - 1);
       const hm = pad(d.getHours()) + ":" + pad(d.getMinutes());
-      return d.toDateString() === n.toDateString() ? window.t("time.today", "Today {time}", { time: hm }) : d.toDateString() === y.toDateString() ? window.t("time.yesterday", "Yesterday {time}", { time: hm }) : d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + " " + hm;
+      return d.toDateString() === n.toDateString() ? window.t("time.today", "Today {time}", { time: hm }) : d.toDateString() === y.toDateString() ? window.t("time.yesterday", "Yesterday {time}", { time: hm }) : d.toLocaleDateString(window.CronoffI18n ? window.CronoffI18n.lang : undefined, { month: "short", day: "numeric" }) + " " + hm;
     }
     const toastEl = $("toast"); let toastT = 0;
     function toast(text) {
@@ -9829,6 +9834,7 @@ box-shadow|Shadow
       }
       return false;
     }
+    if (window.CronoffI18n) window.CronoffI18n.onChange(() => { setState(); });
     function setState() {
       const nc = conflictCids().length;
       let s = "saved";
@@ -10087,7 +10093,7 @@ box-shadow|Shadow
       if (!user) { if (o.manual) toast(accountsOn() ? t("sync.needs_signin", "Cloud sync needs sign-in.") : t("sync.not_setup", "Cloud sync is not set up on this site.")); return { ok: false, msg: t("sync.log_in_first", "Log in first.") }; }
       if (busy) { again = true; return { ok: false, msg: t("sync.already", "Already syncing.") }; }
       flush(); clearTimeout(cloudTimer); cloudTimer = 0;
-      if (!navigator.onLine) { offlineFlag = true; lastErr = ""; setState(); if (o.manual) toast("Offline: it will sync when the connection returns."); return { ok: false, msg: "Offline." }; }
+      if (!navigator.onLine) { offlineFlag = true; lastErr = ""; setState(); if (o.manual) toast(window.t("sync.offline_toast", "Offline: it will sync when the connection returns.")); return { ok: false, msg: "Offline." }; }
       busy = true; setState();
       let ok = false;
       try { ok = await cycle(); } catch { ok = false; lastErr = ""; }
@@ -10957,7 +10963,7 @@ box-shadow|Shadow
       }
       const list = [];
       (function walk(node, depth) { for (const c of node.children || []) { list.push([c, depth]); if (c.kind === "directory" && c.open) walk(c, depth + 1); } })(tree, 0);
-      if (!list.length) { const p = document.createElement("div"); p.className = "fsEmpty"; p.textContent = "This folder is empty. Use New file."; treeEl.appendChild(p); }
+      if (!list.length) { const p = document.createElement("div"); p.className = "fsEmpty"; p.textContent = window.t("fs.empty", "This folder is empty. Use New file."); treeEl.appendChild(p); }
       list.forEach(([c, depth], n) => {
         const i = tabOf(c.path), dirty = i >= 0 && isDirty(files[i]);
         const r = rowEl(c.name, depth, { dir: c.kind === "directory", open: c.open, cur: c.path === curPath, sel: c.path === sel, dirty, first: n === 0, title: c.path });
@@ -11577,7 +11583,7 @@ box-shadow|Shadow
       if (examples && !list.firstChild) list.textContent = t("ex.none", "No examples match. Try another search or language.");
     }
     function openExample(k, ex) {
-      if (files.length >= MAX_TABS) { $("exMsg").textContent = "All " + MAX_TABS + " tabs are in use. Close one, then try again."; return; }
+      if (files.length >= MAX_TABS) { $("exMsg").textContent = t("ex.tabs_full", "All {n} tabs are in use. Close one, then try again.", { n: MAX_TABS }); return; }
       const ext = LANGS[k].exts[0], base = k === "java" ? "Main" : ex.title.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
       files.push({ id: newFileId(), name: uniqueName(base + "." + ext, -1), code: ex.code, stdin: ex.stdin || "" });
       $("exDlg").close();
@@ -11597,7 +11603,7 @@ box-shadow|Shadow
         const r = await fetch("/examples.json");
         if (!r.ok) throw new Error(r.status);
         examples = await r.json();
-      } catch (e) { $("exMsg").textContent = "Could not load the examples. Connect once, then they work offline."; }
+      } catch (e) { $("exMsg").textContent = window.t("ex.load_failed", "Could not load the examples. Connect once, then they work offline."); }
       drawExamples();
     }
     $("exBtn").onclick = openExamples;
@@ -11833,9 +11839,9 @@ box-shadow|Shadow
         if (!t.cases.length) listEl.append(mk("p", "tNote", window.t("tests.none", "No tests yet. Press Add test, type what the program should read (Input) and what it should print (Expected output), then Run all tests.")));
         t.cases.forEach((c, i) => {
           const row = mk("div", "tpCase"), head = mk("div", "tpHead"), badge = mk("span", "tpBadge"), res = mk("div", "tpRes");
-          head.append(mk("strong", "", (c.hidden ? "Hidden test " : "Test ") + (i + 1)), badge);
+          head.append(mk("strong", "", (c.hidden ? window.t("tests.hidden_n", "Hidden test {n}", { n: i + 1 }) : window.t("tests.test_n", "Test {n}", { n: i + 1 }))), badge);
           const st = R[i] && R[i].state; badge.textContent = st ? LABEL[st] + (R[i].ms ? " \u00b7 " + R[i].ms + " ms" : "") : ""; badge.className = "tpBadge " + (st || "");
-          const one = mk("button", "", "Run"); one.type = "button"; one.title = "Run only this test";
+          const one = mk("button", "", window.t("ui.run", "Run")); one.type = "button"; one.title = window.t("tests.run_one_title", "Run only this test");
           one.onclick = () => runSome([i]);
           head.append(mk("span", "tGrow"), one);
           if (!lock) { const del = mk("button", "", window.t("dlg.delete", "Delete")); del.type = "button"; del.setAttribute("aria-label", window.t("tests.delete_n", "Delete test {n}", { n: i + 1 })); del.onclick = () => { t.cases.splice(i, 1); (last[f.id] || []).splice(i, 1); saveFiles(); drawCases(); }; head.append(del); }
@@ -11850,7 +11856,7 @@ box-shadow|Shadow
           row.append(res); detail(res, c, R[i]); listEl.append(row);
         });
         const R2 = last[f.id];
-        sumEl.textContent = R2 && R2.length ? R2.filter((x) => x && x.state === "pass").length + " of " + t.cases.length + " tests passed" : "";
+        sumEl.textContent = R2 && R2.length ? window.t("tests.passed", "{n} of {total} tests passed", { n: R2.filter((x) => x && x.state === "pass").length, total: t.cases.length }) : "";
       }
       async function runSome(idx) {
         const f = files[active];
@@ -11859,7 +11865,7 @@ box-shadow|Shadow
         const t = testsOf(f, true);
         if (!t.cases.length) { sumEl.textContent = window.t("tests.add_first", "Add a test first."); return; }
         const keep = last[f.id] && last[f.id].length === t.cases.length ? last[f.id] : (last[f.id] = t.cases.map(() => null));
-        $("tpRun").disabled = true; $("tpStop").disabled = false; sumEl.textContent = "Running...";
+        $("tpRun").disabled = true; $("tpStop").disabled = false; sumEl.textContent = window.t("tests.running", "Running...");
         const sub = { tests: { limit: t.limit, cases: idx.map((i) => t.cases[i]), rules: t.rules }, id: f.id, name: f.name, code: f.code, ch: f.ch, ls: f.ls };
         const out = await runSuite(sub, (n, st, res) => { keep[idx[n]] = res || { state: st, ms: 0 }; if (dlg.open) drawCases(); });
         $("tpRun").disabled = false; $("tpStop").disabled = true;
@@ -11941,7 +11947,7 @@ box-shadow|Shadow
           else if (kind === "ls") {
             const b = mk("div"); blocks(b, tx.body); cBody.append(b);
             const task = mk("p", "cTask"); task.append(mk("strong", "", t("coach.task", "Your task: ")), document.createTextNode(tx.task)); cBody.append(task);
-            const hint = mk("p", "cHint", "Hint: " + tx.hint); hint.id = "cHintP"; hint.hidden = true; cBody.append(hint);
+            const hint = mk("p", "cHint", t("coach.hint_text", "Hint: {hint}", { hint: tx.hint })); hint.id = "cHintP"; hint.hidden = true; cBody.append(hint);
           } else { const b = mk("div"); blocks(b, tx.text + "\n\nRead the input with " + (langOf(f.name) === "js" ? "`prompt()` and print with `console.log`." : "`input()` and print with `print`.") + " Print only the answer, no extra words. The first two tests are shown; the others are hidden."); cBody.append(b); }
           $("cHint").hidden = kind !== "ls";
           $("cReset").hidden = !ok || !it || !!f.ro;
@@ -11958,15 +11964,15 @@ box-shadow|Shadow
         if (done) cRes.append(mk("p", "cOk", kind === "ls" ? t("coach.lesson_done", "Lesson complete.") : t("coach.solved", "Solved.")));
         if (!o) return;
         const bad = o.results.filter((x) => x.state !== "pass");
-        cRes.append(mk("p", o.all ? "cOk" : "cBad", o.passed + " of " + o.results.length + " tests passed."));
+        cRes.append(mk("p", o.all ? "cOk" : "cBad", t("tests.passed", "{n} of {total} tests passed", { n: o.passed, total: o.results.length }) + "."));
         o.rules.forEach((m) => cRes.append(mk("p", "cBad", m)));
         const first = bad[0];
-        if (first) { const c = f.tests.cases[o.results.indexOf(first)], box = mk("div"); cRes.append(box); if (c) { cRes.insertBefore(mk("p", "cNote", t("coach.first_fail", "First failing test: ") + (first.hidden ? t("coach.hidden_test", "a hidden test") : t("coach.input", "Input") + " " + JSON.stringify(c.input))), box); } detail(box, c || {}, first); }
+        if (first) { const c = f.tests.cases[o.results.indexOf(first)], box = mk("div"); cRes.append(box); if (c) { cRes.insertBefore(mk("p", "cNote", t("coach.first_fail", "First failing test: ") + (first.hidden ? t("coach.hidden_test", "a hidden test") : t("coach.input", "Input") + " \u2066" + JSON.stringify(c.input) + "\u2069")), box); } detail(box, c || {}, first); }
       }
       async function check() {
         const f = files[active], kind = f.ls ? "ls" : f.ch ? "ch" : "";
         if (!kind || busy || !testable()) return;
-        $("cCheck").disabled = true; cRes.textContent = ""; cRes.append(mk("p", "cNote", "Checking..."));
+        $("cCheck").disabled = true; cRes.textContent = ""; cRes.append(mk("p", "cNote", t("tests.checking", "Checking...")));
         const it = (await load(kind), find(kind, f.ls || f.ch));
         if (it) f.tests = tests4(kind, it, f.tests && f.tests.limit);   // always the current tests, not an old saved copy
         const out = await runSuite(f);
@@ -11988,7 +11994,7 @@ box-shadow|Shadow
       };
       $("cTests").onclick = openTests;
       $("cHint").onclick = () => { const p = $("cHintP"); if (p) p.hidden = !p.hidden; };
-      $("cToggle").onclick = () => { const open = cBody.hidden; cBody.hidden = cRes.hidden = !open; $("cToggle").textContent = open ? "Hide" : "Show"; $("cToggle").setAttribute("aria-expanded", String(open)); };
+      $("cToggle").onclick = () => { const open = cBody.hidden; cBody.hidden = cRes.hidden = !open; $("cToggle").textContent = open ? t("ui.hide", "Hide") : t("coach.show", "Show"); $("cToggle").setAttribute("aria-expanded", String(open)); };
       $("cNext").onclick = () => { const f = files[active], kind = f.ls ? "ls" : "ch", list = data[kind] || [], i = list.findIndex((x) => x.id === (f.ls || f.ch)); const nx = list[i + 1]; if (nx) (kind === "ls" ? openLesson(nx.id) : openChallenge(nx.id, langOf(f.name) === "js" ? "js" : "py")); else { cRes.append(mk("p", "cOk", t("coach.last", "That was the last one. Well done!"))); } };
       new MutationObserver(coachSync).observe(tabsEl, { childList: true, subtree: true });
 
@@ -12001,7 +12007,7 @@ box-shadow|Shadow
           const it = find("ls", id); if (!ok || !it) return;
           let i = files.findIndex((f) => f.ls === id);
           if (i < 0) {
-            if (files.length >= MAX_TABS) { $("lsMsg").textContent = "All " + MAX_TABS + " tabs are in use. Close one, then try again."; return; }
+            if (files.length >= MAX_TABS) { $("lsMsg").textContent = t("ex.tabs_full", "All {n} tabs are in use. Close one, then try again.", { n: MAX_TABS }); return; }
             files.push({ id: newFileId(), name: uniqueName(id.replace(/-/g, "_") + ".py", -1), code: starterOf("ls", it), stdin: "", ls: id, tests: tests4("ls", it) });
             i = files.length - 1;
           }
@@ -12015,7 +12021,7 @@ box-shadow|Shadow
           const ext = lang === "js" ? "js" : "py";
           let i = files.findIndex((f) => f.ch === id && langOf(f.name) === ext);
           if (i < 0) {
-            if (files.length >= MAX_TABS) { $("chMsg").textContent = "All " + MAX_TABS + " tabs are in use. Close one, then try again."; return; }
+            if (files.length >= MAX_TABS) { $("chMsg").textContent = t("ex.tabs_full", "All {n} tabs are in use. Close one, then try again.", { n: MAX_TABS }); return; }
             files.push({ id: newFileId(), name: uniqueName(id.replace(/-/g, "_") + "." + ext, -1), code: starterOf("ch", it, ext), stdin: "", ch: id, tests: tests4("ch", it) });
             i = files.length - 1;
           }
@@ -12023,6 +12029,7 @@ box-shadow|Shadow
           shownFor = ""; switchTo(i); coachSync();
         });
       }
+      if (window.CronoffI18n) window.CronoffI18n.onChange(() => { shownFor = ""; coachSync(); if ($("tpDlg").open) $("tpDlg").close(); if ($("lsDlg").open) drawLessons(); if ($("chDlg").open) drawChallenges(); });
       function drawLessons() {
         const box = $("lsList"), p = progress().ls, list = data.ls || [];
         box.textContent = "";
@@ -12033,13 +12040,13 @@ box-shadow|Shadow
           if (!p[it.id] && !nextId) nextId = it.id;
           b.onclick = () => openLesson(it.id); box.append(b);
         });
-        $("lsProg").textContent = list.length ? Object.keys(p).filter((x) => list.some((l) => l.id === x)).length + " of " + list.length + " lessons done" : "";
+        $("lsProg").textContent = list.length ? window.t("ls.progress", "{n} of {total} lessons done", { n: Object.keys(p).filter((x) => list.some((l) => l.id === x)).length, total: list.length }) : "";
         $("lsGo").hidden = !nextId; $("lsGo").onclick = () => openLesson(nextId);
         $("lsGo").textContent = list.length && nextId !== list[0].id ? t("ls.continue", "Continue with the next lesson") : t("ui.start_lesson_1", "Start lesson 1");
       }
       async function openLessons() {
         $("lsMsg").textContent = ""; $("lsDlg").showModal();
-        if (!(await load("ls"))) { $("lsMsg").textContent = "Could not load the lessons. Connect once, then they work offline."; return; }
+        if (!(await load("ls"))) { $("lsMsg").textContent = window.t("ls.load_failed", "Could not load the lessons. Connect once, then they work offline."); return; }
         drawLessons();
       }
       function drawChallenges() {
@@ -12055,11 +12062,11 @@ box-shadow|Shadow
           b.onclick = () => openChallenge(it.id, $("chLang").value); box.append(b);
         }
         if (list.length && !box.firstChild) box.textContent = t("ch.none", "No challenges match. Change the search or the filters.");
-        $("chProg").textContent = list.length ? Object.keys(p).filter((x) => list.some((l) => l.id === x)).length + " of " + list.length + " solved" : "";
+        $("chProg").textContent = list.length ? window.t("ch.progress", "{n} of {total} solved", { n: Object.keys(p).filter((x) => list.some((l) => l.id === x)).length, total: list.length }) : "";
       }
       async function openChallenges() {
         $("chMsg").textContent = ""; $("chDlg").showModal();
-        if (!(await load("ch"))) { $("chMsg").textContent = "Could not load the challenges. Connect once, then they work offline."; return; }
+        if (!(await load("ch"))) { $("chMsg").textContent = window.t("ch.load_failed", "Could not load the challenges. Connect once, then they work offline."); return; }
         drawChallenges();
       }
       $("lsBtn").onclick = openLessons; $("lsClose").onclick = () => $("lsDlg").close();
@@ -12796,7 +12803,7 @@ box-shadow|Shadow
       if (!f || !f.ro) return;
       delete f.ro; noted.delete(f.id);
       saveFiles(); updateUI();                        // updateUI also calls sync() (language list, Reset and the bar come back)
-      toast("Forked: this tab is now yours to edit.");
+      toast(window.t("share.forked", "Forked: this tab is now yours to edit."));
       codeEl.focus();
     }
     btnFork.addEventListener("click", fork);
@@ -12829,9 +12836,9 @@ box-shadow|Shadow
       if (my !== seq) return;
       link = url;
       const n = url.length, long = n > MAX_LINK;
-      sizeEl.textContent = t("share.length", "Link length: {n} characters.", { n: n.toLocaleString("en-US") }) + (st.scope === "all" ? " " + t("share.tabs_count", "({n} tabs)", { n: files.length }) : "");
+      sizeEl.textContent = t("share.length", "Link length: {n} characters.", { n: n.toLocaleString(window.CronoffI18n.lang) }) + (st.scope === "all" ? " " + t("share.tabs_count", "({n} tabs)", { n: files.length }) : "");
       warnEl.hidden = !long;
-      if (long) warnEl.textContent = t("share.too_long", "This link is over {n} characters. Chat apps, email and some browsers cut links that long. Download the code as a file instead.", { n: MAX_LINK.toLocaleString("en-US") });
+      if (long) warnEl.textContent = t("share.too_long", "This link is over {n} characters. Chat apps, email and some browsers cut links that long. Download the code as a file instead.", { n: MAX_LINK.toLocaleString(window.CronoffI18n.lang) });
       btnDl.hidden = !long;
       btnDl.textContent = st.scope === "all" ? t("ui.download_all_as_zip", "Download all as zip") : t("ui.download_as_file", "Download as file");
       btnCopy.textContent = long ? t("share.copy_anyway", "Copy link anyway") : t("ui.copy_link", "Copy link");
