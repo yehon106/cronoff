@@ -629,5 +629,16 @@
  "cmd.saveVersion": "Salva versione",
  "cmd.history": "Apri cronologia",
  "cmd.syncNow": "Sincronizza ora",
- "cmd.files": "Mostra/nascondi barra laterale dei file"
+ "cmd.files": "Mostra/nascondi barra laterale dei file",
+ "coach.reset": "Ripristina il codice iniziale",
+ "coach.reset_text": "Sostituire il codice di questa scheda con il codice iniziale? Il codice attuale andrà perso.",
+ "backup.download": "Scarica tutte le schede",
+ "backup.failed": "Salvataggio non riuscito: la memoria del browser è piena o bloccata. Scarica subito il codice.",
+ "backup.corrupt": "Alcune schede salvate erano danneggiate e sono state saltate. Una copia dei vecchi dati è rimasta in questo browser.",
+ "backup.clash": "{name} è stato modificato anche in un'altra finestra. Sono state tenute entrambe le versioni.",
+ "run.output_cut": "[{n} caratteri dell'output sono stati omessi]",
+ "live.paste_big": "Non aggiunto: il testo condiviso può contenere al massimo {max} caratteri. Nessuno è stato disconnesso.",
+ "live.over_copy": "Troppo grande da condividere (limite {max} caratteri). Il testo completo è in una nuova scheda.",
+ "live.msg_big": "Un aggiornamento era troppo grande per essere inviato. Gli altri non lo hanno ricevuto.",
+ "live.msg_big_in": "Un aggiornamento di un'altra persona era troppo grande e non è stato applicato."
 }

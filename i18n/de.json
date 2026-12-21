@@ -629,5 +629,16 @@
  "cmd.saveVersion": "Version speichern",
  "cmd.history": "Verlauf öffnen",
  "cmd.syncNow": "Jetzt synchronisieren",
- "cmd.files": "Datei-Seitenleiste umschalten"
+ "cmd.files": "Datei-Seitenleiste umschalten",
+ "coach.reset": "Auf Startcode zurücksetzen",
+ "coach.reset_text": "Den Code in diesem Tab durch den Startcode ersetzen? Dein aktueller Code geht verloren.",
+ "backup.download": "Alle Tabs herunterladen",
+ "backup.failed": "Speichern fehlgeschlagen: Der Browserspeicher ist voll oder gesperrt. Lade deinen Code jetzt herunter.",
+ "backup.corrupt": "Einige gespeicherte Tabs waren beschädigt und wurden übersprungen. Eine Kopie der alten Daten bleibt in diesem Browser.",
+ "backup.clash": "{name} wurde auch in einem anderen Fenster geändert. Beide Versionen wurden behalten.",
+ "run.output_cut": "[{n} Zeichen der Ausgabe wurden ausgelassen]",
+ "live.paste_big": "Nicht eingefügt: Der geteilte Text fasst höchstens {max} Zeichen. Niemand wurde getrennt.",
+ "live.over_copy": "Zu groß zum Teilen (Grenze {max} Zeichen). Dein ganzer Text steht in einem neuen Tab.",
+ "live.msg_big": "Eine Änderung war zu groß zum Senden. Die anderen haben sie nicht erhalten.",
+ "live.msg_big_in": "Eine Änderung einer anderen Person war zu groß und wurde nicht übernommen."
 }

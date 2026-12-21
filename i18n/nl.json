@@ -629,5 +629,16 @@
  "cmd.saveVersion": "Versie opslaan",
  "cmd.history": "Geschiedenis openen",
  "cmd.syncNow": "Nu synchroniseren",
- "cmd.files": "Bestandenzijbalk aan/uit"
+ "cmd.files": "Bestandenzijbalk aan/uit",
+ "coach.reset": "Terug naar de startcode",
+ "coach.reset_text": "De code in dit tabblad vervangen door de startcode? Je huidige code gaat verloren.",
+ "backup.download": "Alle tabbladen downloaden",
+ "backup.failed": "Opslaan mislukt: de browseropslag is vol of geblokkeerd. Download je code nu.",
+ "backup.corrupt": "Sommige opgeslagen tabbladen waren beschadigd en zijn overgeslagen. Een kopie van de oude gegevens staat in deze browser.",
+ "backup.clash": "{name} is ook in een ander venster gewijzigd. Beide versies zijn bewaard.",
+ "run.output_cut": "[{n} tekens van de uitvoer zijn weggelaten]",
+ "live.paste_big": "Niet toegevoegd: de gedeelde tekst kan maximaal {max} tekens bevatten. Niemand is losgekoppeld.",
+ "live.over_copy": "Te groot om te delen (limiet {max} tekens). Je volledige tekst staat in een nieuw tabblad.",
+ "live.msg_big": "Een wijziging was te groot om te verzenden. De anderen hebben haar niet ontvangen.",
+ "live.msg_big_in": "Een wijziging van iemand anders was te groot en is niet toegepast."
 }

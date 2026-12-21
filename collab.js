@@ -16,7 +16,8 @@
   const NAME_KEY = "cronoff-live-name";      // the name others see
   const SIGNAL_KEY = "cronoff-live-signal";  // advanced: {"strategy":"mqtt","urls":["wss://my-broker/mqtt"]} (also used by the tests)
   const MAX_CHARS = 400000;                  // the shared text may not grow past this
-  const MAX_MSG = 2 * 1024 * 1024;           // one message from a peer may not be bigger than this
+  const MAX_MSG = 8 * 1024 * 1024;           // one message may not be bigger than this (the full shared text is well under it)
+  const HARD_CHARS = MAX_CHARS * 10;         // only a hostile peer gets this far: protect this device
   const MAX_USERS = 8;
   const NORELAY_MS = 12000;                  // no relay answered after this long: say so
   const ALPHA = "abcdefghijklmnopqrstuvwxyz234567";
@@ -63,19 +64,21 @@
   function broadcast(type, payload, exceptKey) {
     if (!S) return;
     const msg = pack(type, payload);
+    if (msg.length > MAX_MSG) { H.toast(T().msg_big); return; }
     for (const r of S.rooms) {
       const targets = [...r.peers].filter((id) => r.name + ":" + id !== exceptKey);
       if (!targets.length) continue;
       try { r.act.send(msg, { target: targets }).catch(() => {}); } catch {}
     }
   }
-  function sendTo(r, peerId, type, payload) { try { r.act.send(pack(type, payload), { target: peerId }).catch(() => {}); } catch {} }
+  function sendTo(r, peerId, type, payload) { if (payload.length >= MAX_MSG) { H.toast(T().msg_big); return; } try { r.act.send(pack(type, payload), { target: peerId }).catch(() => {}); } catch {} }
 
   function onData(r, peerId, raw) {
     if (!S) return;
     let d;
     try { d = raw instanceof Uint8Array ? raw : new Uint8Array(raw); } catch { return; }
-    if (d.length < 1 || d.length > MAX_MSG) return;
+    if (d.length < 1) return;
+    if (d.length > MAX_MSG) { H.toast(T().msg_big_in); return; }
     const type = d[0], body = d.subarray(1), key = r.name + ":" + peerId, L = S.lib;
     try {
       if (type === MSG_SV) {
@@ -83,7 +86,7 @@
       } else if (type === MSG_UPDATE) {
         L.Y.applyUpdate(S.ydoc, body, { remote: true, key });
         S.synced = true;
-        if (S.ytext.length > MAX_CHARS) fail(T().err_big);
+        if (S.ytext.length > HARD_CHARS) fail(T().err_big);
       } else if (type === MSG_AWARE) {
         L.awareness.applyAwarenessUpdate(S.aw, body, { remote: true, key });
       }
@@ -93,7 +96,19 @@
   /* ---------- the editor side: our text <-> the Yjs text ---------- */
   function editorsOfTab() { return H.editors().filter((e) => S && e.id === S.fid); }
 
+  // Stops typing / paste / drop that would pass the cap BEFORE it reaches the editor, so nothing is ever sent.
+  function capFilter(tr) {
+    if (!S || !tr.docChanged || tr.annotation(S.REMOTE) || !tr.isUserEvent("input")) return tr;
+    const len = tr.newDoc.length;
+    if (len <= MAX_CHARS || len <= tr.startState.doc.length || tr.startState.doc.toString() !== S.ytext.toString()) return tr;
+    H.toast(T().paste_big(MAX_CHARS));
+    return [];
+  }
+
   function localChanges(changes) {   // a CodeMirror ChangeSet made by this person -> the shared text
+    let grow = 0;
+    changes.iterChanges((fromA, toA, fromB, toB, ins) => { grow += ins.length - (toA - fromA); });
+    if (grow > 0 && S.ytext.length + grow > MAX_CHARS) return;   // tick() keeps the full text in a new tab
     S.ydoc.transact(() => {
       let off = 0;
       changes.iterChanges((fromA, toA, fromB, toB, inserted) => {
@@ -221,7 +236,7 @@
       update(v, tr) { v = v.map(tr.changes); for (const e of tr.effects) if (e.is(eff)) v = e.value; return v; },
       provide: (f) => C.EditorView.decorations.from(f),
     });
-    const ext = [field, C.EditorView.updateListener.of(onViewUpdate)];
+    const ext = [field, C.EditorState.transactionFilter.of(capFilter), C.EditorView.updateListener.of(onViewUpdate)];
     const nm = cleanName(name) || myName() || t.guest(aw.clientID % 100);
     aw.setLocalStateField("user", { name: nm, color: COLORS[aw.clientID % COLORS.length] });
     S = { role, roomId, pass, fid, lib: L, ydoc, ytext, ymeta, aw, LOCAL, REMOTE, eff, ext, rooms: [], state: "connecting", t0: Date.now(), synced: role === "host", mis: 0, relays: { open: 0, total: 0 }, peerFail: false, known: new Map(), curT: 0, err: "" };
@@ -311,7 +326,11 @@
     // keep the shared text equal to what is on screen, even after changes that do not come from typing (History restore, Format, replace in all tabs)
     const eds = editorsOfTab(), cur = eds.length ? eds[0].ed.value : f.code, y = S.ytext.toString();
     if (cur !== y) {
-      if (++S.mis >= 2) { S.mis = 0; pushDiff(y, cur); }
+      if (++S.mis >= 2) {
+        S.mis = 0;
+        if (cur.length > MAX_CHARS && cur.length > y.length) { keepOver(y, cur); return; }
+        pushDiff(y, cur);
+      }
     } else {
       S.mis = 0;
       if (f.code !== y) H.setCode(S.fid, y);
@@ -323,6 +342,14 @@
     S.relays = { open, total };
     if (navigator.onLine && remoteCount() === 0 && Date.now() - (S.lastRejoin || S.t0) > 30000) rejoin();
     render();
+  }
+
+  // The text grew past the cap without typing (Format, History, replace all): keep it in its own tab, show the shared text again.
+  function keepOver(shared, full) {
+    const me = S;
+    if (!H.newTab("too_big.txt", full)) { leave({ silent: true }); H.toast(T().err_tabs); return; }
+    H.setCode(me.fid, shared);
+    H.toast(T().over_copy(MAX_CHARS));
   }
 
   function pushDiff(oldT, newT) {

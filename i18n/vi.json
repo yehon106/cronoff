@@ -629,5 +629,16 @@
  "cmd.saveVersion": "Lưu phiên bản",
  "cmd.history": "Mở lịch sử",
  "cmd.syncNow": "Đồng bộ ngay",
- "cmd.files": "Bật/tắt thanh bên tệp"
+ "cmd.files": "Bật/tắt thanh bên tệp",
+ "coach.reset": "Về mã ban đầu",
+ "coach.reset_text": "Thay mã trong thẻ này bằng mã ban đầu? Mã hiện tại sẽ mất.",
+ "backup.download": "Tải xuống tất cả thẻ",
+ "backup.failed": "Không lưu được: bộ nhớ trình duyệt đã đầy hoặc bị chặn. Hãy tải mã xuống ngay.",
+ "backup.corrupt": "Một số thẻ đã lưu bị hỏng và được bỏ qua. Bản sao dữ liệu cũ được giữ trong trình duyệt này.",
+ "backup.clash": "{name} cũng đã bị sửa ở cửa sổ khác. Cả hai phiên bản được giữ lại.",
+ "run.output_cut": "[đã lược bỏ {n} ký tự đầu ra]",
+ "live.paste_big": "Chưa thêm: văn bản chung chứa tối đa {max} ký tự. Không ai bị ngắt kết nối.",
+ "live.over_copy": "Quá lớn để chia sẻ (giới hạn {max} ký tự). Toàn bộ văn bản nằm trong thẻ mới.",
+ "live.msg_big": "Một bản cập nhật quá lớn để gửi. Những người khác chưa nhận được.",
+ "live.msg_big_in": "Bản cập nhật của người khác quá lớn nên không được áp dụng."
 }

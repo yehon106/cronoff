@@ -629,5 +629,16 @@
  "cmd.saveVersion": "Sürümü kaydet",
  "cmd.history": "Geçmişi aç",
  "cmd.syncNow": "Şimdi eşitle",
- "cmd.files": "Dosyalar kenar çubuğunu aç/kapat"
+ "cmd.files": "Dosyalar kenar çubuğunu aç/kapat",
+ "coach.reset": "Başlangıç koduna dön",
+ "coach.reset_text": "Bu sekmedeki kod başlangıç koduyla değiştirilsin mi? Mevcut kodunuz kaybolur.",
+ "backup.download": "Tüm sekmeleri indir",
+ "backup.failed": "Kaydedilemedi: tarayıcı depolaması dolu veya engelli. Kodunuzu şimdi indirin.",
+ "backup.corrupt": "Kayıtlı bazı sekmeler bozuktu ve atlandı. Eski verilerin bir kopyası bu tarayıcıda saklandı.",
+ "backup.clash": "{name} başka bir pencerede de değiştirildi. İki sürüm de saklandı.",
+ "run.output_cut": "[çıktının {n} karakteri atlandı]",
+ "live.paste_big": "Eklenmedi: paylaşılan metin en fazla {max} karakter alabilir. Kimsenin bağlantısı kesilmedi.",
+ "live.over_copy": "Paylaşmak için çok büyük (sınır {max} karakter). Metnin tamamı yeni bir sekmede.",
+ "live.msg_big": "Bir güncelleme gönderilemeyecek kadar büyüktü. Diğerleri almadı.",
+ "live.msg_big_in": "Başka birinin güncellemesi çok büyüktü ve uygulanmadı."
 }
