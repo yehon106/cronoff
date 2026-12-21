@@ -9,7 +9,7 @@ Rules for every part: one new conversation and one branch per part. Full files, 
 - Output capped, also for one huge chunk (all workers and the console).
 - HTML preview no longer blanks the editor and terminal.
 
-## 7b: Live connection and safety
+## 7b: Live connection and safety (DONE, needs merge; not tested: real Nostr/torrent signaling, offline merge, undo, split pane)
 - Wrong or dead link: timeout with a clear reason, Join can be retried, leave message, no ghost cursor for 30 s.
 - "Could not connect directly": clear recovery (Retry, how to switch network), more free STUN servers. No free TURN, so some networks will still fail.
 - Stuck status messages, Cancel while loading/connecting, the silent failure.
