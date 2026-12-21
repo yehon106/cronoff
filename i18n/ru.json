@@ -538,7 +538,7 @@
  "live.s_waiting_host": "Waiting for others. Send them the link.",
  "live.s_waiting_guest": "Looking for the person who invited you. They need to keep Cronoff open.",
  "live.err_relays": "Could not reach the free connection servers. They may be blocked on this network, or down. Try another network or try again later.",
- "live.err_peer": "Found the other person but could not connect directly. Some networks and firewalls block this. Try another network.",
+ "live.err_peer": "Собеседник найден, но прямое соединение не удалось. Нажмите «Повторить». Если снова не выйдет, смените сеть на одном устройстве (например, с Wi-Fi на мобильный интернет).",
  "live.err_offline_start": "You are offline. Live editing needs the internet to find the other person. Connect and try again.",
  "live.err_nowebrtc": "This browser cannot do live editing (it needs WebRTC and a secure page).",
  "live.err_lib": "Could not load the live editing code. Check your connection and try again.",
@@ -640,5 +640,10 @@
  "live.paste_big": "Не добавлено: общий текст вмещает не более {max} символов. Никто не отключён.",
  "live.over_copy": "Слишком большой для общего доступа (лимит {max} символов). Полный текст — в новой вкладке.",
  "live.msg_big": "Изменение слишком большое для отправки. Остальные его не получили.",
- "live.msg_big_in": "Изменение от другого участника слишком большое и не применено."
+ "live.msg_big_in": "Изменение от другого участника слишком большое и не применено.",
+ "live.err_nobody": "Никто не ответил. Возможно, ссылка неверная или старая, или собеседник закрыл Cronoff. Нажмите «Повторить» или попросите новую ссылку.",
+ "live.err_flood": "Кто-то отправлял слишком много и слишком быстро и был отключён от вас.",
+ "live.stopped": "Подключение отменено.",
+ "live.retry": "Повторить",
+ "live.privacy": "Другие участники видят ваш IP-адрес. Бесплатные серверы соединения видят ваш IP, хешированное имя комнаты и время, но не ваш код. Их правки сохраняются в вашей вкладке и, если включена облачная синхронизация, загружаются в ваш аккаунт."
 }

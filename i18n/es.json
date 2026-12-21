@@ -538,7 +538,7 @@
  "live.s_waiting_host": "Waiting for others. Send them the link.",
  "live.s_waiting_guest": "Looking for the person who invited you. They need to keep Cronoff open.",
  "live.err_relays": "Could not reach the free connection servers. They may be blocked on this network, or down. Try another network or try again later.",
- "live.err_peer": "Found the other person but could not connect directly. Some networks and firewalls block this. Try another network.",
+ "live.err_peer": "Se encontró a la otra persona, pero no se pudo conectar directamente. Pulsa Reintentar. Si sigue fallando, cambia de red en un dispositivo (por ejemplo, de Wi-Fi a datos móviles).",
  "live.err_offline_start": "You are offline. Live editing needs the internet to find the other person. Connect and try again.",
  "live.err_nowebrtc": "This browser cannot do live editing (it needs WebRTC and a secure page).",
  "live.err_lib": "Could not load the live editing code. Check your connection and try again.",
@@ -640,5 +640,10 @@
  "live.paste_big": "No se añadió: el texto compartido admite como máximo {max} caracteres. Nadie fue desconectado.",
  "live.over_copy": "Demasiado grande para compartir (límite: {max} caracteres). Tu texto completo está en una pestaña nueva.",
  "live.msg_big": "Una actualización era demasiado grande para enviarse. Los demás no la recibieron.",
- "live.msg_big_in": "Una actualización de otra persona era demasiado grande y no se aplicó."
+ "live.msg_big_in": "Una actualización de otra persona era demasiado grande y no se aplicó.",
+ "live.err_nobody": "Nadie respondió. El enlace puede ser incorrecto o antiguo, o la otra persona cerró Cronoff. Pulsa Reintentar o pide un enlace nuevo.",
+ "live.err_flood": "Alguien envió demasiado y demasiado rápido y se desconectó de ti.",
+ "live.stopped": "Se dejó de intentar unirse.",
+ "live.retry": "Reintentar",
+ "live.privacy": "Las demás personas de la sesión pueden ver tu dirección IP. Los servidores de conexión gratuitos ven tu IP, un nombre de sala cifrado y la hora, no tu código. Sus cambios se guardan en tu pestaña y, si la sincronización en la nube está activada, se suben a tu cuenta."
 }

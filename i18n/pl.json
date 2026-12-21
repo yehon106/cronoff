@@ -538,7 +538,7 @@
  "live.s_waiting_host": "Waiting for others. Send them the link.",
  "live.s_waiting_guest": "Looking for the person who invited you. They need to keep Cronoff open.",
  "live.err_relays": "Could not reach the free connection servers. They may be blocked on this network, or down. Try another network or try again later.",
- "live.err_peer": "Found the other person but could not connect directly. Some networks and firewalls block this. Try another network.",
+ "live.err_peer": "Znaleziono drugą osobę, ale nie udało się połączyć bezpośrednio. Naciśnij Spróbuj ponownie. Jeśli nadal się nie uda, zmień sieć na jednym urządzeniu (np. z Wi-Fi na dane komórkowe).",
  "live.err_offline_start": "You are offline. Live editing needs the internet to find the other person. Connect and try again.",
  "live.err_nowebrtc": "This browser cannot do live editing (it needs WebRTC and a secure page).",
  "live.err_lib": "Could not load the live editing code. Check your connection and try again.",
@@ -640,5 +640,10 @@
  "live.paste_big": "Nie dodano: wspólny tekst mieści najwyżej {max} znaków. Nikt nie został rozłączony.",
  "live.over_copy": "Za duże do udostępnienia (limit {max} znaków). Pełny tekst jest w nowej karcie.",
  "live.msg_big": "Zmiana była za duża, aby ją wysłać. Inni jej nie otrzymali.",
- "live.msg_big_in": "Zmiana od innej osoby była za duża i nie została zastosowana."
+ "live.msg_big_in": "Zmiana od innej osoby była za duża i nie została zastosowana.",
+ "live.err_nobody": "Nikt nie odpowiedział. Link może być błędny lub stary albo druga osoba zamknęła Cronoff. Naciśnij Spróbuj ponownie lub poproś o nowy link.",
+ "live.err_flood": "Ktoś wysłał za dużo i za szybko, więc został od ciebie odłączony.",
+ "live.stopped": "Przerwano dołączanie.",
+ "live.retry": "Spróbuj ponownie",
+ "live.privacy": "Inni w sesji widzą twój adres IP. Darmowe serwery połączeń widzą twój adres IP, zaszyfrowaną nazwę pokoju i czas, nie twój kod. Ich zmiany zapisują się w twojej karcie, a przy włączonej synchronizacji w chmurze trafiają na twoje konto."
 }

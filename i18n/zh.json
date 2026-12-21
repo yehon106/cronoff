@@ -538,7 +538,7 @@
  "live.s_waiting_host": "Waiting for others. Send them the link.",
  "live.s_waiting_guest": "Looking for the person who invited you. They need to keep Cronoff open.",
  "live.err_relays": "Could not reach the free connection servers. They may be blocked on this network, or down. Try another network or try again later.",
- "live.err_peer": "Found the other person but could not connect directly. Some networks and firewalls block this. Try another network.",
+ "live.err_peer": "已找到对方，但无法直接连接。请点“重试”。如果仍然失败，请在其中一台设备上切换网络（例如从 Wi-Fi 换到移动数据）。",
  "live.err_offline_start": "You are offline. Live editing needs the internet to find the other person. Connect and try again.",
  "live.err_nowebrtc": "This browser cannot do live editing (it needs WebRTC and a secure page).",
  "live.err_lib": "Could not load the live editing code. Check your connection and try again.",
@@ -640,5 +640,10 @@
  "live.paste_big": "未添加：共享文本最多 {max} 个字符。没有人被断开连接。",
  "live.over_copy": "内容过大，无法共享（上限 {max} 个字符）。完整文本保存在新标签页中。",
  "live.msg_big": "某次更新过大，无法发送。其他人没有收到。",
- "live.msg_big_in": "他人的某次更新过大，未被应用。"
+ "live.msg_big_in": "他人的某次更新过大，未被应用。",
+ "live.err_nobody": "没有人回应。链接可能有误或已过期，或者对方关闭了 Cronoff。请点“重试”，或索要新链接。",
+ "live.err_flood": "有人发送过多过快，已与你断开。",
+ "live.stopped": "已停止加入。",
+ "live.retry": "重试",
+ "live.privacy": "会话中的其他人可以看到你的 IP 地址。免费连接服务器能看到你的 IP、经过哈希的房间名和时间，看不到你的代码。他们的编辑会保存在你的标签页中；如果开启了云同步，还会上传到你的账户。"
 }

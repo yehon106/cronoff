@@ -538,7 +538,7 @@
  "live.s_waiting_host": "Waiting for others. Send them the link.",
  "live.s_waiting_guest": "Looking for the person who invited you. They need to keep Cronoff open.",
  "live.err_relays": "Could not reach the free connection servers. They may be blocked on this network, or down. Try another network or try again later.",
- "live.err_peer": "Found the other person but could not connect directly. Some networks and firewalls block this. Try another network.",
+ "live.err_peer": "Đã tìm thấy người kia nhưng không kết nối trực tiếp được. Nhấn Thử lại. Nếu vẫn lỗi, hãy đổi mạng trên một thiết bị (ví dụ từ Wi-Fi sang dữ liệu di động).",
  "live.err_offline_start": "You are offline. Live editing needs the internet to find the other person. Connect and try again.",
  "live.err_nowebrtc": "This browser cannot do live editing (it needs WebRTC and a secure page).",
  "live.err_lib": "Could not load the live editing code. Check your connection and try again.",
@@ -640,5 +640,10 @@
  "live.paste_big": "Chưa thêm: văn bản chung chứa tối đa {max} ký tự. Không ai bị ngắt kết nối.",
  "live.over_copy": "Quá lớn để chia sẻ (giới hạn {max} ký tự). Toàn bộ văn bản nằm trong thẻ mới.",
  "live.msg_big": "Một bản cập nhật quá lớn để gửi. Những người khác chưa nhận được.",
- "live.msg_big_in": "Bản cập nhật của người khác quá lớn nên không được áp dụng."
+ "live.msg_big_in": "Bản cập nhật của người khác quá lớn nên không được áp dụng.",
+ "live.err_nobody": "Không ai trả lời. Liên kết có thể sai hoặc cũ, hoặc người kia đã đóng Cronoff. Nhấn Thử lại hoặc xin liên kết mới.",
+ "live.err_flood": "Có người gửi quá nhiều quá nhanh và đã bị ngắt khỏi bạn.",
+ "live.stopped": "Đã dừng tham gia.",
+ "live.retry": "Thử lại",
+ "live.privacy": "Những người khác trong phiên có thể thấy địa chỉ IP của bạn. Máy chủ kết nối miễn phí thấy IP, tên phòng đã băm và thời gian, không thấy mã của bạn. Chỉnh sửa của họ được lưu trong tab của bạn và, nếu bật đồng bộ đám mây, được tải lên tài khoản của bạn."
 }

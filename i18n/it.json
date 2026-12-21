@@ -538,7 +538,7 @@
  "live.s_waiting_host": "Waiting for others. Send them the link.",
  "live.s_waiting_guest": "Looking for the person who invited you. They need to keep Cronoff open.",
  "live.err_relays": "Could not reach the free connection servers. They may be blocked on this network, or down. Try another network or try again later.",
- "live.err_peer": "Found the other person but could not connect directly. Some networks and firewalls block this. Try another network.",
+ "live.err_peer": "Trovata l’altra persona, ma la connessione diretta non è riuscita. Premi Riprova. Se ancora non va, cambia rete su un dispositivo (per esempio da Wi-Fi a dati mobili).",
  "live.err_offline_start": "You are offline. Live editing needs the internet to find the other person. Connect and try again.",
  "live.err_nowebrtc": "This browser cannot do live editing (it needs WebRTC and a secure page).",
  "live.err_lib": "Could not load the live editing code. Check your connection and try again.",
@@ -640,5 +640,10 @@
  "live.paste_big": "Non aggiunto: il testo condiviso può contenere al massimo {max} caratteri. Nessuno è stato disconnesso.",
  "live.over_copy": "Troppo grande da condividere (limite {max} caratteri). Il testo completo è in una nuova scheda.",
  "live.msg_big": "Un aggiornamento era troppo grande per essere inviato. Gli altri non lo hanno ricevuto.",
- "live.msg_big_in": "Un aggiornamento di un'altra persona era troppo grande e non è stato applicato."
+ "live.msg_big_in": "Un aggiornamento di un'altra persona era troppo grande e non è stato applicato.",
+ "live.err_nobody": "Nessuno ha risposto. Il link può essere errato o vecchio, oppure l’altra persona ha chiuso Cronoff. Premi Riprova o chiedi un nuovo link.",
+ "live.err_flood": "Qualcuno ha inviato troppo e troppo in fretta ed è stato scollegato da te.",
+ "live.stopped": "Accesso interrotto.",
+ "live.retry": "Riprova",
+ "live.privacy": "Gli altri nella sessione possono vedere il tuo indirizzo IP. I server di connessione gratuiti vedono il tuo IP, un nome stanza con hash e l’ora, non il tuo codice. Le loro modifiche sono salvate nella tua scheda e, se la sincronizzazione cloud è attiva, caricate sul tuo account."
 }

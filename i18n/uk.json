@@ -538,7 +538,7 @@
  "live.s_waiting_host": "Waiting for others. Send them the link.",
  "live.s_waiting_guest": "Looking for the person who invited you. They need to keep Cronoff open.",
  "live.err_relays": "Could not reach the free connection servers. They may be blocked on this network, or down. Try another network or try again later.",
- "live.err_peer": "Found the other person but could not connect directly. Some networks and firewalls block this. Try another network.",
+ "live.err_peer": "Співрозмовника знайдено, але пряме з’єднання не вдалося. Натисніть «Повторити». Якщо знову не вийде, змініть мережу на одному пристрої (наприклад, з Wi-Fi на мобільні дані).",
  "live.err_offline_start": "You are offline. Live editing needs the internet to find the other person. Connect and try again.",
  "live.err_nowebrtc": "This browser cannot do live editing (it needs WebRTC and a secure page).",
  "live.err_lib": "Could not load the live editing code. Check your connection and try again.",
@@ -640,5 +640,10 @@
  "live.paste_big": "Не додано: спільний текст вміщує щонайбільше {max} символів. Нікого не відключено.",
  "live.over_copy": "Завеликий для спільного доступу (ліміт {max} символів). Повний текст — у новій вкладці.",
  "live.msg_big": "Зміна завелика для надсилання. Інші її не отримали.",
- "live.msg_big_in": "Зміна від іншої людини завелика й не застосована."
+ "live.msg_big_in": "Зміна від іншої людини завелика й не застосована.",
+ "live.err_nobody": "Ніхто не відповів. Можливо, посилання неправильне або старе, чи співрозмовник закрив Cronoff. Натисніть «Повторити» або попросіть нове посилання.",
+ "live.err_flood": "Хтось надсилав забагато й зашвидко, і його від’єднано від вас.",
+ "live.stopped": "Приєднання скасовано.",
+ "live.retry": "Повторити",
+ "live.privacy": "Інші учасники бачать вашу IP-адресу. Безкоштовні сервери з’єднання бачать вашу IP-адресу, хешовану назву кімнати й час, але не ваш код. Їхні зміни зберігаються у вашій вкладці й, якщо ввімкнено хмарну синхронізацію, завантажуються у ваш обліковий запис."
 }

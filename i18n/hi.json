@@ -538,7 +538,7 @@
  "live.s_waiting_host": "Waiting for others. Send them the link.",
  "live.s_waiting_guest": "Looking for the person who invited you. They need to keep Cronoff open.",
  "live.err_relays": "Could not reach the free connection servers. They may be blocked on this network, or down. Try another network or try again later.",
- "live.err_peer": "Found the other person but could not connect directly. Some networks and firewalls block this. Try another network.",
+ "live.err_peer": "दूसरा व्यक्ति मिला पर सीधा कनेक्शन नहीं हो सका। फिर कोशिश करें दबाएँ। फिर भी न हो तो किसी एक डिवाइस पर नेटवर्क बदलें (जैसे Wi-Fi से मोबाइल डेटा)।",
  "live.err_offline_start": "You are offline. Live editing needs the internet to find the other person. Connect and try again.",
  "live.err_nowebrtc": "This browser cannot do live editing (it needs WebRTC and a secure page).",
  "live.err_lib": "Could not load the live editing code. Check your connection and try again.",
@@ -640,5 +640,10 @@
  "live.paste_big": "जोड़ा नहीं गया: साझा टेक्स्ट में अधिकतम {max} अक्षर हो सकते हैं। कोई डिस्कनेक्ट नहीं हुआ।",
  "live.over_copy": "साझा करने के लिए बहुत बड़ा (सीमा {max} अक्षर)। आपका पूरा टेक्स्ट नए टैब में है।",
  "live.msg_big": "एक अपडेट भेजने के लिए बहुत बड़ा था। दूसरों को यह नहीं मिला।",
- "live.msg_big_in": "किसी दूसरे का अपडेट बहुत बड़ा था और लागू नहीं हुआ।"
+ "live.msg_big_in": "किसी दूसरे का अपडेट बहुत बड़ा था और लागू नहीं हुआ।",
+ "live.err_nobody": "किसी ने जवाब नहीं दिया। लिंक गलत या पुराना हो सकता है, या दूसरे व्यक्ति ने Cronoff बंद कर दिया। फिर कोशिश करें दबाएँ या नया लिंक माँगें।",
+ "live.err_flood": "किसी ने बहुत तेज़ी से बहुत ज़्यादा भेजा और आपसे अलग कर दिया गया।",
+ "live.stopped": "जुड़ना रोक दिया गया।",
+ "live.retry": "फिर कोशिश करें",
+ "live.privacy": "सत्र के अन्य लोग आपका IP पता देख सकते हैं। मुफ़्त कनेक्शन सर्वर आपका IP, हैश किया रूम नाम और समय देखते हैं, आपका कोड नहीं। उनके बदलाव आपके टैब में सहेजे जाते हैं और क्लाउड सिंक चालू हो तो आपके खाते में अपलोड होते हैं।"
 }

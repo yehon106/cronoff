@@ -538,7 +538,7 @@
  "live.s_waiting_host": "Waiting for others. Send them the link.",
  "live.s_waiting_guest": "Looking for the person who invited you. They need to keep Cronoff open.",
  "live.err_relays": "Could not reach the free connection servers. They may be blocked on this network, or down. Try another network or try again later.",
- "live.err_peer": "Found the other person but could not connect directly. Some networks and firewalls block this. Try another network.",
+ "live.err_peer": "تم العثور على الشخص الآخر لكن تعذّر الاتصال المباشر. اضغط إعادة المحاولة. إذا استمر الفشل، غيّر الشبكة في أحد الجهازين (مثلًا من Wi-Fi إلى بيانات الهاتف).",
  "live.err_offline_start": "You are offline. Live editing needs the internet to find the other person. Connect and try again.",
  "live.err_nowebrtc": "This browser cannot do live editing (it needs WebRTC and a secure page).",
  "live.err_lib": "Could not load the live editing code. Check your connection and try again.",
@@ -640,5 +640,10 @@
  "live.paste_big": "لم تتم الإضافة: الحد الأقصى للنص المشترك {max} حرفًا. لم ينقطع اتصال أحد.",
  "live.over_copy": "أكبر من أن يُشارك (الحد {max} حرفًا). نصك الكامل محفوظ في تبويب جديد.",
  "live.msg_big": "التحديث أكبر من أن يُرسل. لم يستلمه الآخرون.",
- "live.msg_big_in": "تحديث من شخص آخر كان كبيرًا جدًا ولم يُطبَّق."
+ "live.msg_big_in": "تحديث من شخص آخر كان كبيرًا جدًا ولم يُطبَّق.",
+ "live.err_nobody": "لم يرد أحد. قد يكون الرابط خاطئًا أو قديمًا، أو أن الشخص الآخر أغلق Cronoff. اضغط إعادة المحاولة، أو اطلب رابطًا جديدًا.",
+ "live.err_flood": "أرسل شخص ما الكثير بسرعة كبيرة وتم فصله عنك.",
+ "live.stopped": "تم إيقاف الانضمام.",
+ "live.retry": "إعادة المحاولة",
+ "live.privacy": "يمكن للآخرين في الجلسة رؤية عنوان IP الخاص بك. ترى خوادم الاتصال المجانية عنوان IP واسم غرفة مُجزّأً والوقت، لا الكود. تُحفظ تعديلاتهم في تبويبك، وإذا كانت المزامنة السحابية مفعّلة تُرفع إلى حسابك."
 }
