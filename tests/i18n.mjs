@@ -123,5 +123,24 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
     console.log("ok offline", name);
   }
 }
+// Phase 7c: an unsupported first language falls through to the next one; text the program wrote follows a language switch; "2 3" keeps its order in RTL
+{
+  const ctx = await browser.newContext();
+  await ctx.addInitScript(() => Object.defineProperty(navigator, "languages", { get: () => ["nb-NO", "he"] }));
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto(URL);
+  await page.waitForFunction(() => window.CronoffI18n && document.documentElement.lang === "he", null, { timeout: 30000 });
+  assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById("stdinBox")).direction), "ltr");
+  const tabTitle = () => page.evaluate(() => Array.from(document.querySelectorAll("[title]")).map((e) => e.title).join("\n"));
+  const read = (c) => JSON.parse(fs.readFileSync(path.join(root, "i18n", c + ".json"), "utf8"));
+  assert.ok((await tabTitle()).includes(read("he")["tab.rename"]), "tab title in Hebrew");
+  await page.evaluate(() => window.CronoffI18n.setLang("fr"));
+  await page.waitForFunction((t) => Array.from(document.querySelectorAll("[title]")).some((e) => e.title === t), read("fr")["tab.rename"], { timeout: 30000 });
+  assert.deepEqual(errors, []);
+  await ctx.close();
+  console.log("ok preference fallback and live language switch");
+}
 await browser.close();
 console.log("all i18n browser tests passed");
