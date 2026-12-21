@@ -14,7 +14,7 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What is Cronoff?","acceptedAnswer":{"@type":"Answer","text":"Cronoff is a free code runner and editor that runs in your web browser. It runs Python, JavaScript, TypeScript, SQL, Lua, Ruby, C/C++, Scheme and Prolog on your own device, and it keeps working offline after the first visit."}},
 {"@type":"Question","name":"Do I need an account to use Cronoff?","acceptedAnswer":{"@type":"Answer","text":"No. Everything works without logging in. An optional account only lets you save your tabs online and open them on another device."}},
-{"@type":"Question","name":"Can I install Cronoff as an app?","acceptedAnswer":{"@type":"Answer","text":"Yes. Press Install app in Cronoff, or use your browser's Install option, and it opens in its own window like a normal app."}},
+{"@type":"Question","name":"Can I install Cronoff as an app?","acceptedAnswer":{"@type":"Answer","text":"Yes. Press Get the app in Cronoff, or use your browser's Install option, and it opens in its own window like a normal app."}},
 {"@type":"Question","name":"Does Cronoff work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. After the first visit the languages that run in the browser keep working without internet. Java, C#, Go, Rust and Kotlin need a code server and so need internet."}}
 ]}
 </script>
@@ -35,41 +35,64 @@
 </style>
 </head>
 <body>
-<header><b>Cronoff</b><nav><a href="/">Open Cronoff</a> &middot; <a href="/python-runner.html">Python runner</a></nav></header>
+<header><b>Cronoff</b><nav><a href="/" data-a="1">Open Cronoff</a> &middot; <a href="/python-runner.html" data-a="2">Python runner</a></nav></header>
 <main>
-  <h1>Cronoff: a free online code runner that works offline</h1>
-  <p class="muted">Made by yehon106.</p>
-  <p>Cronoff lets you write and run code right in your web browser. There is nothing to install and no sign-up. Your code runs on your own device, so it keeps working when your internet goes away.</p>
-  <p><a class="cta" href="/">Open Cronoff</a></p>
+  <h1 data-a="3">Cronoff: a free online code runner that works offline</h1>
+  <p class="muted" data-a="4">Made by yehon106.</p>
+  <p data-a="5">Cronoff lets you write and run code right in your web browser. There is nothing to install and no sign-up. Your code runs on your own device, so it keeps working when your internet goes away.</p>
+  <p><a class="cta" href="/" data-a="1">Open Cronoff</a></p>
 
-  <h2>Languages that run in your browser</h2>
+  <h2 data-a="6">Languages that run in your browser</h2>
   <ul>
-    <li><b>Python</b> (with pygame-style graphics, turtle and common packages)</li>
-    <li><b>JavaScript</b> and <b>TypeScript</b> (with a canvas for games)</li>
-    <li><b>SQL</b>, <b>Lua</b>, <b>Ruby</b>, <b>C / C++</b>, <b>Scheme</b> and <b>Prolog</b></li>
+    <li data-a="7"><b>Python</b> (with pygame-style graphics, turtle and common packages)</li>
+    <li data-a="8"><b>JavaScript</b> and <b>TypeScript</b> (with a canvas for games)</li>
+    <li data-a="9"><b>SQL</b>, <b>Lua</b>, <b>Ruby</b>, <b>C / C++</b>, <b>Scheme</b> and <b>Prolog</b></li>
   </ul>
-  <p>Java, C#, Go, Rust and Kotlin can also be run, but they need a code server and so need internet.</p>
+  <p data-a="10">Java, C#, Go, Rust and Kotlin can also be run, but they need a code server and so need internet.</p>
 
-  <h2>What you get</h2>
+  <h2 data-a="11">What you get</h2>
   <ul>
-    <li>Several files in tabs. Tabs can work together, so one file can import another.</li>
-    <li>Several programs can run at the same time, each with its own console.</li>
-    <li>Red markers for mistakes before you run, and clear errors with the line that failed.</li>
-    <li>A built-in example game made of several files that import each other.</li>
-    <li>Install it as an app on a computer, phone or tablet.</li>
-    <li>An optional account to save your tabs online. You never have to log in.</li>
+    <li data-a="12">Several files in tabs. Tabs can work together, so one file can import another.</li>
+    <li data-a="13">Several programs can run at the same time, each with its own console.</li>
+    <li data-a="14">Red markers for mistakes before you run, and clear errors with the line that failed.</li>
+    <li data-a="15">A built-in example game made of several files that import each other.</li>
+    <li data-a="16">Install it as an app on a computer, phone or tablet.</li>
+    <li data-a="17">An optional account to save your tabs online. You never have to log in.</li>
   </ul>
 
-  <h2>Questions</h2>
-  <h3>Do I need an account?</h3>
-  <p>No. Everything works without one. An account only adds saving your tabs online.</p>
-  <h3>Is my code uploaded?</h3>
-  <p>No. Code in the browser languages runs on your device. Only the online languages (Java, C#, Go, Rust, Kotlin) send code to a code server to run it.</p>
-  <h3>Does Cronoff track me?</h3>
-  <p>No. Cronoff does not count visits, runs or anything else about you. Your tabs are saved only in your own browser (or in your account, if you choose to save them there).</p>
-  <h3>How do I install it as an app?</h3>
-  <p>Press <b>Install app</b> at the top of Cronoff. On an iPhone or iPad use Share, then Add to Home Screen.</p>
+  <h2 data-a="18">Questions</h2>
+  <h3 data-a="19">Do I need an account?</h3>
+  <p data-a="20">No. Everything works without one. An account only adds saving your tabs online.</p>
+  <h3 data-a="21">Is my code uploaded?</h3>
+  <p data-a="22">No. Code in the browser languages runs on your device. Only the online languages (Java, C#, Go, Rust, Kotlin) send code to a code server to run it.</p>
+  <h3 data-a="23">Does Cronoff track me?</h3>
+  <p data-a="24">No. Cronoff does not count visits, runs or anything else about you. Your tabs are saved only in your own browser (or in your account, if you choose to save them there).</p>
+  <h3 data-a="25">How do I install it as an app?</h3>
+  <p data-a="26">Press <b>Get the app</b> at the top of Cronoff. On an iPhone or iPad use Share, then Add to Home Screen.</p>
 </main>
-<footer>Cronoff by yehon106 &middot; <a href="/">Code runner</a> &middot; <a href="/python-runner.html">Python runner</a></footer>
+<footer>Cronoff by yehon106 &middot; <a href="/" data-a="27">Code runner</a> &middot; <a href="/python-runner.html" data-a="2">Python runner</a></footer>
+<script>
+/* About page texts: /i18n/about-LANG.json is a list, in the order of the data-a numbers (0 = page title). No file for a language = English stays. */
+(function () {
+  var APP = "en he ar fa es fr de it pt nl pl ru uk tr hi id vi zh ja ko".split(" "), HAVE = ["he", "ar", "es"], lang = "";
+  try { lang = localStorage.getItem("cronoff-lang") || ""; } catch (e) {}
+  if (APP.indexOf(lang) < 0) {
+    lang = "en";
+    var list = navigator.languages || [navigator.language];
+    for (var i = 0; i < list.length; i++) {
+      var c = String(list[i]).toLowerCase().split("-")[0];
+      if (c === "iw") c = "he";
+      if (APP.indexOf(c) >= 0) { lang = c; break; }
+    }
+  }
+  if (HAVE.indexOf(lang) < 0) return;
+  fetch("/i18n/about-" + lang + ".json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "he" || lang === "ar" ? "rtl" : "ltr";
+    document.title = d[0];
+    document.querySelectorAll("[data-a]").forEach(function (el) { var s = d[el.getAttribute("data-a")]; if (s) el.innerHTML = s; });
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>
