@@ -629,5 +629,16 @@
  "cmd.saveVersion": "Salvar versão",
  "cmd.history": "Abrir histórico",
  "cmd.syncNow": "Sincronizar agora",
- "cmd.files": "Alternar barra lateral de arquivos"
+ "cmd.files": "Alternar barra lateral de arquivos",
+ "coach.reset": "Voltar ao código inicial",
+ "coach.reset_text": "Substituir o código desta aba pelo código inicial? O código atual será perdido.",
+ "backup.download": "Baixar todas as abas",
+ "backup.failed": "Não foi possível salvar: o armazenamento do navegador está cheio ou bloqueado. Baixe seu código agora.",
+ "backup.corrupt": "Algumas abas salvas estavam danificadas e foram ignoradas. Uma cópia dos dados antigos foi mantida neste navegador.",
+ "backup.clash": "{name} também foi alterado em outra janela. As duas versões foram mantidas.",
+ "run.output_cut": "[{n} caracteres da saída foram omitidos]",
+ "live.paste_big": "Não adicionado: o texto compartilhado aceita no máximo {max} caracteres. Ninguém foi desconectado.",
+ "live.over_copy": "Grande demais para compartilhar (limite de {max} caracteres). Seu texto completo está em uma nova aba.",
+ "live.msg_big": "Uma atualização era grande demais para enviar. Os outros não a receberam.",
+ "live.msg_big_in": "Uma atualização de outra pessoa era grande demais e não foi aplicada."
 }

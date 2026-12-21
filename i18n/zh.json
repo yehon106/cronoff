@@ -629,5 +629,16 @@
  "cmd.saveVersion": "保存版本",
  "cmd.history": "打开历史",
  "cmd.syncNow": "立即同步",
- "cmd.files": "切换文件侧边栏"
+ "cmd.files": "切换文件侧边栏",
+ "coach.reset": "恢复为初始代码",
+ "coach.reset_text": "用初始代码替换此标签页中的代码？当前代码将丢失。",
+ "backup.download": "下载所有标签页",
+ "backup.failed": "保存失败：浏览器存储已满或被阻止。请立即下载你的代码。",
+ "backup.corrupt": "部分已保存的标签页已损坏，已跳过。旧数据的副本保留在此浏览器中。",
+ "backup.clash": "{name} 在另一个窗口中也被修改过。两个版本都已保留。",
+ "run.output_cut": "[已省略输出中的 {n} 个字符]",
+ "live.paste_big": "未添加：共享文本最多 {max} 个字符。没有人被断开连接。",
+ "live.over_copy": "内容过大，无法共享（上限 {max} 个字符）。完整文本保存在新标签页中。",
+ "live.msg_big": "某次更新过大，无法发送。其他人没有收到。",
+ "live.msg_big_in": "他人的某次更新过大，未被应用。"
 }

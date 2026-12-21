@@ -1,0 +1,65 @@
+# Cronoff Phase 7: audit fixes (71 findings)
+
+Rules for every part: one new conversation and one branch per part. Full files, no build step, no paid service, keep what works. Run `tests/i18n-check.mjs` and the browser tests. Never claim an unproven commit. No Vercel or domain changes without Yehonatan's approval (one official domain + redirect is a recommendation only).
+
+## 7a: data loss and blank screen (DONE, needs merge)
+- Lessons opened as `undefined`: fixed, validation, Reset to starter, broken tabs repair themselves.
+- Live paste over the cap: blocked before sending, nobody disconnected, no silent drop.
+- Saving: visible warning + download, damaged records skipped with backup, two windows merge.
+- Output capped, also for one huge chunk (all workers and the console).
+- HTML preview no longer blanks the editor and terminal.
+
+## 7b: Live connection and safety
+- Wrong or dead link: timeout with a clear reason, Join can be retried, leave message, no ghost cursor for 30 s.
+- "Could not connect directly": clear recovery (Retry, how to switch network), more free STUN servers. No free TURN, so some networks will still fail.
+- Stuck status messages, Cancel while loading/connecting, the silent failure.
+- Rate limit, flood and fake people, cap of 8 bypass, three strategies = triple traffic.
+- Cursor leftovers and accessibility, name/colour collisions, bidi spoofing in names.
+- Disclose IP exposure, relay metadata, remote edits being saved and cloud-synced.
+- Large documents (full compare on each remote key), absolute paths, library version check, unanchored link regex.
+- collab-lib.js: really lazy (out of the precache) or fix the docs.
+- Tests: two profiles with cursors and simultaneous editing, offline merge, wrong link, full room, 3+ people, tab close, reload, undo, split pane, hostile name, real Nostr/torrent signaling.
+
+## 7c: languages and right-to-left
+- All 40 `live.*` keys translated in 19 languages (incl. the security warning); i18n-check fails on identical-to-English.
+- Language switch refreshes dynamic text without reload (onChange).
+- About 45 hardcoded English strings in index.html, About text, app dialog, coach and share strings.
+- stdin and terminal bidi ("2 3" shows as "3 2"); editor stays LTR.
+- RTL clipping (CSS, SQL, lesson numbers, challenge search), physical CSS, LTR-only fields.
+- Norwegian default hijack, regional variants, plural/gender, numbers and dates.
+- Language file load failure shown in words; better i18n-check coverage.
+
+## 7d: run, share, security
+- Truncate while collecting (SQL, JS inspect, tables).
+- Time limit: on by default, excludes input waiting, server timeout.
+- stdin 64 KiB cut, UTF-8 split, immediate EOF; state leaking between runs; JS output after "finished".
+- Worker pool freeing, Ruby pre-warm, C++ iostream, Prolog `:- write`, unsupported-language messaging, per-language gaps, cross-origin isolation fallback, Format loading state.
+- Name cut must keep the extension; close confirmation, last tab, rename during run.
+- Share: disclose stdin, clear the hash, FNV-32 collision, sender cap, %-encoding, hardcoded text and paths.
+- Sandbox shared code, security headers in vercel.json, access code and serverUrl, preview/graphics permissions.
+
+## 7e: service worker, offline, speed
+- Precache about 21 MB: make lazy files lazy; waitUntil; network timeout; vendor versioning.
+- Offline and update indicators, persist(), "ready for offline" on cronof.
+- Heavy entry bundle, save and scroll on every chunk, intervals.
+- Verify live: true offline refresh and PWA install.
+
+## 7f: layout, mobile, accessibility
+- Header crowding, hidden scroll, tablet wrapping, toolbar in German/Russian, duplicate CSS, breakpoints, heights.
+- "Stopper" off switch, settings validation, tabs/live region/focus/contrast/touch targets, Escape closes panels.
+- Verify at 360, 500 and tablet widths.
+
+## 7g: lessons, challenges, meta
+- Hebrew lesson and challenge content + translation structure, RTL punctuation, coach strings.
+- Data validation messages, checks bypassable by printing, hidden lesson tests, challenge hints, wording, stdin order, relative paths.
+- canonical, og:image, h1, hreflang, manifest and icons, install button.
+
+## 7h: upgrades 1-3
+- Daily streak, daily challenge, score.
+- Learning path with more lessons and levels.
+- Share results, friend competition, native share button for the live link.
+
+## 7i: upgrades 4-6
+- Sync/backup across domains and devices without a required account.
+- Live: close room/expiry, view-only guest, host rejoin, synced indicator, block typing until synced, signaling-override indicator.
+- Split index.html, static regression tests in CI, SEO and one official domain (recommendation only).

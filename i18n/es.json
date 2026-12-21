@@ -629,5 +629,16 @@
  "cmd.saveVersion": "Guardar versión",
  "cmd.history": "Abrir historial",
  "cmd.syncNow": "Sincronizar ahora",
- "cmd.files": "Alternar barra lateral de archivos"
+ "cmd.files": "Alternar barra lateral de archivos",
+ "coach.reset": "Restablecer al código inicial",
+ "coach.reset_text": "¿Reemplazar el código de esta pestaña por el código inicial? Se perderá tu código actual.",
+ "backup.download": "Descargar todas las pestañas",
+ "backup.failed": "No se pudo guardar: el almacenamiento del navegador está lleno o bloqueado. Descarga tu código ahora.",
+ "backup.corrupt": "Algunas pestañas guardadas estaban dañadas y se omitieron. Se conservó una copia de los datos antiguos en este navegador.",
+ "backup.clash": "{name} también se cambió en otra ventana. Se conservaron ambas versiones.",
+ "run.output_cut": "[Se omitieron {n} caracteres de la salida]",
+ "live.paste_big": "No se añadió: el texto compartido admite como máximo {max} caracteres. Nadie fue desconectado.",
+ "live.over_copy": "Demasiado grande para compartir (límite: {max} caracteres). Tu texto completo está en una pestaña nueva.",
+ "live.msg_big": "Una actualización era demasiado grande para enviarse. Los demás no la recibieron.",
+ "live.msg_big_in": "Una actualización de otra persona era demasiado grande y no se aplicó."
 }

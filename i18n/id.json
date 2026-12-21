@@ -629,5 +629,16 @@
  "cmd.saveVersion": "Simpan versi",
  "cmd.history": "Buka riwayat",
  "cmd.syncNow": "Sinkronkan sekarang",
- "cmd.files": "Alihkan bilah samping file"
+ "cmd.files": "Alihkan bilah samping file",
+ "coach.reset": "Kembalikan ke kode awal",
+ "coach.reset_text": "Ganti kode di tab ini dengan kode awal? Kode Anda saat ini akan hilang.",
+ "backup.download": "Unduh semua tab",
+ "backup.failed": "Gagal menyimpan: penyimpanan browser penuh atau diblokir. Unduh kode Anda sekarang.",
+ "backup.corrupt": "Beberapa tab tersimpan rusak dan dilewati. Salinan data lama disimpan di browser ini.",
+ "backup.clash": "{name} juga diubah di jendela lain. Kedua versi disimpan.",
+ "run.output_cut": "[{n} karakter keluaran dihilangkan]",
+ "live.paste_big": "Tidak ditambahkan: teks bersama maksimal {max} karakter. Tidak ada yang terputus.",
+ "live.over_copy": "Terlalu besar untuk dibagikan (batas {max} karakter). Teks lengkap Anda ada di tab baru.",
+ "live.msg_big": "Sebuah pembaruan terlalu besar untuk dikirim. Yang lain tidak menerimanya.",
+ "live.msg_big_in": "Pembaruan dari orang lain terlalu besar dan tidak diterapkan."
 }

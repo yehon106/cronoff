@@ -629,5 +629,16 @@
  "cmd.saveVersion": "Enregistrer la version",
  "cmd.history": "Ouvrir l'historique",
  "cmd.syncNow": "Synchroniser maintenant",
- "cmd.files": "Basculer la barre latérale des fichiers"
+ "cmd.files": "Basculer la barre latérale des fichiers",
+ "coach.reset": "Revenir au code de départ",
+ "coach.reset_text": "Remplacer le code de cet onglet par le code de départ ? Votre code actuel sera perdu.",
+ "backup.download": "Télécharger tous les onglets",
+ "backup.failed": "Échec de l'enregistrement : le stockage du navigateur est plein ou bloqué. Téléchargez votre code maintenant.",
+ "backup.corrupt": "Des onglets enregistrés étaient endommagés et ont été ignorés. Une copie des anciennes données est conservée dans ce navigateur.",
+ "backup.clash": "{name} a aussi été modifié dans une autre fenêtre. Les deux versions ont été conservées.",
+ "run.output_cut": "[{n} caractères de la sortie ont été omis]",
+ "live.paste_big": "Non ajouté : le texte partagé contient au maximum {max} caractères. Personne n'a été déconnecté.",
+ "live.over_copy": "Trop grand à partager (limite : {max} caractères). Votre texte complet est dans un nouvel onglet.",
+ "live.msg_big": "Une mise à jour était trop grande pour être envoyée. Les autres ne l'ont pas reçue.",
+ "live.msg_big_in": "Une mise à jour d'une autre personne était trop grande et n'a pas été appliquée."
 }

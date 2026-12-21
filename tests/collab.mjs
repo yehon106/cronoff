@@ -78,6 +78,19 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   assert.equal((await A.page.locator("#out").innerText()).includes("hello"), false, name + ": host output empty");
   assert.equal((await B.page.locator("#out").innerText()).includes("hello"), false, name + ": guest output empty");
 
+  // a paste over the cap is refused before it is sent, and nobody is disconnected
+  const was = await text(A.page);
+  await A.page.locator(".cm-content:visible").first().click();
+  await A.page.evaluate(() => {
+    const dt = new DataTransfer(); dt.setData("text/plain", "z".repeat(400001));
+    [...document.querySelectorAll(".cm-content")].find((c) => c.offsetParent).dispatchEvent(new ClipboardEvent("paste", { clipboardData: dt, bubbles: true, cancelable: true }));
+  });
+  await A.page.waitForFunction(() => /Nobody was disconnected/.test(document.getElementById("toast").textContent));
+  await sleep(1500);
+  assert.equal(await text(A.page), was, name + ": big paste not added");
+  assert.equal(await text(B.page), was, name + ": guest unchanged");
+  for (const P of [A, B]) assert.match(await P.page.locator("#liveMsg").textContent(), /People here: 2/, name + ": both still connected");
+
   // offline: clear message, edits are kept and shared again when the network is back
   await B.ctx.setOffline(true);
   await B.page.waitForFunction(() => /offline/i.test(document.getElementById("liveMsg").textContent), null, { timeout: 10000 });

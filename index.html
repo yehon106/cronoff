@@ -205,6 +205,10 @@
   html[dir="rtl"] #lvLink { direction: ltr; text-align: left; }
   #toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 90; max-width: min(92vw, 420px); padding: 9px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 600; text-align: center; background: var(--ink); color: var(--bg); box-shadow: 0 6px 20px rgba(0, 0, 0, .4); pointer-events: none; opacity: 0; transition: opacity .15s; }
   #toast.show { opacity: 1; }
+  #saveWarn { position: fixed; inset-inline: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); z-index: 95; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-inline: auto; max-width: 640px; padding: 10px 14px; border-radius: 10px; background: var(--ink); color: var(--bg); box-shadow: 0 6px 20px rgba(0, 0, 0, .4); }
+  #saveWarn[hidden] { display: none; }
+  #saveWarn span { flex: 1 1 220px; }
+  #saveWarn button { min-height: 36px; }
   @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
   html[data-contrast="high"] #toast { outline: 2px solid var(--bg); outline-offset: 2px; border: 2px solid var(--ink); }
   html[data-contrast="high"] #shareBar { border-left-width: 6px; }
@@ -955,6 +959,7 @@
     <strong id="cTitle"></strong><span id="cMeta"></span><span class="cGrow"></span>
     <button id="cCheck" type="button" class="primary" title="Run the tests on this tab" data-i18n="ui.check_my_code" data-i18n-title="ui.run_the_tests_on_this_tab">Check my code</button>
     <button id="cHint" type="button" hidden data-i18n="ui.hint">Hint</button>
+    <button id="cReset" type="button" hidden data-i18n="coach.reset">Reset to starter</button>
     <button id="cTests" type="button" data-i18n="ui.tests">Tests</button>
     <button id="cNext" type="button" hidden data-i18n="ui.next">Next</button>
     <button id="cToggle" type="button" aria-expanded="true" aria-controls="cBody" data-i18n="ui.hide">Hide</button>
@@ -1225,6 +1230,7 @@
   <div class="row"><button id="cfClose" type="button" data-i18n="ui.decide_later">Decide later</button></div>
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="saveWarn" role="alert" hidden><span id="saveMsg"></span><button id="saveDownload" type="button" data-i18n="backup.download">Download all tabs</button><button id="saveClose" type="button" aria-label="Close" data-i18n-aria-label="ui.close">&times;</button></div>
 <dialog id="instDlg" aria-labelledby="instTitle">
   <h2 id="instTitle" data-i18n="ui.get_cronoff_as_an_app">Get Cronoff as an app</h2>
   <p>A real app: its own window and icon. Python, JavaScript, HTML, SQL, Lua, Ruby and C/C++ work with <b data-i18n="ui.no_internet_at_all">no internet at all</b>, and Java, C#, Go, Rust and Kotlin run on your computer when you have them installed.</p>
@@ -1307,7 +1313,11 @@ let STDIN_FIXED = false;  // true when the Input box had text: the program reads
 let PROJECT = [];   // every tab as {name, code}, when "Tabs work together" is on. Phase 6: also the opened folder's files as {name: "pkg/mod.py", data: Uint8Array}
 let FSINFO = null;  // Phase 6: { sync, dir } when a folder is mounted for this Python run
    // id of the tab whose program this worker is running; stamped on every message
-function post(m) { m.tabId = TAB; postMessage(m); }
+function post(m) {
+  m.tabId = TAB;
+  if (m.type === "out" && m.text.length > 400000) { m.cut = m.text.length - 400000; m.text = m.text.slice(-400000); }   // one huge chunk never crosses to the page
+  postMessage(m);
+}
 const dec = new TextDecoder();
 function mk(err) {
   const b = [];
@@ -1315,7 +1325,7 @@ function mk(err) {
   const flush = () => {
     if (b.length) post({ type: "out", err, text: d.decode(new Uint8Array(b.splice(0)), { stream: true }) });
   };
-  return { flush, handle: (c) => { b.push(c & 255); if ((c & 255) === 10) flush(); } };
+  return { flush, handle: (c) => { b.push(c & 255); if ((c & 255) === 10 || b.length >= 8192) flush(); } };
 }
 const O = mk(false), E = mk(true);
 
@@ -5108,7 +5118,8 @@ export function drawPickups(ctx) {
   }
 
   /* ----- what is visible right now ----- */
-  const hasViz = () => $("pvWrap").style.display === "block" || $("gfxWrap").style.display === "block";
+  const pvEl = $("pvWrap"), gfxEl = $("gfxWrap");   // keep refs: getElementById returns null while a panel is being moved
+  const hasViz = () => pvEl.style.display === "block" || gfxEl.style.display === "block";
   function vis(id) {
     switch (id) {
       case "stdin": return !PANELS.stdin.el.hidden;
@@ -6214,11 +6225,10 @@ export function drawPickups(ctx) {
     return o;
   }
   let files = [{ id: newFileId(), name: "main.py", code: DEFAULT_CODE, stdin: "" }], active = 0;
-  try {
-    const s = JSON.parse(localStorage.getItem(FKEY) || "null");
-    if (s && Array.isArray(s.files) && s.files.length) {
-      files = s.files.map((f) => {
-        const o = { id: newFileId(), name: String(f.name || "main.py"), code: String(f.code || ""), stdin: String(f.stdin || "") };
+  // One saved record -> one tab, or null when the record is damaged.
+  function readTab(f) {
+    if (!f || typeof f !== "object" || typeof f.name !== "string" || typeof f.code !== "string") return null;
+        const o = { id: typeof f.id === "string" && /^f[a-z0-9]{6,40}$/.test(f.id) ? f.id : newFileId(), name: f.name || "main.py", code: f.code, stdin: typeof f.stdin === "string" ? f.stdin : "" };
         if (Array.isArray(f.bps)) { const b = f.bps.filter((x) => x && Number.isInteger(x.line) && x.line > 0).slice(0, 200).map((x) => ({ line: x.line, cond: typeof x.cond === "string" ? x.cond.slice(0, 300) : "" })); if (b.length) o.bps = b; }   // Phase 11: breakpoints
         { const tt = cleanTests(f.tests); if (tt) o.tests = tt; }   // Phase 3: test cases saved per tab
         if (typeof f.ch === "string" && /^[a-z0-9-]{1,40}$/.test(f.ch)) o.ch = f.ch;   // Phase 3/4: this tab is a challenge or a lesson
@@ -6227,16 +6237,104 @@ export function drawPickups(ctx) {
         if (typeof f.cid === "string" && /^[A-Za-z0-9_-]{4,40}$/.test(f.cid)) o.cid = f.cid;   // Phase 8: the tab's id in the cloud and in the history
         if (typeof f.sid === "string" && /^[0-9a-f]{8}:\d{1,2}$/.test(f.sid)) o.sid = f.sid;
         if (f.src === "folder" || f.src === "file") { o.src = f.src; o.eol = f.eol === "\r\n" ? "\r\n" : "\n"; o.saved = typeof f.base === "string" ? f.base : o.code; if (f.src === "folder" && typeof f.path === "string") o.path = f.path; else if (f.src === "folder") o.src = undefined; }   // Phase 6: a tab opened from a folder or with Open files
-        return o;
-      });
-      active = Math.min(Math.max(0, s.active | 0), files.length - 1);
-    } else {
+    return o;
+  }
+  function parseStore(raw) {
+    try {
+      const s = JSON.parse(raw);
+      if (!s || !Array.isArray(s.files)) return null;
+      const all = s.files.map(readTab), list = all.filter(Boolean), ids = new Set();
+      for (const f of list) { if (ids.has(f.id)) f.id = newFileId(); ids.add(f.id); }
+      return { list, bad: all.length - list.length, active: s.active | 0 };
+    } catch { return null; }
+  }
+  let lastRaw = null, damaged = false;
+  const seen = new Map();   // tab id -> [name, code, stdin] as storage held it the last time this window read or wrote it
+  const note = (list) => { seen.clear(); for (const f of list) seen.set(f.id, [f.name, f.code, f.stdin || ""]); };
+  const isSeen = (f) => { const a = seen.get(f.id); return !!a && a[0] === f.name && a[1] === f.code && a[2] === (f.stdin || ""); };
+  try {
+    const raw = lastRaw = localStorage.getItem(FKEY);
+    const s = raw ? parseStore(raw) : null;
+    if (raw && (!s || s.bad)) { damaged = true; try { localStorage.setItem(FKEY + "-damaged", raw); } catch {} }
+    if (s && s.list.length) {
+      files = s.list;
+      active = Math.min(Math.max(0, s.active), files.length - 1);
+      note(files);
+    } else if (!raw) {
       files[0].code = localStorage.getItem(KEY) || DEFAULT_CODE;
       files[0].name = localStorage.getItem("pyro-name") || "main.py";
     }
   } catch {}
   codeEl.value = files[active].code;
-  function saveFiles() { try { localStorage.setItem(FKEY, JSON.stringify({ files: files.map((f) => (f.src ? Object.assign({}, f, { saved: undefined, mtime: undefined, base: f.saved !== f.code ? f.saved : undefined }) : f)), active })); } catch {} if (window.CronoffSync) window.CronoffSync.changed(); }   // Phase 8: autosave follows every change
+  function saveWarn(kind) {   // a warning that stays on screen: nothing is lost without the person knowing
+    const box = $("saveWarn");
+    if (!kind) { if (box.dataset.kind === "failed") box.hidden = true; return; }
+    box.dataset.kind = kind; box.hidden = false;
+    $("saveMsg").textContent = kind === "failed" ? window.t("backup.failed", "Could not save: browser storage is full or blocked. Download your code now.")
+      : window.t("backup.corrupt", "Some saved tabs were damaged and were skipped. A copy of the old data was kept in this browser.");
+  }
+  // Another browser window wrote the tabs: merge them in. When both changed the same tab, both versions are kept.
+  function syncStore() {
+    let raw = null;
+    try { raw = localStorage.getItem(FKEY); } catch { return; }
+    if (raw == null || raw === lastRaw) return;
+    lastRaw = raw;
+    const s = parseStore(raw);
+    if (!s || !s.list.length) return;
+    const activeId = files[active].id, theirs = new Set(s.list.map((f) => f.id)), changed = new Set(), clashes = [];
+    let added = false, removed = false;
+    for (const r of s.list) {
+      const f = files.find((x) => x.id === r.id), was = seen.get(r.id);
+      const theyChanged = !was || was[0] !== r.name || was[1] !== r.code || was[2] !== (r.stdin || "");
+      if (!theyChanged) continue;
+      if (!f) { files.push(r); added = true; }
+      else if (f.name === r.name && f.code === r.code && (f.stdin || "") === (r.stdin || "")) continue;
+      else if (isSeen(f)) { for (const k of Object.keys(f)) delete f[k]; Object.assign(f, r); changed.add(f.id); }
+      else { const c = Object.assign({}, r, { id: newFileId(), name: uniqueName(r.name, -1) }); delete c.cid; delete c.sid; files.push(c); added = true; clashes.push(f.name); }
+    }
+    for (let i = files.length - 1; i >= 0; i--) {
+      const f = files[i];
+      if (!theirs.has(f.id) && isSeen(f) && files.length > 1 && !runs[f.id] && !(window.CronoffLive && window.CronoffLive.isLive(f.id))) { files.splice(i, 1); removed = true; }
+    }
+    note(s.list);
+    const mine = files.length !== s.list.length || files.some((f) => !isSeen(f));
+    const back = files.findIndex((f) => f.id === activeId);
+    if (removed || back < 0) { L.split = "none"; shown[0] = null; shown[1] = null; switchTo(Math.max(0, back)); }
+    else {
+      active = back;
+      for (let n = 0; n < 2; n++) { const g = files[pane[n]]; if (g && changed.has(g.id)) loadPane(n, true); }
+      if (changed.has(activeId)) { stdinBox.value = files[active].stdin || ""; refresh(); }
+      if ((added || changed.size) && !renaming) renderTabs();
+    }
+    for (const name of clashes) write(window.t("backup.clash", "{name} was also changed in another window. Both versions were kept.", { name }) + "\n", "info");
+    if (mine) saveFiles();
+  }
+  function saveFiles() {   // Phase 8: autosave follows every change
+    try {
+      syncStore();
+      const next = JSON.stringify({ files: files.map((f) => (f.src ? Object.assign({}, f, { saved: undefined, mtime: undefined, base: f.saved !== f.code ? f.saved : undefined }) : f)), active });
+      localStorage.setItem(FKEY, next);
+      lastRaw = next; note(files); saveWarn("");
+    } catch (e) { console.warn("save failed", e); saveWarn("failed"); }
+    if (window.CronoffSync) window.CronoffSync.changed();
+  }
+  window.addEventListener("storage", (e) => { if (e.key === FKEY) syncStore(); });
+  $("saveClose").addEventListener("click", () => { $("saveWarn").hidden = true; });
+  $("saveDownload").addEventListener("click", () => {
+    const text = files.map((f) => "===== " + f.name + " =====\n" + f.code + (f.stdin ? "\n----- stdin -----\n" + f.stdin : "")).join("\n\n");
+    if (window.cronoffAndroid) {
+      const u8 = new TextEncoder().encode(text); let bin = "";
+      for (let i = 0; i < u8.length; i += 8192) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 8192));
+      try { window.cronoffAndroid.save("cronoff-backup.txt", "text/plain", btoa(bin)); } catch {}
+      return;
+    }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+    a.download = "cronoff-backup.txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  if (damaged) setTimeout(() => saveWarn("corrupt"), 0);
   function isDirty(f) { return !!(f && f.src && typeof f.saved === "string" && f.code !== f.saved); }   // Phase 6: changed since it was read / saved / downloaded
   function updateDots() {   // the unsaved dot on the tabs, without redrawing them
     for (const t of tabsEl.querySelectorAll(".ftab[data-fid]")) {
@@ -7051,6 +7149,8 @@ export function drawPickups(ctx) {
   }
   function write(text, cls, id) {
     id = id || tid();
+    text = String(text);
+    if (text.length > OUT_CHARS) text = cutNote(text.length - OUT_CHARS) + text.slice(-OUT_CHARS);
     const b = bufOf(id), it = { text, cls: cls || "" };
     b.items.push(it); b.chars += text.length;
     let cut = 0;
@@ -7059,8 +7159,10 @@ export function drawPickups(ctx) {
     if (id !== tid()) return;
     outEl.appendChild(spanOf(it));
     for (let c = cut; c > 0 && outEl.firstChild; c--) outEl.removeChild(outEl.firstChild);
-    outEl.scrollTop = outEl.scrollHeight;
+    if (!scrollQ) scrollQ = requestAnimationFrame(() => { scrollQ = 0; outEl.scrollTop = outEl.scrollHeight; });   // one layout per frame, however fast the output comes
   }
+  let scrollQ = 0;
+  function cutNote(n) { return window.t("run.output_cut", "[{n} characters of output were left out]", { n }) + "\n"; }
   function clearOut(id) {
     id = id || tid();
     bufs[id] = { items: [], chars: 0 };
@@ -7257,8 +7359,9 @@ export function drawPickups(ctx) {
       renderMarks();
     } else if (m.type === "out") {
       if (!run) return;
-      if (m.err) { run.err = true; if (run.errText.length < 4000) run.errText += m.text; }
-      if (run.cap) { const c = run.cap; if (c.n < 1000000) { (m.err ? c.err : c.out).push(m.text); c.n += m.text.length; } else c.cut = true; return; }   // Phase 3: a test run keeps its output here, not in the console
+      if (m.err) { run.err = true; if (run.errText.length < 4000) run.errText += m.text.slice(0, 4000); }
+      if (run.cap) { const c = run.cap, room = 1000000 - c.n; if (room > 0) { (m.err ? c.err : c.out).push(m.text.slice(0, room)); c.n += Math.min(room, m.text.length); } if (m.text.length > room || m.cut) c.cut = true; return; }   // Phase 3: a test run keeps its output here, not in the console
+      if (m.cut) write(cutNote(m.cut), "info", id);
       write(m.text, m.err ? "err" : "", id);
     } else if (m.type === "input") {
       if (!run) return;
@@ -11782,10 +11885,20 @@ box-shadow|Shadow
         if (data[kind] && data[kind + "T"]) return true;
         try {
           const f = FILES[kind];
-          data[kind] = (await getJson(f[0]))[f[2]];
+          const list = (await getJson(f[0]))[f[2]], good = list.filter((it) => validItem(kind, it));
+          if (good.length !== list.length) console.warn(f[2] + ": skipped " + (list.length - good.length) + " damaged entries");
+          data[kind] = good;
           try { data[kind + "T"] = await getJson(f[1] + UI_LANG + ".json"); } catch { data[kind + "T"] = await getJson(f[1] + "en.json"); }
           return true;
         } catch { return false; }
+      }
+      const starterOf = (kind, it, ext) => { const s = kind === "ls" ? it.starter : it.starter && it.starter[ext]; return typeof s === "string" ? s : null; };   // lessons: a string. Challenges: { py, js }
+      const validItem = (kind, it) => !!it && typeof it.id === "string" && /^[a-z0-9-]{1,40}$/.test(it.id) && starterOf(kind, it, "py") !== null && (kind === "ls" || starterOf(kind, it, "js") !== null) &&
+        Array.isArray(it.tests) && it.tests.length > 0 && it.tests.every((c) => c && typeof c.input === "string" && typeof c.expected === "string");
+      function setTabCode(f, code) {
+        f.code = code;
+        for (let n = 0; n < 2; n++) if (files[pane[n]] === f) loadPane(n, true);
+        refresh(); saveFiles(); updateDots();
       }
       const find = (kind, id) => (data[kind] || []).find((x) => x.id === id);
       const text = (kind, id) => (data[kind + "T"] && data[kind + "T"][id]) || { title: id, text: "", body: "", task: "", hint: "" };
@@ -11826,6 +11939,8 @@ box-shadow|Shadow
             const hint = mk("p", "cHint", "Hint: " + tx.hint); hint.id = "cHintP"; hint.hidden = true; cBody.append(hint);
           } else { const b = mk("div"); blocks(b, tx.text + "\n\nRead the input with " + (langOf(f.name) === "js" ? "`prompt()` and print with `console.log`." : "`input()` and print with `print`.") + " Print only the answer, no extra words. The first two tests are shown; the others are hidden."); cBody.append(b); }
           $("cHint").hidden = kind !== "ls";
+          $("cReset").hidden = !ok || !it || !!f.ro;
+          if (it && !f.ro && f.code.trim() === "undefined") setTabCode(f, starterOf(kind, it, langOf(f.name) === "js" ? "js" : "py"));   // repairs tabs broken by the old bug
           $("cNext").hidden = true;
           coachResult(f);
         });
@@ -11859,6 +11974,13 @@ box-shadow|Shadow
         if (f.ls || f.ch) { last["c:" + f.id] = out; if (out.all) markDone(f.ls ? "ls" : "ch", f.ls || f.ch); coachResult(f); }
       }
       $("cCheck").onclick = check;
+      $("cReset").onclick = async () => {
+        const f = files[active], kind = f.ls ? "ls" : f.ch ? "ch" : "";
+        if (!kind || f.ro || !(await load(kind))) return;
+        const it = find(kind, f.ls || f.ch);
+        if (!it || !(await uiConfirm(t("coach.reset_text", "Replace the code in this tab with the starter code? Your current code will be lost."), t("coach.reset", "Reset to starter"), t("coach.reset", "Reset to starter"), true))) return;
+        setTabCode(f, starterOf(kind, it, langOf(f.name) === "js" ? "js" : "py"));
+      };
       $("cTests").onclick = openTests;
       $("cHint").onclick = () => { const p = $("cHintP"); if (p) p.hidden = !p.hidden; };
       $("cToggle").onclick = () => { const open = cBody.hidden; cBody.hidden = cRes.hidden = !open; $("cToggle").textContent = open ? "Hide" : "Show"; $("cToggle").setAttribute("aria-expanded", String(open)); };
@@ -11875,7 +11997,7 @@ box-shadow|Shadow
           let i = files.findIndex((f) => f.ls === id);
           if (i < 0) {
             if (files.length >= MAX_TABS) { $("lsMsg").textContent = "All " + MAX_TABS + " tabs are in use. Close one, then try again."; return; }
-            files.push({ id: newFileId(), name: uniqueName(id.replace(/-/g, "_") + ".py", -1), code: it.starter.py, stdin: "", ls: id, tests: tests4("ls", it) });
+            files.push({ id: newFileId(), name: uniqueName(id.replace(/-/g, "_") + ".py", -1), code: starterOf("ls", it), stdin: "", ls: id, tests: tests4("ls", it) });
             i = files.length - 1;
           }
           $("lsDlg").open && $("lsDlg").close();
@@ -11889,7 +12011,7 @@ box-shadow|Shadow
           let i = files.findIndex((f) => f.ch === id && langOf(f.name) === ext);
           if (i < 0) {
             if (files.length >= MAX_TABS) { $("chMsg").textContent = "All " + MAX_TABS + " tabs are in use. Close one, then try again."; return; }
-            files.push({ id: newFileId(), name: uniqueName(id.replace(/-/g, "_") + "." + ext, -1), code: it.starter[ext], stdin: "", ch: id, tests: tests4("ch", it) });
+            files.push({ id: newFileId(), name: uniqueName(id.replace(/-/g, "_") + "." + ext, -1), code: starterOf("ch", it, ext), stdin: "", ch: id, tests: tests4("ch", it) });
             i = files.length - 1;
           }
           $("chDlg").open && $("chDlg").close();
@@ -12784,6 +12906,10 @@ box-shadow|Shadow
       err_busy: t("live.err_busy", "You are already in a live session. Leave it first."),
       err_ro: t("live.err_ro", "A read-only tab cannot be shared live. Press Fork first."),
       err_big: t("live.err_big", "The shared code is too big for live editing. Live editing stopped; this tab keeps what you have."),
+      paste_big: (max) => t("live.paste_big", "Not added: the shared text can hold at most {max} characters. Nobody was disconnected.", { max }),
+      over_copy: (max) => t("live.over_copy", "Too big to share (limit {max} characters). Your full text is kept in a new tab.", { max }),
+      msg_big: t("live.msg_big", "An update was too big to send. The others have not received it."),
+      msg_big_in: t("live.msg_big_in", "An update from another person was too big and was not applied."),
       err_tabs: t("live.err_tabs", "There is no room for a new tab. Close a tab and try again."),
       err_full: t("live.err_full", "This live session is full."),
       err_link: t("live.err_link", "This live link is not valid. Ask for a new one."),

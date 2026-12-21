@@ -629,5 +629,16 @@
  "cmd.saveVersion": "Zapisz wersję",
  "cmd.history": "Otwórz historię",
  "cmd.syncNow": "Synchronizuj teraz",
- "cmd.files": "Przełącz panel plików"
+ "cmd.files": "Przełącz panel plików",
+ "coach.reset": "Przywróć kod startowy",
+ "coach.reset_text": "Zastąpić kod w tej karcie kodem startowym? Obecny kod zostanie utracony.",
+ "backup.download": "Pobierz wszystkie karty",
+ "backup.failed": "Nie udało się zapisać: pamięć przeglądarki jest pełna lub zablokowana. Pobierz teraz swój kod.",
+ "backup.corrupt": "Niektóre zapisane karty były uszkodzone i zostały pominięte. Kopia starych danych została w tej przeglądarce.",
+ "backup.clash": "{name} zmieniono też w innym oknie. Zachowano obie wersje.",
+ "run.output_cut": "[pominięto {n} znaków wyniku]",
+ "live.paste_big": "Nie dodano: wspólny tekst mieści najwyżej {max} znaków. Nikt nie został rozłączony.",
+ "live.over_copy": "Za duże do udostępnienia (limit {max} znaków). Pełny tekst jest w nowej karcie.",
+ "live.msg_big": "Zmiana była za duża, aby ją wysłać. Inni jej nie otrzymali.",
+ "live.msg_big_in": "Zmiana od innej osoby była za duża i nie została zastosowana."
 }
