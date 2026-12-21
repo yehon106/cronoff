@@ -664,4 +664,5 @@
     _t: { state: () => S && { id: S.roomId + "." + S.pass, rooms: S.rooms.map((r) => [r.name, r.peers.size]), state: stateText(), people: people().map((p) => p.name), synced: S.synced, relays: S.relays, text: S.ytext.toString() } },
   };
   wire();
+  if (window.CronoffI18n) window.CronoffI18n.onChange(() => { sig = ""; render(); });   // Phase 7c: redraw the bar in the new language
 })();

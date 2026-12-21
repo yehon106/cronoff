@@ -13,12 +13,14 @@
     ["id", "Bahasa Indonesia", "ltr"], ["vi", "Tiếng Việt", "ltr"], ["zh", "简体中文", "ltr"], ["ja", "日本語", "ltr"], ["ko", "한국어", "ltr"]
   ];
   var KEY = "cronoff-lang";
-  var ALIAS = { iw: "he", in: "id", nb: "en", nn: "en", no: "en" };   // old or unsupported codes
+  var ALIAS = { iw: "he", in: "id" };   // old codes. Unsupported languages are skipped, so the next preference of the browser is used
   var dict = null, enDict = null, cur = "en", choice = "auto", loadId = 0, listeners = [];
 
   function known(code) { for (var i = 0; i < LANGS.length; i++) if (LANGS[i][0] === code) return LANGS[i]; return null; }
   function fromTag(tag) {
-    var p = String(tag || "").toLowerCase().split(/[-_]/)[0];
+    var parts = String(tag || "").toLowerCase().split(/[-_]/), p = parts[0];
+    // only Simplified Chinese exists: Traditional Chinese readers get their next preference
+    if (p === "zh" && parts.indexOf("hans") < 0 && /^(hant|tw|hk|mo)$/.test(parts[1] || "")) return "";
     p = ALIAS[p] || p;
     return known(p) ? p : "";
   }
@@ -105,6 +107,17 @@
     return null;
   }
   function writeCache(code, d) { try { localStorage.setItem(CACHE_KEY, JSON.stringify({ code: code, dict: d })); } catch (e) {} }
+  // a language file that could not be loaded is said in words on the screen, not only kept in api.error
+  function notify() {
+    var old = document.getElementById("langError");
+    if (old) old.remove();
+    if (!api.error || !document.body) return;
+    var box = document.createElement("div"), btn = document.createElement("button");
+    box.id = "langError"; box.setAttribute("role", "alert"); box.dir = "ltr"; box.textContent = api.error + " ";
+    box.style.cssText = "position:fixed;left:8px;right:8px;top:8px;z-index:200;padding:8px 12px;border-radius:8px;background:#8a1f28;color:#fff;font:14px system-ui,sans-serif";
+    btn.type = "button"; btn.textContent = "OK"; btn.onclick = function () { box.remove(); };
+    box.appendChild(btn); document.body.appendChild(box);
+  }
   function load(code) {
     var id = ++loadId;
     if (code === "en") { dict = null; return Promise.resolve(); }
@@ -114,10 +127,10 @@
       if (id !== loadId) return;
       if (r[0] && typeof r[0] === "object") { dict = r[0]; writeCache(code, dict); }
       if (r[1] && typeof r[1] === "object") enDict = r[1];
-    }).catch(function () { if (id === loadId) api.error = "Could not load the " + code + " language file. " + (dict ? "The saved copy is shown." : "English is shown."); });
+    }).catch(function () { if (id === loadId) api.error = "Could not load the " + code + " language file. " + (dict ? "The saved copy is shown." : "English is shown."); if (!dict) notify(); });
   }
   function use(code) {
-    cur = code; api.lang = code; api.error = "";
+    cur = code; api.lang = code; api.error = ""; notify();
     setDir(code);
     dict = code === "en" ? null : readCache(code);
     return load(code).then(function () {
