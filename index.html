@@ -863,6 +863,8 @@
   html[dir="rtl"] #langPick, html[dir="rtl"] #langPick option { direction: ltr; text-align: left; }
   /* Phase 7c: program data keeps its order ("2 3" must not show as "3 2"); mixed-language titles take their own direction. */
   html[dir="rtl"] :is(#out, #inputEl, #stdinBox, #npmName, #acctName, #acctPass, #lvPaste, .cCode, #tpList pre) { direction: ltr; unicode-bidi: isolate; text-align: left; }
+  html[dir="rtl"] #stdinHint { white-space: normal; min-width: 0; }
+  html[dir="rtl"] #status { unicode-bidi: plaintext; }
   html[dir="rtl"] :is(#lsList span, #chList span, #exList span, #cTitle, #cBody p, #cBody li) { unicode-bidi: plaintext; }
 </style>
 <script>
@@ -5354,7 +5356,7 @@ export function drawPickups(ctx) {
       return b;
     });
     const f = mk("button");
-    f.type = "button"; f.textContent = "Files"; f.id = "lyBarFiles";
+    f.type = "button"; f.textContent = window.t("ui.files", "Files"); f.id = "lyBarFiles";
     f.setAttribute("aria-pressed", String(body.classList.contains("fs-open")));
     f.addEventListener("click", () => $("fsBtn").click());
     bar.replaceChildren(...btns, f);
@@ -6184,7 +6186,7 @@ export function drawPickups(ctx) {
       $("uiText").textContent = o.text || "";
       inp.hidden = !o.input; inp.value = o.value || ""; inp.placeholder = o.input || "";
       ok.textContent = o.ok || "OK"; ok.className = "primary" + (o.danger ? " danger" : "");
-      no.textContent = o.cancel || "Cancel"; no.hidden = !o.cancel;
+      no.textContent = o.cancel || window.t("live.cancel", "Cancel"); no.hidden = !o.cancel;
       let done = false;
       const finish = (yes) => {
         if (done) return;
@@ -7098,7 +7100,7 @@ export function drawPickups(ctx) {
         const x = document.createElement("button");
         x.className = "x";
         x.textContent = "\u00d7";
-        x.title = "Close";
+        x.title = window.t("ui.close", "Close");
         x.setAttribute("aria-label", window.t("tab.close_named", "Close {name}", { name: f.name }));
         x.addEventListener("click", (e) => { e.stopPropagation(); closeTab(i); });
         t.appendChild(x);
@@ -7777,7 +7779,7 @@ export function drawPickups(ctx) {
       t.remove();
     }
     btn.textContent = ok ? t("out.copied", "Copied") : t("out.copy_failed", "Copy failed");
-    setTimeout(() => { btn.textContent = "Copy"; }, 1200);
+    setTimeout(() => { btn.textContent = window.t("ui.copy", "Copy"); }, 1200);
   });
   $("reset").addEventListener("click", () => {
     if (files[active].ro) return;   // Phase 7: a read-only shared tab cannot be emptied (Fork it first)
@@ -9746,7 +9748,7 @@ box-shadow|Shadow
   $("acctPass").addEventListener("keydown", (e) => { if (e.key === "Enter") submitAcct(); });
   $("acctLogout").addEventListener("click", async () => { await api("/api/auth", "POST", { action: "logout" }).catch(() => {}); me = null; say(""); acctView(); if (window.CronoffSync) window.CronoffSync.userChanged(); });
   $("acctSave").addEventListener("click", async () => {     // Phase 8: the same sync that runs by itself
-    say("Saving...", true);
+    say(window.t("sync.saving", "Saving..."), true);
     const r = await window.CronoffSync.syncNow({});
     say(r.ok ? t("acct.saved_tabs", "Saved tabs: {n}.", { n: files.length }) : r.msg || t("acct.save_failed", "Could not save."), !!r.ok);
   });
@@ -10587,7 +10589,7 @@ box-shadow|Shadow
     async function closeFolder() {
       if (!root && !pending) { say(t("fs.no_folder_open", "No folder is open.")); return; }
       const dirty = files.filter((f) => f.src === "folder" && isDirty(f)).length;
-      if (dirty && !(await uiConfirm(dirty + " tab" + (dirty === 1 ? " has" : "s have") + " unsaved changes. They stay open as loose copies and are not written to the folder.", "Close the folder?", "Close folder", true))) return;
+      if (dirty && !(await uiConfirm(dirty + " tab" + (dirty === 1 ? " has" : "s have") + " unsaved changes. They stay open as loose copies and are not written to the folder.", "Close the folder?", window.t("ui.close_folder", "Close folder"), true))) return;
       detachAll();
       root = null; pending = null; tree = null; perm = "none"; sel = ""; mcache.clear();
       try { await idbDel("root"); } catch {}
@@ -10660,7 +10662,7 @@ box-shadow|Shadow
         saveFiles(); updateDots(); render();
         say(t("fs.saved", "Saved {name}", { name: f.path }));
         return true;
-      } catch (e) { await uiAlert(whyFs(e, f.path), "Not saved"); return false; }
+      } catch (e) { await uiAlert(whyFs(e, f.path), window.t("fs.not_saved", "Not saved")); return false; }
     }
     async function saveAll() {
       if (root) {
@@ -10749,7 +10751,7 @@ box-shadow|Shadow
       if (!node || !node.parent) return;
       if (!(await needWrite())) return;
       const msg = node.kind === "directory" ? 'Delete the folder "' + node.name + '" and everything inside it from your disk? This cannot be undone.' : 'Delete "' + node.name + '" from your disk? This cannot be undone.';
-      if (!(await uiConfirm(msg, node.kind === "directory" ? "Delete folder?" : "Delete file?", "Delete", true))) return;
+      if (!(await uiConfirm(msg, node.kind === "directory" ? "Delete folder?" : "Delete file?", window.t("hist.delete_ok", "Delete"), true))) return;
       try {
         await node.parent.handle.removeEntry(node.name, { recursive: node.kind === "directory" });
         mcache.clear();
@@ -10935,11 +10937,11 @@ box-shadow|Shadow
     }
     function render() {
       $("fsMode").textContent = modeText();
-      $("fsTitle").textContent = root ? rootName : "Files";
+      $("fsTitle").textContent = root ? rootName : window.t("ui.files", "Files");
       const hasRoot = !!root;
       $("fsOpenDir").hidden = !HAS_FSA;
       for (const id of ["fsNewFile", "fsNewDir", "fsRefresh", "fsClose"]) $(id).hidden = !hasRoot;
-      $("fsSaveAll").textContent = hasRoot ? "Save all" : "Save all (zip)";
+      $("fsSaveAll").textContent = hasRoot ? window.t("ui.save_all", "Save all") : "Save all (zip)";
       $("fsReconnect").hidden = !(HAS_FSA && ((pending && !root) || (root && perm !== "granted")));
       $("fsRecName").textContent = root ? rootName : pending ? pending.name : "";
       btnEl.classList.toggle("on", hasRoot);
@@ -12423,7 +12425,7 @@ box-shadow|Shadow
         if (!fixed) {
           const rep = document.createElement("button"); rep.type = "button"; rep.textContent = t("keys.use_it_for", "Use it for {name}", { name: labelOf(c) });
           rep.title = "Take it from " + other.label + " (which then has no shortcut)";
-          const no = document.createElement("button"); no.type = "button"; no.textContent = "Cancel";
+          const no = document.createElement("button"); no.type = "button"; no.textContent = window.t("live.cancel", "Cancel");
           rep.addEventListener("pointerdown", (ev) => ev.preventDefault()); no.addEventListener("pointerdown", (ev) => ev.preventDefault());
           rep.addEventListener("click", () => { setBinding(other, ""); apply(c, combo); });
           no.addEventListener("click", () => { endRec(); warnText("", ""); const bb = keysList.querySelector('[data-id="' + c.id + '"]'); if (bb) bb.focus(); });
@@ -12434,7 +12436,7 @@ box-shadow|Shadow
       apply(c, combo);
     }
     $("keysReset").addEventListener("click", async () => {
-      if (!(await uiConfirm("Every shortcut goes back to its default.", "Reset shortcuts?", "Reset", true))) return;
+      if (!(await uiConfirm("Every shortcut goes back to its default.", "Reset shortcuts?", window.t("ui.reset", "Reset"), true))) return;
       custom = {}; saveJson(BKEY, custom); rebuild(); renderKeys(); warnText("", "All shortcuts are back to the defaults.", true);
     });
 
@@ -12877,12 +12879,12 @@ box-shadow|Shadow
     $("shModeFork").addEventListener("click", () => { st.mode = "f"; try { localStorage.setItem(MODE_KEY, "f"); } catch {} refreshDlg(); });
     btnCopy.addEventListener("click", async () => {
       if (!link) return;
-      if (await copyText(link)) { dlg.close(); toast("Copied"); } else manual();
+      if (await copyText(link)) { dlg.close(); toast(window.t("out.copied", "Copied")); } else manual();
     });
     btnNative.addEventListener("click", async () => {
       if (!link) return;
       try { await navigator.share({ title: "Cronoff - shared code", text: "Code shared from Cronoff. Check it before you run it.", url: link }); dlg.close(); }
-      catch (e) { if (e && e.name === "AbortError") return; if (await copyText(link)) { dlg.close(); toast("Copied"); } else manual(); }
+      catch (e) { if (e && e.name === "AbortError") return; if (await copyText(link)) { dlg.close(); toast(window.t("out.copied", "Copied")); } else manual(); }
     });
     btnDl.addEventListener("click", () => {
       dlg.close();
