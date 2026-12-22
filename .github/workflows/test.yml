@@ -41,3 +41,4 @@ jobs:
           node tests/smoke.mjs
           node tests/tests-challenges.mjs
           node tests/collab.mjs
+          node tests/run-7d.mjs
