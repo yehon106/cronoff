@@ -669,5 +669,15 @@
  "cmd.saveVersion": "वर्शन सहेजें",
  "cmd.history": "इतिहास खोलें",
  "cmd.syncNow": "अभी सिंक करें",
- "cmd.files": "फ़ाइल साइडबार चालू/बंद करें"
+ "cmd.files": "फ़ाइल साइडबार चालू/बंद करें",
+ "folder.new_file_in": "{where} में नई फ़ाइल",
+ "folder.new_folder_in": "{where} में नया फ़ोल्डर",
+ "folder.file_hint": "फ़ाइल का नाम, जैसे hello.py",
+ "folder.folder_name": "फ़ोल्डर का नाम",
+ "folder.bad_name": "यह नाम इस्तेमाल नहीं हो सकता। इनसे बचें: / \\ : * ? \" < > |  और स्पेस या बिंदु पर खत्म होने वाले नाम।",
+ "folder.bad_name_title": "अमान्य नाम",
+ "folder.delete_dir": "फ़ोल्डर \"{name}\" और उसके अंदर सब कुछ डिस्क से हटाएँ? इसे वापस नहीं किया जा सकता।",
+ "folder.delete_file": "\"{name}\" को डिस्क से हटाएँ? इसे वापस नहीं किया जा सकता।",
+ "folder.delete_dir_title": "फ़ोल्डर हटाएँ?",
+ "folder.delete_file_title": "फ़ाइल हटाएँ?"
 }

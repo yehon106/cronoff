@@ -669,5 +669,15 @@
  "cmd.saveVersion": "Enregistrer la version",
  "cmd.history": "Ouvrir l'historique",
  "cmd.syncNow": "Synchroniser maintenant",
- "cmd.files": "Basculer la barre latérale des fichiers"
+ "cmd.files": "Basculer la barre latérale des fichiers",
+ "folder.new_file_in": "Nouveau fichier dans {where}",
+ "folder.new_folder_in": "Nouveau dossier dans {where}",
+ "folder.file_hint": "Nom du fichier, par exemple hello.py",
+ "folder.folder_name": "Nom du dossier",
+ "folder.bad_name": "Ce nom est impossible. Évitez / \\ : * ? \" < > |  et les noms finissant par une espace ou un point.",
+ "folder.bad_name_title": "Nom non valide",
+ "folder.delete_dir": "Supprimer du disque le dossier « {name} » et tout son contenu ? Action irréversible.",
+ "folder.delete_file": "Supprimer « {name} » du disque ? Action irréversible.",
+ "folder.delete_dir_title": "Supprimer le dossier ?",
+ "folder.delete_file_title": "Supprimer le fichier ?"
 }

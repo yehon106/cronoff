@@ -669,5 +669,15 @@
  "cmd.saveVersion": "Version speichern",
  "cmd.history": "Verlauf öffnen",
  "cmd.syncNow": "Jetzt synchronisieren",
- "cmd.files": "Datei-Seitenleiste umschalten"
+ "cmd.files": "Datei-Seitenleiste umschalten",
+ "folder.new_file_in": "Neue Datei in {where}",
+ "folder.new_folder_in": "Neuer Ordner in {where}",
+ "folder.file_hint": "Dateiname, zum Beispiel hello.py",
+ "folder.folder_name": "Ordnername",
+ "folder.bad_name": "Dieser Name geht nicht. Vermeide / \\ : * ? \" < > |  und Namen, die mit Leerzeichen oder Punkt enden.",
+ "folder.bad_name_title": "Ungültiger Name",
+ "folder.delete_dir": "Den Ordner „{name}“ samt Inhalt vom Datenträger löschen? Das lässt sich nicht rückgängig machen.",
+ "folder.delete_file": "„{name}“ vom Datenträger löschen? Das lässt sich nicht rückgängig machen.",
+ "folder.delete_dir_title": "Ordner löschen?",
+ "folder.delete_file_title": "Datei löschen?"
 }

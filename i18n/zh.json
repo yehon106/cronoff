@@ -669,5 +669,15 @@
  "cmd.saveVersion": "保存版本",
  "cmd.history": "打开历史",
  "cmd.syncNow": "立即同步",
- "cmd.files": "切换文件侧边栏"
+ "cmd.files": "切换文件侧边栏",
+ "folder.new_file_in": "在 {where} 中新建文件",
+ "folder.new_folder_in": "在 {where} 中新建文件夹",
+ "folder.file_hint": "文件名，例如 hello.py",
+ "folder.folder_name": "文件夹名称",
+ "folder.bad_name": "无法使用该名称。请避免 / \\ : * ? \" < > | 以及以空格或点结尾的名称。",
+ "folder.bad_name_title": "名称无效",
+ "folder.delete_dir": "从磁盘删除文件夹“{name}”及其全部内容？此操作无法撤销。",
+ "folder.delete_file": "从磁盘删除“{name}”？此操作无法撤销。",
+ "folder.delete_dir_title": "删除文件夹？",
+ "folder.delete_file_title": "删除文件？"
 }

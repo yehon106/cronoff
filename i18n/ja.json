@@ -669,5 +669,15 @@
  "cmd.saveVersion": "バージョンを保存",
  "cmd.history": "履歴を開く",
  "cmd.syncNow": "今すぐ同期",
- "cmd.files": "ファイルのサイドバーを切り替え"
+ "cmd.files": "ファイルのサイドバーを切り替え",
+ "folder.new_file_in": "{where} に新しいファイル",
+ "folder.new_folder_in": "{where} に新しいフォルダー",
+ "folder.file_hint": "ファイル名（例: hello.py）",
+ "folder.folder_name": "フォルダー名",
+ "folder.bad_name": "この名前は使えません。 / \\ : * ? \" < > | と、空白やピリオドで終わる名前は避けてください。",
+ "folder.bad_name_title": "無効な名前",
+ "folder.delete_dir": "フォルダー「{name}」と中身すべてをディスクから削除しますか？元に戻せません。",
+ "folder.delete_file": "「{name}」をディスクから削除しますか？元に戻せません。",
+ "folder.delete_dir_title": "フォルダーを削除しますか？",
+ "folder.delete_file_title": "ファイルを削除しますか？"
 }

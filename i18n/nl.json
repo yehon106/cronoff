@@ -669,5 +669,15 @@
  "cmd.saveVersion": "Versie opslaan",
  "cmd.history": "Geschiedenis openen",
  "cmd.syncNow": "Nu synchroniseren",
- "cmd.files": "Bestandenzijbalk aan/uit"
+ "cmd.files": "Bestandenzijbalk aan/uit",
+ "folder.new_file_in": "Nieuw bestand in {where}",
+ "folder.new_folder_in": "Nieuwe map in {where}",
+ "folder.file_hint": "Bestandsnaam, bijvoorbeeld hello.py",
+ "folder.folder_name": "Mapnaam",
+ "folder.bad_name": "Die naam kan niet. Vermijd / \\ : * ? \" < > |  en namen die eindigen op een spatie of punt.",
+ "folder.bad_name_title": "Ongeldige naam",
+ "folder.delete_dir": "De map \"{name}\" met alles erin van je schijf verwijderen? Dit kan niet ongedaan worden gemaakt.",
+ "folder.delete_file": "\"{name}\" van je schijf verwijderen? Dit kan niet ongedaan worden gemaakt.",
+ "folder.delete_dir_title": "Map verwijderen?",
+ "folder.delete_file_title": "Bestand verwijderen?"
 }

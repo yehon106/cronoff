@@ -669,5 +669,15 @@
  "cmd.saveVersion": "حفظ الإصدار",
  "cmd.history": "فتح السجل",
  "cmd.syncNow": "مزامنة الآن",
- "cmd.files": "تبديل الشريط الجانبي للملفات"
+ "cmd.files": "تبديل الشريط الجانبي للملفات",
+ "folder.new_file_in": "ملف جديد في {where}",
+ "folder.new_folder_in": "مجلد جديد في {where}",
+ "folder.file_hint": "اسم الملف، مثلا hello.py",
+ "folder.folder_name": "اسم المجلد",
+ "folder.bad_name": "لا يمكن استخدام هذا الاسم. تجنب / \\ : * ? \" < > |  والأسماء المنتهية بمسافة أو نقطة.",
+ "folder.bad_name_title": "اسم غير صالح",
+ "folder.delete_dir": "حذف المجلد \"{name}\" وكل ما بداخله من القرص؟ لا يمكن التراجع.",
+ "folder.delete_file": "حذف \"{name}\" من القرص؟ لا يمكن التراجع.",
+ "folder.delete_dir_title": "حذف المجلد؟",
+ "folder.delete_file_title": "حذف الملف؟"
 }

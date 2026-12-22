@@ -669,5 +669,15 @@
  "cmd.saveVersion": "Зберегти версію",
  "cmd.history": "Відкрити історію",
  "cmd.syncNow": "Синхронізувати зараз",
- "cmd.files": "Перемкнути бічну панель файлів"
+ "cmd.files": "Перемкнути бічну панель файлів",
+ "folder.new_file_in": "Новий файл у {where}",
+ "folder.new_folder_in": "Нова папка у {where}",
+ "folder.file_hint": "Назва файлу, наприклад hello.py",
+ "folder.folder_name": "Назва папки",
+ "folder.bad_name": "Цю назву не можна використати. Уникайте / \\ : * ? \" < > |  і назв із пробілом чи крапкою в кінці.",
+ "folder.bad_name_title": "Неприпустима назва",
+ "folder.delete_dir": "Видалити з диска папку «{name}» з усім вмістом? Це не можна скасувати.",
+ "folder.delete_file": "Видалити «{name}» з диска? Це не можна скасувати.",
+ "folder.delete_dir_title": "Видалити папку?",
+ "folder.delete_file_title": "Видалити файл?"
 }

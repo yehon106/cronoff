@@ -669,5 +669,15 @@
  "cmd.saveVersion": "Simpan versi",
  "cmd.history": "Buka riwayat",
  "cmd.syncNow": "Sinkronkan sekarang",
- "cmd.files": "Alihkan bilah samping file"
+ "cmd.files": "Alihkan bilah samping file",
+ "folder.new_file_in": "File baru di {where}",
+ "folder.new_folder_in": "Folder baru di {where}",
+ "folder.file_hint": "Nama file, misalnya hello.py",
+ "folder.folder_name": "Nama folder",
+ "folder.bad_name": "Nama itu tidak bisa dipakai. Hindari / \\ : * ? \" < > |  dan nama yang diakhiri spasi atau titik.",
+ "folder.bad_name_title": "Nama tidak valid",
+ "folder.delete_dir": "Hapus folder \"{name}\" beserta isinya dari disk? Tidak bisa dibatalkan.",
+ "folder.delete_file": "Hapus \"{name}\" dari disk? Tidak bisa dibatalkan.",
+ "folder.delete_dir_title": "Hapus folder?",
+ "folder.delete_file_title": "Hapus file?"
 }

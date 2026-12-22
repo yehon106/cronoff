@@ -669,5 +669,15 @@
  "cmd.saveVersion": "Lưu phiên bản",
  "cmd.history": "Mở lịch sử",
  "cmd.syncNow": "Đồng bộ ngay",
- "cmd.files": "Bật/tắt thanh bên tệp"
+ "cmd.files": "Bật/tắt thanh bên tệp",
+ "folder.new_file_in": "Tệp mới trong {where}",
+ "folder.new_folder_in": "Thư mục mới trong {where}",
+ "folder.file_hint": "Tên tệp, ví dụ hello.py",
+ "folder.folder_name": "Tên thư mục",
+ "folder.bad_name": "Không thể dùng tên này. Tránh / \\ : * ? \" < > |  và tên kết thúc bằng dấu cách hoặc dấu chấm.",
+ "folder.bad_name_title": "Tên không hợp lệ",
+ "folder.delete_dir": "Xóa thư mục \"{name}\" và mọi thứ bên trong khỏi đĩa? Không thể hoàn tác.",
+ "folder.delete_file": "Xóa \"{name}\" khỏi đĩa? Không thể hoàn tác.",
+ "folder.delete_dir_title": "Xóa thư mục?",
+ "folder.delete_file_title": "Xóa tệp?"
 }
