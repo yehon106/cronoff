@@ -42,3 +42,4 @@ jobs:
           node tests/tests-challenges.mjs
           node tests/collab.mjs
           node tests/run-7d.mjs
+          node tests/runtimes-7d.mjs
