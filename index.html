@@ -10502,7 +10502,7 @@ box-shadow|Shadow
     }
     function whyFs(e, name) {
       const n = e && e.name;
-      if (n === "NotAllowedError" || n === "SecurityError") return "The browser did not give access to " + (name ? '"' + name + '"' : "the folder") + ". Press Allow access in the Files sidebar.";
+      if (n === "NotAllowedError" || n === "SecurityError") return (name ? window.t("fs.denied_named", "The browser did not give access to \"{name}\". Press Allow access in the Files sidebar.", { name }) : window.t("fs.denied", "The browser did not give access to the folder. Press Allow access in the Files sidebar."));
       if (n === "NotFoundError") return name ? t("fs.gone", "\"{name}\" is no longer in the folder.", { name }) : t("fs.gone_file", "The file is no longer in the folder.");
       if (n === "NoModificationAllowedError" || n === "InvalidStateError") return (name ? '"' + name + '"' : "The file") + " is locked or read-only (another program may be using it).";
       if (n === "QuotaExceededError") return t("fs.disk_full", "The disk is full.");
@@ -10578,7 +10578,7 @@ box-shadow|Shadow
       try { same = !!prev && (await h.isSameEntry(prev)); } catch {}
       if (prev && !same) {
         const dirty = files.filter((f) => f.src === "folder" && isDirty(f)).length;
-        if (dirty && !(await uiConfirm(dirty + " tab" + (dirty === 1 ? " has" : "s have") + " unsaved changes from the old folder. They stay open as loose copies.", t("fs.another_title", "Open another folder?"), t("fs.open_it", "Open it"), true))) return;
+        if (dirty && !(await uiConfirm(window.t("fs.dirty_switch", "Tabs with unsaved changes from the old folder: {n}. They stay open as loose copies.", { n: dirty }), t("fs.another_title", "Open another folder?"), t("fs.open_it", "Open it"), true))) return;
         detachAll();
       }
       try { await idbPut("root", { handle: h, name: h.name }); } catch {}
@@ -10589,7 +10589,7 @@ box-shadow|Shadow
     async function closeFolder() {
       if (!root && !pending) { say(t("fs.no_folder_open", "No folder is open.")); return; }
       const dirty = files.filter((f) => f.src === "folder" && isDirty(f)).length;
-      if (dirty && !(await uiConfirm(dirty + " tab" + (dirty === 1 ? " has" : "s have") + " unsaved changes. They stay open as loose copies and are not written to the folder.", t("fs.close_title", "Close the folder?"), window.t("ui.close_folder", "Close folder"), true))) return;
+      if (dirty && !(await uiConfirm(window.t("fs.dirty_close", "Tabs with unsaved changes: {n}. They stay open as loose copies and are not written to the folder.", { n: dirty }), t("fs.close_title", "Close the folder?"), window.t("ui.close_folder", "Close folder"), true))) return;
       detachAll();
       root = null; pending = null; tree = null; perm = "none"; sel = ""; mcache.clear();
       try { await idbDel("root"); } catch {}
@@ -10626,7 +10626,7 @@ box-shadow|Shadow
     async function openNode(node) {
       const i = tabOf(node.path);
       if (i >= 0) { switchTo(i); return; }
-      if (files.length >= MAX_TABS) { await uiAlert(MAX_TABS + " tabs are open. Close one, then open this file.", t("fs.too_many", "Too many tabs")); return; }
+      if (files.length >= MAX_TABS) { await uiAlert(window.t("fs.tabs_full", "Open tabs: {n}. Close one, then open this file.", { n: MAX_TABS }), t("fs.too_many", "Too many tabs")); return; }
       let file, u8;
       try { file = await node.handle.getFile(); if (file.size > MAX_OPEN) throw new Error("big"); u8 = new Uint8Array(await file.arrayBuffer()); }
       catch (e) { await uiAlert(e && e.message === "big" ? '"' + node.name + '" is larger than 2 MB, so it does not open in the editor.' : whyFs(e, node.name), t("fs.open_file_failed", "Could not open")); return; }
@@ -10641,7 +10641,7 @@ box-shadow|Shadow
     async function saveTab(f) {
       if (!f || f.src !== "folder") return false;
       if (!root) {
-        if (pending) { showSide(true); await uiAlert('The folder "' + pending.name + '" needs your permission again. Press Allow access in the Files sidebar, then save.', "Allow access first"); }
+        if (pending) { showSide(true); await uiAlert(window.t("fs.perm_save", "The folder \"{name}\" needs your permission again. Press Allow access in the Files sidebar, then save.", { name: pending.name }), window.t("fs.allow_first", "Allow access first")); }
         else await uiAlert(t("fs.folder_not_open", "The folder for this file is not open. Use Open Folder."), t("fs.no_folder", "No folder"));
         return false;
       }
@@ -10673,7 +10673,7 @@ box-shadow|Shadow
         say(t("fs.saved_n", "Saved {n} of {total} files to the folder", { n: n, total: list.length }));
         return;
       }
-      if (pending) { showSide(true); say('Press Allow access for "' + pending.name + '" first.'); return; }
+      if (pending) { showSide(true); say(window.t("fs.press_allow", "Press Allow access for \"{name}\" first.", { name: pending.name })); return; }
       await downloadZip();
     }
     function markSaved(f) { if (f && f.src) { f.saved = f.code; saveFiles(); updateDots(); render(); } }
@@ -10907,7 +10907,7 @@ box-shadow|Shadow
     const sideOpen = () => document.body.classList.contains("fs-open");
     function modeText() {
       if (!HAS_FSA) return "Mode: copy only. This browser cannot open folders, so files you open here are copies. Save them with Download file or Download all as zip.";
-      if (root) return perm === "granted" ? 'Mode: real folder. Ctrl+S writes straight into "' + rootName + '" on your disk.' : 'Mode: real folder "' + rootName + '", but the browser needs your permission again. Press Allow access.';
+      if (root) return perm === "granted" ? window.t("fs.mode_real", "Mode: real folder. Ctrl+S writes straight into \"{name}\" on your disk.", { name: rootName }) : window.t("fs.mode_blocked", "Mode: real folder \"{name}\", but the browser needs your permission again. Press Allow access.", { name: rootName });
       if (pending) return 'Mode: real folder. "' + pending.name + '" was open last time: press Allow access to use it again.';
       return "Mode: real folder. Open a folder to edit its files on your disk. Python programs can import the other .py files in it.";
     }
@@ -11028,7 +11028,7 @@ box-shadow|Shadow
           if (rec && rec.handle) {
             pending = rec;
             if ((await queryPerm(rec.handle)) === "granted") await setRoot(rec.handle, true);
-            else say('Folder "' + rec.name + '" needs your permission: open Files, then press Allow access.');
+            else say(window.t("fs.perm_open", "Folder \"{name}\" needs your permission: open Files, then press Allow access.", { name: rec.name }));
           }
         } catch {}
       }
