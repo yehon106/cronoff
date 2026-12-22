@@ -5626,7 +5626,7 @@ export function drawPickups(ctx) {
       toDOM() {
         const d = document.createElement("div");
         d.className = "bp" + (this.cond ? " bpc" : "") + (this.stat === "u" ? " bpu" : "");
-        const t = (this.cond ? "Breakpoint when " + this.cond : "Breakpoint") + (this.stat === "u" ? " (no code on this line: it will not stop)" : this.to ? " (stops at line " + this.to + ")" : "");
+        const t = (this.cond ? window.t("dbg.bp_when", "Breakpoint when {cond}", { cond: this.cond }) : window.t("dbg.bp", "Breakpoint")) + (this.stat === "u" ? " " + window.t("dbg.bp_no_stop", "(no code on this line: it will not stop)") : this.to ? " " + window.t("dbg.bp_stops", "(stops at line {n})", { n: this.to }) : "");
         d.title = t; d.setAttribute("role", "img"); d.setAttribute("aria-label", t);
         return d;
       }
@@ -10160,7 +10160,7 @@ box-shadow|Shadow
         const f = fileByCid(cid), st = S[cid], c = st.cf.cloud;
         const box = document.createElement("div"); box.className = "cfItem";
         const h = document.createElement("b"); h.textContent = f.name; box.appendChild(h);
-        const p = document.createElement("p"); p.textContent = "The cloud copy is newer, and this tab has edits that are not synced. Nothing was overwritten."; box.appendChild(p);
+        const p = document.createElement("p"); p.textContent = window.t("hist.cloud_newer", "The cloud copy is newer, and this tab has edits that are not synced. Nothing was overwritten."); box.appendChild(p);
         const row = document.createElement("div"); row.className = "row";
         for (const [how, label, title] of [["mine", t("sync.keep_mine", "Keep mine"), t("sync.keep_mine_hint", "Replace the cloud copy with this tab. The cloud copy stays in the history.")], ["cloud", t("sync.keep_cloud", "Keep cloud"), t("sync.keep_cloud_hint", "Take the cloud copy. Your edits stay in the history.")], ["both", t("sync.keep_both", "Keep both (new tab)"), t("sync.keep_both_hint", "Keep this tab, and open the cloud copy in a new tab.")]]) {
           const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.title = title;
@@ -10211,7 +10211,7 @@ box-shadow|Shadow
     function renderHist() {
       const f = fileByCid(hist.cid);
       if (!f) { histDlg.close(); return; }
-      histTitle.textContent = "History: " + f.name;
+      histTitle.textContent = window.t("hist.title", "History: {name}", { name: f.name });
       histNote.textContent = noteText();
       const list = (V[hist.cid] || []).slice().reverse();
       if (!list.some((v) => v.id === hist.sel)) hist.sel = list.length ? list[0].id : "";
@@ -10240,8 +10240,8 @@ box-shadow|Shadow
       const f = fileByCid(hist.cid), v = (V[hist.cid] || []).find((x) => x.id === hist.sel);
       if (!f || !v) return;
       const head = document.createElement("div"); head.className = "histCap";
-      const l = document.createElement("span"); l.textContent = "This version: " + fmt(v.t) + (v.label ? " (" + v.label + ")" : "");
-      const r = document.createElement("span"); r.textContent = "Current code";
+      const l = document.createElement("span"); l.textContent = window.t("hist.this_version", "This version: {when}", { when: fmt(v.t) + (v.label ? " (" + v.label + ")" : "") });
+      const r = document.createElement("span"); r.textContent = window.t("hist.current", "Current code");
       head.appendChild(l); head.appendChild(r); histDiff.appendChild(head);
       const host = document.createElement("div"); host.className = "histMerge mono"; histDiff.appendChild(host);
       const C = window.CM;
@@ -10282,7 +10282,7 @@ box-shadow|Shadow
       f.code = v.code;
       shown[0] = null; shown[1] = null; switchTo(active);
       flush();
-      toast("Restored");
+      toast(window.t("hist.restored", "Restored"));
       renderHist();
     });
     histDelete.addEventListener("click", async () => {
@@ -11218,7 +11218,7 @@ box-shadow|Shadow
       S.flash = new Set(Object.keys(now).filter((k) => k in S.prev && S.prev[k] !== now[k]));
       S.prev = now;
       S.ptimer = setTimeout(() => {
-        if (S && S.status === "paused") { S.long = true; renderBar(); write("[debugger] The program has been paused for 5 minutes. It is still waiting: press Continue, or Stop to end it.\n", "info", S.id); }
+        if (S && S.status === "paused") { S.long = true; renderBar(); write(window.t("dbg.long_pause", "[debugger] The program has been paused for 5 minutes. It is still waiting: press {go}, or {stop} to end it.", { go: window.t("ui.continue", "Continue"), stop: window.t("ui.stop", "Stop") }) + "\n", "info", S.id); }
       }, 300000);
       S.long = false;
       renderAll();
@@ -11263,16 +11263,16 @@ box-shadow|Shadow
       statusT.classList.toggle("exc", !!(on && S.status === "paused" && S.reason === "exception"));
       if (!on) { statusT.textContent = ""; modeT.textContent = ""; return; }
       let t;
-      if (S.stopping) t = "Stopping...";
+      if (S.stopping) t = window.t("dbg.stopping", "Stopping...");
       else if (S.status === "starting") t = window.t("dbg.starting", "Starting the debugger...");
       else if (S.status === "running") t = window.t("dbg.running", "Running... (output keeps streaming below)");
       else {
         const m = S.pause || {};
-        const why = { breakpoint: "at a breakpoint", step: "after a step", entry: "on the first line", exception: "on an exception", debugger: "on a debugger statement" }[S.reason] || "";
-        t = "Paused " + why + " \u00b7 " + (m.file || "") + ":" + (m.line || "");
-        if (S.reason === "exception" && m.exc) t = "Paused on " + m.exc.type + (m.exc.msg ? ": " + m.exc.msg : "") + " \u00b7 " + (m.file || "") + ":" + (m.line || "");
+        const why = { breakpoint: window.t("dbg.paused_breakpoint", "Paused at a breakpoint"), step: window.t("dbg.paused_step", "Paused after a step"), entry: window.t("dbg.paused_entry", "Paused on the first line"), exception: window.t("dbg.paused_exception", "Paused on an exception"), debugger: window.t("dbg.paused_statement", "Paused on a debugger statement") }[S.reason] || window.t("dbg.paused", "Paused");
+        t = why + " \u00b7 " + (m.file || "") + ":" + (m.line || "");
+        if (S.reason === "exception" && m.exc) t = window.t("dbg.paused_on", "Paused on {error}", { error: m.exc.type + (m.exc.msg ? ": " + m.exc.msg : "") }) + " \u00b7 " + (m.file || "") + ":" + (m.line || "");
         if (m.note) t += " \u00b7 " + m.note;
-        if (S.long) t += " \u00b7 paused for over 5 minutes, still waiting";
+        if (S.long) t += " \u00b7 " + window.t("dbg.still_paused", "paused for over 5 minutes, still waiting");
       }
       statusT.textContent = t; statusT.title = t;
       modeT.textContent = S.mode === "sab" ? window.t("dbg.mode_sab", "Shared-memory mode") : window.t("dbg.mode_limited", "Limited mode");
@@ -11284,7 +11284,7 @@ box-shadow|Shadow
       row.style.paddingLeft = 8 + level * 14 + "px";
       row.dataset.path = path; row.dataset.level = String(level);
       const car = el("span", "car", e.r ? "\u25b8" : "");
-      if (e.r) { row.dataset.ref = String(e.r); car.setAttribute("role", "button"); car.setAttribute("aria-label", "Expand " + e.n); car.tabIndex = 0; }
+      if (e.r) { row.dataset.ref = String(e.r); car.setAttribute("role", "button"); car.setAttribute("aria-label", window.t("dbg.expand", "Expand {name}", { name: e.n })); car.tabIndex = 0; }
       row.appendChild(car);
       row.appendChild(el("span", "nm", e.n));
       if (watch && e.ok === false) { row.appendChild(el("span", "vl bad", e.err || "error")); }
@@ -11386,9 +11386,9 @@ box-shadow|Shadow
       if (!watches.length) { b.appendChild(el("div", "dbgNone", t("dbg.no_watch", "No watch expressions. Type one above and press Enter."))); return; }
       watches.forEach((w, n) => {
         const res = S && S.status === "paused" ? (S.watchRes || []).find((x) => x.expr === w) : null;
-        const row = res ? rowFor(Object.assign({}, res, { n: w }), 0, "watch|" + w, false, true) : rowFor({ n: w, t: "", v: S ? (S.status === "paused" ? "..." : "not paused") : "not debugging", r: 0 }, 0, "watch|" + w, false, true);
+        const row = res ? rowFor(Object.assign({}, res, { n: w }), 0, "watch|" + w, false, true) : rowFor({ n: w, t: "", v: S ? (S.status === "paused" ? "..." : window.t("dbg.not_paused", "not paused")) : window.t("dbg.not_debugging", "not debugging"), r: 0 }, 0, "watch|" + w, false, true);
         const x = el("button", "rm", "\u00d7");
-        x.type = "button"; x.title = "Remove this watch"; x.setAttribute("aria-label", "Remove watch " + w);
+        x.type = "button"; x.title = window.t("dbg.remove_watch", "Remove this watch"); x.setAttribute("aria-label", window.t("dbg.remove_watch_named", "Remove watch {name}", { name: w }));
         x.addEventListener("click", (ev) => { ev.stopPropagation(); watches.splice(n, 1); saveW(); renderWatch(); if (S) send({ cmd: "cfg", watches }); });
         row.appendChild(x);
         b.appendChild(row);
@@ -11417,12 +11417,12 @@ box-shadow|Shadow
           r.setAttribute("role", "button"); r.tabIndex = 0;
           const map = S && S.bpmap[f.name], to = map ? map[bp.line] : undefined;
           r.appendChild(el("span", "", f.name + ":" + bp.line));
-          if (bp.cond) r.appendChild(el("span", "cd", "when " + bp.cond));
-          if (to === 0) r.appendChild(el("small", "", "no code here"));
-          else if (to && to !== bp.line) r.appendChild(el("small", "", "runs at line " + to));
+          if (bp.cond) r.appendChild(el("span", "cd", window.t("dbg.when", "when {cond}", { cond: bp.cond })));
+          if (to === 0) r.appendChild(el("small", "", window.t("dbg.no_code", "no code here")));
+          else if (to && to !== bp.line) r.appendChild(el("small", "", window.t("dbg.runs_at", "runs at line {n}", { n: to })));
           r.appendChild(el("small", "", (lines[bp.line - 1] || "").trim().slice(0, 40)));
           const x = el("button", "rm", "\u00d7");
-          x.type = "button"; x.title = "Remove this breakpoint"; x.setAttribute("aria-label", "Remove breakpoint " + f.name + " line " + bp.line);
+          x.type = "button"; x.title = window.t("dbg.remove_bp", "Remove this breakpoint"); x.setAttribute("aria-label", window.t("dbg.remove_bp_named", "Remove breakpoint {name}, line {line}", { name: f.name, line: bp.line }));
           x.style.marginLeft = "auto";
           x.addEventListener("click", (ev) => { ev.stopPropagation(); removeBp(f, bp.line); });
           r.appendChild(x);
@@ -11617,7 +11617,7 @@ box-shadow|Shadow
     /* ----- format code (local formatters in vendor/) ----- */
     const FMT = { py: 1, js: 1, ts: 1, html: 1, css: 1, sql: 1 };
     const FMT_NO = t("fmt.unsupported", "Formatting supports Python, JavaScript, TypeScript, HTML, CSS and SQL only");
-    const loadJs = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => no(new Error("Could not load " + src + ". Connect once, then it works offline.")); document.head.append(s); });
+    const loadJs = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => no(new Error(window.t("fmt.load_failed", "Could not load {name}. Connect once, then it works offline.", { name: src }))); document.head.append(s); });
     let ruff = null, pret = null, sqlf = null;
     async function formatText(k, code) {
       if (k === "py") {
@@ -11641,7 +11641,7 @@ box-shadow|Shadow
     function syncFmt() {
       const k = curKey(), ok = !!(k && FMT[k]) && !files[active].ro;
       fmtBtn.disabled = !ok || fmtBusy;
-      fmtBtn.title = ok ? "Format this tab (one Undo restores the code)" : FMT_NO;
+      fmtBtn.title = ok ? window.t("fmt.hint", "Format this tab (one Undo restores the code)") : FMT_NO;
     }
     async function formatCode() {
       const k = curKey();
@@ -11655,7 +11655,7 @@ box-shadow|Shadow
           if (v) v.dispatch({ changes: { from: 0, to: old.length, insert: out }, selection: { anchor: Math.min(v.state.selection.main.head, out.length) }, userEvent: "input.format", scrollIntoView: true });
           else { codeEl.setSelectionRange(0, old.length); codeEl.insertText(out); }
         }
-      } catch (e) { write("[Format failed: " + String(e && e.message || e).split("\n")[0] + "]\n", "info", id); }
+      } catch (e) { write(window.t("fmt.failed", "[Format failed: {msg}]", { msg: String(e && e.message || e).split("\n")[0] }) + "\n", "info", id); }
       fmtBusy = false; syncFmt();
     }
     fmtBtn.onclick = formatCode;
@@ -12361,7 +12361,7 @@ box-shadow|Shadow
     const RESERVED = new Set(["Mod+T", "Mod+N", "Mod+W", "Mod+Shift+T", "Mod+Shift+N", "Mod+Shift+W", "Mod+Tab", "Mod+L", "Mod+R", "Mod+Shift+R", "Mod+Q", "Mod+Shift+Q", "Alt+F4", "Mod+Shift+Delete"]);
     const warnText = (id, msg, ok) => { keyWarn.hidden = !msg; keyWarn.className = ok ? "ok" : ""; keyWarn.textContent = msg || ""; return keyWarn; };
     let rec = null;                                // { cmd, btn, pending }
-    function shown(c) { const b = bindOf(c); return b ? fmtCombo(b) : "None"; }
+    function shown(c) { const b = bindOf(c); return b ? fmtCombo(b) : window.t("keys.none_shown", "None"); }
     function renderKeys() {
       keysList.textContent = "";
       for (const c of CMDS) {
@@ -12380,7 +12380,7 @@ box-shadow|Shadow
     function startRec(c, b) {
       if (rec) { renderKeys(); b = keysList.querySelector('[data-id="' + c.id + '"]'); }
       rec = { cmd: c, btn: b }; keyRec.on = true;
-      warnText("", ""); b.textContent = "Press keys..."; b.classList.add("rec"); b.focus();
+      warnText("", ""); b.textContent = window.t("keys.press", "Press keys..."); b.classList.add("rec"); b.focus();
     }
     function setBinding(c, combo) {
       if (combo === c.def) delete custom[c.id]; else custom[c.id] = combo;
@@ -12389,12 +12389,12 @@ box-shadow|Shadow
     function notes(combo, c) {                     // things worth knowing about a shortcut, shown after it is saved
       const out = [];
       const k = combo.split("+").pop();
-      if (RESERVED.has(combo)) out.push("The browser may keep " + fmtCombo(combo) + " for itself (the installed app can use it).");
+      if (RESERVED.has(combo)) out.push(window.t("keys.browser_keeps", "The browser may keep {keys} for itself (the installed app can use it).", { keys: fmtCombo(combo) }));
       const km = eds[0].keymapMode;
       if (km === "emacs" || km === "vim") {
         const fake = { ctrlKey: !IS_MAC ? combo.includes("Mod") : combo.includes("Ctrl"), altKey: combo.includes("Alt"), shiftKey: combo.includes("Shift"), metaKey: false, code: /^[A-Z]$/.test(k) ? "Key" + k : /^\d$/.test(k) ? "Digit" + k : "" };
-        if (fake.code && fake.ctrlKey && km === "vim" && "abcdefhijmnoprtuvwxyz".includes(k.toLowerCase())) out.push("Vim uses " + fmtCombo(combo) + " in NORMAL mode: Vim wins there.");
-        if (fake.code && km === "emacs" && (fake.ctrlKey || fake.altKey) && eds[0].keymapOwns(fake)) out.push("Emacs uses " + fmtCombo(combo) + ": Emacs wins while you type in the editor.");
+        if (fake.code && fake.ctrlKey && km === "vim" && "abcdefhijmnoprtuvwxyz".includes(k.toLowerCase())) out.push(window.t("keys.vim_uses", "Vim uses {keys} in NORMAL mode: Vim wins there.", { keys: fmtCombo(combo) }));
+        if (fake.code && km === "emacs" && (fake.ctrlKey || fake.altKey) && eds[0].keymapOwns(fake)) out.push(window.t("keys.emacs_uses", "Emacs uses {keys}: Emacs wins while you type in the editor.", { keys: fmtCombo(combo) }));
       }
       return out.join(" ");
     }
@@ -12418,14 +12418,15 @@ box-shadow|Shadow
       const combo = comboOf(e);
       if (!combo) return;
       const ok = /^F\d+$/.test(k) || /(^|\+)(Mod|Ctrl|Alt)\+/.test(combo);
-      if (!ok) { warnText("", "Use Ctrl, Alt or " + (IS_MAC ? "Cmd" : "Ctrl") + " with a key (or a function key), so typing is never hijacked."); return; }
+      if (!ok) { warnText("", window.t("keys.use_modifier", "Use Ctrl, Alt or {mod} with a key (or a function key), so typing is never hijacked.", { mod: IS_MAC ? "Cmd" : "Ctrl" })); return; }
       const other = CMDS.find((x) => x !== c && (bindOf(x) === combo || (x.aliases || []).includes(combo)));
       if (other) {
         const fixed = (other.aliases || []).includes(combo);
-        const w = warnText("", fmtCombo(combo) + " is already used by " + other.label + (fixed ? " and cannot be taken from it." : "."));
+        const who = { keys: fmtCombo(combo), name: labelOf(other) };
+        const w = warnText("", fixed ? window.t("keys.used_fixed", "{keys} is already used by {name} and cannot be taken from it.", who) : window.t("keys.used_by", "{keys} is already used by {name}.", who));
         if (!fixed) {
           const rep = document.createElement("button"); rep.type = "button"; rep.textContent = t("keys.use_it_for", "Use it for {name}", { name: labelOf(c) });
-          rep.title = "Take it from " + other.label + " (which then has no shortcut)";
+          rep.title = window.t("keys.take_from", "Take it from {name} (which then has no shortcut)", { name: labelOf(other) });
           const no = document.createElement("button"); no.type = "button"; no.textContent = window.t("live.cancel", "Cancel");
           rep.addEventListener("pointerdown", (ev) => ev.preventDefault()); no.addEventListener("pointerdown", (ev) => ev.preventDefault());
           rep.addEventListener("click", () => { setBinding(other, ""); apply(c, combo); });
@@ -12437,8 +12438,8 @@ box-shadow|Shadow
       apply(c, combo);
     }
     $("keysReset").addEventListener("click", async () => {
-      if (!(await uiConfirm("Every shortcut goes back to its default.", "Reset shortcuts?", window.t("ui.reset", "Reset"), true))) return;
-      custom = {}; saveJson(BKEY, custom); rebuild(); renderKeys(); warnText("", "All shortcuts are back to the defaults.", true);
+      if (!(await uiConfirm(window.t("keys.reset_msg", "Every shortcut goes back to its default."), window.t("keys.reset_title", "Reset shortcuts?"), window.t("ui.reset", "Reset"), true))) return;
+      custom = {}; saveJson(BKEY, custom); rebuild(); renderKeys(); warnText("", window.t("keys.reset_done", "All shortcuts are back to the defaults."), true);
     });
 
     rebuild(); renderKeys(); applyKeymap();
