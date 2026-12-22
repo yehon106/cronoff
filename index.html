@@ -10503,10 +10503,10 @@ box-shadow|Shadow
     function whyFs(e, name) {
       const n = e && e.name;
       if (n === "NotAllowedError" || n === "SecurityError") return "The browser did not give access to " + (name ? '"' + name + '"' : "the folder") + ". Press Allow access in the Files sidebar.";
-      if (n === "NotFoundError") return (name ? '"' + name + '"' : "The file") + " is no longer in the folder.";
+      if (n === "NotFoundError") return name ? t("fs.gone", "\"{name}\" is no longer in the folder.", { name }) : t("fs.gone_file", "The file is no longer in the folder.");
       if (n === "NoModificationAllowedError" || n === "InvalidStateError") return (name ? '"' + name + '"' : "The file") + " is locked or read-only (another program may be using it).";
-      if (n === "QuotaExceededError") return "The disk is full.";
-      if (n === "TypeMismatchError") return "A file and a folder cannot swap places.";
+      if (n === "QuotaExceededError") return t("fs.disk_full", "The disk is full.");
+      if (n === "TypeMismatchError") return t("fs.swap", "A file and a folder cannot swap places.");
       return String((e && e.message) || e);
     }
     const validName = (s) => !!s && s.length <= 120 && !/[\\/:*?"<>|\x00-\x1f]/.test(s) && s !== "." && s !== ".." && !/[ .]$/.test(s);
@@ -10559,7 +10559,7 @@ box-shadow|Shadow
     async function setRoot(h, quiet) {
       root = h; rootName = h.name; pending = null; perm = "granted"; mcache.clear(); sel = "";
       tree = mkNode(h, "", "directory", null); tree.open = true;
-      try { await loadDir(tree); } catch (e) { await uiAlert(whyFs(e), "Could not read the folder"); }
+      try { await loadDir(tree); } catch (e) { await uiAlert(whyFs(e), t("fs.read_failed_title", "Could not read the folder")); }
       render(); renderTabs();
       if (!quiet) say(t("fs.opened", "Opened folder {name}", { name: rootName }));
     }
@@ -10572,13 +10572,13 @@ box-shadow|Shadow
       if (!HAS_FSA) { openFiles(); return; }
       let h;
       try { h = await window.showDirectoryPicker({ mode: "readwrite", id: "cronoff" }); }
-      catch (e) { if (!e || e.name !== "AbortError") await uiAlert(whyFs(e), "Could not open the folder"); return; }
+      catch (e) { if (!e || e.name !== "AbortError") await uiAlert(whyFs(e), t("fs.open_failed_title", "Could not open the folder")); return; }
       const prev = root || (pending && pending.handle);
       let same = false;
       try { same = !!prev && (await h.isSameEntry(prev)); } catch {}
       if (prev && !same) {
         const dirty = files.filter((f) => f.src === "folder" && isDirty(f)).length;
-        if (dirty && !(await uiConfirm(dirty + " tab" + (dirty === 1 ? " has" : "s have") + " unsaved changes from the old folder. They stay open as loose copies.", "Open another folder?", "Open it", true))) return;
+        if (dirty && !(await uiConfirm(dirty + " tab" + (dirty === 1 ? " has" : "s have") + " unsaved changes from the old folder. They stay open as loose copies.", t("fs.another_title", "Open another folder?"), t("fs.open_it", "Open it"), true))) return;
         detachAll();
       }
       try { await idbPut("root", { handle: h, name: h.name }); } catch {}
@@ -10589,7 +10589,7 @@ box-shadow|Shadow
     async function closeFolder() {
       if (!root && !pending) { say(t("fs.no_folder_open", "No folder is open.")); return; }
       const dirty = files.filter((f) => f.src === "folder" && isDirty(f)).length;
-      if (dirty && !(await uiConfirm(dirty + " tab" + (dirty === 1 ? " has" : "s have") + " unsaved changes. They stay open as loose copies and are not written to the folder.", "Close the folder?", window.t("ui.close_folder", "Close folder"), true))) return;
+      if (dirty && !(await uiConfirm(dirty + " tab" + (dirty === 1 ? " has" : "s have") + " unsaved changes. They stay open as loose copies and are not written to the folder.", t("fs.close_title", "Close the folder?"), window.t("ui.close_folder", "Close folder"), true))) return;
       detachAll();
       root = null; pending = null; tree = null; perm = "none"; sel = ""; mcache.clear();
       try { await idbDel("root"); } catch {}
@@ -10599,8 +10599,8 @@ box-shadow|Shadow
     async function reconnect() {          // one click after a reload: ask the browser again for the remembered folder
       if (!pending) return;
       const p = await askPerm(pending.handle);
-      if (p !== "granted") { say("Access was not given."); return; }
-      try { await setRoot(pending.handle); } catch (e) { await uiAlert(whyFs(e), "Could not open the folder"); }
+      if (p !== "granted") { say(t("fs.no_access_given", "Access was not given.")); return; }
+      try { await setRoot(pending.handle); } catch (e) { await uiAlert(whyFs(e), t("fs.open_failed_title", "Could not open the folder")); }
     }
     async function forget() {
       pending = null;
@@ -10626,12 +10626,12 @@ box-shadow|Shadow
     async function openNode(node) {
       const i = tabOf(node.path);
       if (i >= 0) { switchTo(i); return; }
-      if (files.length >= MAX_TABS) { await uiAlert(MAX_TABS + " tabs are open. Close one, then open this file.", "Too many tabs"); return; }
+      if (files.length >= MAX_TABS) { await uiAlert(MAX_TABS + " tabs are open. Close one, then open this file.", t("fs.too_many", "Too many tabs")); return; }
       let file, u8;
       try { file = await node.handle.getFile(); if (file.size > MAX_OPEN) throw new Error("big"); u8 = new Uint8Array(await file.arrayBuffer()); }
-      catch (e) { await uiAlert(e && e.message === "big" ? '"' + node.name + '" is larger than 2 MB, so it does not open in the editor.' : whyFs(e, node.name), "Could not open"); return; }
+      catch (e) { await uiAlert(e && e.message === "big" ? '"' + node.name + '" is larger than 2 MB, so it does not open in the editor.' : whyFs(e, node.name), t("fs.open_file_failed", "Could not open")); return; }
       let text = decode(u8);
-      if (text === null) { await uiAlert('"' + node.name + '" is a binary file, so it does not open in the editor. Python can still read it with open() when you run a program.', "Cannot open"); return; }
+      if (text === null) { await uiAlert('"' + node.name + '" is a binary file, so it does not open in the editor. Python can still read it with open() when you run a program.', t("fs.cannot_open", "Cannot open")); return; }
       const eol = /\r\n/.test(text) ? "\r\n" : "\n";
       if (eol === "\r\n") text = text.replace(/\r\n/g, "\n");
       files.push({ id: newFileId(), name: files.some((f) => f.src === "folder" && f.name === node.name) ? node.path : node.name, code: text, stdin: "", src: "folder", path: node.path, saved: text, eol, mtime: file.lastModified });
@@ -10681,7 +10681,7 @@ box-shadow|Shadow
     /* ----- new file / folder, rename, delete (inside the opened folder) ----- */
     async function needWrite() {
       if (!root) { showSide(true); await uiAlert(HAS_FSA ? t("fs.open_first", "Open a folder first (Open folder).") : t("fs.no_support", "This browser cannot edit real folders. Use Open files, then Download."), t("fs.no_folder", "No folder")); return false; }
-      if (!(await ensureWrite(true))) { await uiAlert("The browser did not give write access to the folder. Press Allow access in the Files sidebar.", "No access"); return false; }
+      if (!(await ensureWrite(true))) { await uiAlert(t("fs.no_write", "The browser did not give write access to the folder. Press Allow access in the Files sidebar and try again."), t("fs.no_access", "No access")); return false; }
       return true;
     }
     async function exists(dirHandle, name) {
@@ -10697,7 +10697,7 @@ box-shadow|Shadow
       if (nm === null) return;
       if (!validName(nm)) { await uiAlert(window.t("folder.bad_name", "That name cannot be used. Avoid  / \\ : * ? \" < > |  and names that end with a space or a dot."), window.t("folder.bad_name_title", "Invalid name")); return; }
       try {
-        if (await exists(dirNode.handle, nm)) { await uiAlert('"' + nm + '" already exists in ' + where + ".", "Already there"); return; }
+        if (await exists(dirNode.handle, nm)) { await uiAlert(t("fs.exists_in", "\"{name}\" already exists in {where}.", { name: nm, where }), t("fs.already", "Already there")); return; }
         if (kind === "file") await dirNode.handle.getFileHandle(nm, { create: true });
         else await dirNode.handle.getDirectoryHandle(nm, { create: true });
         dirNode.open = true;
@@ -10706,7 +10706,7 @@ box-shadow|Shadow
         sel = node ? node.path : sel;
         render();
         if (node && kind === "file") await openNode(node);
-      } catch (e) { await uiAlert(whyFs(e, nm), "Could not create"); }
+      } catch (e) { await uiAlert(whyFs(e, nm), t("fs.create_failed", "Could not create")); }
     }
     async function copyDir(src, dst) {
       for await (const [name, h] of src.entries()) {
@@ -10717,13 +10717,13 @@ box-shadow|Shadow
     async function renameNode(node, preset) {
       if (!node || !node.parent) return;
       if (!(await needWrite())) return;
-      const nm = preset || (await askName("Rename " + node.name, "Rename", node.name, "New name"));
+      const nm = preset || (await askName(t("fs.rename_named", "Rename {name}", { name: node.name }), t("fs.rename", "Rename"), node.name, t("fs.new_name", "New name")));
       if (nm === null || nm === node.name) return;
       if (!validName(nm)) { await uiAlert(window.t("folder.bad_name", "That name cannot be used. Avoid  / \\ : * ? \" < > |  and names that end with a space or a dot."), window.t("folder.bad_name_title", "Invalid name")); return; }
       const parent = node.parent, oldPath = node.path, newPath = parent.path ? parent.path + "/" + nm : nm;
       try {
-        if (await exists(parent.handle, nm)) { await uiAlert('"' + nm + '" already exists in this folder.', "Already there"); return; }
-        if (node.kind === "directory" && !(await uiConfirm('Renaming a folder copies everything in "' + node.name + '" to "' + nm + '", then removes the old folder. Big folders take a while.', "Rename folder?", "Rename", false))) return;
+        if (await exists(parent.handle, nm)) { await uiAlert(t("fs.exists_here", "\"{name}\" already exists in this folder.", { name: nm }), t("fs.already", "Already there")); return; }
+        if (node.kind === "directory" && !(await uiConfirm('Renaming a folder copies everything in "' + node.name + '" to "' + nm + '", then removes the old folder. Big folders take a while.', t("fs.rename_dir_title", "Rename folder?"), t("fs.rename", "Rename"), false))) return;
         let moved = false;
         try { if (typeof node.handle.move === "function") { await node.handle.move(nm); moved = true; } } catch {}
         if (!moved) {
@@ -10739,11 +10739,11 @@ box-shadow|Shadow
         sel = newPath;
         await loadDir(parent);
         saveFiles(); render(); renderTabs(); updatePaneHeads(); refresh(); syncLang();
-      } catch (e) { await uiAlert(whyFs(e, node.name), "Could not rename"); }
+      } catch (e) { await uiAlert(whyFs(e, node.name), t("fs.rename_failed", "Could not rename")); }
     }
     async function renameTab(f, nm) {       // the tab label was edited: rename the real file too
       const node = findNode(f.path);
-      if (!root || !node) { await uiAlert("The folder is not open, so the file cannot be renamed. Use Allow access or Open Folder.", "Not renamed"); renderTabs(); return; }
+      if (!root || !node) { await uiAlert("The folder is not open, so the file cannot be renamed. Use Allow access or Open Folder.", t("fs.not_renamed", "Not renamed")); renderTabs(); return; }
       await renameNode(node, nm);
       renderTabs();
     }
@@ -10761,11 +10761,11 @@ box-shadow|Shadow
         await loadDir(node.parent);
         saveFiles(); render(); renderTabs();
         say("Deleted " + node.name + (kept ? ". Its tab stays open as a loose copy." : ""));
-      } catch (e) { await uiAlert(whyFs(e, node.name), "Could not delete"); }
+      } catch (e) { await uiAlert(whyFs(e, node.name), t("fs.delete_failed", "Could not delete")); }
     }
     async function refreshTree() {
       if (!tree) return;
-      try { await reloadOpen(tree); } catch (e) { await uiAlert(whyFs(e), "Could not read the folder"); }
+      try { await reloadOpen(tree); } catch (e) { await uiAlert(whyFs(e), t("fs.read_failed_title", "Could not read the folder")); }
       render();
     }
 
@@ -10983,7 +10983,7 @@ box-shadow|Shadow
       sel = c.path;
       if (c.kind === "directory") {
         c.open = !c.open;
-        if (c.open) { try { await loadDir(c); } catch (e) { c.open = false; await uiAlert(whyFs(e, c.name), "Could not read the folder"); } }
+        if (c.open) { try { await loadDir(c); } catch (e) { c.open = false; await uiAlert(whyFs(e, c.name), t("fs.read_failed_title", "Could not read the folder")); } }
         render();
         const r = treeEl.querySelector('[data-path="' + CSS.escape(c.path) + '"]'); if (r) r.focus();
       } else { render(); await openNode(c); }
