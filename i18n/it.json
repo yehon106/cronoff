@@ -703,5 +703,16 @@
  "fs.rename_dir_title": "Rinominare la cartella?",
  "fs.not_renamed": "Non rinominato",
  "fs.no_access": "Nessun accesso",
- "fs.new_name": "Nuovo nome"
+ "fs.new_name": "Nuovo nome",
+ "fs.dirty_switch": "Schede con modifiche non salvate della vecchia cartella: {n}. Restano aperte come copie separate.",
+ "fs.dirty_close": "Schede con modifiche non salvate: {n}. Restano aperte come copie separate e non vengono scritte nella cartella.",
+ "fs.mode_real": "Modalità: cartella reale. Ctrl+S scrive direttamente in “{name}” sul disco.",
+ "fs.mode_blocked": "Modalità: cartella reale “{name}”, ma il browser richiede di nuovo il tuo permesso. Premi “Consenti accesso”.",
+ "fs.denied_named": "Il browser non ha dato accesso a “{name}”. Premi “Consenti accesso” nella barra File.",
+ "fs.denied": "Il browser non ha dato accesso alla cartella. Premi “Consenti accesso” nella barra File.",
+ "fs.perm_save": "La cartella “{name}” richiede di nuovo il tuo permesso. Premi “Consenti accesso” nella barra File, poi salva.",
+ "fs.allow_first": "Prima consenti l’accesso",
+ "fs.press_allow": "Prima premi “Consenti accesso” per “{name}”.",
+ "fs.perm_open": "La cartella “{name}” richiede il tuo permesso: apri File e premi “Consenti accesso”.",
+ "fs.tabs_full": "Schede aperte: {n}. Chiudine una, poi apri questo file."
 }

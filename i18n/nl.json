@@ -703,5 +703,16 @@
  "fs.rename_dir_title": "Map hernoemen?",
  "fs.not_renamed": "Niet hernoemd",
  "fs.no_access": "Geen toegang",
- "fs.new_name": "Nieuwe naam"
+ "fs.new_name": "Nieuwe naam",
+ "fs.dirty_switch": "Tabbladen met niet-opgeslagen wijzigingen uit de oude map: {n}. Ze blijven open als losse kopieën.",
+ "fs.dirty_close": "Tabbladen met niet-opgeslagen wijzigingen: {n}. Ze blijven open als losse kopieën en worden niet in de map geschreven.",
+ "fs.mode_real": "Modus: echte map. Ctrl+S schrijft rechtstreeks naar ‘{name}’ op je schijf.",
+ "fs.mode_blocked": "Modus: echte map ‘{name}’, maar de browser heeft weer je toestemming nodig. Druk op ‘Toegang toestaan’.",
+ "fs.denied_named": "De browser gaf geen toegang tot ‘{name}’. Druk op ‘Toegang toestaan’ in de balk Bestanden.",
+ "fs.denied": "De browser gaf geen toegang tot de map. Druk op ‘Toegang toestaan’ in de balk Bestanden.",
+ "fs.perm_save": "De map ‘{name}’ heeft weer je toestemming nodig. Druk op ‘Toegang toestaan’ in de balk Bestanden en sla dan op.",
+ "fs.allow_first": "Sta eerst toegang toe",
+ "fs.press_allow": "Druk eerst op ‘Toegang toestaan’ voor ‘{name}’.",
+ "fs.perm_open": "De map ‘{name}’ heeft je toestemming nodig: open Bestanden en druk op ‘Toegang toestaan’.",
+ "fs.tabs_full": "Open tabbladen: {n}. Sluit er een en open dan dit bestand."
 }

@@ -703,5 +703,16 @@
  "fs.rename_dir_title": "Ganti nama folder?",
  "fs.not_renamed": "Nama tidak diganti",
  "fs.no_access": "Tidak ada akses",
- "fs.new_name": "Nama baru"
+ "fs.new_name": "Nama baru",
+ "fs.dirty_switch": "Tab dengan perubahan belum disimpan dari folder lama: {n}. Tetap terbuka sebagai salinan lepas.",
+ "fs.dirty_close": "Tab dengan perubahan belum disimpan: {n}. Tetap terbuka sebagai salinan lepas dan tidak ditulis ke folder.",
+ "fs.mode_real": "Mode: folder asli. Ctrl+S menulis langsung ke “{name}” di disk Anda.",
+ "fs.mode_blocked": "Mode: folder asli “{name}”, tetapi browser perlu izin Anda lagi. Tekan “Izinkan akses”.",
+ "fs.denied_named": "Browser tidak memberi akses ke “{name}”. Tekan “Izinkan akses” di bilah File.",
+ "fs.denied": "Browser tidak memberi akses ke folder. Tekan “Izinkan akses” di bilah File.",
+ "fs.perm_save": "Folder “{name}” perlu izin Anda lagi. Tekan “Izinkan akses” di bilah File, lalu simpan.",
+ "fs.allow_first": "Izinkan akses dulu",
+ "fs.press_allow": "Tekan “Izinkan akses” untuk “{name}” dulu.",
+ "fs.perm_open": "Folder “{name}” perlu izin Anda: buka File, lalu tekan “Izinkan akses”.",
+ "fs.tabs_full": "Tab terbuka: {n}. Tutup satu, lalu buka file ini."
 }

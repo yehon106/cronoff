@@ -703,5 +703,16 @@
  "fs.rename_dir_title": "重命名文件夹？",
  "fs.not_renamed": "未重命名",
  "fs.no_access": "无访问权限",
- "fs.new_name": "新名称"
+ "fs.new_name": "新名称",
+ "fs.dirty_switch": "旧文件夹中有未保存更改的标签页：{n}。它们将作为独立副本保持打开。",
+ "fs.dirty_close": "有未保存更改的标签页：{n}。它们将作为独立副本保持打开，不会写入文件夹。",
+ "fs.mode_real": "模式：真实文件夹。Ctrl+S 直接写入磁盘上的“{name}”。",
+ "fs.mode_blocked": "模式：真实文件夹“{name}”，但浏览器需要您再次授权。请按“允许访问”。",
+ "fs.denied_named": "浏览器未授予对“{name}”的访问权限。请在文件侧栏中按“允许访问”。",
+ "fs.denied": "浏览器未授予对文件夹的访问权限。请在文件侧栏中按“允许访问”。",
+ "fs.perm_save": "文件夹“{name}”需要您再次授权。请在文件侧栏中按“允许访问”，然后保存。",
+ "fs.allow_first": "请先允许访问",
+ "fs.press_allow": "请先为“{name}”按“允许访问”。",
+ "fs.perm_open": "文件夹“{name}”需要您授权：打开文件，然后按“允许访问”。",
+ "fs.tabs_full": "已打开标签页：{n}。请关闭一个，再打开此文件。"
 }

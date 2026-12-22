@@ -703,5 +703,16 @@
  "fs.rename_dir_title": "Đổi tên thư mục?",
  "fs.not_renamed": "Chưa đổi tên",
  "fs.no_access": "Không có quyền",
- "fs.new_name": "Tên mới"
+ "fs.new_name": "Tên mới",
+ "fs.dirty_switch": "Thẻ có thay đổi chưa lưu từ thư mục cũ: {n}. Chúng vẫn mở dưới dạng bản sao rời.",
+ "fs.dirty_close": "Thẻ có thay đổi chưa lưu: {n}. Chúng vẫn mở dưới dạng bản sao rời và không được ghi vào thư mục.",
+ "fs.mode_real": "Chế độ: thư mục thật. Ctrl+S ghi thẳng vào “{name}” trên đĩa của bạn.",
+ "fs.mode_blocked": "Chế độ: thư mục thật “{name}”, nhưng trình duyệt cần bạn cấp quyền lại. Nhấn “Cho phép truy cập”.",
+ "fs.denied_named": "Trình duyệt không cấp quyền vào “{name}”. Nhấn “Cho phép truy cập” ở thanh Tệp.",
+ "fs.denied": "Trình duyệt không cấp quyền vào thư mục. Nhấn “Cho phép truy cập” ở thanh Tệp.",
+ "fs.perm_save": "Thư mục “{name}” cần bạn cấp quyền lại. Nhấn “Cho phép truy cập” ở thanh Tệp rồi lưu.",
+ "fs.allow_first": "Hãy cho phép truy cập trước",
+ "fs.press_allow": "Trước tiên hãy nhấn “Cho phép truy cập” cho “{name}”.",
+ "fs.perm_open": "Thư mục “{name}” cần bạn cấp quyền: mở Tệp rồi nhấn “Cho phép truy cập”.",
+ "fs.tabs_full": "Thẻ đang mở: {n}. Đóng một thẻ rồi mở tệp này."
 }

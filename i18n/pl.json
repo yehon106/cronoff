@@ -703,5 +703,16 @@
  "fs.rename_dir_title": "Zmienić nazwę folderu?",
  "fs.not_renamed": "Nie zmieniono nazwy",
  "fs.no_access": "Brak dostępu",
- "fs.new_name": "Nowa nazwa"
+ "fs.new_name": "Nowa nazwa",
+ "fs.dirty_switch": "Karty z niezapisanymi zmianami ze starego folderu: {n}. Zostają otwarte jako osobne kopie.",
+ "fs.dirty_close": "Karty z niezapisanymi zmianami: {n}. Zostają otwarte jako osobne kopie i nie są zapisywane w folderze.",
+ "fs.mode_real": "Tryb: prawdziwy folder. Ctrl+S zapisuje bezpośrednio do „{name}” na dysku.",
+ "fs.mode_blocked": "Tryb: prawdziwy folder „{name}”, ale przeglądarka znów potrzebuje zgody. Naciśnij „Zezwól na dostęp”.",
+ "fs.denied_named": "Przeglądarka nie dała dostępu do „{name}”. Naciśnij „Zezwól na dostęp” na pasku Pliki.",
+ "fs.denied": "Przeglądarka nie dała dostępu do folderu. Naciśnij „Zezwól na dostęp” na pasku Pliki.",
+ "fs.perm_save": "Folder „{name}” znów potrzebuje zgody. Naciśnij „Zezwól na dostęp” na pasku Pliki, a potem zapisz.",
+ "fs.allow_first": "Najpierw zezwól na dostęp",
+ "fs.press_allow": "Najpierw naciśnij „Zezwól na dostęp” dla „{name}”.",
+ "fs.perm_open": "Folder „{name}” potrzebuje zgody: otwórz Pliki i naciśnij „Zezwól na dostęp”.",
+ "fs.tabs_full": "Otwarte karty: {n}. Zamknij jedną i otwórz ten plik."
 }

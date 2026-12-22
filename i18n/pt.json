@@ -703,5 +703,16 @@
  "fs.rename_dir_title": "Renomear a pasta?",
  "fs.not_renamed": "Não renomeado",
  "fs.no_access": "Sem acesso",
- "fs.new_name": "Novo nome"
+ "fs.new_name": "Novo nome",
+ "fs.dirty_switch": "Abas com alterações não salvas da pasta antiga: {n}. Continuam abertas como cópias avulsas.",
+ "fs.dirty_close": "Abas com alterações não salvas: {n}. Continuam abertas como cópias avulsas e não são gravadas na pasta.",
+ "fs.mode_real": "Modo: pasta real. Ctrl+S grava direto em “{name}” no seu disco.",
+ "fs.mode_blocked": "Modo: pasta real “{name}”, mas o navegador precisa da sua permissão de novo. Pressione “Permitir acesso”.",
+ "fs.denied_named": "O navegador não deu acesso a “{name}”. Pressione “Permitir acesso” na barra Arquivos.",
+ "fs.denied": "O navegador não deu acesso à pasta. Pressione “Permitir acesso” na barra Arquivos.",
+ "fs.perm_save": "A pasta “{name}” precisa da sua permissão de novo. Pressione “Permitir acesso” na barra Arquivos e depois salve.",
+ "fs.allow_first": "Permita o acesso primeiro",
+ "fs.press_allow": "Primeiro pressione “Permitir acesso” para “{name}”.",
+ "fs.perm_open": "A pasta “{name}” precisa da sua permissão: abra Arquivos e pressione “Permitir acesso”.",
+ "fs.tabs_full": "Abas abertas: {n}. Feche uma e abra este arquivo."
 }

@@ -703,5 +703,16 @@
  "fs.rename_dir_title": "Ordner umbenennen?",
  "fs.not_renamed": "Nicht umbenannt",
  "fs.no_access": "Kein Zugriff",
- "fs.new_name": "Neuer Name"
+ "fs.new_name": "Neuer Name",
+ "fs.dirty_switch": "Tabs mit ungespeicherten Änderungen aus dem alten Ordner: {n}. Sie bleiben als lose Kopien offen.",
+ "fs.dirty_close": "Tabs mit ungespeicherten Änderungen: {n}. Sie bleiben als lose Kopien offen und werden nicht in den Ordner geschrieben.",
+ "fs.mode_real": "Modus: echter Ordner. Strg+S schreibt direkt in „{name}“ auf deiner Festplatte.",
+ "fs.mode_blocked": "Modus: echter Ordner „{name}“, aber der Browser braucht erneut deine Erlaubnis. Drücke „Zugriff erlauben“.",
+ "fs.denied_named": "Der Browser hat keinen Zugriff auf „{name}“ gewährt. Drücke „Zugriff erlauben“ in der Leiste Dateien.",
+ "fs.denied": "Der Browser hat keinen Zugriff auf den Ordner gewährt. Drücke „Zugriff erlauben“ in der Leiste Dateien.",
+ "fs.perm_save": "Der Ordner „{name}“ braucht erneut deine Erlaubnis. Drücke „Zugriff erlauben“ in der Leiste Dateien und speichere dann.",
+ "fs.allow_first": "Erst Zugriff erlauben",
+ "fs.press_allow": "Drücke zuerst „Zugriff erlauben“ für „{name}“.",
+ "fs.perm_open": "Der Ordner „{name}“ braucht deine Erlaubnis: Öffne Dateien und drücke „Zugriff erlauben“.",
+ "fs.tabs_full": "Offene Tabs: {n}. Schließe einen und öffne dann diese Datei."
 }

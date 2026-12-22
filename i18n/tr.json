@@ -703,5 +703,16 @@
  "fs.rename_dir_title": "Klasör yeniden adlandırılsın mı?",
  "fs.not_renamed": "Yeniden adlandırılmadı",
  "fs.no_access": "Erişim yok",
- "fs.new_name": "Yeni ad"
+ "fs.new_name": "Yeni ad",
+ "fs.dirty_switch": "Eski klasörden kaydedilmemiş değişiklikli sekmeler: {n}. Bağımsız kopya olarak açık kalırlar.",
+ "fs.dirty_close": "Kaydedilmemiş değişiklikli sekmeler: {n}. Bağımsız kopya olarak açık kalır ve klasöre yazılmazlar.",
+ "fs.mode_real": "Mod: gerçek klasör. Ctrl+S doğrudan diskinizdeki “{name}” klasörüne yazar.",
+ "fs.mode_blocked": "Mod: gerçek klasör “{name}”, ancak tarayıcı yeniden izninizi istiyor. “Erişime izin ver” düğmesine basın.",
+ "fs.denied_named": "Tarayıcı “{name}” için erişim vermedi. Dosyalar çubuğunda “Erişime izin ver” düğmesine basın.",
+ "fs.denied": "Tarayıcı klasöre erişim vermedi. Dosyalar çubuğunda “Erişime izin ver” düğmesine basın.",
+ "fs.perm_save": "“{name}” klasörü yeniden izninizi istiyor. Dosyalar çubuğunda “Erişime izin ver” düğmesine basıp kaydedin.",
+ "fs.allow_first": "Önce erişime izin verin",
+ "fs.press_allow": "Önce “{name}” için “Erişime izin ver” düğmesine basın.",
+ "fs.perm_open": "“{name}” klasörü izninizi istiyor: Dosyalar bölümünü açıp “Erişime izin ver” düğmesine basın.",
+ "fs.tabs_full": "Açık sekme: {n}. Birini kapatıp bu dosyayı açın."
 }

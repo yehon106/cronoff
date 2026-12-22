@@ -703,5 +703,16 @@
  "fs.rename_dir_title": "¿Cambiar el nombre de la carpeta?",
  "fs.not_renamed": "Sin cambiar de nombre",
  "fs.no_access": "Sin acceso",
- "fs.new_name": "Nombre nuevo"
+ "fs.new_name": "Nombre nuevo",
+ "fs.dirty_switch": "Pestañas con cambios sin guardar de la carpeta anterior: {n}. Siguen abiertas como copias sueltas.",
+ "fs.dirty_close": "Pestañas con cambios sin guardar: {n}. Siguen abiertas como copias sueltas y no se escriben en la carpeta.",
+ "fs.mode_real": "Modo: carpeta real. Ctrl+S escribe directamente en «{name}» en tu disco.",
+ "fs.mode_blocked": "Modo: carpeta real «{name}», pero el navegador necesita tu permiso otra vez. Pulsa «Permitir acceso».",
+ "fs.denied_named": "El navegador no dio acceso a «{name}». Pulsa «Permitir acceso» en la barra Archivos.",
+ "fs.denied": "El navegador no dio acceso a la carpeta. Pulsa «Permitir acceso» en la barra Archivos.",
+ "fs.perm_save": "La carpeta «{name}» necesita tu permiso otra vez. Pulsa «Permitir acceso» en la barra Archivos y luego guarda.",
+ "fs.allow_first": "Primero permite el acceso",
+ "fs.press_allow": "Primero pulsa «Permitir acceso» para «{name}».",
+ "fs.perm_open": "La carpeta «{name}» necesita tu permiso: abre Archivos y pulsa «Permitir acceso».",
+ "fs.tabs_full": "Pestañas abiertas: {n}. Cierra una y abre este archivo."
 }
