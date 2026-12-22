@@ -68,6 +68,25 @@ for (const m of cmdBlock.matchAll(/\{ id: "(\w+)", label: "([^"]*)", title: (?:"
   else add("cmd." + id + ".label", label, "command " + id);
 }
 
+// 5) hardcoded UI text: English passed straight to a dialog, status or terminal call. A ratchet: lower HARD_LIMIT after each translation batch.
+const HARD_LIMIT = 48;
+const SINKS = new Set(["uiAlert", "uiConfirm", "uiDialog", "askName", "say", "write", "alert", "confirm"]);
+const hard = [];
+for (const [file, code] of [["index.html", html.slice(m0, m1)], ["github.js", fs.readFileSync(path.join(root, "github.js"), "utf8")]]) {
+  walk(acorn.parse(code, { ecmaVersion: 2022 }), (n) => {
+    if (n.type !== "CallExpression" || !SINKS.has(n.callee.name)) return;
+    const scan = (x) => {
+      if (!x || (x.type === "CallExpression" && /^t$/.test(x.callee.name || (x.callee.property || {}).name))) return;
+      const v = x.type === "Literal" ? x.value : x.type === "TemplateElement" ? x.value.cooked : null;
+      if (typeof v === "string" && /[A-Za-z]{2,} [A-Za-z]{2,}|^\W*[A-Z][a-z]+/.test(v)) hard.push(`${file}: ${JSON.stringify(v)}`);
+      for (const y of Object.values(x)) (Array.isArray(y) ? y : [y]).forEach((z) => z && typeof z.type === "string" && scan(z));
+    };
+    n.arguments.forEach(scan);
+  });
+}
+if (process.argv.includes("--hardcoded")) console.log(hard.join("\n"));
+if (hard.length > HARD_LIMIT) fail(`${hard.length} hardcoded UI strings, limit ${HARD_LIMIT} (list: node tests/i18n-check.mjs --hardcoded)`);
+
 // 4) the languages
 const langs = [...engine.matchAll(/\["([a-z]{2})", "[^"]+", "(?:ltr|rtl)"\]/g)].map((m) => m[1]);
 if (langs.length !== 20 || langs[0] !== "en") fail(`i18n.js should list 20 languages starting with en (found ${langs.length})`);
