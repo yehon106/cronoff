@@ -10629,9 +10629,9 @@ box-shadow|Shadow
       if (files.length >= MAX_TABS) { await uiAlert(window.t("fs.tabs_full", "Open tabs: {n}. Close one, then open this file.", { n: MAX_TABS }), t("fs.too_many", "Too many tabs")); return; }
       let file, u8;
       try { file = await node.handle.getFile(); if (file.size > MAX_OPEN) throw new Error("big"); u8 = new Uint8Array(await file.arrayBuffer()); }
-      catch (e) { await uiAlert(e && e.message === "big" ? '"' + node.name + '" is larger than 2 MB, so it does not open in the editor.' : whyFs(e, node.name), t("fs.open_file_failed", "Could not open")); return; }
+      catch (e) { await uiAlert(e && e.message === "big" ? window.t("fs.too_big", "\"{name}\" is larger than 2 MB, so it does not open in the editor.", { name: node.name }) : whyFs(e, node.name), t("fs.open_file_failed", "Could not open")); return; }
       let text = decode(u8);
-      if (text === null) { await uiAlert('"' + node.name + '" is a binary file, so it does not open in the editor. Python can still read it with open() when you run a program.', t("fs.cannot_open", "Cannot open")); return; }
+      if (text === null) { await uiAlert(window.t("fs.binary", "\"{name}\" is a binary file, so it does not open in the editor. Python can still read it with open() when you run a program.", { name: node.name }), t("fs.cannot_open", "Cannot open")); return; }
       const eol = /\r\n/.test(text) ? "\r\n" : "\n";
       if (eol === "\r\n") text = text.replace(/\r\n/g, "\n");
       files.push({ id: newFileId(), name: files.some((f) => f.src === "folder" && f.name === node.name) ? node.path : node.name, code: text, stdin: "", src: "folder", path: node.path, saved: text, eol, mtime: file.lastModified });
@@ -10651,7 +10651,7 @@ box-shadow|Shadow
         try { fh = await handleAt(f.path, false); } catch (e) { if (!e || e.name !== "NotFoundError") throw e; }
         if (fh && f.mtime) {
           const cur = await fh.getFile();
-          if (cur.lastModified !== f.mtime && !(await uiConfirm('"' + f.path + '" was changed outside Cronoff after you opened it. Replace it with this tab?', "File changed on disk", "Overwrite", true))) return false;
+          if (cur.lastModified !== f.mtime && !(await uiConfirm(window.t("fs.changed", "\"{name}\" was changed outside Cronoff after you opened it. Replace it with this tab?", { name: f.path }), window.t("fs.changed_title", "File changed on disk"), window.t("fs.overwrite", "Overwrite"), true))) return false;
         }
         if (!fh) fh = await handleAt(f.path, true);
         const w = await fh.createWritable();
@@ -10908,8 +10908,8 @@ box-shadow|Shadow
     function modeText() {
       if (!HAS_FSA) return "Mode: copy only. This browser cannot open folders, so files you open here are copies. Save them with Download file or Download all as zip.";
       if (root) return perm === "granted" ? window.t("fs.mode_real", "Mode: real folder. Ctrl+S writes straight into \"{name}\" on your disk.", { name: rootName }) : window.t("fs.mode_blocked", "Mode: real folder \"{name}\", but the browser needs your permission again. Press Allow access.", { name: rootName });
-      if (pending) return 'Mode: real folder. "' + pending.name + '" was open last time: press Allow access to use it again.';
-      return "Mode: real folder. Open a folder to edit its files on your disk. Python programs can import the other .py files in it.";
+      if (pending) return window.t("fs.mode_pending", "Mode: real folder. \"{name}\" was open last time: press Allow access to use it again.", { name: pending.name });
+      return window.t("fs.mode_none", "Mode: real folder. Open a folder to edit its files on your disk. Python programs can import the other .py files in it.");
     }
     function dotEl(f) {
       const u = document.createElement("span");
