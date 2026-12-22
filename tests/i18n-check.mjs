@@ -69,7 +69,7 @@ for (const m of cmdBlock.matchAll(/\{ id: "(\w+)", label: "([^"]*)", title: (?:"
 }
 
 // 5) hardcoded UI text: English passed straight to a dialog, status or terminal call. A ratchet: lower HARD_LIMIT after each translation batch.
-const HARD_LIMIT = 34;
+const HARD_LIMIT = 18;
 const SINKS = new Set(["uiAlert", "uiConfirm", "uiDialog", "askName", "say", "write", "alert", "confirm"]);
 const hard = [];
 for (const [file, code] of [["index.html", html.slice(m0, m1)], ["github.js", fs.readFileSync(path.join(root, "github.js"), "utf8")]]) {
@@ -106,7 +106,7 @@ const tags = (s) => (String(s).match(/<\/?[a-z][^>]*>/gi) || []).join("");
 // Words that really are the same as English. Add a key here only after a person checked that the language uses the English word.
 const SAME_ALL = new Set(["ui.regex", "panel.stdin", "group.GitHub"]);
 const SAME_SOME = {
-  "live.btn": "de nl", "tests.test_n": "fr de it nl pl tr", "coach.hint_text": "nl",
+  "live.btn": "de nl", "dlg.name": "de", "tests.test_n": "fr de it nl pl tr", "coach.hint_text": "nl",
   "ui.debug": "it id", "ui.format": "id", "ui.tests": "fr de nl", "ui.hint": "nl", "ui.layout": "de pt", "ui.preset": "id", "ui.font": "id", "ui.fork": "it id vi",
   "ui.input_stdin": "it", "ui.variables": "es fr", "ui.output": "it", "ui.input": "it", "ui.panels": "de", "ui.versions": "fr", "ui.conflict": "nl", "ui.password": "it",
   "panel.editor": "es de it pt nl id", "panel.terminal": "es fr de pt nl pl tr id vi", "panel.output": "it", "panel.debug": "it id", "theme.system": "de", "coach.input": "it",
