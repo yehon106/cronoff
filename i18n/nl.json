@@ -318,7 +318,6 @@
  "run.output_cut": "[{n} tekens van de uitvoer zijn weggelaten]",
  "stdin.remote": "wordt naar de codeserver gestuurd als je op Uitvoeren drukt",
  "stdin.hint": "Uitvoeren leest één regel per invoer. Leeg: typ hem terwijl het programma draait.",
- "status.no_headers": "De headers van vercel.json ontbreken. Upload vercel.json en deploy opnieuw.",
  "status.unknown_type": "Onbekend bestandstype. Hernoem het naar {list}.",
  "status.loading_lang": "{name} laden...",
  "status.load_failed": "{name} kon niet worden geladen.",
@@ -798,5 +797,7 @@
  "hist.title": "Geschiedenis: {name}",
  "hist.this_version": "Deze versie: {when}",
  "hist.current": "Huidige code",
- "hist.restored": "Hersteld"
+ "hist.restored": "Hersteld",
+ "fmt.busy": "Opmaken...",
+ "status.not_isolated": "Deze browser kan hier geen code uitvoeren. Laad de pagina opnieuw of open die in Chrome, Edge, Firefox of Safari."
 }

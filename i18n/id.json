@@ -318,7 +318,6 @@
  "run.output_cut": "[{n} karakter keluaran dihilangkan]",
  "stdin.remote": "dikirim ke server kode saat Anda menekan Jalankan",
  "stdin.hint": "Jalankan membaca satu baris per masukan. Kosong: ketik saat program berjalan.",
- "status.no_headers": "Header vercel.json tidak ada. Unggah vercel.json dan deploy ulang.",
  "status.unknown_type": "Jenis file tidak dikenal. Ganti namanya menjadi {list}.",
  "status.loading_lang": "Memuat {name}...",
  "status.load_failed": "Tidak dapat memuat {name}.",
@@ -798,5 +797,7 @@
  "hist.title": "Riwayat: {name}",
  "hist.this_version": "Versi ini: {when}",
  "hist.current": "Kode saat ini",
- "hist.restored": "Dipulihkan"
+ "hist.restored": "Dipulihkan",
+ "fmt.busy": "Memformat...",
+ "status.not_isolated": "Browser ini tidak dapat menjalankan kode di sini. Muat ulang halaman, atau buka di Chrome, Edge, Firefox, atau Safari."
 }

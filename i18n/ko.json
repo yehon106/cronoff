@@ -318,7 +318,6 @@
  "run.output_cut": "[출력 {n}자가 생략되었습니다]",
  "stdin.remote": "실행을 누르면 코드 서버로 전송됩니다",
  "stdin.hint": "실행은 입력마다 한 줄을 읽습니다. 비어 있으면 프로그램이 실행되는 동안 입력하세요.",
- "status.no_headers": "vercel.json 헤더가 없습니다. vercel.json을 업로드하고 다시 배포하세요.",
  "status.unknown_type": "알 수 없는 파일 형식입니다. 이름을 {list}(으)로 바꾸세요.",
  "status.loading_lang": "{name} 불러오는 중...",
  "status.load_failed": "{name}을(를) 불러올 수 없습니다.",
@@ -798,5 +797,7 @@
  "hist.title": "기록: {name}",
  "hist.this_version": "이 버전: {when}",
  "hist.current": "현재 코드",
- "hist.restored": "복원됨"
+ "hist.restored": "복원됨",
+ "fmt.busy": "서식 지정 중...",
+ "status.not_isolated": "이 브라우저에서는 코드를 실행할 수 없습니다. 페이지를 새로고침하거나 Chrome, Edge, Firefox, Safari에서 여세요."
 }

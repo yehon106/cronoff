@@ -318,7 +318,6 @@
  "run.output_cut": "[{n} caractères de la sortie ont été omis]",
  "stdin.remote": "envoyé au serveur de code quand vous appuyez sur Exécuter",
  "stdin.hint": "Exécuter lit une ligne par entrée. Vide : saisissez-la pendant l'exécution du programme.",
- "status.no_headers": "Les en-têtes de vercel.json sont absents. Envoyez vercel.json et redéployez.",
  "status.unknown_type": "Type de fichier inconnu. Renommez-le en {list}.",
  "status.loading_lang": "Chargement de {name}...",
  "status.load_failed": "Impossible de charger {name}.",
@@ -798,5 +797,7 @@
  "hist.title": "Historique : {name}",
  "hist.this_version": "Cette version : {when}",
  "hist.current": "Code actuel",
- "hist.restored": "Restauré"
+ "hist.restored": "Restauré",
+ "fmt.busy": "Mise en forme...",
+ "status.not_isolated": "Ce navigateur ne peut pas exécuter de code ici. Rechargez la page ou ouvrez-la dans Chrome, Edge, Firefox ou Safari."
 }

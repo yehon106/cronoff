@@ -318,7 +318,6 @@
  "run.output_cut": "［出力の {n} 文字を省略しました］",
  "stdin.remote": "「実行」を押したときにコードサーバーへ送られます",
  "stdin.hint": "「実行」は入力ごとに 1 行を読み取ります。空の場合：プログラムの実行中に入力してください。",
- "status.no_headers": "vercel.json のヘッダーがありません。vercel.json をアップロードして再デプロイしてください。",
  "status.unknown_type": "不明なファイルの種類です。名前を {list} に変更してください。",
  "status.loading_lang": "{name} を読み込み中...",
  "status.load_failed": "{name} を読み込めませんでした。",
@@ -798,5 +797,7 @@
  "hist.title": "履歴：{name}",
  "hist.this_version": "このバージョン：{when}",
  "hist.current": "現在のコード",
- "hist.restored": "復元しました"
+ "hist.restored": "復元しました",
+ "fmt.busy": "整形中...",
+ "status.not_isolated": "このブラウザーではここでコードを実行できません。ページを再読み込みするか、Chrome、Edge、Firefox、Safari で開いてください。"
 }

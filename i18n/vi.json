@@ -318,7 +318,6 @@
  "run.output_cut": "[đã lược bỏ {n} ký tự đầu ra]",
  "stdin.remote": "được gửi tới máy chủ mã khi bạn bấm Chạy",
  "stdin.hint": "Chạy đọc một dòng cho mỗi lần nhập. Để trống: hãy gõ trong lúc chương trình chạy.",
- "status.no_headers": "Thiếu các header của vercel.json. Hãy tải vercel.json lên và triển khai lại.",
  "status.unknown_type": "Không rõ loại tệp. Hãy đổi tên thành {list}.",
  "status.loading_lang": "Đang tải {name}...",
  "status.load_failed": "Không thể tải {name}.",
@@ -798,5 +797,7 @@
  "hist.title": "Lịch sử: {name}",
  "hist.this_version": "Phiên bản này: {when}",
  "hist.current": "Mã hiện tại",
- "hist.restored": "Đã khôi phục"
+ "hist.restored": "Đã khôi phục",
+ "fmt.busy": "Đang định dạng...",
+ "status.not_isolated": "Trình duyệt này không thể chạy mã ở đây. Hãy tải lại trang hoặc mở bằng Chrome, Edge, Firefox hoặc Safari."
 }

@@ -318,7 +318,6 @@
  "run.output_cut": "[пропущено символів виводу: {n}]",
  "stdin.remote": "надсилається на сервер коду після натискання «Запустити»",
  "stdin.hint": "Запуск читає один рядок на кожен ввід. Якщо порожньо: вводьте під час роботи програми.",
- "status.no_headers": "Бракує заголовків vercel.json. Завантажте vercel.json і розгорніть заново.",
  "status.unknown_type": "Невідомий тип файлу. Перейменуйте його на {list}.",
  "status.loading_lang": "Завантаження {name}...",
  "status.load_failed": "Не вдалося завантажити {name}.",
@@ -798,5 +797,7 @@
  "hist.title": "Історія: {name}",
  "hist.this_version": "Ця версія: {when}",
  "hist.current": "Поточний код",
- "hist.restored": "Відновлено"
+ "hist.restored": "Відновлено",
+ "fmt.busy": "Форматування...",
+ "status.not_isolated": "Цей браузер не може запускати тут код. Перезавантажте сторінку або відкрийте її в Chrome, Edge, Firefox чи Safari."
 }

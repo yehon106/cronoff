@@ -318,7 +318,6 @@
  "run.output_cut": "[{n} תווים מהפלט הושמטו]",
  "stdin.remote": "נשלח לשרת הקוד כשלוחצים על הרצה",
  "stdin.hint": "הרצה קוראת שורה אחת לכל קלט. ריק: הקלידו בזמן שהתוכנית רצה.",
- "status.no_headers": "הכותרות של vercel.json חסרות. העלו את vercel.json ופרסו מחדש.",
  "status.unknown_type": "סוג קובץ לא מוכר. שנו את שמו ל-{list}.",
  "status.loading_lang": "טוען את {name}...",
  "status.load_failed": "לא ניתן לטעון את {name}.",
@@ -798,5 +797,7 @@
  "hist.title": "היסטוריה: {name}",
  "hist.this_version": "הגרסה הזו: {when}",
  "hist.current": "הקוד הנוכחי",
- "hist.restored": "שוחזר"
+ "hist.restored": "שוחזר",
+ "fmt.busy": "מעצב...",
+ "status.not_isolated": "הדפדפן הזה לא יכול להריץ קוד כאן. טענו את הדף מחדש, או פתחו אותו ב-Chrome, Edge, Firefox או Safari."
 }

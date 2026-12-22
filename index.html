@@ -2887,8 +2887,11 @@ const LANG = {
     return "Ruby " + vm.eval("RUBY_VERSION").toString();
   },
   async run(code) {
-    const vm = await nextVM;      // a fresh interpreter for every run, prepared ahead of time
+    const ready = nextVM;      // a fresh interpreter for every run, prepared ahead of time
     nextVM = null;
+    let vm = null;
+    try { vm = ready && await ready; } catch (e) {}
+    if (!vm) vm = await makeVM();      // the prepared one failed: make a new one now
     try {
       vm.eval(code);
     } catch (e) {
@@ -2937,11 +2940,17 @@ const LANG = {
   },
   async run(code) {
     // JSCPP asks for input only when the program reads it; we answer with a line typed in the page.
-    JSCPP.run(code, "", {
+    // JSCPP does not know "std::", so it is removed (strings and comments are left as they are).
+    const src = code.replace(/("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\/\/.*|\/\*[\s\S]*?\*\/)|\bstd\s*::\s*/g, (m, keep) => keep || "");
+    try { JSCPP.run(src, "", {
       stdio: { drain: () => { const s = readLine(); if (s === null) throw new Error("No more input: the program read past the end of the Input box."); return s + "\n"; }, write: (s) => emit(s) },
       includes: { "gfx.h": gfxInclude, gfx: gfxInclude },
       unsigned_overflow: "warn",
-    });
+    }); } catch (e) {
+      const m = /cannot find library: (\S+)/.exec(String((e && e.message) || e));
+      if (!m) throw e;
+      throw new Error("<" + m[1] + "> is not supported by this C++ runner (JSCPP). Supported: <iostream> <iomanip> <cmath> <cstdio> <cstdlib> <cstring> <cctype> <ctime> <gfx.h>. There is no std::string or STL containers.");
+    }
   },
 };
 </script>
@@ -3015,6 +3024,32 @@ const LANG = {
 </script>
 
 <script id="w-prolog" type="text/plain">
+// Splits out ":- Goal." directives that Tau Prolog skips. Line numbers of the rest do not change.
+function splitDirectives(code) {
+  const DECL = /^(dynamic|discontiguous|multifile|op|set_prolog_flag|initialization|use_module|ensure_loaded|include|char_conversion|module)\b/;
+  const SYM = "+-*/\\^<>=~:.?@#&$";
+  const goals = [];
+  let program = "", start = 0, i = 0;
+  const take = (end) => {
+    const part = code.slice(start, end);
+    const lead = /^(?:\s|%.*|\/\*[\s\S]*?\*\/)*/.exec(part)[0];
+    const m = /^:-\s*([\s\S]*)\.$/.exec(part.slice(lead.length));
+    if (m && !DECL.test(m[1])) { goals.push(m[1] + "."); program += lead + part.slice(lead.length).replace(/[^\n]/g, ""); }
+    else program += part;
+    start = end;
+  };
+  while (i < code.length) {
+    const c = code[i];
+    if (c === "%") { while (i < code.length && code[i] !== "\n") i++; }
+    else if (c === "/" && code[i + 1] === "*") { const e = code.indexOf("*/", i + 2); i = e < 0 ? code.length : e + 2; }
+    else if (c === "0" && code[i + 1] === "'" && !/\w/.test(code[i - 1] || "")) i += code[i + 2] === "\\" ? 4 : 3;
+    else if (c === '"' || c === "'" || c === "`") { for (i++; i < code.length && code[i] !== c; i++) if (code[i] === "\\") i++; i++; }
+    else if (c === "." && !SYM.includes(code[i - 1] || " ") && /^(\s|%|$)/.test(code[i + 1] || "")) take(++i);
+    else i++;
+  }
+  program += code.slice(start);
+  return { program, goals };
+}
 // Prolog: the file is the program. Lines starting with  ?-  are queries that run after it loads
 // (all answers are printed). A  :- initialization(main).  directive works too.
 const LANG = {
@@ -3058,13 +3093,22 @@ const LANG = {
       eof() { return this.done && !this.buffer.length; },
     };
     const queries = [];
-    const program = code.split("\n").filter((l) => {
+    const { program, goals } = splitDirectives(code.split("\n").map((l) => {
       const m = /^\s*\?-\s*(.*)$/.exec(l);
-      if (m) { queries.push(m[1]); return false; }
-      return true;
-    }).join("\n");
+      if (m) { queries.push(m[1]); return ""; }
+      return l;
+    }).join("\n"));
     const fail = (e) => new Error(session.format_answer(e));
     await new Promise((res, rej) => session.consult(program, { script: false, success: res, error: (e) => rej(fail(e)) }));
+    for (const g of goals) {      // directives: run once each, in file order, before the ?- queries
+      await new Promise((res, rej) => session.query(g, { success: res, error: (e) => rej(fail(e)) }));
+      await new Promise((res) => session.answer({
+        success: () => res(),
+        fail: () => { emit("Warning: directive failed: :- " + g + "\n", true); res(); },
+        error: (e) => { emit(session.format_answer(e) + "\n", true); res(); },
+        limit: () => { emit("(inference limit reached)\n", true); res(); },
+      }));
+    }
     for (const q of queries) {
       emit("?- " + q + "\n");
       await new Promise((res, rej) => session.query(q, { success: res, error: (e) => rej(fail(e)) }));
@@ -7305,7 +7349,7 @@ export function drawPickups(ctx) {
     const rem = k && LANGS[k].remote, noWorker = k && (LANGS[k].preview || LANGS[k].assets);
     stdinPanel.hidden = !!noWorker;
     $("stdinHint").textContent = rem ? window.t("stdin.remote", "sent to the code server when you press Run") : window.t("stdin.hint", "Run reads one line per input. Empty: type it while the program runs.");
-    runBtn.disabled = !!run || (rem ? (!serverReady || (!serverLocal && !navigator.onLine)) : noWorker ? false : !langOk);
+    runBtn.disabled = !!run || (rem ? (!serverReady || (!serverLocal && !navigator.onLine)) : !k || noWorker ? false : !langOk);
     stopBtn.disabled = !run;
     let t;
     if (noWorker) t = LANGS[k].preview ? window.t("status.html", "HTML · opens in a preview window · works offline") : window.t("run.css_note", "CSS is used by HTML tabs. Open the .html tab and press Run there.");
@@ -7314,7 +7358,7 @@ export function drawPickups(ctx) {
     else if (rem) t = navigator.onLine ? window.t("status.remote", "{name} · runs on the code server (needs internet)", { name: nm }) : window.t("run.needs_internet", "{name} needs internet. You are offline.", { name: nm });
     else if (run && !run.slot && !run.ctl) t = window.t("status.waiting", "{name} is waiting for a free run slot ({n} at once). Press Stop to cancel.", { name: nm, n: maxRun() });
     else if (run && run.slot && run.slot.state !== "ready") t = window.t("run.starting", "Starting a new {name} runner...", { name: nm });
-    else if (!crossOriginIsolated) t = window.t("status.no_headers", "Missing vercel.json headers. Upload vercel.json and redeploy.");
+    else if (!crossOriginIsolated) t = window.t("status.not_isolated", "This browser cannot run code here. Reload the page, or open it in Chrome, Edge, Firefox or Safari.");
     else if (!k) t = window.t("status.unknown_type", "Unknown file type. Rename it to {list}.", { list: EXT_LIST });
     else if (!r || r.state === "loading") t = window.t("status.loading_lang", "Loading {name}...", { name: nm });
     else if (r.state === "fail") {
@@ -7396,6 +7440,23 @@ export function drawPickups(ctx) {
     updateUI(); markTabs();
   }
   function markTabs() { if (!renaming) renderTabs(); }
+  // Idle runners are freed to save memory: a spare after 1 minute, a language no open tab uses after 5 minutes. They load again when needed.
+  setInterval(() => {
+    const now = Date.now();
+    for (const key in pool) {
+      const p = pool[key], used = files.some((f) => langOf(f.name) === key);
+      for (let i = p.length - 1; i >= 0; i--) {
+        const x = p[i];
+        if (x.owner || x.state === "loading" || (gfxWrap.style.display === "block" && gfxOwner && x.lastTab === gfxOwner)) { x.idle = 0; continue; }
+        if (!x.idle) { x.idle = now; continue; }
+        if (now - x.idle < (i ? 60000 : 300000) || (i === 0 && (used || p.length > 1))) continue;
+        if (x.worker) x.worker.terminate();
+        x.worker = null; clearTimeout(x.retryT);
+        p.splice(i, 1);
+      }
+      if (!p.length) { delete pool[key]; delete rt[key]; }
+    }
+  }, 15000);
 
   // Load the runtime for the open file's language (once; retried if it failed).
   function syncLang() {
@@ -7518,6 +7579,7 @@ export function drawPickups(ctx) {
     clearOut(id); tabMark[id] = "";
     delete runErr[id];
     if (id === tid()) queueMarks(codeEl.value);
+    if (!k) { write(window.t("status.unknown_type", "Unknown file type. Rename it to {list}.", { list: EXT_LIST }) + "\n", "err", id); return; }
     if (LANGS[k].preview) { runPreview(id); return; }
     if (LANGS[k].assets) { write(window.t("run.css_note", "CSS is used by HTML tabs. Open the .html tab and press Run there.") + "\n", "info", id); return; }
     if (LANGS[k].remote) { runRemote(k, id); return; }
@@ -7551,6 +7613,7 @@ export function drawPickups(ctx) {
     }
     sndInit();
     run.t0 = Date.now();
+    s.lastTab = id; s.idle = 0;
     if (s.gkeys) s.gkeys.fill(0);
     if (canvas) s.worker.postMessage({ type: "run", tabId: id, code: run.code, project: run.project, fs: run.fs || null, stdinFixed: !!run.stdinLines, dbg: run.dbg || undefined, pkgs: k === "py" ? pyPkgs.slice() : [], canvas }, [canvas]);
     else s.worker.postMessage({ type: "run", tabId: id, code: run.code, project: run.project, fs: run.fs || null, stdinFixed: !!run.stdinLines, dbg: run.dbg || undefined, pkgs: k === "py" ? pyPkgs.slice() : [] });
@@ -11737,6 +11800,7 @@ box-shadow|Shadow
       const k = curKey();
       if (!k || !FMT[k] || files[active].ro || fmtBusy) return;
       fmtBusy = true; syncFmt();
+      fmtBtn.textContent = window.t("fmt.busy", "Formatting..."); fmtBtn.setAttribute("aria-busy", "true");
       const id = tid(), old = codeEl.value;
       try {
         const out = await formatText(k, old);
@@ -11746,6 +11810,7 @@ box-shadow|Shadow
           else { codeEl.setSelectionRange(0, old.length); codeEl.insertText(out); }
         }
       } catch (e) { write(window.t("fmt.failed", "[Format failed: {msg}]", { msg: String(e && e.message || e).split("\n")[0] }) + "\n", "info", id); }
+      fmtBtn.textContent = window.t("ui.format", "Format"); fmtBtn.removeAttribute("aria-busy");
       fmtBusy = false; syncFmt();
     }
     fmtBtn.onclick = formatCode;
@@ -13091,6 +13156,12 @@ box-shadow|Shadow
     navigator.serviceWorker.register("/sw.js")
       .then(() => navigator.serviceWorker.ready)
       .then(async () => {
+        // The server sent no isolation headers: the service worker adds them, so reload once.
+        if (!crossOriginIsolated && window.isSecureContext) {
+          try {
+            if (!sessionStorage.getItem("cronoff-coi")) { sessionStorage.setItem("cronoff-coi", "1"); location.reload(); return; }
+          } catch (e) {}
+        }
         for (const k of Object.keys(LANGS)) if (LANGS[k].probe) offline[k] = !!(await caches.match(LANGS[k].probe));
         offlineReady = true;
         updateUI();

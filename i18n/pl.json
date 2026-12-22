@@ -318,7 +318,6 @@
  "run.output_cut": "[pominięto {n} znaków wyniku]",
  "stdin.remote": "wysyłane na serwer kodu po naciśnięciu Uruchom",
  "stdin.hint": "Uruchom czyta jedną linię na każde wejście. Puste: wpisz je w trakcie działania programu.",
- "status.no_headers": "Brakuje nagłówków vercel.json. Wyślij vercel.json i wdróż ponownie.",
  "status.unknown_type": "Nieznany typ pliku. Zmień nazwę na {list}.",
  "status.loading_lang": "Ładowanie {name}...",
  "status.load_failed": "Nie udało się załadować {name}.",
@@ -798,5 +797,7 @@
  "hist.title": "Historia: {name}",
  "hist.this_version": "Ta wersja: {when}",
  "hist.current": "Bieżący kod",
- "hist.restored": "Przywrócono"
+ "hist.restored": "Przywrócono",
+ "fmt.busy": "Formatowanie...",
+ "status.not_isolated": "Ta przeglądarka nie może tu uruchamiać kodu. Odśwież stronę lub otwórz ją w Chrome, Edge, Firefox albo Safari."
 }

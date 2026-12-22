@@ -318,7 +318,6 @@
  "run.output_cut": "[已省略输出中的 {n} 个字符]",
  "stdin.remote": "点击运行时发送到代码服务器",
  "stdin.hint": "运行每次输入读取一行。留空：在程序运行时输入。",
- "status.no_headers": "缺少 vercel.json 的头信息。请上传 vercel.json 并重新部署。",
  "status.unknown_type": "未知的文件类型。请将其重命名为 {list}。",
  "status.loading_lang": "正在加载 {name}...",
  "status.load_failed": "无法加载 {name}。",
@@ -798,5 +797,7 @@
  "hist.title": "历史记录：{name}",
  "hist.this_version": "此版本：{when}",
  "hist.current": "当前代码",
- "hist.restored": "已恢复"
+ "hist.restored": "已恢复",
+ "fmt.busy": "正在格式化...",
+ "status.not_isolated": "此浏览器无法在这里运行代码。请重新加载页面，或在 Chrome、Edge、Firefox 或 Safari 中打开。"
 }
