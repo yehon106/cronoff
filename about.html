@@ -74,7 +74,7 @@
 <script>
 /* About page texts: /i18n/about-LANG.json is a list, in the order of the data-a numbers (0 = page title). No file for a language = English stays. */
 (function () {
-  var APP = "en he ar fa es fr de it pt nl pl ru uk tr hi id vi zh ja ko".split(" "), HAVE = ["he", "ar", "es"], lang = "";
+  var APP = "en he ar fa es fr de it pt nl pl ru uk tr hi id vi zh ja ko".split(" "), HAVE = ["he", "ar", "es", "fa", "fr", "de", "it", "pt", "nl", "pl", "ru", "uk", "tr", "hi", "id", "vi", "zh", "ja", "ko"], lang = "";
   try { lang = localStorage.getItem("cronoff-lang") || ""; } catch (e) {}
   if (APP.indexOf(lang) < 0) {
     lang = "en";
@@ -88,7 +88,7 @@
   if (HAVE.indexOf(lang) < 0) return;
   fetch("/i18n/about-" + lang + ".json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
     document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "he" || lang === "ar" ? "rtl" : "ltr";
+    document.documentElement.dir = lang === "he" || lang === "ar" || lang === "fa" ? "rtl" : "ltr";
     document.title = d[0];
     document.querySelectorAll("[data-a]").forEach(function (el) { var s = d[el.getAttribute("data-a")]; if (s) el.innerHTML = s; });
   }).catch(function () {});
