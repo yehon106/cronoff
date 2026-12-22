@@ -721,5 +721,18 @@
  "fs.binary": "\"{name}\"은(는) 바이너리 파일이라 편집기에서 열리지 않습니다. Python은 open()으로 읽을 수 있습니다.",
  "fs.changed": "\"{name}\"이(가) 연 뒤에 Cronoff 밖에서 변경되었습니다. 이 탭으로 바꿀까요?",
  "fs.changed_title": "디스크의 파일이 변경됨",
- "fs.overwrite": "덮어쓰기"
+ "fs.overwrite": "덮어쓰기",
+ "dlg.name": "이름",
+ "fs.rename_dir_text": "폴더 이름을 바꾸면 \"{name}\"의 모든 내용이 \"{to}\"(으)로 복사된 뒤 이전 폴더가 삭제됩니다. 큰 폴더는 시간이 걸립니다.",
+ "fs.rename_closed": "폴더가 열려 있지 않아 파일 이름을 바꿀 수 없습니다. Allow access 또는 Open Folder를 사용하세요.",
+ "fs.deleted": "{name} 삭제됨",
+ "fs.deleted_kept": "{name} 삭제됨. 해당 탭은 별도 사본으로 열려 있습니다.",
+ "fs.skip_reason": "{name} (바이너리 또는 2 MB 초과)",
+ "fs.not_opened": "열지 못함:",
+ "fs.skipped_title": "일부 파일을 건너뛰었습니다",
+ "fs.downloaded_zip": "cronoff-files.zip을 다운로드했습니다. 파일 수: {n}",
+ "term.read_failed": "[폴더를 읽을 수 없습니다: {error}. 열린 탭만으로 실행합니다.]",
+ "term.save_failed": "[{name}을(를) 폴더에 저장할 수 없습니다: {error}]",
+ "term.too_big": "[너무 커서 다시 복사할 수 없는 파일(각 2 MB 제한): {n}]",
+ "fs.mode_copy": "모드: 사본 전용. 이 브라우저는 폴더를 열 수 없으므로 여기서 여는 파일은 사본입니다. Download file 또는 Download all as zip으로 저장하세요."
 }

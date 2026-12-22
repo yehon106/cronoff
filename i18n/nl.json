@@ -721,5 +721,18 @@
  "fs.binary": "\"{name}\" is een binair bestand en wordt niet in de editor geopend. Python kan het met open() lezen.",
  "fs.changed": "\"{name}\" is na het openen buiten Cronoff gewijzigd. Vervangen door dit tabblad?",
  "fs.changed_title": "Bestand op schijf gewijzigd",
- "fs.overwrite": "Overschrijven"
+ "fs.overwrite": "Overschrijven",
+ "dlg.name": "Naam",
+ "fs.rename_dir_text": "Bij het hernoemen van de map wordt alles uit \"{name}\" naar \"{to}\" gekopieerd en daarna de oude map verwijderd. Grote mappen duren even.",
+ "fs.rename_closed": "De map is niet geopend, dus het bestand kan niet worden hernoemd. Gebruik Allow access of Open Folder.",
+ "fs.deleted": "{name} verwijderd",
+ "fs.deleted_kept": "{name} verwijderd. Het tabblad blijft open als losse kopie.",
+ "fs.skip_reason": "{name} (binair of groter dan 2 MB)",
+ "fs.not_opened": "Niet geopend:",
+ "fs.skipped_title": "Sommige bestanden zijn overgeslagen",
+ "fs.downloaded_zip": "cronoff-files.zip gedownload. Bestanden: {n}",
+ "term.read_failed": "[Kan de map niet lezen: {error}. Alleen de open tabbladen worden gebruikt.]",
+ "term.save_failed": "[Kan {name} niet in de map opslaan: {error}]",
+ "term.too_big": "[Bestanden te groot om terug te kopiëren (max. 2 MB per stuk): {n}]",
+ "fs.mode_copy": "Modus: alleen kopieën. Deze browser kan geen mappen openen, dus bestanden die je hier opent zijn kopieën. Bewaar ze met Download file of Download all as zip."
 }

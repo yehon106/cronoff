@@ -721,5 +721,18 @@
  "fs.binary": "„{name}” to plik binarny, więc nie otwiera się w edytorze. Python może go odczytać przez open().",
  "fs.changed": "„{name}” zmieniono poza Cronoff po otwarciu. Zastąpić go tą kartą?",
  "fs.changed_title": "Plik zmieniony na dysku",
- "fs.overwrite": "Nadpisz"
+ "fs.overwrite": "Nadpisz",
+ "dlg.name": "Nazwa",
+ "fs.rename_dir_text": "Zmiana nazwy folderu kopiuje całą zawartość \"{name}\" do \"{to}\", a potem usuwa stary folder. Przy dużych folderach to chwilę trwa.",
+ "fs.rename_closed": "Folder nie jest otwarty, więc nie można zmienić nazwy pliku. Użyj Allow access lub Open Folder.",
+ "fs.deleted": "Usunięto {name}",
+ "fs.deleted_kept": "Usunięto {name}. Jego karta pozostaje otwarta jako osobna kopia.",
+ "fs.skip_reason": "{name} (binarny lub powyżej 2 MB)",
+ "fs.not_opened": "Nie otwarto:",
+ "fs.skipped_title": "Niektóre pliki pominięto",
+ "fs.downloaded_zip": "Pobrano cronoff-files.zip. Liczba plików: {n}",
+ "term.read_failed": "[Nie można odczytać folderu: {error}. Uruchamiam tylko z otwartymi kartami.]",
+ "term.save_failed": "[Nie można zapisać {name} w folderze: {error}]",
+ "term.too_big": "[Pliki zbyt duże, by skopiować je z powrotem (maks. 2 MB każdy): {n}]",
+ "fs.mode_copy": "Tryb: tylko kopie. Ta przeglądarka nie otwiera folderów, więc otwarte tu pliki są kopiami. Zapisz je przez Download file lub Download all as zip."
 }

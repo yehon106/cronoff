@@ -721,5 +721,18 @@
  "fs.binary": "\"{name}\" é um arquivo binário e não abre no editor. O Python pode lê-lo com open() ao executar um programa.",
  "fs.changed": "\"{name}\" foi alterado fora do Cronoff depois de aberto. Substituir por esta aba?",
  "fs.changed_title": "Arquivo alterado no disco",
- "fs.overwrite": "Sobrescrever"
+ "fs.overwrite": "Sobrescrever",
+ "dlg.name": "Nome",
+ "fs.rename_dir_text": "Renomear a pasta copia tudo de \"{name}\" para \"{to}\" e depois remove a pasta antiga. Pastas grandes demoram um pouco.",
+ "fs.rename_closed": "A pasta não está aberta, por isso não é possível renomear o arquivo. Use Allow access ou Open Folder.",
+ "fs.deleted": "{name} excluído",
+ "fs.deleted_kept": "{name} excluído. A aba continua aberta como cópia avulsa.",
+ "fs.skip_reason": "{name} (binário ou acima de 2 MB)",
+ "fs.not_opened": "Não abertos:",
+ "fs.skipped_title": "Alguns arquivos foram ignorados",
+ "fs.downloaded_zip": "cronoff-files.zip baixado. Arquivos: {n}",
+ "term.read_failed": "[Não foi possível ler a pasta: {error}. Executando só com as abas abertas.]",
+ "term.save_failed": "[Não foi possível salvar {name} na pasta: {error}]",
+ "term.too_big": "[Arquivos grandes demais para copiar de volta (máximo de 2 MB cada): {n}]",
+ "fs.mode_copy": "Modo: somente cópia. Este navegador não abre pastas, então os arquivos abertos aqui são cópias. Salve-os com Download file ou Download all as zip."
 }

@@ -721,5 +721,18 @@
  "fs.binary": "“{name}”是二进制文件，无法在编辑器中打开。运行程序时 Python 仍可用 open() 读取。",
  "fs.changed": "打开后“{name}”在 Cronoff 之外被修改。要用此标签页替换它吗？",
  "fs.changed_title": "磁盘上的文件已更改",
- "fs.overwrite": "覆盖"
+ "fs.overwrite": "覆盖",
+ "dlg.name": "名称",
+ "fs.rename_dir_text": "重命名文件夹会把 \"{name}\" 中的所有内容复制到 \"{to}\"，然后删除旧文件夹。大文件夹需要一些时间。",
+ "fs.rename_closed": "文件夹未打开，无法重命名文件。请使用 Allow access 或 Open Folder。",
+ "fs.deleted": "已删除 {name}",
+ "fs.deleted_kept": "已删除 {name}。其标签页作为独立副本保持打开。",
+ "fs.skip_reason": "{name}（二进制文件或超过 2 MB）",
+ "fs.not_opened": "未打开：",
+ "fs.skipped_title": "部分文件已跳过",
+ "fs.downloaded_zip": "已下载 cronoff-files.zip。文件数：{n}",
+ "term.read_failed": "[无法读取文件夹：{error}。仅使用已打开的标签页运行。]",
+ "term.save_failed": "[无法将 {name} 保存到文件夹：{error}]",
+ "term.too_big": "[过大而无法复制回来的文件（每个上限 2 MB）：{n}]",
+ "fs.mode_copy": "模式：仅副本。此浏览器无法打开文件夹，因此在这里打开的文件都是副本。请用 Download file 或 Download all as zip 保存。"
 }

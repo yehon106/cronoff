@@ -721,5 +721,18 @@
  "fs.binary": "”{name}” הוא קובץ בינארי ולכן לא נפתח בעורך. Python עדיין יכול לקרוא אותו עם open() בעת הרצת תוכנית.",
  "fs.changed": "”{name}” השתנה מחוץ ל־Cronoff אחרי שנפתח. להחליף אותו בתוכן הלשונית?",
  "fs.changed_title": "הקובץ השתנה בדיסק",
- "fs.overwrite": "דריסה"
+ "fs.overwrite": "דריסה",
+ "dlg.name": "שם",
+ "fs.rename_dir_text": "שינוי שם התיקייה מעתיק את כל התוכן של \"{name}\" אל \"{to}\" ואז מסיר את התיקייה הישנה. בתיקיות גדולות זה לוקח זמן.",
+ "fs.rename_closed": "התיקייה אינה פתוחה, ולכן אי אפשר לשנות את שם הקובץ. השתמשו ב-Allow access או ב-Open Folder.",
+ "fs.deleted": "נמחק: {name}",
+ "fs.deleted_kept": "נמחק: {name}. הלשונית שלו נשארת פתוחה כעותק נפרד.",
+ "fs.skip_reason": "{name} (בינארי או מעל 2 MB)",
+ "fs.not_opened": "לא נפתחו:",
+ "fs.skipped_title": "חלק מהקבצים דולגו",
+ "fs.downloaded_zip": "הקובץ cronoff-files.zip הורד. קבצים: {n}",
+ "term.read_failed": "[לא ניתן לקרוא את התיקייה: {error}. ההרצה היא עם הלשוניות הפתוחות בלבד.]",
+ "term.save_failed": "[לא ניתן לשמור את {name} בתיקייה: {error}]",
+ "term.too_big": "[קבצים גדולים מדי להעתקה חזרה (עד 2 MB לכל אחד): {n}]",
+ "fs.mode_copy": "מצב: עותקים בלבד. הדפדפן הזה לא יכול לפתוח תיקיות, ולכן הקבצים שתפתחו כאן הם עותקים. שמרו אותם עם Download file או Download all as zip."
 }

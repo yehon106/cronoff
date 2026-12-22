@@ -721,5 +721,18 @@
  "fs.binary": "\"{name}\" adalah berkas biner, jadi tidak dibuka di editor. Python tetap bisa membacanya dengan open().",
  "fs.changed": "\"{name}\" diubah di luar Cronoff setelah dibuka. Ganti dengan tab ini?",
  "fs.changed_title": "Berkas berubah di disk",
- "fs.overwrite": "Timpa"
+ "fs.overwrite": "Timpa",
+ "dlg.name": "Nama",
+ "fs.rename_dir_text": "Mengganti nama folder akan menyalin semua isi \"{name}\" ke \"{to}\", lalu menghapus folder lama. Folder besar perlu waktu.",
+ "fs.rename_closed": "Folder belum dibuka, jadi nama file tidak bisa diganti. Gunakan Allow access atau Open Folder.",
+ "fs.deleted": "{name} dihapus",
+ "fs.deleted_kept": "{name} dihapus. Tabnya tetap terbuka sebagai salinan lepas.",
+ "fs.skip_reason": "{name} (biner atau lebih dari 2 MB)",
+ "fs.not_opened": "Tidak dibuka:",
+ "fs.skipped_title": "Beberapa file dilewati",
+ "fs.downloaded_zip": "cronoff-files.zip diunduh. Jumlah file: {n}",
+ "term.read_failed": "[Folder tidak bisa dibaca: {error}. Dijalankan hanya dengan tab yang terbuka.]",
+ "term.save_failed": "[{name} tidak bisa disimpan ke folder: {error}]",
+ "term.too_big": "[File terlalu besar untuk disalin kembali (maks. 2 MB per file): {n}]",
+ "fs.mode_copy": "Mode: hanya salinan. Browser ini tidak bisa membuka folder, jadi file yang dibuka di sini adalah salinan. Simpan dengan Download file atau Download all as zip."
 }

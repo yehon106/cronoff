@@ -721,5 +721,18 @@
  "fs.binary": "„{name}“ ist eine Binärdatei und wird nicht im Editor geöffnet. Python kann sie beim Ausführen mit open() lesen.",
  "fs.changed": "„{name}“ wurde nach dem Öffnen außerhalb von Cronoff geändert. Mit diesem Tab ersetzen?",
  "fs.changed_title": "Datei auf dem Datenträger geändert",
- "fs.overwrite": "Überschreiben"
+ "fs.overwrite": "Überschreiben",
+ "dlg.name": "Name",
+ "fs.rename_dir_text": "Beim Umbenennen des Ordners wird alles aus \"{name}\" nach \"{to}\" kopiert und dann der alte Ordner entfernt. Bei großen Ordnern dauert das.",
+ "fs.rename_closed": "Der Ordner ist nicht geöffnet, daher kann die Datei nicht umbenannt werden. Nutze Allow access oder Open Folder.",
+ "fs.deleted": "{name} gelöscht",
+ "fs.deleted_kept": "{name} gelöscht. Der Tab bleibt als lose Kopie offen.",
+ "fs.skip_reason": "{name} (binär oder über 2 MB)",
+ "fs.not_opened": "Nicht geöffnet:",
+ "fs.skipped_title": "Einige Dateien wurden übersprungen",
+ "fs.downloaded_zip": "cronoff-files.zip heruntergeladen. Dateien: {n}",
+ "term.read_failed": "[Ordner konnte nicht gelesen werden: {error}. Es läuft nur mit den offenen Tabs.]",
+ "term.save_failed": "[{name} konnte nicht im Ordner gespeichert werden: {error}]",
+ "term.too_big": "[Zum Zurückkopieren zu große Dateien (je höchstens 2 MB): {n}]",
+ "fs.mode_copy": "Modus: nur Kopien. Dieser Browser kann keine Ordner öffnen, daher sind hier geöffnete Dateien Kopien. Speichere sie mit Download file oder Download all as zip."
 }
