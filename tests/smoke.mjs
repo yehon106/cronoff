@@ -30,7 +30,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   await palette("New from template", "bubble");
   await page.locator(".cm-content:visible").first().fill("while (true) {}");
   await run();
-  await out("over the 10 second time limit");
+  await out("time limit of 10 s exceeded");
 
   await palette("Search all tabs", "while");
   assert.deepStrictEqual(errors, [], name + " page errors");

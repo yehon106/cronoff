@@ -69,8 +69,8 @@ for (const m of cmdBlock.matchAll(/\{ id: "(\w+)", label: "([^"]*)", title: (?:"
 }
 
 // 5) hardcoded UI text: English passed straight to a dialog, status or terminal call. A ratchet: lower HARD_LIMIT after each translation batch.
-const HARD_LIMIT = 4;
-const SINKS = new Set(["uiAlert", "uiConfirm", "uiDialog", "askName", "say", "write", "alert", "confirm"]);
+const HARD_LIMIT = 0;
+const SINKS = new Set(["uiAlert", "uiConfirm", "uiDialog", "askName", "say", "write", "alert", "confirm", "warnText"]);
 const hard = [];
 for (const [file, code] of [["index.html", html.slice(m0, m1)], ["github.js", fs.readFileSync(path.join(root, "github.js"), "utf8")]]) {
   walk(acorn.parse(code, { ecmaVersion: 2022 }), (n) => {
