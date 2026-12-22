@@ -714,5 +714,12 @@
  "fs.allow_first": "请先允许访问",
  "fs.press_allow": "请先为“{name}”按“允许访问”。",
  "fs.perm_open": "文件夹“{name}”需要您授权：打开文件，然后按“允许访问”。",
- "fs.tabs_full": "已打开标签页：{n}。请关闭一个，再打开此文件。"
+ "fs.tabs_full": "已打开标签页：{n}。请关闭一个，再打开此文件。",
+ "fs.mode_pending": "模式：真实文件夹。上次打开的是“{name}”：按“允许访问”可继续使用。",
+ "fs.mode_none": "模式：真实文件夹。打开文件夹即可编辑磁盘上的文件。Python 程序可以导入其中的其他 .py 文件。",
+ "fs.too_big": "“{name}”超过 2 MB，无法在编辑器中打开。",
+ "fs.binary": "“{name}”是二进制文件，无法在编辑器中打开。运行程序时 Python 仍可用 open() 读取。",
+ "fs.changed": "打开后“{name}”在 Cronoff 之外被修改。要用此标签页替换它吗？",
+ "fs.changed_title": "磁盘上的文件已更改",
+ "fs.overwrite": "覆盖"
 }

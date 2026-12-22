@@ -714,5 +714,12 @@
  "fs.allow_first": "Önce erişime izin verin",
  "fs.press_allow": "Önce “{name}” için “Erişime izin ver” düğmesine basın.",
  "fs.perm_open": "“{name}” klasörü izninizi istiyor: Dosyalar bölümünü açıp “Erişime izin ver” düğmesine basın.",
- "fs.tabs_full": "Açık sekme: {n}. Birini kapatıp bu dosyayı açın."
+ "fs.tabs_full": "Açık sekme: {n}. Birini kapatıp bu dosyayı açın.",
+ "fs.mode_pending": "Mod: gerçek klasör. \"{name}\" geçen sefer açıktı: yeniden kullanmak için Erişime izin ver’e basın.",
+ "fs.mode_none": "Mod: gerçek klasör. Diskinizdeki dosyaları düzenlemek için bir klasör açın. Python programları içindeki diğer .py dosyalarını içe aktarabilir.",
+ "fs.too_big": "\"{name}\" 2 MB’tan büyük, bu yüzden düzenleyicide açılmıyor.",
+ "fs.binary": "\"{name}\" ikili bir dosya, düzenleyicide açılmıyor. Python onu open() ile okuyabilir.",
+ "fs.changed": "\"{name}\" açtıktan sonra Cronoff dışında değiştirildi. Bu sekmeyle değiştirilsin mi?",
+ "fs.changed_title": "Dosya diskte değişti",
+ "fs.overwrite": "Üzerine yaz"
 }

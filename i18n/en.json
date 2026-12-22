@@ -714,5 +714,12 @@
  "cmd.saveVersion": "Save Version",
  "cmd.history": "Open History",
  "cmd.syncNow": "Sync Now",
- "cmd.files": "Toggle Files sidebar"
+ "cmd.files": "Toggle Files sidebar",
+ "fs.mode_pending": "Mode: real folder. \"{name}\" was open last time: press Allow access to use it again.",
+ "fs.mode_none": "Mode: real folder. Open a folder to edit its files on your disk. Python programs can import the other .py files in it.",
+ "fs.too_big": "\"{name}\" is larger than 2 MB, so it does not open in the editor.",
+ "fs.binary": "\"{name}\" is a binary file, so it does not open in the editor. Python can still read it with open() when you run a program.",
+ "fs.changed": "\"{name}\" was changed outside Cronoff after you opened it. Replace it with this tab?",
+ "fs.changed_title": "File changed on disk",
+ "fs.overwrite": "Overwrite"
 }

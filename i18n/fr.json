@@ -714,5 +714,12 @@
  "fs.allow_first": "Autorisez d’abord l’accès",
  "fs.press_allow": "Appuyez d’abord sur « Autoriser l'accès » pour « {name} ».",
  "fs.perm_open": "Le dossier « {name} » a besoin de votre autorisation : ouvrez Fichiers, puis appuyez sur « Autoriser l'accès ».",
- "fs.tabs_full": "Onglets ouverts : {n}. Fermez-en un, puis ouvrez ce fichier."
+ "fs.tabs_full": "Onglets ouverts : {n}. Fermez-en un, puis ouvrez ce fichier.",
+ "fs.mode_pending": "Mode : dossier réel. « {name} » était ouvert la dernière fois : appuyez sur Autoriser l’accès pour le réutiliser.",
+ "fs.mode_none": "Mode : dossier réel. Ouvrez un dossier pour modifier ses fichiers sur votre disque. Les programmes Python peuvent importer ses autres fichiers .py.",
+ "fs.too_big": "« {name} » dépasse 2 Mo et ne s’ouvre donc pas dans l’éditeur.",
+ "fs.binary": "« {name} » est un fichier binaire et ne s’ouvre pas dans l’éditeur. Python peut le lire avec open() à l’exécution.",
+ "fs.changed": "« {name} » a été modifié hors de Cronoff après son ouverture. Le remplacer par cet onglet ?",
+ "fs.changed_title": "Fichier modifié sur le disque",
+ "fs.overwrite": "Écraser"
 }

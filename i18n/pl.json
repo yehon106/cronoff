@@ -714,5 +714,12 @@
  "fs.allow_first": "Najpierw zezwól na dostęp",
  "fs.press_allow": "Najpierw naciśnij „Zezwól na dostęp” dla „{name}”.",
  "fs.perm_open": "Folder „{name}” potrzebuje zgody: otwórz Pliki i naciśnij „Zezwól na dostęp”.",
- "fs.tabs_full": "Otwarte karty: {n}. Zamknij jedną i otwórz ten plik."
+ "fs.tabs_full": "Otwarte karty: {n}. Zamknij jedną i otwórz ten plik.",
+ "fs.mode_pending": "Tryb: prawdziwy folder. „{name}” był ostatnio otwarty: naciśnij Zezwól na dostęp, aby użyć go ponownie.",
+ "fs.mode_none": "Tryb: prawdziwy folder. Otwórz folder, aby edytować pliki na dysku. Programy Python mogą importować inne pliki .py z tego folderu.",
+ "fs.too_big": "„{name}” ma ponad 2 MB, więc nie otwiera się w edytorze.",
+ "fs.binary": "„{name}” to plik binarny, więc nie otwiera się w edytorze. Python może go odczytać przez open().",
+ "fs.changed": "„{name}” zmieniono poza Cronoff po otwarciu. Zastąpić go tą kartą?",
+ "fs.changed_title": "Plik zmieniony na dysku",
+ "fs.overwrite": "Nadpisz"
 }

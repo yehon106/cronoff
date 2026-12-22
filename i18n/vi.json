@@ -714,5 +714,12 @@
  "fs.allow_first": "Hãy cho phép truy cập trước",
  "fs.press_allow": "Trước tiên hãy nhấn “Cho phép truy cập” cho “{name}”.",
  "fs.perm_open": "Thư mục “{name}” cần bạn cấp quyền: mở Tệp rồi nhấn “Cho phép truy cập”.",
- "fs.tabs_full": "Thẻ đang mở: {n}. Đóng một thẻ rồi mở tệp này."
+ "fs.tabs_full": "Thẻ đang mở: {n}. Đóng một thẻ rồi mở tệp này.",
+ "fs.mode_pending": "Chế độ: thư mục thật. \"{name}\" đã mở lần trước: nhấn Cho phép truy cập để dùng lại.",
+ "fs.mode_none": "Chế độ: thư mục thật. Mở một thư mục để sửa tệp trên đĩa. Chương trình Python có thể import các tệp .py khác trong đó.",
+ "fs.too_big": "\"{name}\" lớn hơn 2 MB nên không mở trong trình soạn thảo.",
+ "fs.binary": "\"{name}\" là tệp nhị phân nên không mở trong trình soạn thảo. Python vẫn đọc được bằng open().",
+ "fs.changed": "\"{name}\" đã bị thay đổi bên ngoài Cronoff sau khi mở. Thay bằng tab này?",
+ "fs.changed_title": "Tệp trên đĩa đã thay đổi",
+ "fs.overwrite": "Ghi đè"
 }

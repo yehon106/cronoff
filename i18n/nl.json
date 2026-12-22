@@ -714,5 +714,12 @@
  "fs.allow_first": "Sta eerst toegang toe",
  "fs.press_allow": "Druk eerst op ‘Toegang toestaan’ voor ‘{name}’.",
  "fs.perm_open": "De map ‘{name}’ heeft je toestemming nodig: open Bestanden en druk op ‘Toegang toestaan’.",
- "fs.tabs_full": "Open tabbladen: {n}. Sluit er een en open dan dit bestand."
+ "fs.tabs_full": "Open tabbladen: {n}. Sluit er een en open dan dit bestand.",
+ "fs.mode_pending": "Modus: echte map. \"{name}\" was de vorige keer open: druk op Toegang toestaan om hem weer te gebruiken.",
+ "fs.mode_none": "Modus: echte map. Open een map om de bestanden op je schijf te bewerken. Python-programma’s kunnen de andere .py-bestanden importeren.",
+ "fs.too_big": "\"{name}\" is groter dan 2 MB en wordt niet in de editor geopend.",
+ "fs.binary": "\"{name}\" is een binair bestand en wordt niet in de editor geopend. Python kan het met open() lezen.",
+ "fs.changed": "\"{name}\" is na het openen buiten Cronoff gewijzigd. Vervangen door dit tabblad?",
+ "fs.changed_title": "Bestand op schijf gewijzigd",
+ "fs.overwrite": "Overschrijven"
 }
