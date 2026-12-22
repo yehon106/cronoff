@@ -6208,7 +6208,7 @@ export function drawPickups(ctx) {
     uiQ = uiQ.then(run, run);
     return uiQ;
   }
-  const uiConfirm = (text, title, okLabel, danger) => uiDialog({ text, title, ok: okLabel || "OK", cancel: "Cancel", danger }).then((r) => r.ok);
+  const uiConfirm = (text, title, okLabel, danger) => uiDialog({ text, title, ok: okLabel || "OK", cancel: window.t("dlg.cancel", "Cancel"), danger }).then((r) => r.ok);
   const uiAlert = (text, title) => uiDialog({ text, title }).then(() => {});
   const uiPrompt = (text, title, hint) => uiDialog({ text, title, input: hint || t("dlg.type_here", "Type here"), cancel: t("dlg.cancel", "Cancel") }).then((r) => (r.ok ? r.value : null));
 
@@ -7420,7 +7420,7 @@ export function drawPickups(ctx) {
     const F = window.CronoffFS;
     if (curKey() === "py" && F && F.mountable()) {      // Phase 6: read the opened folder first (async), then start
       mounting = true;
-      F.snapshot().then((m) => { mounting = false; run0(m, dbg); }, (e) => { mounting = false; write("[Could not read the folder: " + String((e && e.message) || e) + ". Running with the open tabs only.]\n", "info"); run0(null, dbg); });
+      F.snapshot().then((m) => { mounting = false; run0(m, dbg); }, (e) => { mounting = false; write(window.t("term.read_failed", "[Could not read the folder: {error}. Running with the open tabs only.]", { error: String((e && e.message) || e) }) + "\n", "info"); run0(null, dbg); });
       return;
     }
     run0(null, dbg);
@@ -10519,7 +10519,7 @@ box-shadow|Shadow
       if (u8.length > MAX_OPEN || !isText(u8)) return null;
       try { return new TextDecoder("utf-8", { fatal: true }).decode(u8); } catch { return null; }
     }
-    const askName = (text, title, value, hint) => uiDialog({ text, title, input: hint || "Name", value: value || "", ok: "OK", cancel: window.t("dlg.cancel", "Cancel") }).then((r) => (r.ok ? r.value.trim() : null));
+    const askName = (text, title, value, hint) => uiDialog({ text, title, input: hint || window.t("dlg.name", "Name"), value: value || "", ok: "OK", cancel: window.t("dlg.cancel", "Cancel") }).then((r) => (r.ok ? r.value.trim() : null));
 
     /* ----- remembered folder (IndexedDB) ----- */
     const idb = () => new Promise((res, rej) => { const r = indexedDB.open("cronoff-fs", 1); r.onupgradeneeded = () => r.result.createObjectStore("h"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
@@ -10723,7 +10723,7 @@ box-shadow|Shadow
       const parent = node.parent, oldPath = node.path, newPath = parent.path ? parent.path + "/" + nm : nm;
       try {
         if (await exists(parent.handle, nm)) { await uiAlert(t("fs.exists_here", "\"{name}\" already exists in this folder.", { name: nm }), t("fs.already", "Already there")); return; }
-        if (node.kind === "directory" && !(await uiConfirm('Renaming a folder copies everything in "' + node.name + '" to "' + nm + '", then removes the old folder. Big folders take a while.', t("fs.rename_dir_title", "Rename folder?"), t("fs.rename", "Rename"), false))) return;
+        if (node.kind === "directory" && !(await uiConfirm(window.t("fs.rename_dir_text", "Renaming a folder copies everything in \"{name}\" to \"{to}\", then removes the old folder. Big folders take a while.", { name: node.name, to: nm }), t("fs.rename_dir_title", "Rename folder?"), t("fs.rename", "Rename"), false))) return;
         let moved = false;
         try { if (typeof node.handle.move === "function") { await node.handle.move(nm); moved = true; } } catch {}
         if (!moved) {
@@ -10743,7 +10743,7 @@ box-shadow|Shadow
     }
     async function renameTab(f, nm) {       // the tab label was edited: rename the real file too
       const node = findNode(f.path);
-      if (!root || !node) { await uiAlert("The folder is not open, so the file cannot be renamed. Use Allow access or Open Folder.", t("fs.not_renamed", "Not renamed")); renderTabs(); return; }
+      if (!root || !node) { await uiAlert(window.t("fs.rename_closed", "The folder is not open, so the file cannot be renamed. Use Allow access or Open Folder."), t("fs.not_renamed", "Not renamed")); renderTabs(); return; }
       await renameNode(node, nm);
       renderTabs();
     }
@@ -10760,7 +10760,7 @@ box-shadow|Shadow
         if (under(sel, node.path)) sel = node.parent.path;
         await loadDir(node.parent);
         saveFiles(); render(); renderTabs();
-        say("Deleted " + node.name + (kept ? ". Its tab stays open as a loose copy." : ""));
+        say(kept ? window.t("fs.deleted_kept", "Deleted {name}. Its tab stays open as a loose copy.", { name: node.name }) : window.t("fs.deleted", "Deleted {name}", { name: node.name }));
       } catch (e) { await uiAlert(whyFs(e, node.name), t("fs.delete_failed", "Could not delete")); }
     }
     async function refreshTree() {
@@ -10778,14 +10778,14 @@ box-shadow|Shadow
         if (files.length >= MAX_TABS) { skipped.push(file.name + " (" + MAX_TABS + " tabs are open)"); continue; }
         let text = null;
         try { if (file.size <= MAX_OPEN) text = decode(new Uint8Array(await file.arrayBuffer())); } catch {}
-        if (text === null) { skipped.push(file.name + " (binary or over 2 MB)"); continue; }
+        if (text === null) { skipped.push(window.t("fs.skip_reason", "{name} (binary or over 2 MB)", { name: file.name })); continue; }
         const eol = /\r\n/.test(text) ? "\r\n" : "\n";
         if (eol === "\r\n") text = text.replace(/\r\n/g, "\n");
         files.push({ id: newFileId(), name: uniqueName(cleanName(file.name, file.name) || "file.txt", -1), code: text, stdin: "", src: "file", saved: text, eol });
         last = files.length - 1;
       }
       if (last >= 0) { switchTo(last); if (isNarrow()) showSide(false); }
-      if (skipped.length) await uiAlert("Not opened:\n" + skipped.join("\n"), "Some files were skipped");
+      if (skipped.length) await uiAlert(window.t("fs.not_opened", "Not opened:") + "\n" + skipped.join("\n"), window.t("fs.skipped_title", "Some files were skipped"));
     }
     function saveBlob(name, blob) {
       if (window.cronoffAndroid) {
@@ -10835,7 +10835,7 @@ box-shadow|Shadow
       saveBlob("cronoff-files.zip", makeZip(entries));
       entries.forEach((e) => { if (e.f.src === "file") e.f.saved = e.f.code; });
       saveFiles(); updateDots(); render();
-      say("Downloaded " + entries.length + " file" + (entries.length === 1 ? "" : "s") + " as cronoff-files.zip");
+      say(window.t("fs.downloaded_zip", "Downloaded cronoff-files.zip. Files: {n}", { n: entries.length }));
     }
     function downloadFile() {
       const f = files[active];
@@ -10886,14 +10886,14 @@ box-shadow|Shadow
               refresh();
             }
           }
-        } catch (e) { if (tabId) write("[Could not save " + p + " to the folder: " + whyFs(e, p) + "]\n", "err", tabId); }
+        } catch (e) { if (tabId) write(window.t("term.save_failed", "[Could not save {name} to the folder: {error}]", { name: p, error: whyFs(e, p) }) + "\n", "err", tabId); }
       }
       if (done.length) {
         try { await reloadOpen(tree); } catch {}
         saveFiles(); updateDots(); render();
         if (tabId) write("[Saved " + done.length + " file" + (done.length === 1 ? "" : "s") + " written by the program to the folder: " + done.slice(0, 5).join(", ") + (done.length > 5 ? ", ..." : "") + "]\n", "info", tabId);
       }
-      if (skipped && tabId) write("[" + skipped + " file(s) the program wrote were too big to copy back (limit 2 MB each).]\n", "info", tabId);
+      if (skipped && tabId) write(window.t("term.too_big", "[Files too big to copy back (limit 2 MB each): {n}]", { n: skipped }) + "\n", "info", tabId);
     }
 
     /* ----- the sidebar ----- */
@@ -10906,7 +10906,7 @@ box-shadow|Shadow
     }
     const sideOpen = () => document.body.classList.contains("fs-open");
     function modeText() {
-      if (!HAS_FSA) return "Mode: copy only. This browser cannot open folders, so files you open here are copies. Save them with Download file or Download all as zip.";
+      if (!HAS_FSA) return window.t("fs.mode_copy", "Mode: copy only. This browser cannot open folders, so files you open here are copies. Save them with Download file or Download all as zip.");
       if (root) return perm === "granted" ? window.t("fs.mode_real", "Mode: real folder. Ctrl+S writes straight into \"{name}\" on your disk.", { name: rootName }) : window.t("fs.mode_blocked", "Mode: real folder \"{name}\", but the browser needs your permission again. Press Allow access.", { name: rootName });
       if (pending) return window.t("fs.mode_pending", "Mode: real folder. \"{name}\" was open last time: press Allow access to use it again.", { name: pending.name });
       return window.t("fs.mode_none", "Mode: real folder. Open a folder to edit its files on your disk. Python programs can import the other .py files in it.");
