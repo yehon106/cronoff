@@ -29,12 +29,18 @@ Rules for every part: one new conversation and one branch per part. Full files, 
 - Norwegian default hijack, regional variants, plural/gender, numbers and dates.
 - Language file load failure shown in words; better i18n-check coverage.
 
-## 7d: run, share, security
-- Truncate while collecting (SQL, JS inspect, tables).
-- Time limit: on by default, excludes input waiting, server timeout.
-- stdin 64 KiB cut, UTF-8 split, immediate EOF; state leaking between runs; JS output after "finished".
+## 7d: run, share, security (in 4 batches)
+### 7d-1: run, output, input (branch phase-7d-batch1, needs merge)
+- Truncate while collecting (SQL rows/cells, JS inspect).
+- Time limit: 60 s by default; does not count loading, downloads, input waiting or open graphics; server runs time out.
+- stdin: long lines are sent in pieces (no 64 KiB cut, no UTF-8 split); local server output no longer splits characters.
+- State between runs: fresh JS/TS/Scheme runner per run, Python globals reset; un-awaited fetch prints before "finished".
+- Open: "immediate EOF" (the audit note does not say which case; needs the original finding).
+### 7d-2: runtimes
 - Worker pool freeing, Ruby pre-warm, C++ iostream, Prolog `:- write`, unsupported-language messaging, per-language gaps, cross-origin isolation fallback, Format loading state.
+### 7d-3: tabs
 - Name cut must keep the extension; close confirmation, last tab, rename during run.
+### 7d-4: share links and security
 - Share: disclose stdin, clear the hash, FNV-32 collision, sender cap, %-encoding, hardcoded text and paths.
 - Sandbox shared code, security headers in vercel.json, access code and serverUrl, preview/graphics permissions.
 

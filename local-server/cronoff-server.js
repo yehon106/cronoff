@@ -90,6 +90,7 @@ function exec(cmd, args, o) {
       if (out.length + err.length > MAX_OUT) { cut = true; killTree(child); return; }
       if (isErr) err += d; else out += d;
     };
+    child.stdout.setEncoding("utf8"); child.stderr.setEncoding("utf8");   // a character is never split between two chunks
     child.stdout.on("data", take(false)); child.stderr.on("data", take(true));
     child.stdin.on("error", () => {});
     child.stdin.end(o.stdin || "");
