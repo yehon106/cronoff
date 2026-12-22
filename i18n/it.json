@@ -714,5 +714,12 @@
  "fs.allow_first": "Prima consenti l’accesso",
  "fs.press_allow": "Prima premi “Consenti accesso” per “{name}”.",
  "fs.perm_open": "La cartella “{name}” richiede il tuo permesso: apri File e premi “Consenti accesso”.",
- "fs.tabs_full": "Schede aperte: {n}. Chiudine una, poi apri questo file."
+ "fs.tabs_full": "Schede aperte: {n}. Chiudine una, poi apri questo file.",
+ "fs.mode_pending": "Modalità: cartella reale. \"{name}\" era aperta l’ultima volta: premi Consenti accesso per usarla di nuovo.",
+ "fs.mode_none": "Modalità: cartella reale. Apri una cartella per modificarne i file sul disco. I programmi Python possono importare gli altri file .py.",
+ "fs.too_big": "\"{name}\" supera i 2 MB e non si apre nell’editor.",
+ "fs.binary": "\"{name}\" è un file binario e non si apre nell’editor. Python può leggerlo con open() durante l’esecuzione.",
+ "fs.changed": "\"{name}\" è stato modificato fuori da Cronoff dopo l’apertura. Sostituirlo con questa scheda?",
+ "fs.changed_title": "File modificato sul disco",
+ "fs.overwrite": "Sovrascrivi"
 }

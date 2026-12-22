@@ -714,5 +714,12 @@
  "fs.allow_first": "Permita o acesso primeiro",
  "fs.press_allow": "Primeiro pressione “Permitir acesso” para “{name}”.",
  "fs.perm_open": "A pasta “{name}” precisa da sua permissão: abra Arquivos e pressione “Permitir acesso”.",
- "fs.tabs_full": "Abas abertas: {n}. Feche uma e abra este arquivo."
+ "fs.tabs_full": "Abas abertas: {n}. Feche uma e abra este arquivo.",
+ "fs.mode_pending": "Modo: pasta real. \"{name}\" estava aberta da última vez: clique em Permitir acesso para usá-la novamente.",
+ "fs.mode_none": "Modo: pasta real. Abra uma pasta para editar os arquivos no disco. Programas Python podem importar os outros arquivos .py dela.",
+ "fs.too_big": "\"{name}\" tem mais de 2 MB e não abre no editor.",
+ "fs.binary": "\"{name}\" é um arquivo binário e não abre no editor. O Python pode lê-lo com open() ao executar um programa.",
+ "fs.changed": "\"{name}\" foi alterado fora do Cronoff depois de aberto. Substituir por esta aba?",
+ "fs.changed_title": "Arquivo alterado no disco",
+ "fs.overwrite": "Sobrescrever"
 }

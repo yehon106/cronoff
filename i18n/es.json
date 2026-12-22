@@ -714,5 +714,12 @@
  "fs.allow_first": "Primero permite el acceso",
  "fs.press_allow": "Primero pulsa «Permitir acceso» para «{name}».",
  "fs.perm_open": "La carpeta «{name}» necesita tu permiso: abre Archivos y pulsa «Permitir acceso».",
- "fs.tabs_full": "Pestañas abiertas: {n}. Cierra una y abre este archivo."
+ "fs.tabs_full": "Pestañas abiertas: {n}. Cierra una y abre este archivo.",
+ "fs.mode_pending": "Modo: carpeta real. \"{name}\" estaba abierta la última vez: pulsa Permitir acceso para usarla de nuevo.",
+ "fs.mode_none": "Modo: carpeta real. Abre una carpeta para editar sus archivos en tu disco. Los programas de Python pueden importar los otros archivos .py.",
+ "fs.too_big": "\"{name}\" supera los 2 MB, así que no se abre en el editor.",
+ "fs.binary": "\"{name}\" es un archivo binario y no se abre en el editor. Python puede leerlo con open() al ejecutar un programa.",
+ "fs.changed": "\"{name}\" se modificó fuera de Cronoff después de abrirlo. ¿Reemplazarlo con esta pestaña?",
+ "fs.changed_title": "El archivo cambió en el disco",
+ "fs.overwrite": "Sobrescribir"
 }

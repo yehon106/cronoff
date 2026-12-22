@@ -714,5 +714,12 @@
  "fs.allow_first": "Izinkan akses dulu",
  "fs.press_allow": "Tekan “Izinkan akses” untuk “{name}” dulu.",
  "fs.perm_open": "Folder “{name}” perlu izin Anda: buka File, lalu tekan “Izinkan akses”.",
- "fs.tabs_full": "Tab terbuka: {n}. Tutup satu, lalu buka file ini."
+ "fs.tabs_full": "Tab terbuka: {n}. Tutup satu, lalu buka file ini.",
+ "fs.mode_pending": "Mode: folder asli. \"{name}\" terbuka terakhir kali: tekan Izinkan akses untuk memakainya lagi.",
+ "fs.mode_none": "Mode: folder asli. Buka folder untuk mengedit berkas di disk Anda. Program Python dapat mengimpor berkas .py lain di dalamnya.",
+ "fs.too_big": "\"{name}\" lebih dari 2 MB, jadi tidak dibuka di editor.",
+ "fs.binary": "\"{name}\" adalah berkas biner, jadi tidak dibuka di editor. Python tetap bisa membacanya dengan open().",
+ "fs.changed": "\"{name}\" diubah di luar Cronoff setelah dibuka. Ganti dengan tab ini?",
+ "fs.changed_title": "Berkas berubah di disk",
+ "fs.overwrite": "Timpa"
 }

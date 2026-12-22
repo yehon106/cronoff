@@ -714,5 +714,12 @@
  "fs.allow_first": "Erst Zugriff erlauben",
  "fs.press_allow": "Drücke zuerst „Zugriff erlauben“ für „{name}“.",
  "fs.perm_open": "Der Ordner „{name}“ braucht deine Erlaubnis: Öffne Dateien und drücke „Zugriff erlauben“.",
- "fs.tabs_full": "Offene Tabs: {n}. Schließe einen und öffne dann diese Datei."
+ "fs.tabs_full": "Offene Tabs: {n}. Schließe einen und öffne dann diese Datei.",
+ "fs.mode_pending": "Modus: echter Ordner. „{name}“ war zuletzt geöffnet: Drücke „Zugriff erlauben“, um ihn wieder zu nutzen.",
+ "fs.mode_none": "Modus: echter Ordner. Öffne einen Ordner, um seine Dateien auf deinem Datenträger zu bearbeiten. Python-Programme können die anderen .py-Dateien darin importieren.",
+ "fs.too_big": "„{name}“ ist größer als 2 MB und wird nicht im Editor geöffnet.",
+ "fs.binary": "„{name}“ ist eine Binärdatei und wird nicht im Editor geöffnet. Python kann sie beim Ausführen mit open() lesen.",
+ "fs.changed": "„{name}“ wurde nach dem Öffnen außerhalb von Cronoff geändert. Mit diesem Tab ersetzen?",
+ "fs.changed_title": "Datei auf dem Datenträger geändert",
+ "fs.overwrite": "Überschreiben"
 }
