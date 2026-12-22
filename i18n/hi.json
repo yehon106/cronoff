@@ -318,7 +318,6 @@
  "run.output_cut": "[आउटपुट के {n} अक्षर छोड़ दिए गए]",
  "stdin.remote": "चलाएँ दबाने पर कोड सर्वर को भेजा जाता है",
  "stdin.hint": "चलाएँ हर इनपुट के लिए एक पंक्ति पढ़ता है। खाली हो तो प्रोग्राम चलते समय टाइप करें।",
- "status.no_headers": "vercel.json के हेडर नहीं मिले। vercel.json अपलोड करें और फिर से डिप्लॉय करें।",
  "status.unknown_type": "अज्ञात फ़ाइल प्रकार। इसका नाम बदलकर {list} करें।",
  "status.loading_lang": "{name} लोड हो रहा है...",
  "status.load_failed": "{name} लोड नहीं हो सका।",
@@ -798,5 +797,7 @@
  "hist.title": "इतिहास: {name}",
  "hist.this_version": "यह संस्करण: {when}",
  "hist.current": "मौजूदा कोड",
- "hist.restored": "पुनर्स्थापित"
+ "hist.restored": "पुनर्स्थापित",
+ "fmt.busy": "फ़ॉर्मैट हो रहा है...",
+ "status.not_isolated": "यह ब्राउज़र यहाँ कोड नहीं चला सकता। पेज को रीलोड करें, या इसे Chrome, Edge, Firefox या Safari में खोलें।"
 }

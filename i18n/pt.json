@@ -318,7 +318,6 @@
  "run.output_cut": "[{n} caracteres da saída foram omitidos]",
  "stdin.remote": "enviado ao servidor de código quando você pressiona Executar",
  "stdin.hint": "Executar lê uma linha por entrada. Vazio: digite enquanto o programa roda.",
- "status.no_headers": "Faltam os cabeçalhos do vercel.json. Envie o vercel.json e publique de novo.",
  "status.unknown_type": "Tipo de arquivo desconhecido. Renomeie para {list}.",
  "status.loading_lang": "Carregando {name}...",
  "status.load_failed": "Não foi possível carregar {name}.",
@@ -798,5 +797,7 @@
  "hist.title": "Histórico: {name}",
  "hist.this_version": "Esta versão: {when}",
  "hist.current": "Código atual",
- "hist.restored": "Restaurado"
+ "hist.restored": "Restaurado",
+ "fmt.busy": "Formatando...",
+ "status.not_isolated": "Este navegador não consegue executar código aqui. Recarregue a página ou abra-a no Chrome, Edge, Firefox ou Safari."
 }

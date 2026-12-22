@@ -318,7 +318,6 @@
  "run.output_cut": "[{n} نویسه از خروجی حذف شد]",
  "stdin.remote": "هنگام زدن اجرا به سرور کد فرستاده می‌شود",
  "stdin.hint": "اجرا برای هر ورودی یک خط می‌خواند. خالی: هنگام اجرای برنامه آن را تایپ کنید.",
- "status.no_headers": "سرآیندهای vercel.json موجود نیستند. vercel.json را آپلود کنید و دوباره مستقر کنید.",
  "status.unknown_type": "نوع فایل ناشناخته است. نام آن را به {list} تغییر دهید.",
  "status.loading_lang": "در حال بارگذاری {name}...",
  "status.load_failed": "بارگذاری {name} ممکن نشد.",
@@ -798,5 +797,7 @@
  "hist.title": "تاریخچه: {name}",
  "hist.this_version": "این نسخه: {when}",
  "hist.current": "کد فعلی",
- "hist.restored": "بازیابی شد"
+ "hist.restored": "بازیابی شد",
+ "fmt.busy": "در حال قالب‌بندی...",
+ "status.not_isolated": "این مرورگر نمی‌تواند اینجا کد اجرا کند. صفحه را دوباره بارگیری کنید یا آن را در Chrome، Edge، Firefox یا Safari باز کنید."
 }

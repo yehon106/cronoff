@@ -318,7 +318,6 @@
  "run.output_cut": "[çıktının {n} karakteri atlandı]",
  "stdin.remote": "Çalıştır'a bastığında kod sunucusuna gönderilir",
  "stdin.hint": "Çalıştır her girdi için bir satır okur. Boşsa: program çalışırken yaz.",
- "status.no_headers": "vercel.json başlıkları eksik. vercel.json'u yükle ve yeniden dağıt.",
  "status.unknown_type": "Bilinmeyen dosya türü. Adını {list} olarak değiştir.",
  "status.loading_lang": "{name} yükleniyor...",
  "status.load_failed": "{name} yüklenemedi.",
@@ -798,5 +797,7 @@
  "hist.title": "Geçmiş: {name}",
  "hist.this_version": "Bu sürüm: {when}",
  "hist.current": "Geçerli kod",
- "hist.restored": "Geri yüklendi"
+ "hist.restored": "Geri yüklendi",
+ "fmt.busy": "Biçimlendiriliyor...",
+ "status.not_isolated": "Bu tarayıcı burada kod çalıştıramıyor. Sayfayı yeniden yükleyin veya Chrome, Edge, Firefox ya da Safari ile açın."
 }

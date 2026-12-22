@@ -318,7 +318,6 @@
  "run.output_cut": "[{n} Zeichen der Ausgabe wurden ausgelassen]",
  "stdin.remote": "wird beim Drücken von Ausführen an den Code-Server gesendet",
  "stdin.hint": "Ausführen liest eine Zeile pro Eingabe. Leer: tippe sie, während das Programm läuft.",
- "status.no_headers": "Die Header von vercel.json fehlen. Lade vercel.json hoch und deploye erneut.",
  "status.unknown_type": "Unbekannter Dateityp. Benenne sie in {list} um.",
  "status.loading_lang": "{name} wird geladen...",
  "status.load_failed": "{name} konnte nicht geladen werden.",
@@ -798,5 +797,7 @@
  "hist.title": "Verlauf: {name}",
  "hist.this_version": "Diese Version: {when}",
  "hist.current": "Aktueller Code",
- "hist.restored": "Wiederhergestellt"
+ "hist.restored": "Wiederhergestellt",
+ "fmt.busy": "Formatieren...",
+ "status.not_isolated": "Dieser Browser kann hier keinen Code ausführen. Lade die Seite neu oder öffne sie in Chrome, Edge, Firefox oder Safari."
 }

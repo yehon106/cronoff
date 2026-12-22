@@ -318,7 +318,6 @@
  "run.output_cut": "[{n} caratteri dell'output sono stati omessi]",
  "stdin.remote": "inviato al server di codice quando premi Esegui",
  "stdin.hint": "Esegui legge una riga per ogni input. Vuoto: scrivilo mentre il programma è in esecuzione.",
- "status.no_headers": "Mancano le intestazioni di vercel.json. Carica vercel.json e distribuisci di nuovo.",
  "status.unknown_type": "Tipo di file sconosciuto. Rinominalo in {list}.",
  "status.loading_lang": "Caricamento di {name}...",
  "status.load_failed": "Impossibile caricare {name}.",
@@ -798,5 +797,7 @@
  "hist.title": "Cronologia: {name}",
  "hist.this_version": "Questa versione: {when}",
  "hist.current": "Codice attuale",
- "hist.restored": "Ripristinato"
+ "hist.restored": "Ripristinato",
+ "fmt.busy": "Formattazione...",
+ "status.not_isolated": "Questo browser non può eseguire codice qui. Ricarica la pagina o aprila in Chrome, Edge, Firefox o Safari."
 }

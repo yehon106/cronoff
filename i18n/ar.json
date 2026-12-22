@@ -318,7 +318,6 @@
  "run.output_cut": "[تم حذف {n} حرفًا من المخرجات]",
  "stdin.remote": "يُرسل إلى خادم الأكواد عند الضغط على تشغيل",
  "stdin.hint": "التشغيل يقرأ سطرًا واحدًا لكل إدخال. إن كان فارغًا: اكتبه أثناء عمل البرنامج.",
- "status.no_headers": "رؤوس vercel.json مفقودة. ارفع vercel.json وأعد النشر.",
  "status.unknown_type": "نوع ملف غير معروف. غيّر اسمه إلى {list}.",
  "status.loading_lang": "جارٍ تحميل {name}...",
  "status.load_failed": "تعذّر تحميل {name}.",
@@ -798,5 +797,7 @@
  "hist.title": "السجل: {name}",
  "hist.this_version": "هذا الإصدار: {when}",
  "hist.current": "الكود الحالي",
- "hist.restored": "تمت الاستعادة"
+ "hist.restored": "تمت الاستعادة",
+ "fmt.busy": "جارٍ التنسيق...",
+ "status.not_isolated": "لا يمكن لهذا المتصفح تشغيل الكود هنا. أعد تحميل الصفحة أو افتحها في Chrome أو Edge أو Firefox أو Safari."
 }

@@ -318,7 +318,6 @@
  "run.output_cut": "[пропущено символов вывода: {n}]",
  "stdin.remote": "отправляется на сервер кода при нажатии «Запустить»",
  "stdin.hint": "Запуск читает одну строку на каждый ввод. Если пусто: вводите во время работы программы.",
- "status.no_headers": "Отсутствуют заголовки vercel.json. Загрузите vercel.json и разверните заново.",
  "status.unknown_type": "Неизвестный тип файла. Переименуйте его в {list}.",
  "status.loading_lang": "Загрузка {name}...",
  "status.load_failed": "Не удалось загрузить {name}.",
@@ -798,5 +797,7 @@
  "hist.title": "История: {name}",
  "hist.this_version": "Эта версия: {when}",
  "hist.current": "Текущий код",
- "hist.restored": "Восстановлено"
+ "hist.restored": "Восстановлено",
+ "fmt.busy": "Форматирование...",
+ "status.not_isolated": "Этот браузер не может запускать здесь код. Перезагрузите страницу или откройте её в Chrome, Edge, Firefox или Safari."
 }
