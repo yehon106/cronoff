@@ -721,5 +721,18 @@
  "fs.binary": "「{name}」はバイナリファイルのため、エディターで開けません。Python は open() で読み込めます。",
  "fs.changed": "「{name}」は開いた後に Cronoff の外で変更されました。このタブで置き換えますか？",
  "fs.changed_title": "ディスク上のファイルが変更されました",
- "fs.overwrite": "上書き"
+ "fs.overwrite": "上書き",
+ "dlg.name": "名前",
+ "fs.rename_dir_text": "フォルダー名を変更すると、\"{name}\" の中身がすべて \"{to}\" にコピーされ、古いフォルダーは削除されます。大きいフォルダーは時間がかかります。",
+ "fs.rename_closed": "フォルダーが開かれていないため、ファイル名を変更できません。Allow access か Open Folder を使ってください。",
+ "fs.deleted": "{name} を削除しました",
+ "fs.deleted_kept": "{name} を削除しました。タブは独立したコピーとして開いたままです。",
+ "fs.skip_reason": "{name}（バイナリ、または 2 MB 超）",
+ "fs.not_opened": "開けなかったファイル:",
+ "fs.skipped_title": "一部のファイルをスキップしました",
+ "fs.downloaded_zip": "cronoff-files.zip をダウンロードしました。ファイル数: {n}",
+ "term.read_failed": "[フォルダーを読み込めませんでした: {error}。開いているタブだけで実行します。]",
+ "term.save_failed": "[{name} をフォルダーに保存できませんでした: {error}]",
+ "term.too_big": "[大きすぎて書き戻せないファイル（各 2 MB まで）: {n}]",
+ "fs.mode_copy": "モード: コピーのみ。このブラウザーはフォルダーを開けないため、ここで開くファイルはコピーです。Download file か Download all as zip で保存してください。"
 }

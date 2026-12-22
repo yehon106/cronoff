@@ -721,5 +721,18 @@
  "fs.binary": "\"{name}\" ملف ثنائي، لذا لا يُفتح في المحرر. يمكن لـ Python قراءته بـ open() عند تشغيل برنامج.",
  "fs.changed": "تغيّر \"{name}\" خارج Cronoff بعد فتحه. هل تستبدله بمحتوى هذا التبويب؟",
  "fs.changed_title": "تغيّر الملف على القرص",
- "fs.overwrite": "استبدال"
+ "fs.overwrite": "استبدال",
+ "dlg.name": "الاسم",
+ "fs.rename_dir_text": "تؤدي إعادة تسمية المجلد إلى نسخ كل ما في \"{name}\" إلى \"{to}\" ثم حذف المجلد القديم. المجلدات الكبيرة تستغرق وقتًا.",
+ "fs.rename_closed": "المجلد غير مفتوح، لذا لا يمكن إعادة تسمية الملف. استخدم Allow access أو Open Folder.",
+ "fs.deleted": "تم حذف {name}",
+ "fs.deleted_kept": "تم حذف {name}. يبقى تبويبه مفتوحًا كنسخة منفصلة.",
+ "fs.skip_reason": "{name} (ثنائي أو أكبر من 2 MB)",
+ "fs.not_opened": "لم تُفتح:",
+ "fs.skipped_title": "تم تخطي بعض الملفات",
+ "fs.downloaded_zip": "تم تنزيل cronoff-files.zip. عدد الملفات: {n}",
+ "term.read_failed": "[تعذرت قراءة المجلد: {error}. التشغيل بالتبويبات المفتوحة فقط.]",
+ "term.save_failed": "[تعذر حفظ {name} في المجلد: {error}]",
+ "term.too_big": "[ملفات أكبر من أن تُنسخ مرة أخرى (الحد 2 MB لكل ملف): {n}]",
+ "fs.mode_copy": "الوضع: نسخ فقط. لا يستطيع هذا المتصفح فتح المجلدات، لذا فالملفات التي تفتحها هنا هي نسخ. احفظها باستخدام Download file أو Download all as zip."
 }

@@ -721,5 +721,18 @@
  "fs.binary": "« {name} » est un fichier binaire et ne s’ouvre pas dans l’éditeur. Python peut le lire avec open() à l’exécution.",
  "fs.changed": "« {name} » a été modifié hors de Cronoff après son ouverture. Le remplacer par cet onglet ?",
  "fs.changed_title": "Fichier modifié sur le disque",
- "fs.overwrite": "Écraser"
+ "fs.overwrite": "Écraser",
+ "dlg.name": "Nom",
+ "fs.rename_dir_text": "Renommer le dossier copie tout le contenu de \"{name}\" vers \"{to}\", puis supprime l’ancien dossier. C’est long pour les gros dossiers.",
+ "fs.rename_closed": "Le dossier n’est pas ouvert, le fichier ne peut donc pas être renommé. Utilisez Allow access ou Open Folder.",
+ "fs.deleted": "{name} supprimé",
+ "fs.deleted_kept": "{name} supprimé. Son onglet reste ouvert comme copie indépendante.",
+ "fs.skip_reason": "{name} (binaire ou plus de 2 MB)",
+ "fs.not_opened": "Non ouverts :",
+ "fs.skipped_title": "Certains fichiers ont été ignorés",
+ "fs.downloaded_zip": "cronoff-files.zip téléchargé. Fichiers : {n}",
+ "term.read_failed": "[Impossible de lire le dossier : {error}. Exécution avec les onglets ouverts uniquement.]",
+ "term.save_failed": "[Impossible d’enregistrer {name} dans le dossier : {error}]",
+ "term.too_big": "[Fichiers trop gros pour être recopiés (2 MB maximum chacun) : {n}]",
+ "fs.mode_copy": "Mode : copie seule. Ce navigateur ne peut pas ouvrir de dossiers, les fichiers ouverts ici sont donc des copies. Enregistrez-les avec Download file ou Download all as zip."
 }

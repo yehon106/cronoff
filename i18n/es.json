@@ -721,5 +721,18 @@
  "fs.binary": "\"{name}\" es un archivo binario y no se abre en el editor. Python puede leerlo con open() al ejecutar un programa.",
  "fs.changed": "\"{name}\" se modificó fuera de Cronoff después de abrirlo. ¿Reemplazarlo con esta pestaña?",
  "fs.changed_title": "El archivo cambió en el disco",
- "fs.overwrite": "Sobrescribir"
+ "fs.overwrite": "Sobrescribir",
+ "dlg.name": "Nombre",
+ "fs.rename_dir_text": "Al cambiar el nombre de la carpeta se copia todo lo de \"{name}\" a \"{to}\" y luego se elimina la carpeta antigua. Las carpetas grandes tardan un rato.",
+ "fs.rename_closed": "La carpeta no está abierta, así que no se puede cambiar el nombre del archivo. Usa Allow access u Open Folder.",
+ "fs.deleted": "Se eliminó {name}",
+ "fs.deleted_kept": "Se eliminó {name}. Su pestaña sigue abierta como copia suelta.",
+ "fs.skip_reason": "{name} (binario o de más de 2 MB)",
+ "fs.not_opened": "No se abrieron:",
+ "fs.skipped_title": "Se omitieron algunos archivos",
+ "fs.downloaded_zip": "Se descargó cronoff-files.zip. Archivos: {n}",
+ "term.read_failed": "[No se pudo leer la carpeta: {error}. Se ejecuta solo con las pestañas abiertas.]",
+ "term.save_failed": "[No se pudo guardar {name} en la carpeta: {error}]",
+ "term.too_big": "[Archivos demasiado grandes para copiarlos de vuelta (máximo 2 MB cada uno): {n}]",
+ "fs.mode_copy": "Modo: solo copias. Este navegador no puede abrir carpetas, así que los archivos que abras aquí son copias. Guárdalos con Download file o Download all as zip."
 }

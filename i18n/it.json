@@ -721,5 +721,18 @@
  "fs.binary": "\"{name}\" è un file binario e non si apre nell’editor. Python può leggerlo con open() durante l’esecuzione.",
  "fs.changed": "\"{name}\" è stato modificato fuori da Cronoff dopo l’apertura. Sostituirlo con questa scheda?",
  "fs.changed_title": "File modificato sul disco",
- "fs.overwrite": "Sovrascrivi"
+ "fs.overwrite": "Sovrascrivi",
+ "dlg.name": "Nome",
+ "fs.rename_dir_text": "Rinominando la cartella, tutto il contenuto di \"{name}\" viene copiato in \"{to}\" e poi la vecchia cartella viene rimossa. Per cartelle grandi ci vuole un po’.",
+ "fs.rename_closed": "La cartella non è aperta, quindi il file non può essere rinominato. Usa Allow access o Open Folder.",
+ "fs.deleted": "{name} eliminato",
+ "fs.deleted_kept": "{name} eliminato. La sua scheda resta aperta come copia separata.",
+ "fs.skip_reason": "{name} (binario o oltre 2 MB)",
+ "fs.not_opened": "Non aperti:",
+ "fs.skipped_title": "Alcuni file sono stati saltati",
+ "fs.downloaded_zip": "cronoff-files.zip scaricato. File: {n}",
+ "term.read_failed": "[Impossibile leggere la cartella: {error}. Esecuzione solo con le schede aperte.]",
+ "term.save_failed": "[Impossibile salvare {name} nella cartella: {error}]",
+ "term.too_big": "[File troppo grandi per essere ricopiati (massimo 2 MB ciascuno): {n}]",
+ "fs.mode_copy": "Modalità: solo copie. Questo browser non può aprire cartelle, quindi i file aperti qui sono copie. Salvali con Download file o Download all as zip."
 }

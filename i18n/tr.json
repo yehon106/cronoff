@@ -721,5 +721,18 @@
  "fs.binary": "\"{name}\" ikili bir dosya, düzenleyicide açılmıyor. Python onu open() ile okuyabilir.",
  "fs.changed": "\"{name}\" açtıktan sonra Cronoff dışında değiştirildi. Bu sekmeyle değiştirilsin mi?",
  "fs.changed_title": "Dosya diskte değişti",
- "fs.overwrite": "Üzerine yaz"
+ "fs.overwrite": "Üzerine yaz",
+ "dlg.name": "Ad",
+ "fs.rename_dir_text": "Klasörü yeniden adlandırmak, \"{name}\" içindeki her şeyi \"{to}\" klasörüne kopyalar ve eski klasörü siler. Büyük klasörlerde zaman alır.",
+ "fs.rename_closed": "Klasör açık değil, bu yüzden dosya yeniden adlandırılamıyor. Allow access veya Open Folder kullanın.",
+ "fs.deleted": "{name} silindi",
+ "fs.deleted_kept": "{name} silindi. Sekmesi bağımsız bir kopya olarak açık kalır.",
+ "fs.skip_reason": "{name} (ikili veya 2 MB üstü)",
+ "fs.not_opened": "Açılamayanlar:",
+ "fs.skipped_title": "Bazı dosyalar atlandı",
+ "fs.downloaded_zip": "cronoff-files.zip indirildi. Dosya sayısı: {n}",
+ "term.read_failed": "[Klasör okunamadı: {error}. Yalnızca açık sekmelerle çalıştırılıyor.]",
+ "term.save_failed": "[{name} klasöre kaydedilemedi: {error}]",
+ "term.too_big": "[Geri kopyalanamayacak kadar büyük dosyalar (her biri en fazla 2 MB): {n}]",
+ "fs.mode_copy": "Mod: yalnızca kopya. Bu tarayıcı klasör açamaz, bu yüzden burada açtığınız dosyalar kopyadır. Download file veya Download all as zip ile kaydedin."
 }

@@ -721,5 +721,18 @@
  "fs.binary": "\"{name}\" là tệp nhị phân nên không mở trong trình soạn thảo. Python vẫn đọc được bằng open().",
  "fs.changed": "\"{name}\" đã bị thay đổi bên ngoài Cronoff sau khi mở. Thay bằng tab này?",
  "fs.changed_title": "Tệp trên đĩa đã thay đổi",
- "fs.overwrite": "Ghi đè"
+ "fs.overwrite": "Ghi đè",
+ "dlg.name": "Tên",
+ "fs.rename_dir_text": "Đổi tên thư mục sẽ sao chép mọi thứ trong \"{name}\" sang \"{to}\", rồi xóa thư mục cũ. Thư mục lớn sẽ mất một lúc.",
+ "fs.rename_closed": "Thư mục chưa mở nên không thể đổi tên tệp. Hãy dùng Allow access hoặc Open Folder.",
+ "fs.deleted": "Đã xóa {name}",
+ "fs.deleted_kept": "Đã xóa {name}. Thẻ của nó vẫn mở dưới dạng bản sao rời.",
+ "fs.skip_reason": "{name} (tệp nhị phân hoặc trên 2 MB)",
+ "fs.not_opened": "Không mở được:",
+ "fs.skipped_title": "Một số tệp đã bị bỏ qua",
+ "fs.downloaded_zip": "Đã tải xuống cronoff-files.zip. Số tệp: {n}",
+ "term.read_failed": "[Không đọc được thư mục: {error}. Chỉ chạy với các thẻ đang mở.]",
+ "term.save_failed": "[Không lưu được {name} vào thư mục: {error}]",
+ "term.too_big": "[Tệp quá lớn để sao chép lại (tối đa 2 MB mỗi tệp): {n}]",
+ "fs.mode_copy": "Chế độ: chỉ bản sao. Trình duyệt này không mở được thư mục, nên tệp mở ở đây là bản sao. Lưu bằng Download file hoặc Download all as zip."
 }
