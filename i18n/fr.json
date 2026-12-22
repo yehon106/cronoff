@@ -703,5 +703,16 @@
  "fs.rename_dir_title": "Renommer le dossier ?",
  "fs.not_renamed": "Non renommé",
  "fs.no_access": "Pas d’accès",
- "fs.new_name": "Nouveau nom"
+ "fs.new_name": "Nouveau nom",
+ "fs.dirty_switch": "Onglets avec des modifications non enregistrées de l’ancien dossier : {n}. Ils restent ouverts comme copies libres.",
+ "fs.dirty_close": "Onglets avec des modifications non enregistrées : {n}. Ils restent ouverts comme copies libres et ne sont pas écrits dans le dossier.",
+ "fs.mode_real": "Mode : vrai dossier. Ctrl+S écrit directement dans « {name} » sur votre disque.",
+ "fs.mode_blocked": "Mode : vrai dossier « {name} », mais le navigateur a de nouveau besoin de votre autorisation. Appuyez sur « Autoriser l'accès ».",
+ "fs.denied_named": "Le navigateur n’a pas donné accès à « {name} ». Appuyez sur « Autoriser l'accès » dans la barre Fichiers.",
+ "fs.denied": "Le navigateur n’a pas donné accès au dossier. Appuyez sur « Autoriser l'accès » dans la barre Fichiers.",
+ "fs.perm_save": "Le dossier « {name} » a de nouveau besoin de votre autorisation. Appuyez sur « Autoriser l'accès » dans la barre Fichiers, puis enregistrez.",
+ "fs.allow_first": "Autorisez d’abord l’accès",
+ "fs.press_allow": "Appuyez d’abord sur « Autoriser l'accès » pour « {name} ».",
+ "fs.perm_open": "Le dossier « {name} » a besoin de votre autorisation : ouvrez Fichiers, puis appuyez sur « Autoriser l'accès ».",
+ "fs.tabs_full": "Onglets ouverts : {n}. Fermez-en un, puis ouvrez ce fichier."
 }
