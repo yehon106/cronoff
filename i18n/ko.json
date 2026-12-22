@@ -669,5 +669,15 @@
  "cmd.saveVersion": "버전 저장",
  "cmd.history": "기록 열기",
  "cmd.syncNow": "지금 동기화",
- "cmd.files": "파일 사이드바 토글"
+ "cmd.files": "파일 사이드바 토글",
+ "folder.new_file_in": "{where}에 새 파일",
+ "folder.new_folder_in": "{where}에 새 폴더",
+ "folder.file_hint": "파일 이름, 예: hello.py",
+ "folder.folder_name": "폴더 이름",
+ "folder.bad_name": "사용할 수 없는 이름입니다. / \\ : * ? \" < > |  문자와 공백이나 점으로 끝나는 이름은 피하세요.",
+ "folder.bad_name_title": "잘못된 이름",
+ "folder.delete_dir": "폴더 \"{name}\"와(과) 안의 모든 항목을 디스크에서 삭제할까요? 되돌릴 수 없습니다.",
+ "folder.delete_file": "디스크에서 \"{name}\"을(를) 삭제할까요? 되돌릴 수 없습니다.",
+ "folder.delete_dir_title": "폴더를 삭제할까요?",
+ "folder.delete_file_title": "파일을 삭제할까요?"
 }

@@ -669,5 +669,15 @@
  "cmd.saveVersion": "ذخیرهٔ نسخه",
  "cmd.history": "باز کردن تاریخچه",
  "cmd.syncNow": "همگام‌سازی اکنون",
- "cmd.files": "تغییر وضعیت نوار کناری فایل‌ها"
+ "cmd.files": "تغییر وضعیت نوار کناری فایل‌ها",
+ "folder.new_file_in": "پرونده جدید در {where}",
+ "folder.new_folder_in": "پوشه جدید در {where}",
+ "folder.file_hint": "نام پرونده، مثلا hello.py",
+ "folder.folder_name": "نام پوشه",
+ "folder.bad_name": "این نام قابل استفاده نیست. از / \\ : * ? \" < > |  و نام‌هایی که با فاصله یا نقطه تمام می‌شوند پرهیز کنید.",
+ "folder.bad_name_title": "نام نامعتبر",
+ "folder.delete_dir": "پوشه «{name}» و همه محتوای آن از دیسک حذف شود؟ برگشت‌پذیر نیست.",
+ "folder.delete_file": "«{name}» از دیسک حذف شود؟ برگشت‌پذیر نیست.",
+ "folder.delete_dir_title": "پوشه حذف شود؟",
+ "folder.delete_file_title": "پرونده حذف شود؟"
 }

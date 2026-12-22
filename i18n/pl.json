@@ -669,5 +669,15 @@
  "cmd.saveVersion": "Zapisz wersję",
  "cmd.history": "Otwórz historię",
  "cmd.syncNow": "Synchronizuj teraz",
- "cmd.files": "Przełącz panel plików"
+ "cmd.files": "Przełącz panel plików",
+ "folder.new_file_in": "Nowy plik w {where}",
+ "folder.new_folder_in": "Nowy folder w {where}",
+ "folder.file_hint": "Nazwa pliku, na przykład hello.py",
+ "folder.folder_name": "Nazwa folderu",
+ "folder.bad_name": "Nie można użyć tej nazwy. Unikaj / \\ : * ? \" < > |  i nazw kończących się spacją lub kropką.",
+ "folder.bad_name_title": "Nieprawidłowa nazwa",
+ "folder.delete_dir": "Usunąć z dysku folder „{name}” z całą zawartością? Tego nie można cofnąć.",
+ "folder.delete_file": "Usunąć „{name}” z dysku? Tego nie można cofnąć.",
+ "folder.delete_dir_title": "Usunąć folder?",
+ "folder.delete_file_title": "Usunąć plik?"
 }

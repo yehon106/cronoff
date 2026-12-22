@@ -10519,7 +10519,7 @@ box-shadow|Shadow
       if (u8.length > MAX_OPEN || !isText(u8)) return null;
       try { return new TextDecoder("utf-8", { fatal: true }).decode(u8); } catch { return null; }
     }
-    const askName = (text, title, value, hint) => uiDialog({ text, title, input: hint || "Name", value: value || "", ok: "OK", cancel: "Cancel" }).then((r) => (r.ok ? r.value.trim() : null));
+    const askName = (text, title, value, hint) => uiDialog({ text, title, input: hint || "Name", value: value || "", ok: "OK", cancel: window.t("dlg.cancel", "Cancel") }).then((r) => (r.ok ? r.value.trim() : null));
 
     /* ----- remembered folder (IndexedDB) ----- */
     const idb = () => new Promise((res, rej) => { const r = indexedDB.open("cronoff-fs", 1); r.onupgradeneeded = () => r.result.createObjectStore("h"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
@@ -10693,9 +10693,9 @@ box-shadow|Shadow
       if (!(await needWrite())) return;
       dirNode = dirNode || selDir();
       const where = dirNode.path || rootName;
-      const nm = await askName("New " + (kind === "file" ? "file" : "folder") + " in " + where, kind === "file" ? "New file" : "New folder", "", kind === "file" ? "File name, for example hello.py" : "Folder name");
+      const nm = await askName(kind === "file" ? window.t("folder.new_file_in", "New file in {where}", { where }) : window.t("folder.new_folder_in", "New folder in {where}", { where }), kind === "file" ? window.t("ui.new_file", "New file") : window.t("ui.new_folder", "New folder"), "", kind === "file" ? window.t("folder.file_hint", "File name, for example hello.py") : window.t("folder.folder_name", "Folder name"));
       if (nm === null) return;
-      if (!validName(nm)) { await uiAlert("That name cannot be used. Avoid  / \\ : * ? \" < > |  and names that end with a space or a dot.", "Invalid name"); return; }
+      if (!validName(nm)) { await uiAlert(window.t("folder.bad_name", "That name cannot be used. Avoid  / \\ : * ? \" < > |  and names that end with a space or a dot."), window.t("folder.bad_name_title", "Invalid name")); return; }
       try {
         if (await exists(dirNode.handle, nm)) { await uiAlert('"' + nm + '" already exists in ' + where + ".", "Already there"); return; }
         if (kind === "file") await dirNode.handle.getFileHandle(nm, { create: true });
@@ -10719,7 +10719,7 @@ box-shadow|Shadow
       if (!(await needWrite())) return;
       const nm = preset || (await askName("Rename " + node.name, "Rename", node.name, "New name"));
       if (nm === null || nm === node.name) return;
-      if (!validName(nm)) { await uiAlert("That name cannot be used. Avoid  / \\ : * ? \" < > |  and names that end with a space or a dot.", "Invalid name"); return; }
+      if (!validName(nm)) { await uiAlert(window.t("folder.bad_name", "That name cannot be used. Avoid  / \\ : * ? \" < > |  and names that end with a space or a dot."), window.t("folder.bad_name_title", "Invalid name")); return; }
       const parent = node.parent, oldPath = node.path, newPath = parent.path ? parent.path + "/" + nm : nm;
       try {
         if (await exists(parent.handle, nm)) { await uiAlert('"' + nm + '" already exists in this folder.', "Already there"); return; }
@@ -10750,8 +10750,8 @@ box-shadow|Shadow
     async function deleteNode(node) {
       if (!node || !node.parent) return;
       if (!(await needWrite())) return;
-      const msg = node.kind === "directory" ? 'Delete the folder "' + node.name + '" and everything inside it from your disk? This cannot be undone.' : 'Delete "' + node.name + '" from your disk? This cannot be undone.';
-      if (!(await uiConfirm(msg, node.kind === "directory" ? "Delete folder?" : "Delete file?", window.t("hist.delete_ok", "Delete"), true))) return;
+      const msg = node.kind === "directory" ? window.t("folder.delete_dir", "Delete the folder \"{name}\" and everything inside it from your disk? This cannot be undone.", { name: node.name }) : window.t("folder.delete_file", "Delete \"{name}\" from your disk? This cannot be undone.", { name: node.name });
+      if (!(await uiConfirm(msg, node.kind === "directory" ? window.t("folder.delete_dir_title", "Delete folder?") : window.t("folder.delete_file_title", "Delete file?"), window.t("hist.delete_ok", "Delete"), true))) return;
       try {
         await node.parent.handle.removeEntry(node.name, { recursive: node.kind === "directory" });
         mcache.clear();

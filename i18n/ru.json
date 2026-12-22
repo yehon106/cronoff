@@ -669,5 +669,15 @@
  "cmd.saveVersion": "Сохранить версию",
  "cmd.history": "Открыть историю",
  "cmd.syncNow": "Синхронизировать сейчас",
- "cmd.files": "Переключить боковую панель файлов"
+ "cmd.files": "Переключить боковую панель файлов",
+ "folder.new_file_in": "Новый файл в {where}",
+ "folder.new_folder_in": "Новая папка в {where}",
+ "folder.file_hint": "Имя файла, например hello.py",
+ "folder.folder_name": "Имя папки",
+ "folder.bad_name": "Это имя нельзя использовать. Избегайте / \\ : * ? \" < > |  и имён с пробелом или точкой в конце.",
+ "folder.bad_name_title": "Недопустимое имя",
+ "folder.delete_dir": "Удалить с диска папку «{name}» со всем содержимым? Это нельзя отменить.",
+ "folder.delete_file": "Удалить «{name}» с диска? Это нельзя отменить.",
+ "folder.delete_dir_title": "Удалить папку?",
+ "folder.delete_file_title": "Удалить файл?"
 }

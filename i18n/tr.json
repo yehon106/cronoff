@@ -669,5 +669,15 @@
  "cmd.saveVersion": "Sürümü kaydet",
  "cmd.history": "Geçmişi aç",
  "cmd.syncNow": "Şimdi eşitle",
- "cmd.files": "Dosyalar kenar çubuğunu aç/kapat"
+ "cmd.files": "Dosyalar kenar çubuğunu aç/kapat",
+ "folder.new_file_in": "{where} içinde yeni dosya",
+ "folder.new_folder_in": "{where} içinde yeni klasör",
+ "folder.file_hint": "Dosya adı, örneğin hello.py",
+ "folder.folder_name": "Klasör adı",
+ "folder.bad_name": "Bu ad kullanılamaz. Şunlardan kaçının: / \\ : * ? \" < > |  ve boşluk veya noktayla biten adlar.",
+ "folder.bad_name_title": "Geçersiz ad",
+ "folder.delete_dir": "\"{name}\" klasörü ve içindeki her şey diskten silinsin mi? Bu geri alınamaz.",
+ "folder.delete_file": "\"{name}\" diskten silinsin mi? Bu geri alınamaz.",
+ "folder.delete_dir_title": "Klasör silinsin mi?",
+ "folder.delete_file_title": "Dosya silinsin mi?"
 }

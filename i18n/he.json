@@ -669,5 +669,15 @@
  "cmd.saveVersion": "שמירת גרסה",
  "cmd.history": "פתיחת היסטוריה",
  "cmd.syncNow": "סנכרון עכשיו",
- "cmd.files": "החלפת סרגל הקבצים"
+ "cmd.files": "החלפת סרגל הקבצים",
+ "folder.new_file_in": "קובץ חדש ב־{where}",
+ "folder.new_folder_in": "תיקייה חדשה ב־{where}",
+ "folder.file_hint": "שם קובץ, למשל hello.py",
+ "folder.folder_name": "שם תיקייה",
+ "folder.bad_name": "אי אפשר להשתמש בשם הזה. יש להימנע מהתווים / \\ : * ? \" < > |  ומשמות שמסתיימים ברווח או בנקודה.",
+ "folder.bad_name_title": "שם לא תקין",
+ "folder.delete_dir": "למחוק מהדיסק את התיקייה \"{name}\" ואת כל מה שבתוכה? אי אפשר לבטל.",
+ "folder.delete_file": "למחוק את \"{name}\" מהדיסק? אי אפשר לבטל.",
+ "folder.delete_dir_title": "למחוק תיקייה?",
+ "folder.delete_file_title": "למחוק קובץ?"
 }
