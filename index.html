@@ -6373,7 +6373,7 @@ export function drawPickups(ctx) {
     if (!r.i32) {      // debugger fallback mode: answered by message
       let line = null;
       if (run.stdinPos < run.stdinLines.length) line = run.stdinLines[run.stdinPos++];
-      else if (!run.stdinWarned) { run.stdinWarned = true; write("[No more input: the program asked for more lines than the Input box has.]\n", "err", id); }
+      else if (!run.stdinWarned) { run.stdinWarned = true; write(window.t("run.no_input", "[No more input: the program asked for more lines than the Input box has. Add lines to the Input box and press Run again.]") + "\n", "err", id); }
       r.worker.postMessage({ type: "dbgin", line });
       return;
     }
@@ -6386,7 +6386,7 @@ export function drawPickups(ctx) {
       if (!run.stdinWarned) {
         run.stdinWarned = true;
         const b = bufOf(id), last = b.items.length ? b.items[b.items.length - 1].text : "";
-        write((last && !last.endsWith("\n") ? "\n" : "") + "[No more input: the program asked for more lines than the Input box has. Add lines to the Input box and press Run again.]\n", "err", id);
+        write((last && !last.endsWith("\n") ? "\n" : "") + window.t("run.no_input", "[No more input: the program asked for more lines than the Input box has. Add lines to the Input box and press Run again.]") + "\n", "err", id);
       }
     }
     Atomics.store(r.i32, 0, 1);
@@ -7231,12 +7231,12 @@ export function drawPickups(ctx) {
     runBtn.disabled = !!run || (rem ? (!serverReady || (!serverLocal && !navigator.onLine)) : noWorker ? false : !langOk);
     stopBtn.disabled = !run;
     let t;
-    if (noWorker) t = LANGS[k].preview ? "HTML \u00b7 opens in a preview window \u00b7 works offline" : "CSS \u00b7 used by HTML tabs. Open the .html tab and press Run.";
-    else if (rem && !serverReady) t = nm + " needs a code server, which is not connected.";
-    else if (rem && serverLocal) t = nm + " \u00b7 runs on this computer (local server)";
-    else if (rem) t = navigator.onLine ? nm + " \u00b7 runs on the code server (needs internet)" : nm + " needs internet (code server). You are offline.";
-    else if (run && !run.slot && !run.ctl) t = nm + " is waiting for a free run slot (" + maxRun() + " at once). Press Stop to cancel.";
-    else if (run && run.slot && run.slot.state !== "ready") t = "Starting a new " + nm + " runner...";
+    if (noWorker) t = LANGS[k].preview ? window.t("status.html", "HTML · opens in a preview window · works offline") : window.t("run.css_note", "CSS is used by HTML tabs. Open the .html tab and press Run there.");
+    else if (rem && !serverReady) t = window.t("status.no_server", "{name} needs a code server, which is not connected.", { name: nm });
+    else if (rem && serverLocal) t = window.t("status.local", "{name} · runs on this computer (local server)", { name: nm });
+    else if (rem) t = navigator.onLine ? window.t("status.remote", "{name} · runs on the code server (needs internet)", { name: nm }) : window.t("run.needs_internet", "{name} needs internet. You are offline.", { name: nm });
+    else if (run && !run.slot && !run.ctl) t = window.t("status.waiting", "{name} is waiting for a free run slot ({n} at once). Press Stop to cancel.", { name: nm, n: maxRun() });
+    else if (run && run.slot && run.slot.state !== "ready") t = window.t("run.starting", "Starting a new {name} runner...", { name: nm });
     else if (!crossOriginIsolated) t = window.t("status.no_headers", "Missing vercel.json headers. Upload vercel.json and redeploy.");
     else if (!k) t = window.t("status.unknown_type", "Unknown file type. Rename it to {list}.", { list: EXT_LIST });
     else if (!r || r.state === "loading") t = window.t("status.loading_lang", "Loading {name}...", { name: nm });
@@ -7253,6 +7253,7 @@ export function drawPickups(ctx) {
     if (window.CronoffIde) window.CronoffIde.refresh();   // Phase 10: which smart-completion engine this tab uses
   }
 
+  if (window.CronoffI18n) window.CronoffI18n.onChange(() => updateUI());
   function startSlot(key, r) {
     if (!crossOriginIsolated && !r.dbgForce) { updateUI(); return; }   // Phase 11: the debugger's fallback mode may start a runner without shared memory
     if (r.worker) r.worker.terminate();
@@ -7383,7 +7384,7 @@ export function drawPickups(ctx) {
     } else if (m.type === "done") {
       if (!run) return;
       if (run.cap) { run.cap.done = true; run.cap.ms = run.t0 ? Date.now() - run.t0 : 0; delete runs[id]; if (slot.owner === id) slot.owner = null; syncInput(); pump(); return; }   // Phase 3: a test run ends quietly
-      write("--- finished" + (run.startedAt ? " in " + ((performance.now() - run.startedAt) / 1000).toFixed(2) + " s" : "") + " ---\n", "info", id);
+      write((run.startedAt ? window.t("run.finished_in", "--- finished in {s} s ---", { s: ((performance.now() - run.startedAt) / 1000).toFixed(2) }) : window.t("run.finished", "--- finished ---")) + "\n", "info", id);
       delete runs[id];
       if (slot.owner === id) slot.owner = null;
       tabMark[id] = run.err && id !== tid() ? "err" : "";
@@ -7391,7 +7392,7 @@ export function drawPickups(ctx) {
         const line = run.errLine || errLineFrom(run.key, run.errText);
         const other = run.errFile ? files.find((f) => f.name === run.errFile) : null;   // the error may be in another tab
         if (line && other) {
-          write("(The error is in " + other.name + ", line " + line + ".)\n", "err", id);
+          write(window.t("run.error_in", "(The error is in {name}, line {line}.)", { name: other.name, line }) + "\n", "err", id);
           runErr[other.id] = { line, msg: errMsgFrom(run.errText), code: other.code };
           if (other.id !== tid()) tabMark[other.id] = "err";
           else renderMarks();
@@ -7432,7 +7433,7 @@ export function drawPickups(ctx) {
     delete runErr[id];
     if (id === tid()) queueMarks(codeEl.value);
     if (LANGS[k].preview) { runPreview(id); return; }
-    if (LANGS[k].assets) { write("CSS is used by HTML tabs. Open the .html tab and press Run there.\n", "info", id); return; }
+    if (LANGS[k].assets) { write(window.t("run.css_note", "CSS is used by HTML tabs. Open the .html tab and press Run there.") + "\n", "info", id); return; }
     if (LANGS[k].remote) { runRemote(k, id); return; }
     runs[id] = { startedAt: performance.now(), dbg: dbg || null, key: k, input: false, ctl: null, slot: null, err: false, errText: "", errLine: 0, errFile: "", code: codeEl.value, stdinLines: stdinLinesOf(stdinBox.value), stdinPos: 0, stdinWarned: false,
                  project: settings.linkTabs ? files.map((f) => ({ name: f.name, code: f.id === id ? codeEl.value : f.code })) : [] };   // the code as it was when Run was pressed
@@ -7443,13 +7444,13 @@ export function drawPickups(ctx) {
       runs[id].project = Array.from(by.values());
       const me = files.find((f) => f.id === id);
       runs[id].fs = { sync: true, dir: me && me.src === "folder" && me.path && me.path.includes("/") ? me.path.slice(0, me.path.lastIndexOf("/")) : "" };
-      if (mount.skipped) write("[" + mount.skipped + " folder file(s) were not mounted for Python (over 2 MB each, over 400 files, or over 24 MB in total).]\n", "info", id);
+      if (mount.skipped) write(window.t("term.not_mounted", "[Folder files not mounted for Python: {n} (limits: 2 MB each, 400 files, 24 MB in total).]", { n: mount.skipped }) + "\n", "info", id);
     }
     queue.push(id);
     pump();
     const run = runs[id];
     if (run && !run.slot) write(t("run.wait_slot", "Waiting for a free run slot ({n} programs at once)...", { n: maxRun() }) + "\n", "info", id);
-    else if (run && run.slot.state !== "ready") write("Starting a new " + LANGS[k].name + " runner...\n", "info", id);
+    else if (run && run.slot.state !== "ready") write(window.t("run.starting", "Starting a new {name} runner...", { name: LANGS[k].name }) + "\n", "info", id);
     syncInput(); updateUI();
   }
   // The worker is ready: start the program in it.
@@ -7710,7 +7711,7 @@ export function drawPickups(ctx) {
         if (j.stdout) write(j.stdout.endsWith("\n") ? j.stdout : j.stdout + "\n", "", id);
         if (j.stderr) write(j.stderr.endsWith("\n") ? j.stderr : j.stderr + "\n", "err", id);
         if (j.note) write(j.note + "\n", "info", id);
-        write("--- finished" + (j.code ? " (exit code " + j.code + ")" : "") + " ---\n", "info", id);
+        write((j.code ? window.t("run.finished_code", "--- finished (exit code {code}) ---", { code: j.code }) : window.t("run.finished", "--- finished ---")) + "\n", "info", id);
         if (!j.code && window.CronoffSync) window.CronoffSync.snapshotRun(id);
       }
     } catch (e) {
@@ -7753,7 +7754,7 @@ export function drawPickups(ctx) {
     if (window.CronoffDebug) window.CronoffDebug.aborted(id);   // Phase 11
     dropFromQueue(id);
     tabMark[id] = "";
-    if (!quiet) write("--- stopped ---\n", "info", id);
+    if (!quiet) write(window.t("run.stopped", "--- stopped ---") + "\n", "info", id);
     if (gfxOwner === id) sndReset();
     syncInput();
     if (LANGS[run.key].remote) { if (run.ctl) run.ctl.abort(); updateUI(); markTabs(); return; }
@@ -9753,7 +9754,7 @@ box-shadow|Shadow
     say(r.ok ? t("acct.saved_tabs", "Saved tabs: {n}.", { n: files.length }) : r.msg || t("acct.save_failed", "Could not save."), !!r.ok);
   });
   $("acctLoad").addEventListener("click", async () => {
-    say("Loading...", true);
+    say(window.t("acct.loading", "Loading..."), true);
     const r = await api("/api/files", "GET").catch(() => null);
     if (!r || !r.ok) { say((r && r.j.error) || t("acct.load_failed", "Could not load."));  return; }
     const got = (r.j.files || []).slice(0, MAX_TABS);
@@ -10504,7 +10505,7 @@ box-shadow|Shadow
       const n = e && e.name;
       if (n === "NotAllowedError" || n === "SecurityError") return (name ? window.t("fs.denied_named", "The browser did not give access to \"{name}\". Press Allow access in the Files sidebar.", { name }) : window.t("fs.denied", "The browser did not give access to the folder. Press Allow access in the Files sidebar."));
       if (n === "NotFoundError") return name ? t("fs.gone", "\"{name}\" is no longer in the folder.", { name }) : t("fs.gone_file", "The file is no longer in the folder.");
-      if (n === "NoModificationAllowedError" || n === "InvalidStateError") return (name ? '"' + name + '"' : "The file") + " is locked or read-only (another program may be using it).";
+      if (n === "NoModificationAllowedError" || n === "InvalidStateError") return name ? window.t("fs.locked", "\"{name}\" is locked or read-only (another program may be using it).", { name }) : window.t("fs.locked_file", "The file is locked or read-only (another program may be using it).");
       if (n === "QuotaExceededError") return t("fs.disk_full", "The disk is full.");
       if (n === "TypeMismatchError") return t("fs.swap", "A file and a folder cannot swap places.");
       return String((e && e.message) || e);
@@ -10867,7 +10868,7 @@ box-shadow|Shadow
       return { files: out, skipped };
     }
     async function applySync(changes, tabId, skipped) {      // files the Python program wrote: save them into the folder
-      if (!root || !(await ensureWrite(false))) { if (tabId) write("[The program wrote " + changes.length + " file(s), but the folder is not connected, so nothing was saved to it. Press Allow access in the Files sidebar and run again.]\n", "info", tabId); return; }
+      if (!root || !(await ensureWrite(false))) { if (tabId) write(window.t("term.not_connected", "[The program wrote files ({n}), but the folder is not connected, so nothing was saved to it. Press Allow access in the Files sidebar and run again.]", { n: changes.length }) + "\n", "info", tabId); return; }
       const done = [];
       for (const c of changes) {
         const p = cleanPath(c.name);
@@ -10891,7 +10892,7 @@ box-shadow|Shadow
       if (done.length) {
         try { await reloadOpen(tree); } catch {}
         saveFiles(); updateDots(); render();
-        if (tabId) write("[Saved " + done.length + " file" + (done.length === 1 ? "" : "s") + " written by the program to the folder: " + done.slice(0, 5).join(", ") + (done.length > 5 ? ", ..." : "") + "]\n", "info", tabId);
+        if (tabId) write(window.t("term.saved_list", "[Saved to the folder ({n}): {list}]", { n: done.length, list: done.slice(0, 5).join(", ") + (done.length > 5 ? ", ..." : "") }) + "\n", "info", tabId);
       }
       if (skipped && tabId) write(window.t("term.too_big", "[Files too big to copy back (limit 2 MB each): {n}]", { n: skipped }) + "\n", "info", tabId);
     }
@@ -11552,7 +11553,7 @@ box-shadow|Shadow
       for (const id in runs) {
         const r = runs[id];
         if (!timed.has(r)) timed.set(r, now);
-        else if (max && !r.dbg && !r.input && now - timed.get(r) > max * 1000) { write("[Stopped: over the " + max + " second time limit]\n", "info", id); stopRun(id, true); updateUI(); markTabs(); }
+        else if (max && !r.dbg && !r.input && now - timed.get(r) > max * 1000) { write(window.t("run.time_limit", "[Stopped: time limit of {n} s exceeded]", { n: max }) + "\n", "info", id); stopRun(id, true); updateUI(); markTabs(); }
       }
       const live = new Set(Object.values(runs));
       for (const r of timed.keys()) if (!live.has(r)) timed.delete(r);
