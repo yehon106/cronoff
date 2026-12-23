@@ -821,5 +821,7 @@
  "offline.saver": "Veri tasarrufu açık: çevrimdışı dosyalar indirilmiyor.",
  "offline.checking": "Çevrimdışı dosyalar denetleniyor…",
  "offline.store_ok": "Kaydedilen dosyalar korunuyor: tarayıcı onları kendiliğinden silmez.",
- "offline.store_no": "Alan azalırsa tarayıcı kaydedilen dosyaları silebilir. Uygulamayı yüklemek yardımcı olabilir."
+ "offline.store_no": "Alan azalırsa tarayıcı kaydedilen dosyaları silebilir. Uygulamayı yüklemek yardımcı olabilir.",
+ "ui.stopper": "Sağ kenarda yazmayı durdur",
+ "ui.stopper_title": "Yazarken düzenleyicinin sağ kenarında dur; böylece satırlar hiç yana kaymaz."
 }

@@ -821,5 +821,7 @@
  "offline.saver": "Penghemat data aktif: berkas offline tidak diunduh.",
  "offline.checking": "Memeriksa berkas offline…",
  "offline.store_ok": "Berkas tersimpan dilindungi: browser tidak akan menghapusnya sendiri.",
- "offline.store_no": "Browser dapat menghapus berkas tersimpan jika ruang menipis. Memasang aplikasi dapat membantu."
+ "offline.store_no": "Browser dapat menghapus berkas tersimpan jika ruang menipis. Memasang aplikasi dapat membantu.",
+ "ui.stopper": "Berhenti mengetik di tepi kanan",
+ "ui.stopper_title": "Saat mengetik, berhenti di tepi kanan editor agar baris tidak pernah bergulir ke samping."
 }

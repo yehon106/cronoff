@@ -821,5 +821,7 @@
  "offline.saver": "Oszczędzanie danych jest włączone: pliki offline nie są pobierane.",
  "offline.checking": "Sprawdzanie plików offline…",
  "offline.store_ok": "Zapisane pliki są chronione: przeglądarka sama ich nie usunie.",
- "offline.store_no": "Przeglądarka może usunąć zapisane pliki, gdy zabraknie miejsca. Pomóc może instalacja aplikacji."
+ "offline.store_no": "Przeglądarka może usunąć zapisane pliki, gdy zabraknie miejsca. Pomóc może instalacja aplikacji.",
+ "ui.stopper": "Zatrzymuj pisanie przy prawej krawędzi",
+ "ui.stopper_title": "Podczas pisania zatrzymaj się przy prawej krawędzi edytora, aby wiersze nie przewijały się w bok."
 }

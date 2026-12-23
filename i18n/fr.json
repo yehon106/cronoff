@@ -821,5 +821,7 @@
  "offline.saver": "L’économiseur de données est activé : les fichiers hors ligne ne sont pas téléchargés.",
  "offline.checking": "Vérification des fichiers hors ligne…",
  "offline.store_ok": "Les fichiers enregistrés sont protégés : le navigateur ne les supprimera pas de lui-même.",
- "offline.store_no": "Le navigateur peut supprimer des fichiers enregistrés si l’espace manque. Installer l’application peut aider."
+ "offline.store_no": "Le navigateur peut supprimer des fichiers enregistrés si l’espace manque. Installer l’application peut aider.",
+ "ui.stopper": "Arrêter la saisie au bord droit",
+ "ui.stopper_title": "Pendant la saisie, s’arrêter au bord droit de l’éditeur pour que les lignes ne défilent jamais sur le côté."
 }

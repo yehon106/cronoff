@@ -821,5 +821,7 @@
  "offline.saver": "Il risparmio dati è attivo: i file offline non vengono scaricati.",
  "offline.checking": "Controllo dei file offline…",
  "offline.store_ok": "I file salvati sono protetti: il browser non li eliminerà da solo.",
- "offline.store_no": "Il browser può eliminare i file salvati se lo spazio scarseggia. Installare l’app può aiutare."
+ "offline.store_no": "Il browser può eliminare i file salvati se lo spazio scarseggia. Installare l’app può aiutare.",
+ "ui.stopper": "Ferma la digitazione al bordo destro",
+ "ui.stopper_title": "Durante la digitazione, fermati al bordo destro dell’editor così le righe non scorrono mai di lato."
 }

@@ -112,6 +112,8 @@
  "ui.tabs_work_together_import_each_other": "Tabs work together (import each other)",
  "ui.add_the_example_game_7_tabs": "Add the example game (7 tabs)",
  "ui.adds_7_tabs_a_complete_little": "Adds 7 tabs: a complete little game (Star Dodger) built from several files that import each other. Run the game.js tab.",
+ "ui.stopper_title": "While typing, stop at the right edge of the editor so lines never scroll sideways.",
+ "ui.stopper": "Stop typing at the right edge",
  "ui.typing_or_a_quote_adds_the": "Typing ( [ { or a quote adds the closing one",
  "ui.auto_close_brackets_and_quotes": "Auto-close brackets and quotes",
  "ui.off_default_enter_leaves_the_closers": "Off (default): Enter leaves the closers we added on the same line and starts a new line below. On: Enter deletes the closers we added.",
