@@ -40,6 +40,7 @@ Rules for every part: one new conversation and one branch per part. Full files, 
 - Worker pool freeing, Ruby pre-warm, C++ iostream, Prolog `:- write`, unsupported-language messaging, per-language gaps, cross-origin isolation fallback, Format loading state.
 ### 7d-3: tabs
 - Name cut must keep the extension; close confirmation, last tab, rename during run.
+- Done on branch phase-7d-batch3 (needs merge).
 ### 7d-4: share links and security
 - Share: disclose stdin, clear the hash, FNV-32 collision, sender cap, %-encoding, hardcoded text and paths.
 - Sandbox shared code, security headers in vercel.json, access code and serverUrl, preview/graphics permissions.
