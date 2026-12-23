@@ -306,6 +306,7 @@
  "tab.close_delete": "\"{name}\" और उसका कोड हटा दिया जाएगा।",
  "tab.close_title": "यह टैब बंद करें?",
  "tab.close_ok": "टैब बंद करें",
+ "tab.close_running": "इसमें चल रहा प्रोग्राम रोक दिया जाएगा।",
  "tab.file_name": "फ़ाइल का नाम",
  "tab.state_input": "आपके इनपुट का इंतज़ार",
  "tab.state_wait": "रन के लिए खाली जगह का इंतज़ार",

@@ -306,6 +306,7 @@
  "tab.close_delete": "「{name}」とそのコードは削除されます。",
  "tab.close_title": "このタブを閉じますか？",
  "tab.close_ok": "タブを閉じる",
+ "tab.close_running": "このタブで実行中のプログラムは停止されます。",
  "tab.file_name": "ファイル名",
  "tab.state_input": "入力待ち",
  "tab.state_wait": "空いている実行枠を待っています",

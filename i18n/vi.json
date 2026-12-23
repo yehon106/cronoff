@@ -306,6 +306,7 @@
  "tab.close_delete": "\"{name}\" và mã của nó sẽ bị xóa.",
  "tab.close_title": "Đóng tab này?",
  "tab.close_ok": "Đóng tab",
+ "tab.close_running": "Chương trình đang chạy trong thẻ này sẽ bị dừng.",
  "tab.file_name": "Tên tệp",
  "tab.state_input": "Đang chờ bạn nhập",
  "tab.state_wait": "Đang chờ chỗ chạy trống",

@@ -7099,21 +7099,30 @@ export function drawPickups(ctx) {
     const i = n.lastIndexOf(".");
     return i > 0 ? [n.slice(0, i), n.slice(i)] : [n, ""];
   }
+  // A long name is cut before the extension, so the language stays the same. A very long "extension" is just text after a dot.
+  function fitName(n, max = 60) {
+    if (n.length <= max) return n;
+    const [base, ext] = splitExt(n);
+    const e = ext.length <= 16 && ext.length < max ? ext : "";
+    return (e ? base : n).slice(0, max - e.length).replace(/[\uD800-\uDBFF]$/, "") + e;
+  }
   // The extension is whatever the user types: it picks the language. No extension typed = keep the old one.
   function cleanName(s, old) {
     s = s.replace(/[\\/:*?"<>|\x00-\x1f]/g, "").trim().replace(/\s+/g, "_");
     if (!s) return null;
     const e = splitExt(old)[1];
-    if (!s.includes(".") && e) s = s.slice(0, 60 - e.length) + e;
-    return s.slice(0, 60);
+    if (!s.includes(".") && e) s += e;
+    return fitName(s);
   }
   function uniqueName(name, skip) {
+    name = fitName(name);
     const taken = new Set(files.map((f, i) => (i === skip ? "" : f.name.toLowerCase())));
     if (!taken.has(name.toLowerCase())) return name;
     const [base, ext] = splitExt(name);
     let n = 2;
-    while (taken.has((base + "_" + n + ext).toLowerCase())) n++;
-    return base + "_" + n + ext;
+    const numbered = () => fitName(base, Math.max(1, 60 - ext.length - String(n).length - 1)) + "_" + n + ext;
+    while (taken.has(numbered().toLowerCase())) n++;
+    return numbered();
   }
   function switchTo(i) {
     let split = curSplit() !== "none";
@@ -7144,12 +7153,18 @@ export function drawPickups(ctx) {
     switchTo(files.length - 1);
     codeEl.focus();
   }
+  const closing = new Set();   // tab ids whose close question is already open
   async function closeTab(i) {
     if (files.length < 2) return;
     const f = files[i];
+    if (!f || closing.has(f.id)) return;
     const closeMsg = f.src && isDirty(f) ? (f.src === "folder" ? t("tab.close_dirty_folder", '"{name}" has unsaved changes. They will be lost (the file in the folder stays as it was last saved).', { name: f.name }) : t("tab.close_dirty", '"{name}" has unsaved changes. They will be lost.', { name: f.name }))
       : f.src === "folder" ? t("tab.close_folder", '"{name}" closes here. The file stays in the folder.', { name: f.name }) : t("tab.close_delete", '"{name}" and its code will be deleted.', { name: f.name });
-    if (!(await uiConfirm(closeMsg, t("tab.close_title", "Close this tab?"), t("tab.close_ok", "Close tab"), true))) return;
+    const runMsg = runs[f.id] ? " " + t("tab.close_running", "The program running in it will be stopped.") : "";
+    closing.add(f.id);
+    const yes = await uiConfirm(closeMsg + runMsg, t("tab.close_title", "Close this tab?"), t("tab.close_ok", "Close tab"), true);
+    closing.delete(f.id);
+    if (!yes) return;
     i = files.indexOf(f);
     if (i < 0 || files.length < 2) return;
     if (window.CronoffLive) window.CronoffLive.tabClosing(files[i].id);   // Phase 6: closing a live tab leaves the session
@@ -7167,10 +7182,11 @@ export function drawPickups(ctx) {
   }
   function startRename(i, label) {
     renaming = true;
+    const f = files[i];            // by object: tabs can be closed or moved while the name is being typed
     const inp = document.createElement("input");
     inp.id = "fnameInput";
-    inp.value = files[i].name;
-    inp.maxLength = 60;
+    inp.value = f.name;
+    inp.maxLength = 255;           // cleanName cuts to 60 and keeps the extension
     inp.setAttribute("aria-label", t("tab.file_name", "File name"));
     label.replaceWith(inp);
     inp.focus();
@@ -7180,36 +7196,58 @@ export function drawPickups(ctx) {
       if (done) return;
       done = true;
       renaming = false;
-      if (save) {
-        const n = cleanName(inp.value, files[i].name);
-        if (n && files[i].src === "folder" && window.CronoffFS) window.CronoffFS.renameTab(files[i], n);   // Phase 6: renames the real file; the tab label follows when it is done
-        else if (n) { files[i].name = uniqueName(n, i); saveFiles(); }
+      endRename = null;
+      const at = files.indexOf(f);
+      if (save && at >= 0) {
+        const n = cleanName(inp.value, f.name);
+        if (n && f.src === "folder" && window.CronoffFS) window.CronoffFS.renameTab(f, n);   // Phase 6: renames the real file; the tab label follows when it is done
+        else if (n) { f.name = uniqueName(n, at); saveFiles(); }
       }
-      label.textContent = files[i].name;
-      inp.replaceWith(label);
+      label.textContent = f.name;
+      if (inp.isConnected) inp.replaceWith(label);
+      patchTabs();                 // in place: a full redraw here would swallow the click that ended the rename
       if (save) { refresh(); syncLang(); updatePaneHeads(); }
     };
+    endRename = () => finish(true);
     inp.addEventListener("keydown", (e) => {
       if (e.key === "Enter") { e.preventDefault(); finish(true); }
       else if (e.key === "Escape") finish(false);
     });
     inp.addEventListener("blur", () => finish(true));
   }
+  let endRename = null;
+  function tabState(f, i) {
+    const rn = runs[f.id];
+    return rn ? (rn.input ? "input" : (!rn.slot && !rn.ctl ? "wait" : "run")) : (tabMark[f.id] === "err" && i !== active ? "err" : "");
+  }
+  function indicator(state) {
+    const ind = document.createElement("span");
+    ind.className = "ind " + state;
+    ind.title = { input: window.t("tab.state_input", "Waiting for your input"), wait: window.t("tab.state_wait", "Waiting for a free run slot"), run: window.t("tab.state_run", "Running"), err: window.t("tab.state_err", "Finished with errors") }[state];
+    return ind;
+  }
+  // Updates run marks and close labels without replacing the tabs, so a name that is being typed survives.
+  function patchTabs() {
+    for (const el of tabsEl.querySelectorAll(".ftab")) {
+      const i = files.findIndex((f) => String(f.id) === el.dataset.fid);
+      if (i < 0) continue;
+      const old = el.querySelector(".ind"), state = tabState(files[i], i);
+      if (old) old.remove();
+      if (state) el.prepend(indicator(state));
+      const x = el.querySelector("button.x");
+      if (x) x.setAttribute("aria-label", window.t("tab.close_named", "Close {name}", { name: files[i].name }));
+    }
+  }
   function renderTabs() {
+    if (endRename) endRename();    // a redraw would remove the name box: keep what was typed first
     tabsEl.textContent = "";
     files.forEach((f, i) => {
       const t = document.createElement("div");
       t.className = "ftab" + (i === active ? " active" : "") + (curSplit() !== "none" && i === pane[1 - focus] ? " other" : "");
       t.setAttribute("role", "tab");
       t.tabIndex = 0;
-      const rn = runs[f.id];
-      const state = rn ? (rn.input ? "input" : (!rn.slot && !rn.ctl ? "wait" : "run")) : (tabMark[f.id] === "err" && i !== active ? "err" : "");
-      if (state) {
-        const ind = document.createElement("span");
-        ind.className = "ind " + state;
-        ind.title = { input: window.t("tab.state_input", "Waiting for your input"), wait: window.t("tab.state_wait", "Waiting for a free run slot"), run: window.t("tab.state_run", "Running"), err: window.t("tab.state_err", "Finished with errors") }[state];
-        t.appendChild(ind);
-      }
+      const state = tabState(f, i);
+      if (state) t.appendChild(indicator(state));
       t.dataset.fid = f.id;
       const label = document.createElement("span");
       label.textContent = f.name;
@@ -7439,7 +7477,7 @@ export function drawPickups(ctx) {
     }
     updateUI(); markTabs();
   }
-  function markTabs() { if (!renaming) renderTabs(); }
+  function markTabs() { if (renaming) patchTabs(); else renderTabs(); }
   // Idle runners are freed to save memory: a spare after 1 minute, a language no open tab uses after 5 minutes. They load again when needed.
   setInterval(() => {
     const now = Date.now();
@@ -12903,8 +12941,9 @@ box-shadow|Shadow
       return data;
     }
     function tabName(n, l) {                         // a name from a link is never trusted: no slashes or odd characters, the language decides the extension
-      let s = String(n || "").replace(/[\\/]/g, "_").replace(/[:*?"<>|\x00-\x1f]/g, "").trim().replace(/\s+/g, "_").slice(0, 60);
-      if (l && LANGS[l] && langOf(s) !== l) s = ((splitExt(s)[0] || "shared") + "." + LANGS[l].exts[0]).slice(0, 60);
+      let s = String(n || "").replace(/[\\/]/g, "_").replace(/[:*?"<>|\x00-\x1f]/g, "").trim().replace(/\s+/g, "_");
+      s = fitName(s);
+      if (l && LANGS[l] && langOf(s) !== l) s = fitName((splitExt(s)[0] || "shared") + "." + LANGS[l].exts[0]);
       return s || "shared." + (l && LANGS[l] ? LANGS[l].exts[0] : "txt");
     }
     function add(data, sid) {

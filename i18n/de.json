@@ -306,6 +306,7 @@
  "tab.close_delete": "\"{name}\" und sein Code werden gelöscht.",
  "tab.close_title": "Diesen Tab schließen?",
  "tab.close_ok": "Tab schließen",
+ "tab.close_running": "Das darin laufende Programm wird beendet.",
  "tab.file_name": "Dateiname",
  "tab.state_input": "Wartet auf deine Eingabe",
  "tab.state_wait": "Wartet auf einen freien Ausführungsplatz",

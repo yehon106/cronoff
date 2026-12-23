@@ -306,6 +306,7 @@
  "tab.close_delete": "«{name}» و کدش حذف خواهند شد.",
  "tab.close_title": "این زبانه بسته شود؟",
  "tab.close_ok": "بستن زبانه",
+ "tab.close_running": "برنامه‌ای که در آن در حال اجراست متوقف می‌شود.",
  "tab.file_name": "نام فایل",
  "tab.state_input": "در انتظار ورودی شما",
  "tab.state_wait": "در انتظار جای خالی برای اجرا",

@@ -306,6 +306,7 @@
  "tab.close_delete": "\"{name}\" והקוד שלו יימחקו.",
  "tab.close_title": "לסגור את הלשונית הזו?",
  "tab.close_ok": "סגירת לשונית",
+ "tab.close_running": "התוכנית שרצה בה תיעצר.",
  "tab.file_name": "שם קובץ",
  "tab.state_input": "ממתין לקלט שלכם",
  "tab.state_wait": "ממתין למקום פנוי להרצה",
