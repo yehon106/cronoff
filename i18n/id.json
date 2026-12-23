@@ -800,5 +800,13 @@
  "hist.current": "Kode saat ini",
  "hist.restored": "Dipulihkan",
  "fmt.busy": "Memformat...",
- "status.not_isolated": "Browser ini tidak dapat menjalankan kode di sini. Muat ulang halaman, atau buka di Chrome, Edge, Firefox, atau Safari."
+ "status.not_isolated": "Browser ini tidak dapat menjalankan kode di sini. Muat ulang halaman, atau buka di Chrome, Edge, Firefox, atau Safari.",
+ "share.has_input": "Tautan ini juga berisi teks dari kotak Input.",
+ "share.err_generic": "Terjadi masalah saat membukanya. Minta tautan baru.",
+ "share.tabs_full": "Sudah ada {n} tab terbuka. Tutup satu, lalu buka tautannya lagi.",
+ "share.partial": "Hanya {got} dari {all} tab bersama yang dibuka (maksimal {n} tab). Tutup beberapa tab dan buka tautannya lagi untuk sisanya.",
+ "share.open_failed": "Tidak dapat membuka tautan bersama. {why}",
+ "share.native_title": "Cronoff - kode bersama",
+ "share.native_text": "Kode yang dibagikan dari Cronoff. Periksa sebelum menjalankannya.",
+ "share.too_big": "Kode ini terlalu besar untuk tautan (lebih dari 2 MB). Unduh sebagai berkas saja."
 }

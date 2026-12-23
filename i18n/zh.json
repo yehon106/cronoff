@@ -800,5 +800,13 @@
  "hist.current": "当前代码",
  "hist.restored": "已恢复",
  "fmt.busy": "正在格式化...",
- "status.not_isolated": "此浏览器无法在这里运行代码。请重新加载页面，或在 Chrome、Edge、Firefox 或 Safari 中打开。"
+ "status.not_isolated": "此浏览器无法在这里运行代码。请重新加载页面，或在 Chrome、Edge、Firefox 或 Safari 中打开。",
+ "share.has_input": "此链接还包含输入框中的文本。",
+ "share.err_generic": "打开时出错。请索取新链接。",
+ "share.tabs_full": "已经打开了 {n} 个标签页。请关闭一个，然后重新打开链接。",
+ "share.partial": "仅打开了 {all} 个共享标签页中的 {got} 个（最多 {n} 个标签页）。请关闭一些标签页，然后重新打开链接以获取其余内容。",
+ "share.open_failed": "无法打开共享链接。{why}",
+ "share.native_title": "Cronoff - 共享代码",
+ "share.native_text": "来自 Cronoff 的共享代码。运行前请先检查。",
+ "share.too_big": "代码太大，无法放入链接（超过 2 MB）。请改为下载文件。"
 }

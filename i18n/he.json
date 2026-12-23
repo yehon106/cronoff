@@ -800,5 +800,13 @@
  "hist.current": "הקוד הנוכחי",
  "hist.restored": "שוחזר",
  "fmt.busy": "מעצב...",
- "status.not_isolated": "הדפדפן הזה לא יכול להריץ קוד כאן. טענו את הדף מחדש, או פתחו אותו ב-Chrome, Edge, Firefox או Safari."
+ "status.not_isolated": "הדפדפן הזה לא יכול להריץ קוד כאן. טענו את הדף מחדש, או פתחו אותו ב-Chrome, Edge, Firefox או Safari.",
+ "share.has_input": "הקישור מכיל גם את הטקסט שבתיבת הקלט.",
+ "share.err_generic": "משהו השתבש בפתיחה. בקשו קישור חדש.",
+ "share.tabs_full": "כבר פתוחות {n} לשוניות. סגרו אחת ופתחו שוב את הקישור.",
+ "share.partial": "נפתחו רק {got} מתוך {all} הלשוניות המשותפות (לכל היותר {n} לשוניות). סגרו כמה לשוניות ופתחו שוב את הקישור כדי לקבל את השאר.",
+ "share.open_failed": "לא ניתן לפתוח את הקישור המשותף. {why}",
+ "share.native_title": "Cronoff - קוד משותף",
+ "share.native_text": "קוד ששותף מ-Cronoff. בדקו אותו לפני שמריצים.",
+ "share.too_big": "הקוד גדול מדי לקישור (יותר מ-2 MB). הורידו אותו כקובץ."
 }

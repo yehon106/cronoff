@@ -800,5 +800,13 @@
  "hist.current": "Código actual",
  "hist.restored": "Restaurado",
  "fmt.busy": "Formateando...",
- "status.not_isolated": "Este navegador no puede ejecutar código aquí. Recarga la página o ábrela en Chrome, Edge, Firefox o Safari."
+ "status.not_isolated": "Este navegador no puede ejecutar código aquí. Recarga la página o ábrela en Chrome, Edge, Firefox o Safari.",
+ "share.has_input": "Este enlace también contiene el texto del cuadro de entrada.",
+ "share.err_generic": "Algo salió mal al abrirlo. Pide un enlace nuevo.",
+ "share.tabs_full": "Ya hay {n} pestañas abiertas. Cierra una y vuelve a abrir el enlace.",
+ "share.partial": "Solo se abrieron {got} de {all} pestañas compartidas ({n} pestañas como máximo). Cierra algunas y vuelve a abrir el enlace para ver el resto.",
+ "share.open_failed": "No se pudo abrir el enlace compartido. {why}",
+ "share.native_title": "Cronoff - código compartido",
+ "share.native_text": "Código compartido desde Cronoff. Revísalo antes de ejecutarlo.",
+ "share.too_big": "Este código es demasiado grande para un enlace (más de 2 MB). Descárgalo como archivo."
 }

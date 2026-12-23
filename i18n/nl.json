@@ -800,5 +800,13 @@
  "hist.current": "Huidige code",
  "hist.restored": "Hersteld",
  "fmt.busy": "Opmaken...",
- "status.not_isolated": "Deze browser kan hier geen code uitvoeren. Laad de pagina opnieuw of open die in Chrome, Edge, Firefox of Safari."
+ "status.not_isolated": "Deze browser kan hier geen code uitvoeren. Laad de pagina opnieuw of open die in Chrome, Edge, Firefox of Safari.",
+ "share.has_input": "Deze link bevat ook de tekst uit het invoerveld.",
+ "share.err_generic": "Er ging iets mis bij het openen. Vraag om een nieuwe link.",
+ "share.tabs_full": "Er zijn al {n} tabbladen open. Sluit er een en open de link opnieuw.",
+ "share.partial": "Slechts {got} van de {all} gedeelde tabbladen zijn geopend (maximaal {n}). Sluit enkele tabbladen en open de link opnieuw voor de rest.",
+ "share.open_failed": "De gedeelde link kon niet worden geopend. {why}",
+ "share.native_title": "Cronoff - gedeelde code",
+ "share.native_text": "Code gedeeld vanuit Cronoff. Controleer die voordat je hem uitvoert.",
+ "share.too_big": "Deze code is te groot voor een link (meer dan 2 MB). Download hem als bestand."
 }
