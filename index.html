@@ -13313,9 +13313,17 @@ box-shadow|Shadow
             if (!sessionStorage.getItem("cronoff-coi")) { sessionStorage.setItem("cronoff-coi", "1"); location.reload(); return; }
           } catch (e) {}
         }
-        for (const k of Object.keys(LANGS)) if (LANGS[k].probe) offline[k] = !!(await caches.match(LANGS[k].probe));
-        offlineReady = true;
-        updateUI();
+        const probe = async () => {
+          for (const k of Object.keys(LANGS)) if (LANGS[k].probe) offline[k] = !!(await caches.match(LANGS[k].probe));
+          offlineReady = true;
+          updateUI();
+        };
+        await probe();
+        // Download the rest for offline use now that the page is up (not when the phone asks to save data).
+        navigator.serviceWorker.addEventListener("message", (e) => { if (e.data && e.data.type === "cronoff-warm-done") probe(); });
+        navigator.serviceWorker.startMessages();
+        const sw = (await navigator.serviceWorker.ready).active;
+        if (sw && !(navigator.connection && navigator.connection.saveData)) sw.postMessage({ type: "cronoff-warm" });
       })
       .catch(() => {});
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
