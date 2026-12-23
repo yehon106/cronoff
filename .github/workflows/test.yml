@@ -44,3 +44,4 @@ jobs:
           node tests/run-7d.mjs
           node tests/runtimes-7d.mjs
           node tests/tabs-7d.mjs
+          node tests/perf-7e.mjs
