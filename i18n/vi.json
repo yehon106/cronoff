@@ -808,5 +808,6 @@
  "share.open_failed": "Không thể mở liên kết chia sẻ. {why}",
  "share.native_title": "Cronoff - mã được chia sẻ",
  "share.native_text": "Mã được chia sẻ từ Cronoff. Hãy kiểm tra trước khi chạy.",
- "share.too_big": "Mã này quá lớn để đưa vào liên kết (hơn 2 MB). Hãy tải xuống dưới dạng tệp."
+ "share.too_big": "Mã này quá lớn để đưa vào liên kết (hơn 2 MB). Hãy tải xuống dưới dạng tệp.",
+ "share.safe_mode": "Chế độ an toàn: mã được chia sẻ không thể đọc dữ liệu đã lưu hoặc các tab khác của bạn."
 }

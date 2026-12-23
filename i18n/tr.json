@@ -808,5 +808,6 @@
  "share.open_failed": "Paylaşılan bağlantı açılamadı. {why}",
  "share.native_title": "Cronoff - paylaşılan kod",
  "share.native_text": "Cronoff'tan paylaşılan kod. Çalıştırmadan önce kontrol edin.",
- "share.too_big": "Bu kod bir bağlantı için çok büyük (2 MB'den fazla). Bunun yerine dosya olarak indirin."
+ "share.too_big": "Bu kod bir bağlantı için çok büyük (2 MB'den fazla). Bunun yerine dosya olarak indirin.",
+ "share.safe_mode": "Güvenli mod: paylaşılan kod, kayıtlı verilerinizi veya diğer sekmelerinizi okuyamaz."
 }

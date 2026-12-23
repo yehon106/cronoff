@@ -808,5 +808,6 @@
  "share.open_failed": "Der geteilte Link konnte nicht geöffnet werden. {why}",
  "share.native_title": "Cronoff - geteilter Code",
  "share.native_text": "Von Cronoff geteilter Code. Prüfe ihn, bevor du ihn ausführst.",
- "share.too_big": "Dieser Code ist zu groß für einen Link (mehr als 2 MB). Lade ihn stattdessen als Datei herunter."
+ "share.too_big": "Dieser Code ist zu groß für einen Link (mehr als 2 MB). Lade ihn stattdessen als Datei herunter.",
+ "share.safe_mode": "Sicherer Modus: Geteilter Code kann weder deine gespeicherten Daten noch deine anderen Tabs lesen."
 }

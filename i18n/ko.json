@@ -808,5 +808,6 @@
  "share.open_failed": "공유 링크를 열 수 없습니다. {why}",
  "share.native_title": "Cronoff - 공유 코드",
  "share.native_text": "Cronoff에서 공유한 코드입니다. 실행하기 전에 확인하세요.",
- "share.too_big": "코드가 너무 커서 링크에 담을 수 없습니다(2MB 초과). 대신 파일로 다운로드하세요."
+ "share.too_big": "코드가 너무 커서 링크에 담을 수 없습니다(2MB 초과). 대신 파일로 다운로드하세요.",
+ "share.safe_mode": "안전 모드: 공유된 코드는 저장된 데이터나 다른 탭을 읽을 수 없습니다."
 }
