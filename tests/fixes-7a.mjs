@@ -109,7 +109,7 @@ for (const [file, code] of [["a.js", "console.log('x'.repeat(3000000))"], ["a.py
   const page = await open(ctx);
   await page.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException("full", "QuotaExceededError"); }; });
   await page.locator(".cm-content:visible").first().fill("print('not saved')");
-  assert.ok(await page.locator("#saveWarn").isVisible(), "quota warning");
+  await page.locator("#saveWarn").waitFor({ state: "visible", timeout: 5000 });   // 7e-3: a save can wait up to 400 ms
   const [dl] = await Promise.all([page.waitForEvent("download"), page.click("#saveDownload")]);
   assert.match(fs.readFileSync(await dl.path(), "utf8"), /not saved/);
   await ctx.close();
@@ -129,6 +129,7 @@ for (const [file, code] of [["a.js", "console.log('x'.repeat(3000000))"], ["a.py
   await b.locator(".cm-content:visible").first().fill("print('second')");
   await a.waitForFunction(() => localStorage.getItem("pyro-files").includes("second"));
   await a.locator(".cm-content:visible").first().fill("print('from a again')");
+  await a.waitForFunction(() => localStorage.getItem("pyro-files").includes("from a again"));
   const codes = await a.evaluate(() => JSON.parse(localStorage.getItem("pyro-files")).files.map((f) => f.code));
   assert.deepStrictEqual(codes, ["print('from a again')", "print('second')"]);
   assert.deepStrictEqual([...a.errors, ...b.errors], []);

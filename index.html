@@ -6507,7 +6507,17 @@ export function drawPickups(ctx) {
     for (const name of clashes) write(window.t("backup.clash", "{name} was also changed in another window. Both versions were kept.", { name }) + "\n", "info");
     if (mine) saveFiles();
   }
+  // 7e-3: typing saves at once, then at most every 400 ms (not the whole store on every key). Leaving or hiding the page writes what is waiting.
+  var saveT = 0, savedAt = 0;
+  function saveSoon() {
+    const wait = savedAt + 400 - performance.now();
+    if (wait <= 0) saveFiles(); else if (!saveT) saveT = setTimeout(saveFiles, wait);
+  }
+  function flushSave() { if (saveT) saveFiles(); }
+  window.addEventListener("pagehide", flushSave);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushSave(); });
   function saveFiles() {   // Phase 8: autosave follows every change
+    clearTimeout(saveT); saveT = 0; savedAt = performance.now();
     try {
       syncStore();
       const next = JSON.stringify({ files: files.map((f) => (f.src ? Object.assign({}, f, { saved: undefined, mtime: undefined, base: f.saved !== f.code ? f.saved : undefined }) : f)), active });
@@ -6546,7 +6556,7 @@ export function drawPickups(ctx) {
   const stdinPanel = $("stdinPanel"), stdinBox = $("stdinBox");
   stdinBox.value = files[active].stdin || "";
   stdinBox.readOnly = !!files[active].ro;
-  stdinBox.addEventListener("input", () => { files[active].stdin = stdinBox.value; saveFiles(); });
+  stdinBox.addEventListener("input", () => { files[active].stdin = stdinBox.value; saveSoon(); });
   $("stdinClear").addEventListener("click", () => { stdinBox.value = ""; files[active].stdin = ""; saveFiles(); stdinBox.focus(); });
   // null = the box is empty: the program asks while it runs (the Input row under the output). Otherwise the lines it will read.
   function stdinLinesOf(text) {
@@ -6592,7 +6602,7 @@ export function drawPickups(ctx) {
   codeEl.addEventListener("input", () => {
     refresh();
     files[active].code = codeEl.value;
-    saveFiles();
+    saveSoon();
     updateDots();
   });
 
@@ -7403,9 +7413,11 @@ export function drawPickups(ctx) {
     while (b.items.length - cut > 1 && (b.items.length - cut > OUT_MAX || b.chars > OUT_CHARS)) b.chars -= b.items[cut++].text.length;
     if (cut) b.items.splice(0, cut);
     if (id !== tid()) return;
+    // 7e-3: follow new output only if the console was at the bottom, so scrolling up to read is not undone by the next chunk.
+    const follow = scrollQ || outEl.scrollHeight - outEl.scrollTop - outEl.clientHeight < 40;
     outEl.appendChild(spanOf(it));
     for (let c = cut; c > 0 && outEl.firstChild; c--) outEl.removeChild(outEl.firstChild);
-    if (!scrollQ) scrollQ = requestAnimationFrame(() => { scrollQ = 0; outEl.scrollTop = outEl.scrollHeight; });   // one layout per frame, however fast the output comes
+    if (follow && !scrollQ) scrollQ = requestAnimationFrame(() => { scrollQ = 0; outEl.scrollTop = outEl.scrollHeight; });   // one layout per frame, however fast the output comes
   }
   let scrollQ = 0;
   function cutNote(n) { return window.t("run.output_cut", "[{n} characters of output were left out]", { n }) + "\n"; }
@@ -7500,6 +7512,8 @@ export function drawPickups(ctx) {
     if (window.CronoffShare) window.CronoffShare.sync();   // Phase 7: read-only state and the shared-code notice
     if (window.CronoffDebug) window.CronoffDebug.refresh();   // Phase 11: the Debug button
     if (window.CronoffIde) window.CronoffIde.refresh();   // Phase 10: which smart-completion engine this tab uses
+    if (window.CronoffFmt) window.CronoffFmt();   // 7e-3: was a 400 ms timer
+    if (window.CronoffClock) window.CronoffClock();   // 7e-3: the time-limit timer runs only while a program does
   }
 
   if (window.CronoffI18n) window.CronoffI18n.onChange(() => updateUI());
@@ -11837,8 +11851,9 @@ box-shadow|Shadow
     const LKEY = "cronoff-time-limit";
     const limitNow = () => { try { const v = localStorage.getItem(LKEY); return v === null ? 60 : Number(v) || 0; } catch { return 60; } };   // on by default
     const limitLevel = () => ({ kind: "limit", items: [0, 10, 30, 60, 300].map((n) => ({ label: n ? n + " seconds" : "Off", current: limitNow() === n, run: () => { try { localStorage.setItem(LKEY, String(n)); } catch {} } })) });
-    let lastTick = performance.now();
-    setInterval(() => {   // only time the program really runs: not queueing, loading, downloads or waiting for input
+    let lastTick = 0, clock = 0;
+    const tickRuns = () => {   // only time the program really runs: not queueing, loading, downloads or waiting for input
+      if (!Object.keys(runs).length) { clearInterval(clock); clock = 0; return; }
       const now = performance.now(), dt = Math.min(2000, now - lastTick), max = limitNow();
       lastTick = now;
       for (const id in runs) {
@@ -11848,7 +11863,9 @@ box-shadow|Shadow
         r.ran = (r.ran || 0) + dt;
         if (r.ran > max * 1000) { write(window.t("run.time_limit", "[Stopped: time limit of {n} s exceeded]", { n: max }) + "\n", "info", id); stopRun(id, true); updateUI(); markTabs(); }
       }
-    }, 250);
+    };
+    window.CronoffClock = () => { if (!clock && Object.keys(runs).length) { lastTick = performance.now(); clock = setInterval(tickRuns, 250); } };
+    window.CronoffClock();
     outEl.addEventListener("click", () => {
       const sel = getSelection();
       if (!sel.isCollapsed || !sel.anchorNode) return;
@@ -11952,7 +11969,7 @@ box-shadow|Shadow
       fmtBusy = false; syncFmt();
     }
     fmtBtn.onclick = formatCode;
-    setInterval(syncFmt, 400); syncFmt();
+    window.CronoffFmt = syncFmt; syncFmt();
 
     /* ----- search and replace in all tabs ----- */
     let saHits = null;
@@ -12145,7 +12162,7 @@ box-shadow|Shadow
           if (!c.hidden) {
             for (const [key, label] of [["input", window.t("tests.input_label", "Input (what the program reads)")], ["expected", window.t("tests.expected_label", "Expected output")]]) {
               const lab = mk("label", "", label), ta = mk("textarea"); ta.rows = 2; ta.value = c[key]; ta.spellcheck = false; ta.readOnly = lock;
-              ta.oninput = () => { c[key] = ta.value.slice(0, 20000); saveFiles(); };
+              ta.oninput = () => { c[key] = ta.value.slice(0, 20000); saveSoon(); };
               lab.append(ta); row.append(lab);
             }
           }
@@ -13276,7 +13293,7 @@ box-shadow|Shadow
       const i = files.findIndex((f) => f.id === id);
       if (i < 0) return;
       files[i].code = text;
-      saveFiles(); updateDots();
+      saveSoon(); updateDots();
       if (i === active) refresh();
     },
     renameTab: (id, name) => {
