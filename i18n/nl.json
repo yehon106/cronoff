@@ -809,5 +809,17 @@
  "share.native_title": "Cronoff - gedeelde code",
  "share.native_text": "Code gedeeld vanuit Cronoff. Controleer die voordat je hem uitvoert.",
  "share.too_big": "Deze code is te groot voor een link (meer dan 2 MB). Download hem als bestand.",
- "share.safe_mode": "Veilige modus: gedeelde code kan je opgeslagen gegevens en andere tabbladen niet lezen."
+ "share.safe_mode": "Veilige modus: gedeelde code kan je opgeslagen gegevens en andere tabbladen niet lezen.",
+ "offline.title": "Offline gebruik",
+ "offline.now": "Je bent offline",
+ "offline.partial": "Offline download niet compleet",
+ "offline.ready": "Klaar voor offline gebruik",
+ "offline.saving": "Opslaan voor offline gebruik…",
+ "offline.retry": "Niet alles is opgeslagen. Klik om opnieuw te proberen.",
+ "offline.ready_hint": "Ruby wordt na het eerste gebruik opgeslagen.",
+ "offline.update": "Update klaar: herladen",
+ "offline.saver": "Databesparing staat aan: offline bestanden worden niet gedownload.",
+ "offline.checking": "Offline bestanden controleren…",
+ "offline.store_ok": "Opgeslagen bestanden zijn beschermd: de browser verwijdert ze niet uit zichzelf.",
+ "offline.store_no": "De browser kan opgeslagen bestanden verwijderen als er weinig ruimte is. De app installeren kan helpen."
 }

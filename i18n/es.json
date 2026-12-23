@@ -809,5 +809,17 @@
  "share.native_title": "Cronoff - código compartido",
  "share.native_text": "Código compartido desde Cronoff. Revísalo antes de ejecutarlo.",
  "share.too_big": "Este código es demasiado grande para un enlace (más de 2 MB). Descárgalo como archivo.",
- "share.safe_mode": "Modo seguro: el código compartido no puede leer tus datos guardados ni tus otras pestañas."
+ "share.safe_mode": "Modo seguro: el código compartido no puede leer tus datos guardados ni tus otras pestañas.",
+ "offline.title": "Uso sin conexión",
+ "offline.now": "No tienes conexión",
+ "offline.partial": "La descarga sin conexión está incompleta",
+ "offline.ready": "Listo para usar sin conexión",
+ "offline.saving": "Guardando para usar sin conexión…",
+ "offline.retry": "No se guardó todo. Haz clic para reintentar.",
+ "offline.ready_hint": "Ruby se guarda después de usarlo por primera vez.",
+ "offline.update": "Actualización lista: recargar",
+ "offline.saver": "El ahorro de datos está activado: no se descargan los archivos sin conexión.",
+ "offline.checking": "Comprobando los archivos sin conexión…",
+ "offline.store_ok": "Los archivos guardados están protegidos: el navegador no los borrará por su cuenta.",
+ "offline.store_no": "El navegador puede borrar archivos guardados si falta espacio. Instalar la aplicación puede ayudar."
 }

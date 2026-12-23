@@ -809,5 +809,17 @@
  "share.native_title": "Cronoff - 共有コード",
  "share.native_text": "Cronoff から共有されたコードです。実行する前に確認してください。",
  "share.too_big": "このコードはリンクには大きすぎます（2 MB 超）。ファイルとしてダウンロードしてください。",
- "share.safe_mode": "セーフモード: 共有されたコードは、保存データや他のタブを読み取れません。"
+ "share.safe_mode": "セーフモード: 共有されたコードは、保存データや他のタブを読み取れません。",
+ "offline.title": "オフライン利用",
+ "offline.now": "オフラインです",
+ "offline.partial": "オフライン用のダウンロードが未完了です",
+ "offline.ready": "オフラインで使えます",
+ "offline.saving": "オフライン用に保存中…",
+ "offline.retry": "一部が保存できませんでした。クリックして再試行してください。",
+ "offline.ready_hint": "Ruby は初回使用後に保存されます。",
+ "offline.update": "更新の準備ができました：再読み込み",
+ "offline.saver": "データセーバーがオンのため、オフライン用ファイルはダウンロードされません。",
+ "offline.checking": "オフライン用ファイルを確認中…",
+ "offline.store_ok": "保存したファイルは保護されています。ブラウザが自動で削除することはありません。",
+ "offline.store_no": "空き容量が少なくなると、ブラウザが保存ファイルを削除することがあります。アプリのインストールが役立つ場合があります。"
 }

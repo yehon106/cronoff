@@ -809,5 +809,17 @@
  "share.native_title": "Cronoff - kode bersama",
  "share.native_text": "Kode yang dibagikan dari Cronoff. Periksa sebelum menjalankannya.",
  "share.too_big": "Kode ini terlalu besar untuk tautan (lebih dari 2 MB). Unduh sebagai berkas saja.",
- "share.safe_mode": "Mode aman: kode yang dibagikan tidak dapat membaca data tersimpan atau tab Anda yang lain."
+ "share.safe_mode": "Mode aman: kode yang dibagikan tidak dapat membaca data tersimpan atau tab Anda yang lain.",
+ "offline.title": "Penggunaan offline",
+ "offline.now": "Anda sedang offline",
+ "offline.partial": "Unduhan offline belum lengkap",
+ "offline.ready": "Siap dipakai offline",
+ "offline.saving": "Menyimpan untuk dipakai offline…",
+ "offline.retry": "Belum semua tersimpan. Klik untuk mencoba lagi.",
+ "offline.ready_hint": "Ruby disimpan setelah pertama kali dipakai.",
+ "offline.update": "Pembaruan siap: muat ulang",
+ "offline.saver": "Penghemat data aktif: berkas offline tidak diunduh.",
+ "offline.checking": "Memeriksa berkas offline…",
+ "offline.store_ok": "Berkas tersimpan dilindungi: browser tidak akan menghapusnya sendiri.",
+ "offline.store_no": "Browser dapat menghapus berkas tersimpan jika ruang menipis. Memasang aplikasi dapat membantu."
 }

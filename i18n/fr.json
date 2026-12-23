@@ -809,5 +809,17 @@
  "share.native_title": "Cronoff - code partagé",
  "share.native_text": "Code partagé depuis Cronoff. Vérifiez-le avant de l'exécuter.",
  "share.too_big": "Ce code est trop gros pour un lien (plus de 2 MB). Téléchargez-le sous forme de fichier.",
- "share.safe_mode": "Mode sécurisé : le code partagé ne peut lire ni vos données enregistrées ni vos autres onglets."
+ "share.safe_mode": "Mode sécurisé : le code partagé ne peut lire ni vos données enregistrées ni vos autres onglets.",
+ "offline.title": "Utilisation hors ligne",
+ "offline.now": "Vous êtes hors ligne",
+ "offline.partial": "Téléchargement hors ligne incomplet",
+ "offline.ready": "Prêt pour le mode hors ligne",
+ "offline.saving": "Enregistrement pour le mode hors ligne…",
+ "offline.retry": "Tout n’a pas été enregistré. Cliquez pour réessayer.",
+ "offline.ready_hint": "Ruby est enregistré après sa première utilisation.",
+ "offline.update": "Mise à jour prête : recharger",
+ "offline.saver": "L’économiseur de données est activé : les fichiers hors ligne ne sont pas téléchargés.",
+ "offline.checking": "Vérification des fichiers hors ligne…",
+ "offline.store_ok": "Les fichiers enregistrés sont protégés : le navigateur ne les supprimera pas de lui-même.",
+ "offline.store_no": "Le navigateur peut supprimer des fichiers enregistrés si l’espace manque. Installer l’application peut aider."
 }

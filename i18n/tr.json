@@ -809,5 +809,17 @@
  "share.native_title": "Cronoff - paylaşılan kod",
  "share.native_text": "Cronoff'tan paylaşılan kod. Çalıştırmadan önce kontrol edin.",
  "share.too_big": "Bu kod bir bağlantı için çok büyük (2 MB'den fazla). Bunun yerine dosya olarak indirin.",
- "share.safe_mode": "Güvenli mod: paylaşılan kod, kayıtlı verilerinizi veya diğer sekmelerinizi okuyamaz."
+ "share.safe_mode": "Güvenli mod: paylaşılan kod, kayıtlı verilerinizi veya diğer sekmelerinizi okuyamaz.",
+ "offline.title": "Çevrimdışı kullanım",
+ "offline.now": "Çevrimdışısınız",
+ "offline.partial": "Çevrimdışı indirme tamamlanmadı",
+ "offline.ready": "Çevrimdışı kullanıma hazır",
+ "offline.saving": "Çevrimdışı kullanım için kaydediliyor…",
+ "offline.retry": "Her şey kaydedilemedi. Yeniden denemek için tıklayın.",
+ "offline.ready_hint": "Ruby ilk kullanımdan sonra kaydedilir.",
+ "offline.update": "Güncelleme hazır: yeniden yükle",
+ "offline.saver": "Veri tasarrufu açık: çevrimdışı dosyalar indirilmiyor.",
+ "offline.checking": "Çevrimdışı dosyalar denetleniyor…",
+ "offline.store_ok": "Kaydedilen dosyalar korunuyor: tarayıcı onları kendiliğinden silmez.",
+ "offline.store_no": "Alan azalırsa tarayıcı kaydedilen dosyaları silebilir. Uygulamayı yüklemek yardımcı olabilir."
 }

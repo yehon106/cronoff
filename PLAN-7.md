@@ -48,9 +48,13 @@ Rules for every part: one new conversation and one branch per part. Full files, 
 - 4b (branch phase-7d-batch4b, needs merge): safe mode for shared code, access code tied to its server, files API header check, security headers.
 - Left: cloud sync drops the safe-mode mark on other devices; Gist loads and Live edits are not sandboxed.
 
-## 7e: service worker, offline, speed
-- Precache about 21 MB: make lazy files lazy; waitUntil; network timeout; vendor versioning.
-- Offline and update indicators, persist(), "ready for offline" on cronof.
+## 7e: service worker, offline, speed (in batches)
+### 7e-1: service worker (merged, PR #25, merge 95b9578, live v48)
+- Small install, the rest downloads after the page asks; waitUntil; network timeout; vendor cache named by version; true offline reload test.
+### 7e-2: indicators (branch phase-7e-batch2, needs merge, v49)
+- "You are offline", "Update ready: reload", "Saving for offline" / "Ready for offline" / "Offline download incomplete" (click to retry), persist() result in Settings > Offline use. 20 languages.
+- Test: `tests/indicators-7e.mjs` (desktop + Pixel 7).
+### Left
 - Heavy entry bundle, save and scroll on every chunk, intervals.
 - Verify live: true offline refresh and PWA install.
 

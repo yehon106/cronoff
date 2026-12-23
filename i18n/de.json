@@ -809,5 +809,17 @@
  "share.native_title": "Cronoff - geteilter Code",
  "share.native_text": "Von Cronoff geteilter Code. Prüfe ihn, bevor du ihn ausführst.",
  "share.too_big": "Dieser Code ist zu groß für einen Link (mehr als 2 MB). Lade ihn stattdessen als Datei herunter.",
- "share.safe_mode": "Sicherer Modus: Geteilter Code kann weder deine gespeicherten Daten noch deine anderen Tabs lesen."
+ "share.safe_mode": "Sicherer Modus: Geteilter Code kann weder deine gespeicherten Daten noch deine anderen Tabs lesen.",
+ "offline.title": "Offline-Nutzung",
+ "offline.now": "Du bist offline",
+ "offline.partial": "Offline-Download unvollständig",
+ "offline.ready": "Bereit für die Offline-Nutzung",
+ "offline.saving": "Wird für die Offline-Nutzung gespeichert…",
+ "offline.retry": "Nicht alles wurde gespeichert. Zum Wiederholen klicken.",
+ "offline.ready_hint": "Ruby wird nach der ersten Nutzung gespeichert.",
+ "offline.update": "Update bereit: neu laden",
+ "offline.saver": "Der Datensparmodus ist an: Offline-Dateien werden nicht heruntergeladen.",
+ "offline.checking": "Offline-Dateien werden geprüft…",
+ "offline.store_ok": "Gespeicherte Dateien sind geschützt: Der Browser löscht sie nicht von selbst.",
+ "offline.store_no": "Der Browser kann gespeicherte Dateien löschen, wenn der Speicher knapp wird. Die App zu installieren kann helfen."
 }

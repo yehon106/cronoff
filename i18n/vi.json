@@ -809,5 +809,17 @@
  "share.native_title": "Cronoff - mã được chia sẻ",
  "share.native_text": "Mã được chia sẻ từ Cronoff. Hãy kiểm tra trước khi chạy.",
  "share.too_big": "Mã này quá lớn để đưa vào liên kết (hơn 2 MB). Hãy tải xuống dưới dạng tệp.",
- "share.safe_mode": "Chế độ an toàn: mã được chia sẻ không thể đọc dữ liệu đã lưu hoặc các tab khác của bạn."
+ "share.safe_mode": "Chế độ an toàn: mã được chia sẻ không thể đọc dữ liệu đã lưu hoặc các tab khác của bạn.",
+ "offline.title": "Dùng ngoại tuyến",
+ "offline.now": "Bạn đang ngoại tuyến",
+ "offline.partial": "Tải về để dùng ngoại tuyến chưa xong",
+ "offline.ready": "Sẵn sàng dùng ngoại tuyến",
+ "offline.saving": "Đang lưu để dùng ngoại tuyến…",
+ "offline.retry": "Chưa lưu được hết. Nhấp để thử lại.",
+ "offline.ready_hint": "Ruby được lưu sau lần dùng đầu tiên.",
+ "offline.update": "Đã có bản cập nhật: tải lại",
+ "offline.saver": "Trình tiết kiệm dữ liệu đang bật: không tải tệp ngoại tuyến.",
+ "offline.checking": "Đang kiểm tra tệp ngoại tuyến…",
+ "offline.store_ok": "Các tệp đã lưu được bảo vệ: trình duyệt sẽ không tự xóa chúng.",
+ "offline.store_no": "Trình duyệt có thể xóa tệp đã lưu nếu thiếu dung lượng. Cài đặt ứng dụng có thể giúp ích."
 }
