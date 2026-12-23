@@ -809,5 +809,17 @@
  "share.native_title": "Cronoff - 共享代码",
  "share.native_text": "来自 Cronoff 的共享代码。运行前请先检查。",
  "share.too_big": "代码太大，无法放入链接（超过 2 MB）。请改为下载文件。",
- "share.safe_mode": "安全模式：分享的代码无法读取你保存的数据或其他标签页。"
+ "share.safe_mode": "安全模式：分享的代码无法读取你保存的数据或其他标签页。",
+ "offline.title": "离线使用",
+ "offline.now": "你已离线",
+ "offline.partial": "离线下载未完成",
+ "offline.ready": "已可离线使用",
+ "offline.saving": "正在保存以供离线使用…",
+ "offline.retry": "部分内容未保存。点击重试。",
+ "offline.ready_hint": "Ruby 会在首次使用后保存。",
+ "offline.update": "更新已就绪：重新加载",
+ "offline.saver": "流量节省模式已开启：不下载离线文件。",
+ "offline.checking": "正在检查离线文件…",
+ "offline.store_ok": "已保存的文件受保护：浏览器不会自行删除。",
+ "offline.store_no": "空间不足时，浏览器可能会删除已保存的文件。安装应用可能有帮助。"
 }

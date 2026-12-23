@@ -809,5 +809,17 @@
  "share.native_title": "Cronoff - udostępniony kod",
  "share.native_text": "Kod udostępniony z Cronoff. Sprawdź go przed uruchomieniem.",
  "share.too_big": "Ten kod jest zbyt duży na link (ponad 2 MB). Pobierz go jako plik.",
- "share.safe_mode": "Tryb bezpieczny: udostępniony kod nie może odczytać zapisanych danych ani innych kart."
+ "share.safe_mode": "Tryb bezpieczny: udostępniony kod nie może odczytać zapisanych danych ani innych kart.",
+ "offline.title": "Praca offline",
+ "offline.now": "Jesteś offline",
+ "offline.partial": "Pobieranie do pracy offline niepełne",
+ "offline.ready": "Gotowe do pracy offline",
+ "offline.saving": "Zapisywanie do pracy offline…",
+ "offline.retry": "Nie wszystko zostało zapisane. Kliknij, aby spróbować ponownie.",
+ "offline.ready_hint": "Ruby zapisuje się po pierwszym użyciu.",
+ "offline.update": "Aktualizacja gotowa: odśwież",
+ "offline.saver": "Oszczędzanie danych jest włączone: pliki offline nie są pobierane.",
+ "offline.checking": "Sprawdzanie plików offline…",
+ "offline.store_ok": "Zapisane pliki są chronione: przeglądarka sama ich nie usunie.",
+ "offline.store_no": "Przeglądarka może usunąć zapisane pliki, gdy zabraknie miejsca. Pomóc może instalacja aplikacji."
 }

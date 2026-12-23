@@ -809,5 +809,17 @@
  "share.native_title": "Cronoff - código partilhado",
  "share.native_text": "Código partilhado a partir do Cronoff. Verifique-o antes de o executar.",
  "share.too_big": "Este código é demasiado grande para um link (mais de 2 MB). Descarregue-o como ficheiro.",
- "share.safe_mode": "Modo seguro: o código compartilhado não pode ler os dados salvos nem as outras abas."
+ "share.safe_mode": "Modo seguro: o código compartilhado não pode ler os dados salvos nem as outras abas.",
+ "offline.title": "Uso offline",
+ "offline.now": "Você está offline",
+ "offline.partial": "Download offline incompleto",
+ "offline.ready": "Pronto para uso offline",
+ "offline.saving": "Salvando para uso offline…",
+ "offline.retry": "Nem tudo foi salvo. Clique para tentar novamente.",
+ "offline.ready_hint": "O Ruby é salvo após o primeiro uso.",
+ "offline.update": "Atualização pronta: recarregar",
+ "offline.saver": "A economia de dados está ativada: os arquivos offline não são baixados.",
+ "offline.checking": "Verificando os arquivos offline…",
+ "offline.store_ok": "Os arquivos salvos estão protegidos: o navegador não os apagará por conta própria.",
+ "offline.store_no": "O navegador pode apagar arquivos salvos se faltar espaço. Instalar o aplicativo pode ajudar."
 }
