@@ -1293,6 +1293,64 @@
   <div class="row"><button id="pkgClose" type="button" data-i18n="ui.close">Close</button></div>
 </dialog>
 <script>CronoffI18n.start();   /* Phase 5: translate the page above before any program code runs */</script>
+<script id="w-safe" type="text/plain">
+// 7d-4b: runs first in a runner that executes code from a share link. It takes away this browser's saved data
+// (IndexedDB, caches, private files), this site's API and servers on your own network. There is no way back inside the worker.
+(() => {
+  "use strict";
+  const g = self, apply = Reflect.apply, define = Object.defineProperty, desc = Object.getOwnPropertyDescriptor, getProto = Object.getPrototypeOf;
+  const exec = RegExp.prototype.exec, has = (re, s) => apply(exec, re, [s]) !== null;
+  const Url = URL, ORIGIN = g.location.origin, part = (k) => desc(Url.prototype, k).get;
+  const uOrigin = part("origin"), uPath = part("pathname"), uHost = part("hostname"), uProto = part("protocol"), uHref = part("href");
+  const reqUrl = desc(Request.prototype, "url").get;
+  const RUNTIME = /^\/(vendor\/|(ts|jscpp|scheme|prolog)\.js$)/, DOTS = /%(2e|2f|5c)/i;
+  const PRIVATE = /^(([^.]+\.)*(localhost|local)|0\.0\.0\.0|(127|10)(\.\d+){3}|192\.168(\.\d+){2}|169\.254(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|\[(::.*|f[cd].*|fe80.*)\])\.?$/i;
+  const check = (s) => {
+    const u = new Url(s, ORIGIN + "/"), proto = apply(uProto, u, []), href = apply(uHref, u, []);
+    if (proto === "blob:" || proto === "data:") return href;
+    const path = apply(uPath, u, []);
+    if (apply(uOrigin, u, []) === ORIGIN ? !has(RUNTIME, path) || has(DOTS, path) : has(PRIVATE, apply(uHost, u, [])))
+      throw new TypeError("Blocked: shared code cannot reach this address (safe mode).");
+    return href;
+  };
+  const wipe = (obj, name) => { for (let o = obj; o; o = getProto(o)) if (desc(o, name)) delete o[name]; };
+  const put = (obj, name, value, writable) => { wipe(obj, name); define(obj, name, { value, writable: !!writable, configurable: false }); };
+
+  for (const n of ["indexedDB", "caches", "Worker", "SharedWorker", "BroadcastChannel", "EventSource", "WebTransport", "WebSocketStream",
+    "webkitRequestFileSystem", "webkitRequestFileSystemSync", "webkitResolveLocalFileSystemURL", "webkitResolveLocalFileSystemSyncURL"]) put(g, n, undefined);
+  if (g.navigator.storage) put(g.navigator.storage, "getDirectory", undefined);
+  put(g.navigator, "storageBuckets", undefined);
+
+  const realFetch = g.fetch;
+  put(g, "fetch", function fetch(input, init) {
+    let target;
+    try {
+      let url = null;
+      try { url = apply(reqUrl, input, []); } catch (e) {}   // not a Request
+      if (url === null) target = check(`${input}`); else { check(url); target = input; }
+    } catch (e) { return Promise.reject(e); }
+    return apply(realFetch, g, [target, init]);
+  }, true);   // writable: the JavaScript runner wraps it once more
+  const realImport = g.importScripts;
+  put(g, "importScripts", function importScripts() { for (let i = 0; i < arguments.length; i++) apply(realImport, g, [check(`${arguments[i]}`)]); });
+  if (g.XMLHttpRequest) {
+    const open = XMLHttpRequest.prototype.open;
+    put(XMLHttpRequest.prototype, "open", function (method, url, async, user, password) {
+      const to = check(`${url}`);
+      return apply(open, this, arguments.length < 3 ? [method, to] : [method, to, async, user, password]);
+    });
+  }
+  const WS = g.WebSocket;
+  if (WS) {
+    const Safe = function WebSocket(url, protocols) { const to = check(`${url}`); return protocols === undefined ? new WS(to) : new WS(to, protocols); };
+    Safe.prototype = WS.prototype;
+    for (const k of ["CONNECTING", "OPEN", "CLOSING", "CLOSED"]) define(Safe, k, { value: WS[k] });
+    put(WS.prototype, "constructor", Safe);
+    put(g, "WebSocket", Safe);
+  }
+  if (g.indexedDB || g.caches || g.Worker) throw new Error("Safe mode could not start in this browser.");
+})();
+</script>
 <script id="w-common" type="text/plain">
 // Make sure every console method exists (some browsers or extensions remove some).
 for (const m of ["log", "info", "debug", "warn", "error", "trace", "group", "groupEnd", "groupCollapsed", "count", "countReset", "dir", "dirxml", "table", "time", "timeLog", "timeEnd", "assert", "clear"]) {
@@ -6230,7 +6288,7 @@ export function drawPickups(ctx) {
   function askCheck(v) {
     const k = curKey(), id = tid();
     if (!marksOn || !k || !CHECK_LANGS.has(k) || runs[id]) return;
-    const x = (pool[k] || []).find((w) => !w.owner && w.state === "ready" && w.worker);
+    const x = (pool[k] || []).find((w) => !w.owner && w.state === "ready" && w.worker && (!w.safe || files[active].un));
     if (!x) return;
     checkWant = { id, seq: ++checkSeq, code: v };
     x.worker.postMessage({ type: "check", tabId: id, seq: checkWant.seq, code: v });
@@ -6358,6 +6416,7 @@ export function drawPickups(ctx) {
         if (typeof f.ls === "string" && /^[a-z0-9-]{1,40}$/.test(f.ls)) o.ls = f.ls;
         if (f.ro === true) o.ro = true;   // Phase 7: a read-only shared tab stays read-only until Fork
         if (f.chk === true) o.chk = true;   // 7d-4: shared code not yet run or dismissed (survives a reload)
+        if (f.un === true || (typeof f.sid === "string" && /^[0-9a-f]{8}:\d{1,2}$/.test(f.sid))) o.un = true;   // 7d-4b: from a share link, runs in safe mode
         if (typeof f.cid === "string" && /^[A-Za-z0-9_-]{4,40}$/.test(f.cid)) o.cid = f.cid;   // Phase 8: the tab's id in the cloud and in the history
         if (typeof f.sid === "string" && /^[0-9a-f]{8}:\d{1,2}$/.test(f.sid)) o.sid = f.sid;
         if (f.src === "folder" || f.src === "file") { o.src = f.src; o.eol = f.eol === "\r\n" ? "\r\n" : "\n"; o.saved = typeof f.base === "string" ? f.base : o.code; if (f.src === "folder" && typeof f.path === "string") o.path = f.path; else if (f.src === "folder") o.src = undefined; }   // Phase 6: a tab opened from a folder or with Open files
@@ -7353,6 +7412,16 @@ export function drawPickups(ctx) {
   let serverReady = false;   // is a code server connected? (only then are server languages offered)
   let serverLocal = false;   // is it the local server on this computer? (then it works offline too)
   const serverBase = () => String(settings.serverUrl || "").replace(/\/+$/, "");   // "" = this site
+  // 7d-4b: the access code goes only to the server it was typed for.
+  function accessCode() {
+    try {
+      const code = localStorage.getItem("cronoff-access") || "";
+      if (!code) return "";
+      let to = localStorage.getItem("cronoff-access-for");
+      if (to === null) { to = serverBase(); localStorage.setItem("cronoff-access-for", to); }
+      return to === serverBase() ? code : "";
+    } catch { return ""; }
+  }
   const rt = {};          // one runtime per language: { worker, i32, bytes, state, label }
   const offline = {};     // per language: cached for offline use?
   // How many programs may run at once: the setting, held down on small phones (each Pyodide worker is heavy).
@@ -7371,6 +7440,10 @@ export function drawPickups(ctx) {
   }
   function gRt() { const run = gfxOwner && runs[gfxOwner]; return run ? run.slot : null; }
   function curKey() { return langOf(files[active].name); }
+
+  // 7d-4b: "Tabs work together" only links tabs of the same kind, so shared code never reads your own tabs.
+  const linked = (f) => (settings.linkTabs ? files.filter((x) => !!x.un === !!(f && f.un)) : []);
+  const safeNote = (id) => write(window.t("share.safe_mode", "Safe mode: shared code cannot read your saved data or your other tabs.") + "\n", "info", id);
 
   function workerSource(key) {
     const L = LANGS[key];
@@ -7430,7 +7503,7 @@ export function drawPickups(ctx) {
       r.dflag = new Int32Array(dsab, 0, 4);
       r.dbytes = new Uint8Array(dsab, 16);
     } else { r.i32 = r.bytes = r.gsab = r.gi32 = r.gkeys = r.dflag = r.dbytes = null; }
-    const url = URL.createObjectURL(new Blob([workerSource(key)], { type: "text/javascript" }));
+    const url = URL.createObjectURL(new Blob([(r.safe ? $("w-safe").textContent : "") + workerSource(key)], { type: "text/javascript" }));
     r.worker = new Worker(url);
     r.worker.onmessage = (ev) => onMsg(key, ev, r);
     r.worker.postMessage({ type: "init", sab, gsab: r.gsab || undefined, dsab, dbgBase: VENDOR });
@@ -7469,9 +7542,10 @@ export function drawPickups(ctx) {
         if (localCount() >= maxRun()) { i++; continue; }
         const x = freeSlot(run.key);
         if (!x) { i++; continue; }
-        if (x.used) {
+        const swap = !!x.safe !== !!run.safe;   // 7d-4b: shared and own code never use the same runner
+        if (x.used || swap) {
           x.used = false;
-          if (crossOriginIsolated || x.dbgForce) { startSlot(run.key, x); x.recycling = true; }
+          if (swap || crossOriginIsolated || x.dbgForce) { x.safe = !!run.safe; startSlot(run.key, x); x.recycling = true; }
         }
         x.owner = id; run.slot = x;
       }
@@ -7505,8 +7579,14 @@ export function drawPickups(ctx) {
     updateUI();
   }
 
+  const SAFE_MSGS = new Set(["ready", "fail", "check", "out", "input", "inputmore", "done", "clock", "gfx", "gfxshow", "snd", "errline", "dbg", "dbgack"]);
   function onMsg(key, ev, slot) {
-    const m = ev.data, id = m.tabId, run = id ? runs[id] : null;
+    const m = ev.data;
+    if (slot.safe) {   // 7d-4b: shared code can post anything, so nothing else gets through and it cannot name another tab
+      if (!m || !SAFE_MSGS.has(m.type)) return;
+      if (m.type !== "ready" && m.type !== "fail" && m.type !== "check") { if (!slot.owner) return; m.tabId = slot.owner; }
+    }
+    const id = m.tabId, run = id ? runs[id] : null;
     if (m.type === "dbg" || m.type === "dbgack") { if (window.CronoffDebug) window.CronoffDebug.onWorker(m, slot, id); return; }   // Phase 11
     if (m.type === "done" && window.CronoffDebug) window.CronoffDebug.finished(id);
     if (m.type === "ide") { return; }   // Phase 10: answers from the smart-completion worker never come through here
@@ -7624,11 +7704,12 @@ export function drawPickups(ctx) {
     if (LANGS[k].assets) { write(window.t("run.css_note", "CSS is used by HTML tabs. Open the .html tab and press Run there.") + "\n", "info", id); return; }
     if (LANGS[k].remote) { runRemote(k, id); return; }
     runs[id] = { startedAt: performance.now(), dbg: dbg || null, key: k, input: false, ctl: null, slot: null, err: false, errText: "", errLine: 0, errFile: "", code: codeEl.value, stdinLines: stdinLinesOf(stdinBox.value), stdinPos: 0, stdinWarned: false,
-                 project: settings.linkTabs ? files.map((f) => ({ name: f.name, code: f.id === id ? codeEl.value : f.code })) : [] };   // the code as it was when Run was pressed
-    if (mount && k === "py") {      // Phase 6: every file of the opened folder (open tabs win, so unsaved edits are used) is mounted next to the program
+                 safe: !!files[active].un, project: linked(files[active]).map((f) => ({ name: f.name, code: f.id === id ? codeEl.value : f.code })) };   // the code as it was when Run was pressed
+    if (runs[id].safe) safeNote(id);
+    if (mount && k === "py" && !runs[id].safe) {      // Phase 6: every file of the opened folder (open tabs win, so unsaved edits are used) is mounted next to the program
       const by = new Map(mount.files.map((m) => [m.name, { name: m.name, data: m.data }]));
       for (const f of files) if (f.src === "folder" && f.path) by.set(f.path, { name: f.path, code: f.id === id ? codeEl.value : f.code });
-      if (settings.linkTabs) for (const f of files) if (f.src !== "folder" && !by.has(f.name)) by.set(f.name, { name: f.name, code: f.id === id ? codeEl.value : f.code });
+      for (const f of linked(files[active])) if (f.src !== "folder" && !by.has(f.name)) by.set(f.name, { name: f.name, code: f.id === id ? codeEl.value : f.code });
       runs[id].project = Array.from(by.values());
       const me = files.find((f) => f.id === id);
       runs[id].fs = { sync: true, dir: me && me.src === "folder" && me.path && me.path.includes("/") ? me.path.slice(0, me.path.lastIndexOf("/")) : "" };
@@ -7813,9 +7894,9 @@ export function drawPickups(ctx) {
   const PV_HOOK = '<script>(function(){var P=function(o){try{parent.postMessage(Object.assign({cronoff:1},o),"*")}catch(e){}};var f=function(a){return Array.prototype.map.call(a,function(x){if(typeof x==="string")return x;try{return typeof x==="object"&&x!==null?JSON.stringify(x):String(x)}catch(e){return String(x)}}).join(" ")};["log","info","debug","warn","error"].forEach(function(l){var o=console[l];console[l]=function(){P({type:"console",level:l,text:f(arguments)});try{o.apply(console,arguments)}catch(e){}}});window.addEventListener("error",function(e){P({type:"error",text:e.message||"Error",line:e.lineno||0})});window.addEventListener("unhandledrejection",function(e){P({type:"error",text:"Unhandled promise rejection: "+(e.reason&&e.reason.message||e.reason),line:0})})})();<\/script>';
   const codeOfTab = (f) => (f.id === tid() ? codeEl.value : f.code);
   // Tabs work together: <link href="style.css"> and <script src="app.js"> are filled in from the tabs with those names.
-  function inlineTabs(html) {
+  function inlineTabs(html, from) {
     let n = 0;
-    const get = (name) => files.find((f) => f.name === String(name).replace(/^\.?\//, ""));
+    const get = (name) => linked(from).find((f) => f.name === String(name).replace(/^\.?\//, ""));
     html = html.replace(/<link\b[^>]*>/gi, (all) => {
       const href = /\bhref\s*=\s*["']([^"']+)["']/i.exec(all);
       const f = href && /\brel\s*=\s*["']?stylesheet/i.test(all) && get(href[1]);
@@ -7837,10 +7918,11 @@ export function drawPickups(ctx) {
     const f = files.find((x) => x.id === id);
     const code = codeOfTab(f);
     if (!code.trim()) { write(window.t("run.nothing", "Nothing to run.") + "\n", "info", id); return; }
-    const t = settings.linkTabs ? inlineTabs(code) : { html: code, n: 0 };
+    const t = settings.linkTabs ? inlineTabs(code, f) : { html: code, n: 0 };
     const dt = /^\s*<!doctype[^>]*>/i.exec(t.html), cut = dt ? dt[0].length : 0;
     const fr = document.createElement("iframe");
-    fr.setAttribute("sandbox", "allow-scripts allow-modals allow-forms allow-popups allow-pointer-lock allow-downloads");
+    fr.setAttribute("sandbox", f.un ? "allow-scripts allow-forms" : "allow-scripts allow-modals allow-forms allow-popups allow-pointer-lock allow-downloads");   // 7d-4b
+    if (f.un) safeNote(id);
     fr.title = window.t("run.preview_of", "Preview of {name}", { name: f.name });
     fr.srcdoc = t.html.slice(0, cut) + PV_HOOK + t.html.slice(cut);
     fr.dataset.inlined = String(t.n);
@@ -7881,7 +7963,7 @@ export function drawPickups(ctx) {
     let late = false;
     const timer = setTimeout(() => { late = true; ctl.abort(); }, limit * 1000);
     try {
-      const access = localStorage.getItem("cronoff-access") || "";
+      const access = accessCode();
       const r = await fetch(serverBase() + "/api/run", {
         method: "POST", signal: ctl.signal,
         headers: Object.assign({ "Content-Type": "application/json" }, access ? { "x-access-code": access } : {}),
@@ -7893,7 +7975,7 @@ export function drawPickups(ctx) {
       clearOut(id);
       if (r.status === 401) {
         const c = await uiPrompt(t("run.access_needs", "This code server needs an access code."), t("run.access_code", "Access code"), t("run.access_code", "Access code"));
-        if (c) { localStorage.setItem("cronoff-access", c); write(t("run.saved_press_run", "Saved. Press Run again.") + "\n", "info", id); }
+        if (c) { localStorage.setItem("cronoff-access", c); localStorage.setItem("cronoff-access-for", serverBase()); write(t("run.saved_press_run", "Saved. Press Run again.") + "\n", "info", id); }
         else write(t("run.access_needed", "Access code needed.") + "\n", "err", id);
       } else if (!r.ok) {
         write((j.message || t("run.server_failed", "The code server could not run this ({status}).", { status: r.status })) + "\n", "err", id);
@@ -7954,7 +8036,7 @@ export function drawPickups(ctx) {
     if (x) {
       const p = pool[run.key];
       if (p.indexOf(x) > 0) { x.worker.terminate(); x.worker = null; p.splice(p.indexOf(x), 1); }   // spare workers are dropped
-      else startSlot(run.key, x);                                                                      // the first one restarts
+      else { x.safe = false; startSlot(run.key, x); }                                                  // the first one restarts
     }
     pump();
   }
@@ -9823,7 +9905,7 @@ box-shadow|Shadow
 
   syncLang();
   function checkServer() {
-    const base = serverBase(), code = localStorage.getItem("cronoff-access") || "";
+    const base = serverBase(), code = accessCode();
     return fetch(base + "/api/run", { headers: code && base ? { "x-access-code": code } : {} }).then((x) => (x.ok ? x.json() : null)).then((j) => {
       serverReady = !!(j && j.ready); serverLocal = !!(j && j.local); buildLangOptions(); updateUI();
     }).catch(() => { serverReady = false; serverLocal = false; buildLangOptions(); updateUI(); });
@@ -10580,6 +10662,7 @@ box-shadow|Shadow
     if (!crossOriginIsolated) throw new Error(t("pkg.not_isolated", "This page is not cross-origin isolated, so Python cannot start (see the status bar)."));
     if (!pool.py || !pool.py[0] || !pool.py[0].worker) startRt("py");
     const x = pool.py[0];
+    if (x.safe && !x.owner) { x.safe = false; startSlot("py", x); }   // 7d-4b: the Packages window needs a normal runner
     for (let i = 0; i < 720 && x.state !== "ready"; i++) {
       if (x.state === "fail" && (x.tries || 0) > 5) throw new Error("Python could not start: " + String(x.error || "").split("\n")[0].slice(0, 150));
       if (i === 0) pkgSay(t("pkg.starting", "Starting Python ..."));
@@ -11958,7 +12041,7 @@ box-shadow|Shadow
           const id = "t" + (++seq), k = langOf(f.name), code = codeOf(f), cap = { out: [], err: [], n: 0, cut: false, done: false, ms: 0 };
           runs[id] = { startedAt: performance.now(), dbg: null, key: k, input: false, ctl: null, slot: null, err: false, errText: "", errLine: 0, errFile: "", code, cap,
                        stdinLines: stdinLinesOf(input) || [], stdinPos: 0, stdinWarned: false,
-                       project: settings.linkTabs ? files.map((x) => ({ name: x.name, code: x.id === f.id ? code : x.code })) : [] };
+                       safe: !!f.un, project: linked(f).map((x) => ({ name: x.name, code: x.id === f.id ? code : x.code })) };
           queue.push(id); pump();
           const t0 = performance.now();
           const iv = setInterval(() => {
@@ -12959,11 +13042,11 @@ box-shadow|Shadow
         if (at < 0) {
           if (files.length >= MAX_TABS) { missing++; return; }
           const l = typeof x.l === "string" && LANGS[x.l] ? x.l : null;
-          const o = { id: newFileId(), name: uniqueName(tabName(x.n, l), -1), code: x.c, stdin: x.i || "", sid: sid + ":" + i, chk: true };
+          const o = { id: newFileId(), name: uniqueName(tabName(x.n, l), -1), code: x.c, stdin: x.i || "", sid: sid + ":" + i, chk: true, un: true };
           if (data.m === "r") o.ro = true;
           at = files.push(o) - 1;
           fresh++;
-        } else files[at].chk = true;
+        } else { files[at].chk = true; files[at].un = true; }
         if (shown < 0 || i === want) shown = at;
       });
       if (shown < 0) problem = { kind: "err", text: openFailed(t("share.tabs_full", "{n} tabs are already open. Close one, then open the link again.", { n: MAX_TABS })) };

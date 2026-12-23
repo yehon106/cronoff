@@ -125,6 +125,8 @@ async function versions(req, res, user, cid) {
 }
 
 module.exports = async (req, res) => {
+  // 7d-4b: every call needs the app's own header, so a script cannot load your files with import()
+  if (!L.sameSiteCall(req)) return L.send(res, 403, { error: "Blocked." });
   const user = L.sessionUser(req);
   if (!user) return L.send(res, 401, { error: "Log in first." });
   try {

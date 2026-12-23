@@ -808,5 +808,6 @@
  "share.open_failed": "Tidak dapat membuka tautan bersama. {why}",
  "share.native_title": "Cronoff - kode bersama",
  "share.native_text": "Kode yang dibagikan dari Cronoff. Periksa sebelum menjalankannya.",
- "share.too_big": "Kode ini terlalu besar untuk tautan (lebih dari 2 MB). Unduh sebagai berkas saja."
+ "share.too_big": "Kode ini terlalu besar untuk tautan (lebih dari 2 MB). Unduh sebagai berkas saja.",
+ "share.safe_mode": "Mode aman: kode yang dibagikan tidak dapat membaca data tersimpan atau tab Anda yang lain."
 }

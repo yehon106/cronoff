@@ -808,5 +808,6 @@
  "share.open_failed": "No se pudo abrir el enlace compartido. {why}",
  "share.native_title": "Cronoff - código compartido",
  "share.native_text": "Código compartido desde Cronoff. Revísalo antes de ejecutarlo.",
- "share.too_big": "Este código es demasiado grande para un enlace (más de 2 MB). Descárgalo como archivo."
+ "share.too_big": "Este código es demasiado grande para un enlace (más de 2 MB). Descárgalo como archivo.",
+ "share.safe_mode": "Modo seguro: el código compartido no puede leer tus datos guardados ni tus otras pestañas."
 }

@@ -808,5 +808,6 @@
  "share.open_failed": "无法打开共享链接。{why}",
  "share.native_title": "Cronoff - 共享代码",
  "share.native_text": "来自 Cronoff 的共享代码。运行前请先检查。",
- "share.too_big": "代码太大，无法放入链接（超过 2 MB）。请改为下载文件。"
+ "share.too_big": "代码太大，无法放入链接（超过 2 MB）。请改为下载文件。",
+ "share.safe_mode": "安全模式：分享的代码无法读取你保存的数据或其他标签页。"
 }

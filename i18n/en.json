@@ -323,6 +323,7 @@
  "tab.rename": "Click to rename",
  "live.tab_live": "Live tab",
  "run.output_cut": "[{n} characters of output were left out]",
+ "share.safe_mode": "Safe mode: shared code cannot read your saved data or your other tabs.",
  "stdin.remote": "sent to the code server when you press Run",
  "stdin.hint": "Run reads one line per input. Empty: type it while the program runs.",
  "status.html": "HTML · opens in a preview window · works offline",

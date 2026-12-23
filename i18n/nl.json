@@ -808,5 +808,6 @@
  "share.open_failed": "De gedeelde link kon niet worden geopend. {why}",
  "share.native_title": "Cronoff - gedeelde code",
  "share.native_text": "Code gedeeld vanuit Cronoff. Controleer die voordat je hem uitvoert.",
- "share.too_big": "Deze code is te groot voor een link (meer dan 2 MB). Download hem als bestand."
+ "share.too_big": "Deze code is te groot voor een link (meer dan 2 MB). Download hem als bestand.",
+ "share.safe_mode": "Veilige modus: gedeelde code kan je opgeslagen gegevens en andere tabbladen niet lezen."
 }
