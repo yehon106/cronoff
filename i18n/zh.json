@@ -306,6 +306,7 @@
  "tab.close_delete": "“{name}”及其代码将被删除。",
  "tab.close_title": "关闭此标签页？",
  "tab.close_ok": "关闭标签页",
+ "tab.close_running": "其中正在运行的程序将被停止。",
  "tab.file_name": "文件名",
  "tab.state_input": "正在等待你的输入",
  "tab.state_wait": "正在等待空闲的运行名额",

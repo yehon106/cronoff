@@ -306,6 +306,7 @@
  "tab.close_delete": "\"{name}\" y su código se eliminarán.",
  "tab.close_title": "¿Cerrar esta pestaña?",
  "tab.close_ok": "Cerrar pestaña",
+ "tab.close_running": "El programa que se está ejecutando en ella se detendrá.",
  "tab.file_name": "Nombre del archivo",
  "tab.state_input": "Esperando tu entrada",
  "tab.state_wait": "Esperando un hueco de ejecución libre",

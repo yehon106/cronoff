@@ -306,6 +306,7 @@
  "tab.close_delete": "\"{name}\" i jego kod zostaną usunięte.",
  "tab.close_title": "Zamknąć tę kartę?",
  "tab.close_ok": "Zamknij kartę",
+ "tab.close_running": "Działający w niej program zostanie zatrzymany.",
  "tab.file_name": "Nazwa pliku",
  "tab.state_input": "Czeka na Twoje dane",
  "tab.state_wait": "Czeka na wolne miejsce do uruchomienia",

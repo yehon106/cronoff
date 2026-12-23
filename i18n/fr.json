@@ -306,6 +306,7 @@
  "tab.close_delete": "« {name} » et son code seront supprimés.",
  "tab.close_title": "Fermer cet onglet ?",
  "tab.close_ok": "Fermer l'onglet",
+ "tab.close_running": "Le programme en cours d’exécution dans cet onglet sera arrêté.",
  "tab.file_name": "Nom du fichier",
  "tab.state_input": "En attente de votre saisie",
  "tab.state_wait": "En attente d'un créneau d'exécution libre",

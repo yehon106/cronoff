@@ -306,6 +306,7 @@
  "tab.close_delete": "\"{name}\" dan kodenya akan dihapus.",
  "tab.close_title": "Tutup tab ini?",
  "tab.close_ok": "Tutup tab",
+ "tab.close_running": "Program yang sedang berjalan di dalamnya akan dihentikan.",
  "tab.file_name": "Nama file",
  "tab.state_input": "Menunggu masukan Anda",
  "tab.state_wait": "Menunggu slot jalan yang kosong",

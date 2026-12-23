@@ -306,6 +306,7 @@
  "tab.close_delete": "\"{name}\" ve kodu silinecek.",
  "tab.close_title": "Bu sekme kapatılsın mı?",
  "tab.close_ok": "Sekmeyi kapat",
+ "tab.close_running": "İçinde çalışan program durdurulacak.",
  "tab.file_name": "Dosya adı",
  "tab.state_input": "Girdini bekliyor",
  "tab.state_wait": "Boş bir çalıştırma yeri bekliyor",

@@ -306,6 +306,7 @@
  "tab.close_delete": "\"{name}\" e il suo codice verranno eliminati.",
  "tab.close_title": "Chiudere questa scheda?",
  "tab.close_ok": "Chiudi scheda",
+ "tab.close_running": "Il programma in esecuzione al suo interno verrà interrotto.",
  "tab.file_name": "Nome del file",
  "tab.state_input": "In attesa del tuo input",
  "tab.state_wait": "In attesa di uno slot di esecuzione libero",

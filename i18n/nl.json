@@ -306,6 +306,7 @@
  "tab.close_delete": "\"{name}\" en de code ervan worden verwijderd.",
  "tab.close_title": "Dit tabblad sluiten?",
  "tab.close_ok": "Tabblad sluiten",
+ "tab.close_running": "Het programma dat erin draait, wordt gestopt.",
  "tab.file_name": "Bestandsnaam",
  "tab.state_input": "Wacht op je invoer",
  "tab.state_wait": "Wacht op een vrije uitvoerplek",

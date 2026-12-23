@@ -306,6 +306,7 @@
  "tab.close_delete": "سيُحذف \"{name}\" وكوده.",
  "tab.close_title": "إغلاق هذا التبويب؟",
  "tab.close_ok": "إغلاق التبويب",
+ "tab.close_running": "سيتم إيقاف البرنامج الذي يعمل فيها.",
  "tab.file_name": "اسم الملف",
  "tab.state_input": "بانتظار إدخالك",
  "tab.state_wait": "بانتظار مكان تشغيل شاغر",

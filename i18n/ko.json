@@ -306,6 +306,7 @@
  "tab.close_delete": "\"{name}\"과(와) 그 코드가 삭제됩니다.",
  "tab.close_title": "이 탭을 닫을까요?",
  "tab.close_ok": "탭 닫기",
+ "tab.close_running": "이 탭에서 실행 중인 프로그램이 중지됩니다.",
  "tab.file_name": "파일 이름",
  "tab.state_input": "입력을 기다리는 중",
  "tab.state_wait": "빈 실행 자리를 기다리는 중",

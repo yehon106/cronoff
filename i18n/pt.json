@@ -306,6 +306,7 @@
  "tab.close_delete": "\"{name}\" e o código dele serão excluídos.",
  "tab.close_title": "Fechar esta aba?",
  "tab.close_ok": "Fechar aba",
+ "tab.close_running": "O programa em execução nela será interrompido.",
  "tab.file_name": "Nome do arquivo",
  "tab.state_input": "Esperando sua entrada",
  "tab.state_wait": "Esperando uma vaga livre de execução",
