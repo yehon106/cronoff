@@ -800,5 +800,13 @@
  "hist.current": "Geçerli kod",
  "hist.restored": "Geri yüklendi",
  "fmt.busy": "Biçimlendiriliyor...",
- "status.not_isolated": "Bu tarayıcı burada kod çalıştıramıyor. Sayfayı yeniden yükleyin veya Chrome, Edge, Firefox ya da Safari ile açın."
+ "status.not_isolated": "Bu tarayıcı burada kod çalıştıramıyor. Sayfayı yeniden yükleyin veya Chrome, Edge, Firefox ya da Safari ile açın.",
+ "share.has_input": "Bu bağlantı, giriş kutusundaki metni de içerir.",
+ "share.err_generic": "Açarken bir şeyler ters gitti. Yeni bir bağlantı isteyin.",
+ "share.tabs_full": "Zaten {n} sekme açık. Birini kapatıp bağlantıyı yeniden açın.",
+ "share.partial": "Paylaşılan {all} sekmeden yalnızca {got} tanesi açıldı (en fazla {n} sekme). Kalanlar için birkaç sekme kapatıp bağlantıyı yeniden açın.",
+ "share.open_failed": "Paylaşılan bağlantı açılamadı. {why}",
+ "share.native_title": "Cronoff - paylaşılan kod",
+ "share.native_text": "Cronoff'tan paylaşılan kod. Çalıştırmadan önce kontrol edin.",
+ "share.too_big": "Bu kod bir bağlantı için çok büyük (2 MB'den fazla). Bunun yerine dosya olarak indirin."
 }

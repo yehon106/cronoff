@@ -800,5 +800,13 @@
  "hist.current": "現在のコード",
  "hist.restored": "復元しました",
  "fmt.busy": "整形中...",
- "status.not_isolated": "このブラウザーではここでコードを実行できません。ページを再読み込みするか、Chrome、Edge、Firefox、Safari で開いてください。"
+ "status.not_isolated": "このブラウザーではここでコードを実行できません。ページを再読み込みするか、Chrome、Edge、Firefox、Safari で開いてください。",
+ "share.has_input": "このリンクには入力欄のテキストも含まれます。",
+ "share.err_generic": "開くときに問題が発生しました。新しいリンクを依頼してください。",
+ "share.tabs_full": "すでに {n} 個のタブが開いています。1 つ閉じてから、リンクをもう一度開いてください。",
+ "share.partial": "共有タブ {all} 個のうち {got} 個だけを開きました（タブは最大 {n} 個）。いくつか閉じてからリンクを開き直すと、残りを取得できます。",
+ "share.open_failed": "共有リンクを開けませんでした。{why}",
+ "share.native_title": "Cronoff - 共有コード",
+ "share.native_text": "Cronoff から共有されたコードです。実行する前に確認してください。",
+ "share.too_big": "このコードはリンクには大きすぎます（2 MB 超）。ファイルとしてダウンロードしてください。"
 }

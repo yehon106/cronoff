@@ -800,5 +800,13 @@
  "hist.current": "Bieżący kod",
  "hist.restored": "Przywrócono",
  "fmt.busy": "Formatowanie...",
- "status.not_isolated": "Ta przeglądarka nie może tu uruchamiać kodu. Odśwież stronę lub otwórz ją w Chrome, Edge, Firefox albo Safari."
+ "status.not_isolated": "Ta przeglądarka nie może tu uruchamiać kodu. Odśwież stronę lub otwórz ją w Chrome, Edge, Firefox albo Safari.",
+ "share.has_input": "Ten link zawiera również tekst z pola wejściowego.",
+ "share.err_generic": "Coś poszło nie tak przy otwieraniu. Poproś o nowy link.",
+ "share.tabs_full": "Liczba otwartych kart: {n}. Zamknij jedną i otwórz link ponownie.",
+ "share.partial": "Otwarto tylko {got} z {all} udostępnionych kart (limit kart: {n}). Zamknij kilka i otwórz link ponownie, aby zobaczyć resztę.",
+ "share.open_failed": "Nie udało się otworzyć udostępnionego linku. {why}",
+ "share.native_title": "Cronoff - udostępniony kod",
+ "share.native_text": "Kod udostępniony z Cronoff. Sprawdź go przed uruchomieniem.",
+ "share.too_big": "Ten kod jest zbyt duży na link (ponad 2 MB). Pobierz go jako plik."
 }

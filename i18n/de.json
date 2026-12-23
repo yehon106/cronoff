@@ -800,5 +800,13 @@
  "hist.current": "Aktueller Code",
  "hist.restored": "Wiederhergestellt",
  "fmt.busy": "Formatieren...",
- "status.not_isolated": "Dieser Browser kann hier keinen Code ausführen. Lade die Seite neu oder öffne sie in Chrome, Edge, Firefox oder Safari."
+ "status.not_isolated": "Dieser Browser kann hier keinen Code ausführen. Lade die Seite neu oder öffne sie in Chrome, Edge, Firefox oder Safari.",
+ "share.has_input": "Dieser Link enthält auch den Text aus dem Eingabefeld.",
+ "share.err_generic": "Beim Öffnen ist etwas schiefgegangen. Bitte um einen neuen Link.",
+ "share.tabs_full": "Es sind bereits {n} Tabs offen. Schließe einen und öffne den Link erneut.",
+ "share.partial": "Nur {got} von {all} geteilten Tabs wurden geöffnet (höchstens {n} Tabs). Schließe einige Tabs und öffne den Link für den Rest erneut.",
+ "share.open_failed": "Der geteilte Link konnte nicht geöffnet werden. {why}",
+ "share.native_title": "Cronoff - geteilter Code",
+ "share.native_text": "Von Cronoff geteilter Code. Prüfe ihn, bevor du ihn ausführst.",
+ "share.too_big": "Dieser Code ist zu groß für einen Link (mehr als 2 MB). Lade ihn stattdessen als Datei herunter."
 }

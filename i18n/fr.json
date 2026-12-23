@@ -800,5 +800,13 @@
  "hist.current": "Code actuel",
  "hist.restored": "Restauré",
  "fmt.busy": "Mise en forme...",
- "status.not_isolated": "Ce navigateur ne peut pas exécuter de code ici. Rechargez la page ou ouvrez-la dans Chrome, Edge, Firefox ou Safari."
+ "status.not_isolated": "Ce navigateur ne peut pas exécuter de code ici. Rechargez la page ou ouvrez-la dans Chrome, Edge, Firefox ou Safari.",
+ "share.has_input": "Ce lien contient aussi le texte de la zone de saisie.",
+ "share.err_generic": "Un problème est survenu à l'ouverture. Demandez un nouveau lien.",
+ "share.tabs_full": "{n} onglets sont déjà ouverts. Fermez-en un, puis rouvrez le lien.",
+ "share.partial": "Seuls {got} onglets partagés sur {all} ont été ouverts ({n} onglets au maximum). Fermez-en quelques-uns et rouvrez le lien pour obtenir le reste.",
+ "share.open_failed": "Impossible d'ouvrir le lien partagé. {why}",
+ "share.native_title": "Cronoff - code partagé",
+ "share.native_text": "Code partagé depuis Cronoff. Vérifiez-le avant de l'exécuter.",
+ "share.too_big": "Ce code est trop gros pour un lien (plus de 2 MB). Téléchargez-le sous forme de fichier."
 }

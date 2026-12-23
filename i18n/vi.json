@@ -800,5 +800,13 @@
  "hist.current": "Mã hiện tại",
  "hist.restored": "Đã khôi phục",
  "fmt.busy": "Đang định dạng...",
- "status.not_isolated": "Trình duyệt này không thể chạy mã ở đây. Hãy tải lại trang hoặc mở bằng Chrome, Edge, Firefox hoặc Safari."
+ "status.not_isolated": "Trình duyệt này không thể chạy mã ở đây. Hãy tải lại trang hoặc mở bằng Chrome, Edge, Firefox hoặc Safari.",
+ "share.has_input": "Liên kết này còn chứa văn bản trong ô Đầu vào.",
+ "share.err_generic": "Đã xảy ra lỗi khi mở. Hãy xin liên kết mới.",
+ "share.tabs_full": "Đang mở sẵn {n} thẻ. Đóng một thẻ rồi mở lại liên kết.",
+ "share.partial": "Chỉ mở được {got} trong số {all} thẻ được chia sẻ (tối đa {n} thẻ). Đóng bớt vài thẻ rồi mở lại liên kết để xem phần còn lại.",
+ "share.open_failed": "Không thể mở liên kết chia sẻ. {why}",
+ "share.native_title": "Cronoff - mã được chia sẻ",
+ "share.native_text": "Mã được chia sẻ từ Cronoff. Hãy kiểm tra trước khi chạy.",
+ "share.too_big": "Mã này quá lớn để đưa vào liên kết (hơn 2 MB). Hãy tải xuống dưới dạng tệp."
 }
