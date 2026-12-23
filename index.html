@@ -680,6 +680,11 @@
   .saveStat.saving { color: var(--info); }
   .saveStat.offline { color: var(--accent); border-color: var(--line); }
   .saveStat.conflict { color: var(--err); border-color: var(--err); }
+  /* Part 7e: offline, update and ready-for-offline indicators */
+  #netState { display: contents; }
+  .netChip { font-size: 12px; font-weight: 500; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: transparent; white-space: nowrap; }
+  .netChip.off { color: var(--accent); }
+  .netChip.upd { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); cursor: pointer; }
   #histDlg { max-width: min(96vw, 1040px); width: 96vw; height: min(90dvh, 780px); padding: 14px 16px; flex-direction: column; gap: 8px; }
   #histDlg[open] { display: flex; }
   .histHead { display: flex; align-items: center; gap: 8px; }
@@ -947,6 +952,11 @@
     <button id="gear" title="Editor settings" aria-label="Editor settings" aria-haspopup="true" aria-expanded="false" aria-controls="setPanel" data-i18n-title="ui.editor_settings" data-i18n-aria-label="ui.editor_settings">&#9881;&#xFE0E;</button>
   </div>
   <span aria-live="polite"><button id="saveStat" type="button" class="saveStat saved" hidden title="Saved on this device. Click for version history." aria-haspopup="dialog" data-i18n="ui.saved" data-i18n-title="ui.saved_on_this_device_click_for">Saved</button></span>
+  <span id="netState" role="status" aria-live="polite">
+    <span id="netOff" class="netChip off" hidden></span>
+    <button id="netReady" type="button" class="netChip" hidden></button>
+    <button id="netUpd" type="button" class="netChip upd" hidden></button>
+  </span>
   <span id="status" data-i18n="ui.loading_cronoff">Loading Cronoff...</span>
   <span id="smartEl" role="status" title="Which engine gives code suggestions for this tab" data-i18n="ui.smart_completion_basic" data-i18n-title="ui.which_engine_gives_code_suggestions_for">Smart completion: basic</span>
   <button id="retryBtn" hidden title="Try loading this language again" data-i18n="ui.try_again" data-i18n-title="ui.try_loading_this_language_again">Try again</button>
@@ -981,6 +991,11 @@
     <div class="setLbl" id="langLbl" data-i18n="settings.interface_language">Interface language</div>
     <div class="setRow"><select id="langPick" aria-labelledby="langLbl"><option value="auto" data-i18n="lang.auto">Automatic (browser language)</option></select></div>
     <div class="setHint" data-i18n="settings.interface_language_hint">Menus and messages change. Code, the editor and the output stay as they are.</div>
+  </div>
+  <div class="setSec" role="group" aria-labelledby="offLbl">
+    <div class="setLbl" id="offLbl" data-i18n="offline.title">Offline use</div>
+    <div class="setHint" id="offReady"></div>
+    <div class="setHint" id="offStore"></div>
   </div>
   <div class="setSec" role="group" aria-labelledby="layLbl">
     <div class="setLbl" id="layLbl" data-i18n="ui.layout">Layout</div>
@@ -13303,9 +13318,72 @@ box-shadow|Shadow
   };
 
   /* ---------- offline support ---------- */
+  // Part 7e: the indicators. warm: "" unknown, "saving", "ready", "part" (something is missing), "saver" (data saver). store: null unknown, true protected, false not.
+  const net = { warm: "", store: null, update: false, slow: false, done: false };
+  const paintNet = () => {
+    const off = navigator.onLine === false;
+    $("netOff").hidden = !off;
+    $("netOff").textContent = t("offline.now", "You are offline");
+    const saving = net.warm === "saving" && net.slow, part = net.warm === "part", done = net.warm === "ready" && net.done;
+    const ready = $("netReady");
+    ready.hidden = !(saving || part || done);
+    ready.textContent = part ? t("offline.partial", "Offline download incomplete") : done ? t("offline.ready", "Ready for offline") : t("offline.saving", "Saving for offline…");
+    ready.title = part ? t("offline.retry", "Not everything was saved. Click to try again.") : done ? t("offline.ready_hint", "Ruby is saved after its first use.") : "";
+    $("netUpd").hidden = !net.update;
+    $("netUpd").textContent = t("offline.update", "Update ready: reload");
+    $("offReady").textContent =
+      net.warm === "ready" ? t("offline.ready", "Ready for offline") + ". " + t("offline.ready_hint", "Ruby is saved after its first use.")
+      : net.warm === "part" ? t("offline.retry", "Not everything was saved. Click to try again.")
+      : net.warm === "saver" ? t("offline.saver", "Data saver is on: offline files are not downloaded.")
+      : net.warm === "saving" ? t("offline.saving", "Saving for offline…")
+      : t("offline.checking", "Checking offline files…");
+    $("offStore").textContent = net.store === null ? "" : net.store
+      ? t("offline.store_ok", "Saved files are protected: the browser will not delete them on its own.")
+      : t("offline.store_no", "The browser may delete saved files if space runs low. Installing the app can help.");
+  };
+  window.addEventListener("online", paintNet);
+  window.addEventListener("offline", paintNet);
+  if (window.CronoffI18n) window.CronoffI18n.onChange(paintNet);
+  $("netUpd").addEventListener("click", () => { saveFiles(); location.reload(); });
+  paintNet();
+
   if ("serviceWorker" in navigator) {
+    // A page that already had a worker and gets a new one is running old code: offer a reload.
+    let hadWorker = !!navigator.serviceWorker.controller, slowTimer = 0, doneTimer = 0;
+    const askWarm = async () => {
+      const sw = (await navigator.serviceWorker.ready).active;
+      if (!sw) return;
+      if (navigator.connection && navigator.connection.saveData) { net.warm = "saver"; paintNet(); return; }
+      net.warm = "saving"; net.done = false;
+      clearTimeout(slowTimer);
+      slowTimer = setTimeout(() => { net.slow = true; paintNet(); }, 1500);
+      paintNet();
+      sw.postMessage({ type: "cronoff-warm" });
+    };
+    const warmDone = (ok) => {
+      clearTimeout(slowTimer);
+      let seen = false;
+      try { seen = localStorage.getItem("cronoff-ready-seen") === "1"; if (ok) localStorage.setItem("cronoff-ready-seen", "1"); } catch (e) {}
+      net.warm = ok ? "ready" : "part";
+      net.done = ok && (net.slow || !seen);   // announce it only the first time, or after a real download
+      net.slow = false;
+      clearTimeout(doneTimer);
+      if (net.done) doneTimer = setTimeout(() => { net.done = false; paintNet(); }, 6000);
+      paintNet();
+    };
+    $("netReady").addEventListener("click", () => { if (net.warm === "part") askWarm(); });
+    window.addEventListener("online", () => { if (net.warm === "part") askWarm(); });
     navigator.serviceWorker.register("/sw.js")
-      .then(() => navigator.serviceWorker.ready)
+      .then((reg) => {
+        // An app left open for days still hears about updates (at most once an hour).
+        let asked = Date.now();
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState !== "visible" || !navigator.onLine || Date.now() - asked < 3600000) return;
+          asked = Date.now();
+          reg.update().catch(() => {});
+        });
+        return navigator.serviceWorker.ready;
+      })
       .then(async () => {
         // The server sent no isolation headers: the service worker adds them, so reload once.
         if (!crossOriginIsolated && window.isSecureContext) {
@@ -13320,13 +13398,24 @@ box-shadow|Shadow
         };
         await probe();
         // Download the rest for offline use now that the page is up (not when the phone asks to save data).
-        navigator.serviceWorker.addEventListener("message", (e) => { if (e.data && e.data.type === "cronoff-warm-done") probe(); });
+        navigator.serviceWorker.addEventListener("message", (e) => { if (e.data && e.data.type === "cronoff-warm-done") { warmDone(!!e.data.ok); probe(); } });
         navigator.serviceWorker.startMessages();
-        const sw = (await navigator.serviceWorker.ready).active;
-        if (sw && !(navigator.connection && navigator.connection.saveData)) sw.postMessage({ type: "cronoff-warm" });
+        await askWarm();
       })
       .catch(() => {});
-    if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (hadWorker) { net.update = true; paintNet(); askWarm(); }
+      hadWorker = true;
+    });
+  }
+  // persist(): ask the browser to keep the saved files, and say what it answered.
+  if (navigator.storage && navigator.storage.persist) {
+    (async () => {
+      try {
+        net.store = (navigator.storage.persisted && (await navigator.storage.persisted())) || (await navigator.storage.persist());
+        paintNet();
+      } catch (e) {}
+    })();
   }
 </script>
 <script src="/github.js" defer></script>
