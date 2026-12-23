@@ -821,5 +821,7 @@
  "offline.saver": "Der Datensparmodus ist an: Offline-Dateien werden nicht heruntergeladen.",
  "offline.checking": "Offline-Dateien werden geprüft…",
  "offline.store_ok": "Gespeicherte Dateien sind geschützt: Der Browser löscht sie nicht von selbst.",
- "offline.store_no": "Der Browser kann gespeicherte Dateien löschen, wenn der Speicher knapp wird. Die App zu installieren kann helfen."
+ "offline.store_no": "Der Browser kann gespeicherte Dateien löschen, wenn der Speicher knapp wird. Die App zu installieren kann helfen.",
+ "ui.stopper": "Tippen am rechten Rand stoppen",
+ "ui.stopper_title": "Beim Tippen am rechten Rand des Editors anhalten, damit Zeilen nie seitlich scrollen."
 }

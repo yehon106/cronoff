@@ -821,5 +821,7 @@
  "offline.saver": "Databesparing staat aan: offline bestanden worden niet gedownload.",
  "offline.checking": "Offline bestanden controleren…",
  "offline.store_ok": "Opgeslagen bestanden zijn beschermd: de browser verwijdert ze niet uit zichzelf.",
- "offline.store_no": "De browser kan opgeslagen bestanden verwijderen als er weinig ruimte is. De app installeren kan helpen."
+ "offline.store_no": "De browser kan opgeslagen bestanden verwijderen als er weinig ruimte is. De app installeren kan helpen.",
+ "ui.stopper": "Stoppen met typen aan de rechterrand",
+ "ui.stopper_title": "Tijdens het typen stoppen bij de rechterrand van de editor, zodat regels nooit zijwaarts scrollen."
 }

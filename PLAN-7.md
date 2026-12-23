@@ -54,7 +54,7 @@ Rules for every part: one new conversation and one branch per part. Full files, 
 ### 7e-2: indicators (merged, PR #26, merge a6918ec, live v49)
 - "You are offline", "Update ready: reload", "Saving for offline" / "Ready for offline" / "Offline download incomplete" (click to retry), persist() result in Settings > Offline use. 20 languages.
 - Test: `tests/indicators-7e.mjs` (desktop + Pixel 7).
-### 7e-3: less work (branch phase-7e-batch3, needs merge, v50)
+### 7e-3: less work (merged, PR #27, merge e9624d8, live v50)
 - Typing saves at once, then at most every 400 ms; flushed when the page is hidden or closed.
 - Console follows new output only when it is at the bottom (the one-scroll-per-frame limit was already there).
 - Format button: no 400 ms timer. Time-limit timer runs only while a program runs.
@@ -64,10 +64,17 @@ Rules for every part: one new conversation and one branch per part. Full files, 
 ### Left
 - Verify live: true offline refresh and PWA install.
 
-## 7f: layout, mobile, accessibility
-- Header crowding, hidden scroll, tablet wrapping, toolbar in German/Russian, duplicate CSS, breakpoints, heights.
-- "Stopper" off switch, settings validation, tabs/live region/focus/contrast/touch targets, Escape closes panels.
-- Verify at 360, 500 and tablet widths.
+## 7f: layout, mobile, accessibility (branch phase-7f, needs merge, v51)
+- Removed a broken, duplicated CSS block.
+- One scrolling header button row up to 900px (1100px on touch screens), with edge fade and mouse-wheel scroll. German header: 187 to 99px at 768px, 166 to 145px at 360px.
+- Hidden in that compact header: smart completion label, fix note.
+- "Stop typing at the right edge" switch in Settings (on by default), 20 languages.
+- Stored settings outside the allowed values fall back to safe ones.
+- Tabs: aria-selected, arrows/Home/End. Status is announced. Escape closes History and Files when focus is inside them.
+- Larger touch targets. Higher contrast for info text and line numbers.
+- Not changed: focus styles (already present), editor/console height rules.
+- Tests: all 15 scripts in `tests/` pass. `live-7b` "full room" is flaky: in 6 isolated tries it passed 2 on main and 4 on this branch.
+- Left: check on a real phone and tablet after deploy. Fix the flaky full-room refusal in `collab.js` (a third person can stay on "Looking for...").
 
 ## 7g: lessons, challenges, meta
 - Hebrew lesson and challenge content + translation structure, RTL punctuation, coach strings.

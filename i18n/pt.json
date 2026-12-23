@@ -821,5 +821,7 @@
  "offline.saver": "A economia de dados está ativada: os arquivos offline não são baixados.",
  "offline.checking": "Verificando os arquivos offline…",
  "offline.store_ok": "Os arquivos salvos estão protegidos: o navegador não os apagará por conta própria.",
- "offline.store_no": "O navegador pode apagar arquivos salvos se faltar espaço. Instalar o aplicativo pode ajudar."
+ "offline.store_no": "O navegador pode apagar arquivos salvos se faltar espaço. Instalar o aplicativo pode ajudar.",
+ "ui.stopper": "Parar de digitar na borda direita",
+ "ui.stopper_title": "Ao digitar, parar na borda direita do editor para que as linhas nunca rolem para o lado."
 }

@@ -821,5 +821,7 @@
  "offline.saver": "Trình tiết kiệm dữ liệu đang bật: không tải tệp ngoại tuyến.",
  "offline.checking": "Đang kiểm tra tệp ngoại tuyến…",
  "offline.store_ok": "Các tệp đã lưu được bảo vệ: trình duyệt sẽ không tự xóa chúng.",
- "offline.store_no": "Trình duyệt có thể xóa tệp đã lưu nếu thiếu dung lượng. Cài đặt ứng dụng có thể giúp ích."
+ "offline.store_no": "Trình duyệt có thể xóa tệp đã lưu nếu thiếu dung lượng. Cài đặt ứng dụng có thể giúp ích.",
+ "ui.stopper": "Dừng gõ ở mép phải",
+ "ui.stopper_title": "Khi gõ, dừng ở mép phải của trình soạn thảo để các dòng không bao giờ cuộn ngang."
 }

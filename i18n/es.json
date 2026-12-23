@@ -821,5 +821,7 @@
  "offline.saver": "El ahorro de datos está activado: no se descargan los archivos sin conexión.",
  "offline.checking": "Comprobando los archivos sin conexión…",
  "offline.store_ok": "Los archivos guardados están protegidos: el navegador no los borrará por su cuenta.",
- "offline.store_no": "El navegador puede borrar archivos guardados si falta espacio. Instalar la aplicación puede ayudar."
+ "offline.store_no": "El navegador puede borrar archivos guardados si falta espacio. Instalar la aplicación puede ayudar.",
+ "ui.stopper": "Dejar de escribir en el borde derecho",
+ "ui.stopper_title": "Al escribir, detenerse en el borde derecho del editor para que las líneas no se desplacen de lado."
 }
