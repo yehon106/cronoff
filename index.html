@@ -1191,6 +1191,7 @@
   <div class="shLbl" id="shModeLbl" data-i18n="ui.how_it_opens">How it opens</div>
   <div class="row seg" role="group" aria-labelledby="shModeLbl"><button id="shModeRo" type="button" aria-pressed="true" data-i18n="ui.read_only">Read-only</button><button id="shModeFork" type="button" aria-pressed="false" data-i18n="ui.forkable">Forkable</button></div>
   <p id="shModeHint"></p>
+  <p id="shStdin" data-i18n="share.has_input" hidden>This link also contains the text from the Input box.</p>
   <div id="shSize" role="status"></div>
   <div id="shWarn" role="alert" hidden></div>
   <input id="shUrl" type="text" readonly hidden aria-label="Share link" spellcheck="false" autocomplete="off" data-i18n-aria-label="ui.share_link">
@@ -6356,6 +6357,7 @@ export function drawPickups(ctx) {
         if (typeof f.ch === "string" && /^[a-z0-9-]{1,40}$/.test(f.ch)) o.ch = f.ch;   // Phase 3/4: this tab is a challenge or a lesson
         if (typeof f.ls === "string" && /^[a-z0-9-]{1,40}$/.test(f.ls)) o.ls = f.ls;
         if (f.ro === true) o.ro = true;   // Phase 7: a read-only shared tab stays read-only until Fork
+        if (f.chk === true) o.chk = true;   // 7d-4: shared code not yet run or dismissed (survives a reload)
         if (typeof f.cid === "string" && /^[A-Za-z0-9_-]{4,40}$/.test(f.cid)) o.cid = f.cid;   // Phase 8: the tab's id in the cloud and in the history
         if (typeof f.sid === "string" && /^[0-9a-f]{8}:\d{1,2}$/.test(f.sid)) o.sid = f.sid;
         if (f.src === "folder" || f.src === "file") { o.src = f.src; o.eol = f.eol === "\r\n" ? "\r\n" : "\n"; o.saved = typeof f.base === "string" ? f.base : o.code; if (f.src === "folder" && typeof f.path === "string") o.path = f.path; else if (f.src === "folder") o.src = undefined; }   // Phase 6: a tab opened from a folder or with Open files
@@ -12875,9 +12877,9 @@ box-shadow|Shadow
       get big() { return t("share.err_big", "The code inside this link is too big to open (more than 2 MB)."); },
       get shape() { return t("share.err_shape", "The link opened, but it does not hold code that Cronoff understands."); },
       get format() { return t("share.err_format", "This is not a Cronoff share link."); },
+      get generic() { return t("share.err_generic", "Something went wrong while opening it. Ask for a new link."); },
     };
     const fail = (code) => { const e = new Error(code); e.shareCode = code; return e; };
-    const noted = new Set();                        // ids of tabs that still show "Shared code. Check it before you run it."
     let problem = null;                             // { kind: "err" | "warn", text }: shown in the bar instead of the notice
 
     const bar = $("shareBar"), msgEl = $("shMsg"), btnRun = $("shRun"), btnFork = $("shFork"), btnX = $("shDismiss");
@@ -12898,7 +12900,7 @@ box-shadow|Shadow
     function baseUrl() {
       const web = location.protocol === "http:" || location.protocol === "https:";
       const app = !!(window.cronoffAndroid || window.cronoffDesktop || /Electron\/|CronoffAndroid\//.test(navigator.userAgent || ""));
-      return !web || app ? PUBLIC_SITE + "/" : location.origin + location.pathname;
+      return !web || app ? PUBLIC_SITE + "/" : location.origin + location.pathname.replace(/index\.html$/i, "");
     }
     function collect(scope) {
       const list = scope === "all" ? files.map((f, i) => i) : [active];
@@ -12913,6 +12915,7 @@ box-shadow|Shadow
     }
     async function pack(obj) {
       const json = new TextEncoder().encode(JSON.stringify(obj));
+      if (json.length > MAX_JSON) throw fail("big");   // the receiver could not open it
       let z = null;
       try { z = await K.deflate(json); } catch {}
       const plain = K.b64u(json), packed = z ? K.b64u(z) : null;
@@ -12946,31 +12949,47 @@ box-shadow|Shadow
       if (l && LANGS[l] && langOf(s) !== l) s = fitName((splitExt(s)[0] || "shared") + "." + LANGS[l].exts[0]);
       return s || "shared." + (l && LANGS[l] ? LANGS[l].exts[0] : "txt");
     }
-    function add(data, sid) {
-      const have = files.findIndex((f) => f.sid && f.sid.slice(0, 8) === sid);   // the same link again (reload): show the tab that is already there
-      if (have >= 0) { problem = null; noted.add(files[have].id); switchTo(have); sync(); toast(t("share.already_open", "That shared code is already open.")); return; }
-      const room = MAX_TABS - files.length;
-      if (room < 1) { problem = { kind: "err", text: "Could not open the shared link. " + MAX_TABS + " tabs are already open. Close one, then open the link again." }; sync(); return; }
-      const src = data.t.slice(0, room), first = files.length;
-      src.forEach((t, i) => {
-        const l = typeof t.l === "string" && LANGS[t.l] ? t.l : null;
-        const o = { id: newFileId(), name: uniqueName(tabName(t.n, l), -1), code: t.c, stdin: t.i || "", sid: sid + ":" + i };
-        if (data.m === "r") o.ro = true;
-        files.push(o);
-        noted.add(o.id);
+    function add(data, sid) {                        // true when every shared tab is now open
+      const codeAt = (i) => (i === active ? codeEl.value : files[i].code);
+      let shown = -1, fresh = 0, missing = 0;
+      const want = Math.min(Math.max(0, data.a | 0), data.t.length - 1);
+      data.t.forEach((x, i) => {
+        // the same link again: reuse the tab only if its code is the same too (two links can have the same short id)
+        let at = files.findIndex((f, n) => f.sid === sid + ":" + i && codeAt(n) === x.c);
+        if (at < 0) {
+          if (files.length >= MAX_TABS) { missing++; return; }
+          const l = typeof x.l === "string" && LANGS[x.l] ? x.l : null;
+          const o = { id: newFileId(), name: uniqueName(tabName(x.n, l), -1), code: x.c, stdin: x.i || "", sid: sid + ":" + i, chk: true };
+          if (data.m === "r") o.ro = true;
+          at = files.push(o) - 1;
+          fresh++;
+        } else files[at].chk = true;
+        if (shown < 0 || i === want) shown = at;
       });
-      problem = src.length < data.t.length ? { kind: "warn", text: "Only the first " + src.length + " of " + data.t.length + " shared tabs fit (" + MAX_TABS + " tabs at most). Close some tabs and open the link again for the rest." } : null;
-      switchTo(first + Math.min(Math.max(0, data.a | 0), src.length - 1));
+      if (shown < 0) problem = { kind: "err", text: openFailed(t("share.tabs_full", "{n} tabs are already open. Close one, then open the link again.", { n: MAX_TABS })) };
+      else {
+        problem = missing ? { kind: "warn", text: t("share.partial", "Only {got} of {all} shared tabs were opened ({n} tabs at most). Close some tabs and open the link again for the rest.", { got: data.t.length - missing, all: data.t.length, n: MAX_TABS }) } : null;
+        switchTo(shown);
+        saveFiles();
+        if (!fresh && !missing) toast(t("share.already_open", "That shared code is already open."));
+      }
       sync();
+      return !missing;
     }
+    const openFailed = (why) => t("share.open_failed", "Could not open the shared link. {why}", { why });
+    const isShare = (h) => /^#share(=|%3d|%253d)/i.test(h);
+    const unpercent = (s) => { for (let n = 0; n < 2; n++) s = s.replace(/%([0-9a-f]{2})/gi, (m, h) => String.fromCharCode(parseInt(h, 16))); return s; };   // some chat apps %-encode links, a few twice
+    const clearHash = () => { try { history.replaceState(null, "", location.pathname + location.search); } catch {} };
     let opening = Promise.resolve();
     async function openFromHash() {
       const h = location.hash;
-      if (!/^#share=/i.test(h)) return;
-      const body = h.slice(7);
-      try { add(await unpack(body), fnv(body)); }
-      catch (e) {
-        problem = { kind: "err", text: "Could not open the shared link. " + (MSG[e && e.shareCode] || "Something went wrong while opening it. Ask for a new link.") };
+      if (!isShare(h)) return;
+      const body = unpercent(h.slice(6)).replace(/^=/, "");
+      try {
+        // once every tab is open the code leaves the address bar, so a reload or a copied address does not carry it
+        if (add(await unpack(body), fnv(body)) && location.hash === h) clearHash();
+      } catch (e) {
+        problem = { kind: "err", text: openFailed(MSG[e && e.shareCode] || MSG.generic) };
         if (!(e && e.shareCode)) console.error(e);
         sync();
       }
@@ -12983,7 +13002,7 @@ box-shadow|Shadow
       eds.forEach((ed, n) => { const g = files[pane[n]]; if (ed.setReadOnly) ed.setReadOnly(!!(g && g.ro)); });
       stdinBox.readOnly = ro; $("stdinClear").disabled = ro; $("reset").disabled = ro;
       if (ro) langSel.disabled = true;
-      const note = !!(f && noted.has(f.id)), kind = problem ? problem.kind : note || ro ? "info" : "";
+      const note = !!(f && f.chk), kind = problem ? problem.kind : note || ro ? "info" : "";
       const text = problem ? problem.text : [note ? t("share.check_first", "Shared code. Check it before you run it.") : "", ro ? (note ? t("share.ro_short", "Read-only: you can run it but not change it. Fork to edit.") : t("share.ro_long", "Read-only shared code: you can run it but not change it. Fork to edit it.")) : ""].filter(Boolean).join(" ");
       const off = runBtn.disabled, s = [kind, text, note, ro, off].join("|");
       if (s === sig) return;
@@ -12999,7 +13018,7 @@ box-shadow|Shadow
     function fork() {
       const f = files[active];
       if (!f || !f.ro) return;
-      delete f.ro; noted.delete(f.id);
+      delete f.ro; delete f.chk;
       saveFiles(); updateUI();                        // updateUI also calls sync() (language list, Reset and the bar come back)
       toast(window.t("share.forked", "Forked: this tab is now yours to edit."));
       codeEl.focus();
@@ -13007,8 +13026,8 @@ box-shadow|Shadow
     btnFork.addEventListener("click", fork);
     btnRun.addEventListener("click", () => { run(); });
     btnX.addEventListener("click", () => {
-      if (problem) { problem = null; if (/^#share=/i.test(location.hash)) { try { history.replaceState(null, "", location.pathname + location.search); } catch {} } }
-      else if (files[active]) noted.delete(files[active].id);
+      if (problem) { problem = null; if (isShare(location.hash)) clearHash(); }
+      else if (files[active]) { delete files[active].chk; saveFiles(); }
       sync();
     });
     window.addEventListener("hashchange", () => { opening = opening.then(openFromHash); });
@@ -13018,19 +13037,29 @@ box-shadow|Shadow
     let link = "", seq = 0;
     try { const m = localStorage.getItem(MODE_KEY); if (m === "r" || m === "f") st.mode = m; } catch {}
     const nativeShare = () => typeof navigator.share === "function" && matchMedia("(pointer: coarse)").matches;
-    const HINT = { r: t("share.hint_ro", "Opens in a viewer. They can run the code but not change it, and can press Fork to get their own editable copy."), f: t("share.hint_fork", "Opens as a normal editable tab for them. Nothing they change reaches you.") };
+    const HINT = { get r() { return t("share.hint_ro", "Opens in a viewer. They can run the code but not change it, and can press Fork to get their own editable copy."); }, get f() { return t("share.hint_fork", "Opens as a normal editable tab for them. Nothing they change reaches you."); } };
     const press = (id, on) => { const b = $(id); b.setAttribute("aria-pressed", on ? "true" : "false"); };
     async function refreshDlg() {
       const my = ++seq;
       press("shScopeOne", st.scope === "one"); press("shScopeAll", st.scope === "all");
       press("shModeRo", st.mode === "r"); press("shModeFork", st.mode === "f");
       $("shModeHint").textContent = HINT[st.mode];
-      urlEl.hidden = true;
+      urlEl.hidden = true; warnEl.hidden = true; btnDl.hidden = true;
+      $("shStdin").hidden = !collect(st.scope).some((x) => x.i);
       link = ""; btnCopy.disabled = btnNative.disabled = true;
       sizeEl.textContent = t("share.building", "Building the link...");
       let url;
       try { url = await makeLink(st.scope, st.mode); }
-      catch (e) { console.error(e); if (my === seq) { sizeEl.textContent = t("share.build_failed", "Could not build the link."); } return; }
+      catch (e) {
+        if (my !== seq) return;
+        sizeEl.textContent = t("share.build_failed", "Could not build the link.");
+        if (e && e.shareCode === "big") {
+          warnEl.textContent = t("share.too_big", "This code is too big for a link (more than 2 MB). Download it as a file instead.");
+          btnDl.textContent = st.scope === "all" ? t("ui.download_all_as_zip", "Download all as zip") : t("ui.download_as_file", "Download as file");
+          warnEl.hidden = btnDl.hidden = false; btnDl.classList.add("primary");
+        } else console.error(e);
+        return;
+      }
       if (my !== seq) return;
       link = url;
       const n = url.length, long = n > MAX_LINK;
@@ -13079,7 +13108,7 @@ box-shadow|Shadow
     });
     btnNative.addEventListener("click", async () => {
       if (!link) return;
-      try { await navigator.share({ title: "Cronoff - shared code", text: "Code shared from Cronoff. Check it before you run it.", url: link }); dlg.close(); }
+      try { await navigator.share({ title: t("share.native_title", "Cronoff - shared code"), text: t("share.native_text", "Code shared from Cronoff. Check it before you run it."), url: link }); dlg.close(); }
       catch (e) { if (e && e.name === "AbortError") return; if (await copyText(link)) { dlg.close(); toast(window.t("out.copied", "Copied")); } else manual(); }
     });
     btnDl.addEventListener("click", () => {
@@ -13093,7 +13122,7 @@ box-shadow|Shadow
     setTimeout(() => { opening = opening.then(openFromHash); }, 0);   // after window.CronoffShare exists
     return {
       open: openDlg, sync, toast,
-      ran: (id) => { if (noted.delete(id)) sync(); },   // the tab was run: the "check it first" notice has done its job
+      ran: (id) => { const f = files.find((x) => x.id === id); if (f && f.chk) { delete f.chk; saveFiles(); sync(); } },   // the tab was run: the "check it first" notice has done its job
       // Phase 9: tabs that come from outside (a loaded Gist) open the way a shared link does, so they carry the "check it before you run it" notice. The same content again shows the tab that is already open.
       openTabs: (list) => { const t = list.map((x) => ({ n: x.name, c: x.code })); add({ v: 1, m: "f", a: 0, t }, fnv(JSON.stringify(t))); },
       _t: { codec: K, pack, unpack, makeLink, baseUrl },

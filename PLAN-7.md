@@ -44,6 +44,8 @@ Rules for every part: one new conversation and one branch per part. Full files, 
 ### 7d-4: share links and security
 - Share: disclose stdin, clear the hash, FNV-32 collision, sender cap, %-encoding, hardcoded text and paths.
 - Sandbox shared code, security headers in vercel.json, access code and serverUrl, preview/graphics permissions.
+- 4a (branch phase-7d-batch4, needs merge): all the Share items.
+- 4b (to do): all the security items.
 
 ## 7e: service worker, offline, speed
 - Precache about 21 MB: make lazy files lazy; waitUntil; network timeout; vendor versioning.
