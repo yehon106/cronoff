@@ -18,6 +18,10 @@
      "input": "",
      "expected": "Ada is 36"
     }
+   ],
+   "require": [
+    "\\bage\\s*=\\s*36\\b",
+    "\\bprint\\s*\\([^\\n]*\\bname\\b"
    ]
   },
   {
@@ -31,6 +35,9 @@
    ],
    "require": [
     "\\ba\\s*\\*\\s*b\\b"
+   ],
+   "forbid": [
+    "\\b38\\b"
    ]
   },
   {
@@ -45,6 +52,10 @@
    "require": [
     "\\.upper\\(\\)",
     "len\\("
+   ],
+   "forbidRaw": [
+    "PYTHON",
+    "\\bprint\\s*\\(\\s*6\\s*\\)"
    ]
   },
   {
@@ -62,6 +73,11 @@
     {
      "input": "Ada Lovelace",
      "expected": "Hello, Ada Lovelace!"
+    },
+    {
+     "input": "Noa",
+     "expected": "Hello, Noa!",
+     "hidden": true
     }
    ],
    "require": [
@@ -91,6 +107,16 @@
     {
      "input": "-100",
      "expected": "negative"
+    },
+    {
+     "input": "7",
+     "expected": "positive",
+     "hidden": true
+    },
+    {
+     "input": "-1",
+     "expected": "negative",
+     "hidden": true
     }
    ],
    "require": [
@@ -109,6 +135,9 @@
    "require": [
     "\\bfor\\b",
     "range\\("
+   ],
+   "forbidRaw": [
+    "\\bprint\\s*\\(\\s*([\"']|\\d)"
    ]
   },
   {
@@ -134,6 +163,11 @@
     {
      "input": "1000",
      "expected": "500500"
+    },
+    {
+     "input": "37",
+     "expected": "703",
+     "hidden": true
     }
    ],
    "require": [
@@ -159,6 +193,11 @@
     {
      "input": "10",
      "expected": "10\n9\n8\n7\n6\n5\n4\n3\n2\n1\nLiftoff!"
+    },
+    {
+     "input": "4",
+     "expected": "4\n3\n2\n1\nLiftoff!",
+     "hidden": true
     }
    ],
    "require": [
@@ -176,6 +215,10 @@
    ],
    "require": [
     "\\.append\\("
+   ],
+   "forbidRaw": [
+    "\\bprint\\s*\\(\\s*[\"']cherry",
+    "\\bprint\\s*\\(\\s*3\\s*\\)"
    ]
   },
   {
@@ -197,6 +240,16 @@
     {
      "input": "1 2 3 4 5 6 7 8 9 10",
      "expected": "10"
+    },
+    {
+     "input": "-7",
+     "expected": "-7",
+     "hidden": true
+    },
+    {
+     "input": "8 1 8",
+     "expected": "8",
+     "hidden": true
     }
    ],
    "require": [
@@ -225,6 +278,16 @@
     {
      "input": "12",
      "expected": "144"
+    },
+    {
+     "input": "25",
+     "expected": "625",
+     "hidden": true
+    },
+    {
+     "input": "-11",
+     "expected": "121",
+     "hidden": true
     }
    ],
    "require": [
@@ -250,6 +313,11 @@
     {
      "input": "7 0",
      "expected": "0"
+    },
+    {
+     "input": "12 12",
+     "expected": "144",
+     "hidden": true
     }
    ],
    "require": [
@@ -275,6 +343,11 @@
     {
      "input": "Bob",
      "expected": "27"
+    },
+    {
+     "input": "ann",
+     "expected": "unknown",
+     "hidden": true
     }
    ]
   },
@@ -297,6 +370,11 @@
     {
      "input": "the quick brown fox",
      "expected": "4\nthe-quick-brown-fox"
+    },
+    {
+     "input": "x y z w v",
+     "expected": "5\nx-y-z-w-v",
+     "hidden": true
     }
    ],
    "require": [
@@ -327,6 +405,16 @@
     {
      "input": "12a",
      "expected": "not a number"
+    },
+    {
+     "input": "0",
+     "expected": "number",
+     "hidden": true
+    },
+    {
+     "input": "1e3",
+     "expected": "not a number",
+     "hidden": true
     }
    ],
    "require": [
@@ -353,6 +441,11 @@
     {
      "input": "10",
      "expected": "[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]"
+    },
+    {
+     "input": "4",
+     "expected": "[1, 4, 9, 16]",
+     "hidden": true
     }
    ],
    "require": [
@@ -374,6 +467,11 @@
     {
      "input": "Bo",
      "expected": "Bo says woof!"
+    },
+    {
+     "input": "Max",
+     "expected": "Max says woof!",
+     "hidden": true
     }
    ],
    "require": [

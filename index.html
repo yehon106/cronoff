@@ -9,17 +9,26 @@
 <meta name="description" content="Cronoff runs Python, JavaScript, TypeScript, SQL, Lua, Ruby and C/C++ right in your browser. A free online code runner that also works offline. No sign-up needed.">
 <meta name="keywords" content="cronoff, python runner, run python online, online python compiler, code runner, online code editor, offline code editor, javascript runner, typescript runner, sql runner, lua runner, ruby runner, c++ runner">
 <meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cronoff.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://cronoff.vercel.app/">
+<link rel="alternate" hreflang="x-default" href="https://cronoff.vercel.app/">
+<meta property="og:url" content="https://cronoff.vercel.app/">
+<meta property="og:image" content="https://cronoff.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cronoff code runner">
+<meta name="twitter:image" content="https://cronoff.vercel.app/og-image.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cronoff">
 <meta property="og:title" content="Cronoff - Free Online Python Runner &amp; Code Editor">
 <meta property="og:description" content="Run Python, JavaScript, TypeScript, SQL, Lua, Ruby and C/C++ in your browser, online or offline. Free, no sign-up.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cronoff - Free Online Python Runner &amp; Code Editor">
 <meta name="twitter:description" content="Run Python and 8 more languages in your browser. Works offline. No sign-up.">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Cronoff","alternateName":["Cronoff Python Runner","Cronoff Code Runner","Python runner online"],"applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript and a modern browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"yehon106"},"description":"Free online code runner and editor. Runs Python, JavaScript, TypeScript, SQL, Lua, Ruby, C/C++, Scheme and Prolog in the browser and works offline."}
 </script>
-<link rel="manifest" href="/manifest.json">
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#14171c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -27,8 +36,9 @@
 <meta name="apple-mobile-web-app-title" content="Cronoff">
 <meta name="author" content="yehon106">
 <!-- Cronoff: made by yehon106 -->
-<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
-<link rel="apple-touch-icon" sizes="512x512" href="/icon-512.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <style>
   :root {
     --bg: #14171c; --bar: #1b1f26; --edit: #1d2128; --line: #2b313b;
@@ -265,6 +275,9 @@
   #coach .primary, #tpDlg .primary, #lsDlg .primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
   #coach p { margin: 6px 0; line-height: 1.5; }
   #coach code, .cCode { font: 12.5px ui-monospace, Menlo, Consolas, monospace; background: var(--bg); border-radius: 4px; padding: 0 4px; }
+  html[dir] #coach .cText p { unicode-bidi: isolate; }
+  #coach .cText code { direction: ltr; unicode-bidi: isolate; }
+  #coach .cText pre { direction: ltr; text-align: left; }
   .cCode { display: block; padding: 6px 10px; margin: 6px 0; white-space: pre; overflow-x: auto; }
   .cOk { color: var(--tok); font-weight: 700; } .cBad { color: var(--err); font-weight: 700; } .cNote { color: var(--muted); }
   @media (max-width: 700px) { #coach { max-height: 42vh; } }
@@ -887,6 +900,7 @@
 </head>
 <body>
 <header>
+  <h1 class="srOnly">Cronoff - free online Python and code runner</h1>
   <div class="brand"><span class="dot" aria-hidden="true"></span>Cronoff<small data-i18n="ui.code_runner_online_offline">Code runner &middot; online/offline</small></div>
   <span class="by" title="Made by yehon106" data-i18n-title="ui.made_by_yehon106">by yehon106</span>
   <select id="lang" aria-label="Language" title="Change language (renames the file extension)" data-i18n-title="ui.change_language_renames_the_file_extensi" data-i18n-aria-label="ui.language"><option value="" disabled hidden data-i18n="ui.language">Language</option></select>
@@ -1094,7 +1108,7 @@
 </div>
 <nav id="lyBar" aria-label="Panels" hidden data-i18n-aria-label="ui.panels"></nav>
 
-<noscript><main style="padding:24px;font-family:system-ui,sans-serif;color:#e3e8ef;background:#14171c"><h1>Cronoff - free online code runner</h1><p data-i18n="ui.cronoff_runs_python_javascript_typescrip">Cronoff runs Python, JavaScript, TypeScript, SQL, Lua, Ruby and C/C++ in your browser and works offline. It needs JavaScript turned on.</p><p><a href="/about.html" style="color:#19b5c8">About Cronoff</a> &middot; <a href="/python-runner.html" style="color:#19b5c8">Python runner</a></p></main></noscript>
+<noscript><main style="padding:24px;font-family:system-ui,sans-serif;color:#e3e8ef;background:#14171c"><h2>Cronoff - free online code runner</h2><p data-i18n="ui.cronoff_runs_python_javascript_typescrip">Cronoff runs Python, JavaScript, TypeScript, SQL, Lua, Ruby and C/C++ in your browser and works offline. It needs JavaScript turned on.</p><p><a href="/about.html" style="color:#19b5c8">About Cronoff</a> &middot; <a href="/python-runner.html" style="color:#19b5c8">Python runner</a></p></main></noscript>
 <dialog id="saDlg" aria-labelledby="saTitle">
   <h2 id="saTitle" data-i18n="ui.search_and_replace_in_all_tabs">Search and replace in all tabs</h2>
   <input type="text" id="saFind" placeholder="Find" aria-label="Find" autocomplete="off" data-i18n-placeholder="ui.find" data-i18n-aria-label="ui.find">
@@ -6381,7 +6395,7 @@ export function drawPickups(ctx) {
     if (!t || !Array.isArray(t.cases)) return null;
     const s = (x) => String(x == null ? "" : x).slice(0, 20000);
     const o = { limit: Math.max(1, Math.min(60, Math.round(Number(t.limit)) || 5)), cases: t.cases.slice(0, 50).filter((c) => c && typeof c === "object").map((c) => (c.hidden ? { input: s(c.input), expected: s(c.expected), hidden: true } : { input: s(c.input), expected: s(c.expected) })) };
-    if (Array.isArray(t.rules)) { const r = t.rules.slice(0, 10).filter((x) => x && typeof x.re === "string" && x.re.length < 200).map((x) => (x.not ? { re: x.re, msg: s(x.msg).slice(0, 200), not: true } : { re: x.re, msg: s(x.msg).slice(0, 200) })); if (r.length) o.rules = r; }
+    if (Array.isArray(t.rules)) { const r = t.rules.slice(0, 10).filter((x) => x && typeof x.re === "string" && x.re.length < 200).map((x) => Object.assign({ re: x.re, msg: s(x.msg).slice(0, 200) }, x.not ? { not: true } : {}, x.raw ? { raw: true } : {})); if (r.length) o.rules = r; }
     return o;
   }
   let files = [{ id: newFileId(), name: "main.py", code: DEFAULT_CODE, stdin: "" }], active = 0;
@@ -9969,8 +9983,8 @@ box-shadow|Shadow
   const instBtn = $("installBtn"), instDlg = $("instDlg");
   let installEvent = null;
   if (isApp || isDesktopApp || isAndroidApp) instBtn.hidden = true;      // already running as an app
-  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvent = e; });
-  window.addEventListener("appinstalled", () => { installEvent = null; instBtn.hidden = true; });
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvent = e; if (instDlg.open) $("instBrowser").hidden = false; });
+  window.addEventListener("appinstalled", () => { installEvent = null; instBtn.hidden = true; if (instDlg.open) instDlg.close(); });
   function installHelp() {
     const ua = navigator.userAgent;
     if (/Android/.test(ua)) return t("install.android", 'Android: press "Download for Android", open the file, and allow installing from this browser if Android asks. Or, for only a shortcut: browser menu, "Install app".');
@@ -12032,7 +12046,9 @@ box-shadow|Shadow
     // (see onMsg) instead of the console, so the console of the tab never changes. Lessons and challenges reuse it.
     const TESTS = (() => {
       const PKEY = "cronoff-progress", LIM = 5;
-      const UI_LANG = "en";   // the language of lesson and challenge text; English is the fallback until Phase 5 adds the picker
+      const CONTENT_LANGS = ["en", "he"];   // languages that have lesson and challenge text; any other falls back to English
+      const contentLang = () => { const l = window.CronoffI18n && window.CronoffI18n.lang; return CONTENT_LANGS.includes(l) ? l : "en"; };
+      const dirOf = (l) => (l === "he" ? "rtl" : "ltr");
       const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
       const progress = () => { try { const p = JSON.parse(localStorage.getItem(PKEY) || "null"); return { ch: (p && p.ch) || {}, ls: (p && p.ls) || {} }; } catch { return { ch: {}, ls: {} }; } };
       const saveProgress = (p) => { try { localStorage.setItem(PKEY, JSON.stringify(p)); } catch {} };
@@ -12049,7 +12065,7 @@ box-shadow|Shadow
         const a = exp.split("\n"), b = got.split("\n");
         if (a.length > 300 || b.length > 300) {
           let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
-          return [{ t: " ", s: "(" + i + " matching lines)" }].concat(i < a.length ? [{ t: "-", s: a[i] }] : [], i < b.length ? [{ t: "+", s: b[i] }] : []);
+          return [{ t: " ", s: t("tests.matching", "({n} matching lines)", { n: i }) }].concat(i < a.length ? [{ t: "-", s: a[i] }] : [], i < b.length ? [{ t: "+", s: b[i] }] : []);
         }
         const n = a.length, m = b.length, L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
         for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
@@ -12065,13 +12081,13 @@ box-shadow|Shadow
       }
       function drawDiff(box, exp, got) {
         const rows = lineDiff(exp, got), wrap = mk("div", "tDiff");
-        wrap.append(mk("div", "tKey", "- expected     + your output"));
+        wrap.append(mk("div", "tKey", t("tests.diff_key", "- expected     + your output")));
         let shown = 0;
         for (let i = 0; i < rows.length && shown < 60; i++) {
           if (rows[i].t === " " && i > 0 && i < rows.length - 1 && rows[i - 1].t === " " && rows[i + 1].t === " " && rows.length > 14) continue;   // long equal stretches are folded
-          wrap.append(mk("div", "tRow tRow" + (rows[i].t === " " ? "S" : rows[i].t === "-" ? "M" : "P"), (rows[i].t === " " ? "  " : rows[i].t + " ") + (rows[i].s === "" ? "(empty line)" : rows[i].s))); shown++;
+          wrap.append(mk("div", "tRow tRow" + (rows[i].t === " " ? "S" : rows[i].t === "-" ? "M" : "P"), (rows[i].t === " " ? "  " : rows[i].t + " ") + (rows[i].s === "" ? t("tests.empty_line", "(empty line)") : rows[i].s))); shown++;
         }
-        if (shown >= 60) wrap.append(mk("div", "tKey", "... more lines not shown"));
+        if (shown >= 60) wrap.append(mk("div", "tKey", t("tests.diff_more", "... more lines not shown")));
         box.append(wrap);
       }
 
@@ -12111,12 +12127,19 @@ box-shadow|Shadow
         res.limit = limit;
         return res;
       }
-      const stripComments = (k, code) => (k === "py" ? code.replace(/#.*$/gm, "") : code);
+      // What the lesson rules look at: Python code without comments; unless raw, without the text inside strings too (f-string {…} parts stay).
+      const PYTOK = /([rRbBuUfF]{0,2})("""[\s\S]*?"""|\'\'\'[\s\S]*?\'\'\'|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|#.*$/gm;
+      const bare = (k, code, raw) => (k !== "py" ? code : code.replace(PYTOK, (m, p, s) => {
+        if (s === undefined) return "";
+        if (raw) return m;
+        const q = s.startsWith('"""') || s.startsWith("\'\'\'") ? s.slice(0, 3) : s[0];
+        return p + q + (/f/i.test(p) ? (s.slice(q.length, -q.length).match(/\{[^{}]*\}/g) || []).join("") : "") + q;
+      }));
       function ruleProblems(f) {
         const t = f.tests, bad = [];
         if (!t || !t.rules) return bad;
-        const code = stripComments(langOf(f.name), codeOf(f));
-        for (const r of t.rules) { let hit = false; try { hit = new RegExp(r.re).test(code); } catch {} if (r.not ? hit : !hit) bad.push(r.msg); }
+        const k = langOf(f.name), code = codeOf(f);
+        for (const r of t.rules) { let hit = false; try { hit = new RegExp(r.re).test(bare(k, code, r.raw)); } catch {} if (r.not ? hit : !hit) bad.push(r.msg); }
         return bad;
       }
       // Runs every test of a tab one after the other. onStep(i, state) lets the screen follow along.
@@ -12135,7 +12158,7 @@ box-shadow|Shadow
         const rules = ruleProblems(f), all = results.length > 0 && results.every((x) => x.state === "pass") && !rules.length;
         return { results, rules, all, passed: results.filter((x) => x.state === "pass").length };
       }
-      const LABEL = { pass: "PASS", fail: "FAIL", error: "ERROR", timeout: "TIME LIMIT", stopped: "STOPPED", noload: "NOT RUN", running: "running..." };
+      const label = (st) => ({ pass: t("tests.state_pass", "PASS"), fail: t("tests.state_fail", "FAIL"), error: t("tests.state_error", "ERROR"), timeout: t("tests.state_timeout", "TIME LIMIT"), stopped: t("tests.state_stopped", "STOPPED"), noload: t("tests.state_noload", "NOT RUN"), running: t("tests.state_running", "running...") }[st] || st);
       function detail(box, c, res) {
         box.textContent = "";
         if (!res || res.state === "running") return;
@@ -12154,14 +12177,14 @@ box-shadow|Shadow
       function drawCases() {
         const f = files[active], t = testsOf(f, true), lock = locked(f), R = last[f.id] || [];
         listEl.textContent = "";
-        $("tpFor").textContent = f.name + (f.ch ? " \u00b7 challenge" : f.ls ? " \u00b7 lesson" : "");
+        $("tpFor").textContent = f.name + (f.ch ? " \u00b7 " + t("tests.kind_ch", "challenge") : f.ls ? " \u00b7 " + t("tests.kind_ls", "lesson") : "");
         $("tpLimit").value = t.limit || LIM; $("tpLimit").disabled = lock;
         $("tpAdd").disabled = $("tpFromIn").disabled = lock || t.cases.length >= 50;
         if (!t.cases.length) listEl.append(mk("p", "tNote", window.t("tests.none", "No tests yet. Press Add test, type what the program should read (Input) and what it should print (Expected output), then Run all tests.")));
         t.cases.forEach((c, i) => {
           const row = mk("div", "tpCase"), head = mk("div", "tpHead"), badge = mk("span", "tpBadge"), res = mk("div", "tpRes");
           head.append(mk("strong", "", (c.hidden ? window.t("tests.hidden_n", "Hidden test {n}", { n: i + 1 }) : window.t("tests.test_n", "Test {n}", { n: i + 1 }))), badge);
-          const st = R[i] && R[i].state; badge.textContent = st ? LABEL[st] + (R[i].ms ? " \u00b7 " + R[i].ms + " ms" : "") : ""; badge.className = "tpBadge " + (st || "");
+          const st = R[i] && R[i].state; badge.textContent = st ? label(st) + (R[i].ms ? " \u00b7 " + R[i].ms + " ms" : "") : ""; badge.className = "tpBadge " + (st || "");
           const one = mk("button", "", window.t("ui.run", "Run")); one.type = "button"; one.title = window.t("tests.run_one_title", "Run only this test");
           one.onclick = () => runSome([i]);
           head.append(mk("span", "tGrow"), one);
@@ -12183,7 +12206,11 @@ box-shadow|Shadow
         const f = files[active];
         if (busy) return;
         if (!testable()) { sumEl.textContent = window.t("tests.unsupported", "Tests work for languages that run in the browser (not HTML, CSS or server languages)."); return; }
-        const t = testsOf(f, true);
+        let t = testsOf(f, true);
+        if (locked(f)) {   // lessons and challenges: always the current tests and rules
+          const kind = f.ls ? "ls" : "ch", it = (await load(kind), find(kind, f.ls || f.ch));
+          if (it) { const all = idx.length === t.cases.length; t = f.tests = tests4(kind, it, t.limit); if (all) idx = t.cases.map((_, i) => i); else idx = idx.filter((i) => i < t.cases.length); }
+        }
         if (!t.cases.length) { sumEl.textContent = window.t("tests.add_first", "Add a test first."); return; }
         const keep = last[f.id] && last[f.id].length === t.cases.length ? last[f.id] : (last[f.id] = t.cases.map(() => null));
         $("tpRun").disabled = true; $("tpStop").disabled = false; sumEl.textContent = window.t("tests.running", "Running...");
@@ -12211,22 +12238,33 @@ box-shadow|Shadow
       /* ---- the lesson / challenge strip under the toolbar ---- */
       const coach = $("coach"), cBody = $("cBody"), cRes = $("cRes");
       const data = { ls: null, ch: null, lsT: null, chT: null };
-      const FILES = { ls: ["/lessons.json", "/lessons.", "lessons"], ch: ["/challenges.json", "/challenges.", "challenges"] };
+      const FILES = { ls: ["lessons.json", "lessons.", "lessons"], ch: ["challenges.json", "challenges.", "challenges"] };   // relative, so a copy in a sub-folder works
       async function getJson(u) { const r = await fetch(u); if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }
       async function load(kind) {
-        if (data[kind] && data[kind + "T"]) return true;
+        const lang = contentLang();
+        if (data[kind] && data[kind + "L"] === lang) return true;
         try {
           const f = FILES[kind];
-          const list = (await getJson(f[0]))[f[2]], good = list.filter((it) => validItem(kind, it));
-          if (good.length !== list.length) console.warn(f[2] + ": skipped " + (list.length - good.length) + " damaged entries");
-          data[kind] = good;
-          try { data[kind + "T"] = await getJson(f[1] + UI_LANG + ".json"); } catch { data[kind + "T"] = await getJson(f[1] + "en.json"); }
+          if (!data[kind]) {
+            const list = (await getJson(f[0]))[f[2]], seen = new Set();
+            const good = list.filter((it) => validItem(kind, it) && !seen.has(it.id) && seen.add(it.id));
+            if (good.length !== list.length) console.warn(f[2] + ": skipped " + (list.length - good.length) + " damaged entries");
+            data[kind + "Bad"] = list.length - good.length;
+            data[kind] = good;
+          }
+          const en = await getJson(f[1] + "en.json");
+          let loc = {}, failed = false;
+          if (lang !== "en") try { loc = await getJson(f[1] + lang + ".json"); } catch { failed = true; }
+          const out = {};
+          for (const id of Object.keys(en)) out[id] = Object.assign({}, en[id], loc[id], { lang: loc[id] ? lang : "en" });
+          data[kind + "T"] = out; data[kind + "L"] = failed ? "" : lang;   // "" = try the translation again next time
           return true;
         } catch { return false; }
       }
       const starterOf = (kind, it, ext) => { const s = kind === "ls" ? it.starter : it.starter && it.starter[ext]; return typeof s === "string" ? s : null; };   // lessons: a string. Challenges: { py, js }
       const validItem = (kind, it) => !!it && typeof it.id === "string" && /^[a-z0-9-]{1,40}$/.test(it.id) && starterOf(kind, it, "py") !== null && (kind === "ls" || starterOf(kind, it, "js") !== null) &&
-        Array.isArray(it.tests) && it.tests.length > 0 && it.tests.every((c) => c && typeof c.input === "string" && typeof c.expected === "string");
+        Array.isArray(it.tests) && it.tests.length > 0 && it.tests.every((c) => c && typeof c.input === "string" && typeof c.expected === "string") &&
+        [].concat(it.require || [], it.forbid || [], it.forbidRaw || []).every((re) => { try { new RegExp(re); return true; } catch { return false; } });
       function setTabCode(f, code) {
         f.code = code;
         for (let n = 0; n < 2; n++) if (files[pane[n]] === f) loadPane(n, true);
@@ -12247,6 +12285,7 @@ box-shadow|Shadow
           }
         });
       }
+      const levelName = (l) => ({ easy: t("ui.easy", "Easy"), medium: t("ui.medium", "Medium"), hard: t("ui.hard", "Hard") }[l] || l);
       let shownFor = "", hintOn = false;
       function coachSync() {
         const f = files[active], kind = f.ls ? "ls" : f.ch ? "ch" : "";
@@ -12262,15 +12301,22 @@ box-shadow|Shadow
           const id = f.ls || f.ch, it = find(kind, id), tx = text(kind, id);
           const list = data[kind] || [], n = list.findIndex((x) => x.id === id) + 1;
           $("cTitle").textContent = (kind === "ls" ? t("coach.lesson_n", "Lesson {n} of {total}: ", { n: n, total: list.length }) : t("coach.challenge", "Challenge: ")) + (ok ? tx.title : id);
-          $("cMeta").textContent = kind === "ch" && it ? it.level : "";
+          $("cMeta").textContent = kind === "ch" && it ? levelName(it.level) : "";
           cBody.textContent = "";
           if (!ok) { cBody.append(mk("p", "", t("coach.no_text", "Could not load the text. Connect once, then it works offline."))); }
-          else if (kind === "ls") {
-            const b = mk("div"); blocks(b, tx.body); cBody.append(b);
-            const task = mk("p", "cTask"); task.append(mk("strong", "", t("coach.task", "Your task: ")), document.createTextNode(tx.task)); cBody.append(task);
-            const hint = mk("p", "cHint", t("coach.hint_text", "Hint: {hint}", { hint: tx.hint })); hint.id = "cHintP"; hint.hidden = true; cBody.append(hint);
-          } else { const b = mk("div"); blocks(b, tx.text + "\n\nRead the input with " + (langOf(f.name) === "js" ? "`prompt()` and print with `console.log`." : "`input()` and print with `print`.") + " Print only the answer, no extra words. The first two tests are shown; the others are hidden."); cBody.append(b); }
-          $("cHint").hidden = kind !== "ls";
+          else {
+            const b = mk("div", "cText"); b.dir = dirOf(tx.lang); b.lang = tx.lang;
+            blocks(b, kind === "ls" ? tx.body : tx.text); cBody.append(b);
+            if (kind === "ls") { const task = mk("p", "cTask"); task.append(mk("strong", "", t("coach.task", "Your task: ")), mk("bdi", "", tx.task)); b.append(task); }
+            if (tx.hint) { const hint = mk("p", "cHint", t("coach.hint_text", "Hint: {hint}", { hint: tx.hint })); hint.id = "cHintP"; hint.hidden = true; b.append(hint); }
+            if (kind === "ch") {
+              const how = mk("div", "cText"); how.dir = window.CronoffI18n ? window.CronoffI18n.dir() : "ltr";
+              blocks(how, langOf(f.name) === "js" ? t("coach.read_js", "Read the input with `prompt()` and print with `console.log`. Print only the answer, no extra words. The first two tests are shown; the others are hidden.")
+                : t("coach.read_py", "Read the input with `input()` and print with `print`. Print only the answer, no extra words. The first two tests are shown; the others are hidden."));
+              cBody.append(how);
+            }
+          }
+          $("cHint").hidden = !ok || !tx.hint;
           $("cReset").hidden = !ok || !it || !!f.ro;
           if (it && !f.ro && f.code.trim() === "undefined") setTabCode(f, starterOf(kind, it, langOf(f.name) === "js" ? "js" : "py"));   // repairs tabs broken by the old bug
           $("cNext").hidden = true;
@@ -12286,7 +12332,7 @@ box-shadow|Shadow
         if (!o) return;
         const bad = o.results.filter((x) => x.state !== "pass");
         cRes.append(mk("p", o.all ? "cOk" : "cBad", t("tests.passed", "{n} of {total} tests passed", { n: o.passed, total: o.results.length }) + "."));
-        o.rules.forEach((m) => cRes.append(mk("p", "cBad", m)));
+        o.rules.forEach((m) => { const p = mk("p", "cBad", m); p.dir = "auto"; cRes.append(p); });
         const first = bad[0];
         if (first) { const c = f.tests.cases[o.results.indexOf(first)], box = mk("div"); cRes.append(box); if (c) { cRes.insertBefore(mk("p", "cNote", t("coach.first_fail", "First failing test: ") + (first.hidden ? t("coach.hidden_test", "a hidden test") : t("coach.input", "Input") + " \u2066" + JSON.stringify(c.input) + "\u2069")), box); } detail(box, c || {}, first); }
       }
@@ -12320,9 +12366,14 @@ box-shadow|Shadow
       new MutationObserver(coachSync).observe(tabsEl, { childList: true, subtree: true });
 
       /* ---- open a lesson / challenge in a NEW tab (an existing tab of the same one is reused, never overwritten) ---- */
-      const tests4 = (kind, it, limit) => ({ limit: limit || LIM, cases: it.tests.map((c) => ({ input: c.input, expected: c.expected, hidden: c.hidden ? true : undefined })),
-        rules: [].concat((it.require || []).map((re, i) => ({ re, msg: (text("ls", it.id).needs || [])[i] || "Your code is missing something this lesson asks for." })),
-                                                (it.forbid || []).map((re, i) => ({ re, not: true, msg: (text("ls", it.id).avoid || [])[i] || "Your code uses something this lesson asks you not to use." }))) });
+      const tests4 = (kind, it, limit) => {
+        const tx = text(kind, it.id);
+        const rules = (list, msgs, extra, fallback) => (list || []).map((re, i) => Object.assign({ re, msg: (msgs || [])[i] || fallback }, extra));
+        const missing = t("rules.missing", "Your code is missing something this lesson asks for.");
+        const banned = t("rules.banned", "Your code uses something this lesson asks you not to use.");
+        return { limit: limit || LIM, cases: it.tests.map((c) => ({ input: c.input, expected: c.expected, hidden: c.hidden ? true : undefined })),
+          rules: [].concat(rules(it.require, tx.needs, {}, missing), rules(it.forbid, tx.avoid, { not: true }, banned), rules(it.forbidRaw, tx.avoidRaw, { not: true, raw: true }, banned)) };
+      };
       function openLesson(id) {
         load("ls").then((ok) => {
           const it = find("ls", id); if (!ok || !it) return;
@@ -12350,14 +12401,14 @@ box-shadow|Shadow
           shownFor = ""; switchTo(i); coachSync();
         });
       }
-      if (window.CronoffI18n) window.CronoffI18n.onChange(() => { shownFor = ""; coachSync(); if ($("tpDlg").open) $("tpDlg").close(); if ($("lsDlg").open) drawLessons(); if ($("chDlg").open) drawChallenges(); });
+      if (window.CronoffI18n) window.CronoffI18n.onChange(() => { shownFor = ""; coachSync(); if ($("tpDlg").open) $("tpDlg").close(); if ($("lsDlg").open) load("ls").then((ok) => ok && drawLessons()); if ($("chDlg").open) load("ch").then((ok) => ok && drawChallenges()); });
       function drawLessons() {
         const box = $("lsList"), p = progress().ls, list = data.ls || [];
         box.textContent = "";
         let nextId = "";
         list.forEach((it, i) => {
           const b = mk("button"), tx = text("ls", it.id); b.type = "button";
-          b.append(mk("span", "", (i + 1) + ". " + tx.title), mk("small", "", p[it.id] ? "\u2713 done" : ""));
+          b.dir = dirOf(tx.lang); b.append(mk("span", "", (i + 1) + ". " + tx.title), mk("small", "", p[it.id] ? t("ls.done_mark", "\u2713 done") : ""));
           if (!p[it.id] && !nextId) nextId = it.id;
           b.onclick = () => openLesson(it.id); box.append(b);
         });
@@ -12368,6 +12419,7 @@ box-shadow|Shadow
       async function openLessons() {
         $("lsMsg").textContent = ""; $("lsDlg").showModal();
         if (!(await load("ls"))) { $("lsMsg").textContent = window.t("ls.load_failed", "Could not load the lessons. Connect once, then they work offline."); return; }
+        if (data.lsBad) $("lsMsg").textContent = t("ls.damaged", "{n} damaged entries were skipped.", { n: data.lsBad });
         drawLessons();
       }
       function drawChallenges() {
@@ -12377,9 +12429,9 @@ box-shadow|Shadow
           const tx = text("ch", it.id);
           if (lv && it.level !== lv) continue;
           if (hide && p[it.id]) continue;
-          if (q && !(tx.title + " " + tx.text + " " + it.level).toLowerCase().includes(q)) continue;
+          if (q && !(tx.title + " " + tx.text + " " + it.level + " " + levelName(it.level)).toLowerCase().includes(q)) continue;
           const b = mk("button"); b.type = "button";
-          b.append(mk("span", "", (p[it.id] ? "\u2713 " : "") + tx.title), mk("small", "", it.level));
+          b.dir = dirOf(tx.lang); b.append(mk("span", "", (p[it.id] ? "\u2713 " : "") + tx.title), mk("small", "", levelName(it.level)));
           b.onclick = () => openChallenge(it.id, $("chLang").value); box.append(b);
         }
         if (list.length && !box.firstChild) box.textContent = t("ch.none", "No challenges match. Change the search or the filters.");
@@ -12388,6 +12440,7 @@ box-shadow|Shadow
       async function openChallenges() {
         $("chMsg").textContent = ""; $("chDlg").showModal();
         if (!(await load("ch"))) { $("chMsg").textContent = window.t("ch.load_failed", "Could not load the challenges. Connect once, then they work offline."); return; }
+        if (data.chBad) $("chMsg").textContent = t("ls.damaged", "{n} damaged entries were skipped.", { n: data.chBad });
         drawChallenges();
       }
       $("lsBtn").onclick = openLessons; $("lsClose").onclick = () => $("lsDlg").close();
