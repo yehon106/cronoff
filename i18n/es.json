@@ -842,5 +842,7 @@
  "rules.banned": "Tu código usa algo que esta lección pide no usar.",
  "ls.done_mark": "✓ hecho",
  "ls.damaged": "Se omitieron {n} entradas dañadas.",
- "coach.read_py": "Lee la entrada con `input()` e imprime con `print`. Imprime solo la respuesta, sin palabras de más. Las dos primeras pruebas se muestran; las demás están ocultas."
+ "coach.read_py": "Lee la entrada con `input()` e imprime con `print`. Imprime solo la respuesta, sin palabras de más. Las dos primeras pruebas se muestran; las demás están ocultas.",
+ "cmd.backupSave": "Hacer copia de todas las pestañas",
+ "cmd.backupLoad": "Restaurar desde una copia"
 }

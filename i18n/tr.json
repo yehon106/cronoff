@@ -842,5 +842,7 @@
  "rules.banned": "Kodunuz bu dersin kullanmamanızı istediği bir şey kullanıyor.",
  "ls.done_mark": "✓ tamam",
  "ls.damaged": "{n} bozuk kayıt atlandı.",
- "coach.read_py": "Girdiyi `input()` ile okuyun ve `print` ile yazdırın. Yalnızca cevabı yazdırın, fazladan kelime olmasın. İlk iki test gösterilir, diğerleri gizlidir."
+ "coach.read_py": "Girdiyi `input()` ile okuyun ve `print` ile yazdırın. Yalnızca cevabı yazdırın, fazladan kelime olmasın. İlk iki test gösterilir, diğerleri gizlidir.",
+ "cmd.backupSave": "Tüm sekmeleri yedekle",
+ "cmd.backupLoad": "Yedekten geri yükle"
 }

@@ -842,5 +842,7 @@
  "rules.banned": "Votre code utilise quelque chose que la leçon demande d’éviter.",
  "ls.done_mark": "✓ fait",
  "ls.damaged": "{n} entrées endommagées ont été ignorées.",
- "coach.read_py": "Lisez l’entrée avec `input()` et affichez avec `print`. Affichez seulement la réponse, sans mots en plus. Les deux premiers tests sont visibles ; les autres sont cachés."
+ "coach.read_py": "Lisez l’entrée avec `input()` et affichez avec `print`. Affichez seulement la réponse, sans mots en plus. Les deux premiers tests sont visibles ; les autres sont cachés.",
+ "cmd.backupSave": "Sauvegarder tous les onglets",
+ "cmd.backupLoad": "Restaurer une sauvegarde"
 }

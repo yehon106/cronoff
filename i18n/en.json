@@ -842,5 +842,7 @@
  "cmd.saveVersion": "Save Version",
  "cmd.history": "Open History",
  "cmd.syncNow": "Sync Now",
- "cmd.files": "Toggle Files sidebar"
+ "cmd.files": "Toggle Files sidebar",
+ "cmd.backupSave": "Back up all tabs",
+ "cmd.backupLoad": "Restore from backup"
 }
