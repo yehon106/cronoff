@@ -477,6 +477,143 @@
    "require": [
     "self\\.name"
    ]
+  },
+  {
+   "id": "sets",
+   "starter": "words = input().split()\n# print how many different words there are\n",
+   "tests": [
+    {
+     "input": "a b a",
+     "expected": "2"
+    },
+    {
+     "input": "x",
+     "expected": "1"
+    },
+    {
+     "input": "q w e q w",
+     "expected": "3",
+     "hidden": true
+    }
+   ],
+   "require": [
+    "set\\("
+   ]
+  },
+  {
+   "id": "sorting",
+   "starter": "nums = list(map(int, input().split()))\n# print the numbers from smallest to largest\n",
+   "tests": [
+    {
+     "input": "3 1 2",
+     "expected": "1 2 3"
+    },
+    {
+     "input": "5",
+     "expected": "5"
+    },
+    {
+     "input": "10 -1 10",
+     "expected": "-1 10 10",
+     "hidden": true
+    }
+   ],
+   "require": [
+    "sorted\\(|\\.sort\\("
+   ]
+  },
+  {
+   "id": "counting",
+   "starter": "s = input()\ncounts = {}\n# count each letter, then print the most common one\n",
+   "tests": [
+    {
+     "input": "banana",
+     "expected": "a"
+    },
+    {
+     "input": "zzz",
+     "expected": "z"
+    },
+    {
+     "input": "abcb",
+     "expected": "b",
+     "hidden": true
+    }
+   ],
+   "require": [
+    "for\\b|max\\(|Counter"
+   ]
+  },
+  {
+   "id": "recursion",
+   "starter": "def fact(n):\n    pass\n\nprint(fact(int(input())))\n",
+   "tests": [
+    {
+     "input": "5",
+     "expected": "120"
+    },
+    {
+     "input": "1",
+     "expected": "1"
+    },
+    {
+     "input": "7",
+     "expected": "5040",
+     "hidden": true
+    }
+   ],
+   "require": [
+    "def\\s+fact",
+    "fact\\([\\s\\S]*fact\\([\\s\\S]*fact\\("
+   ]
+  },
+  {
+   "id": "stack",
+   "starter": "s = input()\n# print yes if the brackets are balanced, otherwise no\n",
+   "tests": [
+    {
+     "input": "(())",
+     "expected": "yes"
+    },
+    {
+     "input": "(()",
+     "expected": "no"
+    },
+    {
+     "input": ")(",
+     "expected": "no",
+     "hidden": true
+    },
+    {
+     "input": "()()",
+     "expected": "yes"
+    }
+   ],
+   "require": [
+    "for\\b|while\\b"
+   ]
+  },
+  {
+   "id": "primes",
+   "starter": "n = int(input())\n# print all primes up to n\n",
+   "tests": [
+    {
+     "input": "10",
+     "expected": "2 3 5 7"
+    },
+    {
+     "input": "2",
+     "expected": "2"
+    },
+    {
+     "input": "20",
+     "expected": "2 3 5 7 11 13 17 19",
+     "hidden": true
+    }
+   ],
+   "require": [
+    "for\\b|while\\b"
+   ]
   }
  ]
 }

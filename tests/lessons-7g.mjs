@@ -23,6 +23,12 @@ const solutions = {
   "try-except": 'try:\n    int(input())\n    print("number")\nexcept ValueError:\n    print("not a number")',
   comprehension: "n = int(input())\nprint([i * i for i in range(1, n + 1)])",
   classes: 'class Dog:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        print(f"{self.name} says woof!")\nDog(input()).speak()',
+  "sets": "words = input().split()\nprint(len(set(words)))",
+  "sorting": "nums = list(map(int, input().split()))\nprint(*sorted(nums))",
+  "counting": "s = input()\nprint(max(s, key=s.count))",
+  "recursion": "def fact(n):\n    return 1 if n <= 1 else n * fact(n - 1)\nprint(fact(int(input())))",
+  "stack": "s = input()\nd = 0\nfor c in s:\n    d += 1 if c == \"(\" else -1\n    if d < 0:\n        break\nprint(\"yes\" if d == 0 else \"no\")",
+  "primes": "n = int(input())\nprint(*[i for i in range(2, n + 1) if all(i % j for j in range(2, i))])",
 };
 const problems = (l, code) => [].concat((l.require || []).filter((re) => !new RegExp(re).test(bare("py", code))),
   (l.forbid || []).filter((re) => new RegExp(re).test(bare("py", code))), (l.forbidRaw || []).filter((re) => new RegExp(re).test(bare("py", code, true))));

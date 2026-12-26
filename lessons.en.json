@@ -176,5 +176,54 @@
   "needs": [
    "Use self.name."
   ]
+ },
+ "sets": {
+  "title": "Sets",
+  "body": "A `set` keeps each value only once.\n\n```\nlen(set([1, 1, 2]))  # 2\n```",
+  "task": "Read a line of words and print how many different words it has.",
+  "needs": [
+   "Use what this lesson teaches."
+  ]
+ },
+ "sorting": {
+  "title": "Sorting",
+  "body": "`sorted(x)` returns a new list in order. `print(*x)` prints items with spaces.",
+  "task": "Print the numbers from smallest to largest, separated by spaces.",
+  "needs": [
+   "Use what this lesson teaches."
+  ]
+ },
+ "counting": {
+  "title": "Counting",
+  "body": "A dictionary can count: `counts[c] = counts.get(c, 0) + 1`.",
+  "task": "Print the letter that appears most often (there is exactly one).",
+  "needs": [
+   "Use what this lesson teaches."
+  ]
+ },
+ "recursion": {
+  "title": "Recursion",
+  "body": "A function can call itself. It needs a case that stops.",
+  "task": "Write `fact(n)` so that it calls itself and returns 1·2·…·n.",
+  "needs": [
+   "Use what this lesson teaches.",
+   "Use what this lesson teaches."
+  ]
+ },
+ "stack": {
+  "title": "Stacks",
+  "body": "A stack is last in, first out: `append` adds and `pop` removes. It helps match brackets.",
+  "task": "Print `yes` if the round brackets are balanced, otherwise `no`.",
+  "needs": [
+   "Use what this lesson teaches."
+  ]
+ },
+ "primes": {
+  "title": "Prime numbers",
+  "body": "A prime has no divisor except 1 and itself. `%` gives the remainder.",
+  "task": "Print all primes from 2 to n, separated by spaces.",
+  "needs": [
+   "Use what this lesson teaches."
+  ]
  }
 }
