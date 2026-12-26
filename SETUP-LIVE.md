@@ -7,6 +7,10 @@ Two or more people edit **one tab** together and see each other's cursors. Press
 - **Anyone with the link can join and change the code.** The link holds a secret that never goes to any server (it is after the `#`). Send it only to people you trust, and check the code before you run it. **Leave** ends it for you; the tab stays as an ordinary tab with the code you have.
 - One live tab at a time, up to 8 people. The tab name travels once, when someone joins. Input (stdin), Run output and other tabs are not shared. A reload ends the session on that device (the tab keeps its code).
 
+- **Guests can only view** (chosen before starting): only the host's text is accepted.
+- **Time limit** (none, 1, 4 or 8 hours) and **Close for everyone** end the session; the code stays in each tab.
+- **Host rejoin:** after a reload, press **Rejoin your live session** (same browser, within 12 hours). **Leave** forgets it; guests stay connected to each other.
+- These controls protect the host's copy. There is no server to enforce them, so a modified app could still send other guests fake text or notices.
 - **Privacy:** others in the session can see your IP address. The free relays see your IP address, a hashed room name and the time. Edits from others are saved in your tab and, if cloud sync is on, uploaded to your account.
 - If nobody answers, or the direct connection fails, the bar shows **Retry**. No TURN server is used, so some networks cannot connect.
 
