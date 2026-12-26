@@ -76,7 +76,7 @@ Rules for every part: one new conversation and one branch per part. Full files, 
 - Tests: all 15 scripts in `tests/` pass. `live-7b` "full room" is flaky: in 6 isolated tries it passed 2 on main and 4 on this branch.
 - Left: check on a real phone and tablet after deploy. Fix the flaky full-room refusal in `collab.js` (a third person can stay on "Looking for...").
 
-## 7g: lessons, challenges, meta (branch phase-7g, needs merge, v52)
+## 7g: lessons, challenges, meta (DONE: merged, PR #29, merge 2d13710, live v52)
 - Hebrew text for all 18 lessons and 31 challenges (lessons.he.json, challenges.he.json). Other languages fall back to English. To add one: translate both files, add the code to CONTENT_LANGS in index.html (and to dirOf if right-to-left), add the files to sw.js.
 - Coach, test labels and diff strings translated (20 languages). Right-to-left text for Hebrew content; code stays left-to-right.
 - Damaged entries are reported on screen. Lesson rules ignore text inside strings; literal-answer printing blocked; hidden lesson tests added.
@@ -85,10 +85,13 @@ Rules for every part: one new conversation and one branch per part. Full files, 
 - Test: `tests/lessons-7g.mjs` (desktop + Pixel 7).
 - Left: per-language hreflang needs one URL per language (7i). Hebrew text not reviewed by a person. Real-phone install not checked. `collab` and `live-7b` tests not run for 7g (missing module in the build environment).
 
-## 7h: upgrades 1-3
-- Daily streak, daily challenge, score.
-- Learning path with more lessons and levels.
-- Share results, friend competition, native share button for the live link.
+## 7h: upgrades 1-3 (branch phase-7h, v53, needs merge)
+- Progress window (`progress.js`): score, day streak, daily challenge (same for everyone on a date).
+- Learning path in 3 levels; 6 new lessons (24 total, English and Hebrew).
+- Share results, friend table via `#vs=` links, native share button for https://cronoff.vercel.app/ (copy link where unsupported).
+- No server: scores are self-reported and can be faked. The "Reset progress" button also clears streak and friends.
+- Test: `tests/progress-7h.mjs` (desktop + Pixel 7).
+- Left: new window text is English and Hebrew only (18 other languages show English); Hebrew not reviewed by a person; real-phone share sheet not checked.
 
 ## 7i: upgrades 4-6
 - Sync/backup across domains and devices without a required account.

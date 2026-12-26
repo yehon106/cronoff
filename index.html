@@ -12052,7 +12052,7 @@ box-shadow|Shadow
       const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
       const progress = () => { try { const p = JSON.parse(localStorage.getItem(PKEY) || "null"); return { ch: (p && p.ch) || {}, ls: (p && p.ls) || {} }; } catch { return { ch: {}, ls: {} }; } };
       const saveProgress = (p) => { try { localStorage.setItem(PKEY, JSON.stringify(p)); } catch {} };
-      const markDone = (kind, id) => { const p = progress(); if (p[kind][id]) return false; p[kind][id] = Date.now(); saveProgress(p); return true; };
+      const markDone = (kind, id) => { const p = progress(); window.dispatchEvent(new CustomEvent("cronoff-solved", { detail: { kind, id } })); if (p[kind][id]) return false; p[kind][id] = Date.now(); saveProgress(p); return true; };
       const testable = () => { const k = curKey(); return !!(k && LANGS[k] && !LANGS[k].remote && !LANGS[k].preview && !LANGS[k].assets); };
       const norm = (s) => String(s || "").replace(/\r\n?/g, "\n").split("\n").map((l) => l.replace(/\s+$/, "")).join("\n").replace(/\n+$/, "");
       const testsOf = (f, make) => { if (!f.tests && make) f.tests = { limit: LIM, cases: [] }; return f.tests; };
@@ -12448,10 +12448,10 @@ box-shadow|Shadow
       for (const id of ["chSearch", "chLevel", "chHide"]) $(id).addEventListener("input", drawChallenges);
       $("chReset").onclick = async () => {
         const ok = typeof uiConfirm === "function" ? await uiConfirm(t("ch.reset_text", "Your solved challenges and finished lessons on this device will be forgotten."), t("ch.reset_title", "Reset progress?"), t("ui.reset", "Reset"), true) : true;
-        if (!ok) return; saveProgress({ ch: {}, ls: {} }); drawChallenges(); if ($("lsDlg").open) drawLessons(); coachSync(); const f = files[active]; if (f.ls || f.ch) coachResult(f);
+        if (!ok) return; saveProgress({ ch: {}, ls: {} }); try { localStorage.removeItem("cronoff-meta"); } catch {} drawChallenges(); if ($("lsDlg").open) drawLessons(); coachSync(); const f = files[active]; if (f.ls || f.ch) coachResult(f);
       };
       coachSync();
-      return { openTests, runAll: () => $("tpRun").click(), openLessons, openChallenges, check, testable, inCoach: () => { const f = files[active]; return !!(f.ls || f.ch); }, hasCases: () => { const t = files[active].tests; return !!(t && t.cases.length); }, run: () => { openTests(); setTimeout(() => $("tpRun").click(), 0); } };
+      return window.CronoffTests = { openLesson, openChallenge, openTests, runAll: () => $("tpRun").click(), openLessons, openChallenges, check, testable, inCoach: () => { const f = files[active]; return !!(f.ls || f.ch); }, hasCases: () => { const t = files[active].tests; return !!(t && t.cases.length); }, run: () => { openTests(); setTimeout(() => $("tpRun").click(), 0); } };
     })();
 
     /* ----- the commands ----- */
@@ -13497,6 +13497,7 @@ box-shadow|Shadow
   }
 </script>
 <script src="/github.js" defer></script>
+<script src="/progress.js" defer></script>
 <script src="collab.js" defer></script>
 </body>
 </html>
