@@ -33,7 +33,9 @@
   const ALPHA = "abcdefghijklmnopqrstuvwxyz234567";
   const COLORS = ["#e6194b", "#3b8c3a", "#3a6fe0", "#d9730d", "#9b2fb5", "#0a8a8a", "#a8651f", "#c2185b", "#5c6bc0", "#00838f"];
   const LINK_RE = /^#live=([a-z2-7]{16})\.([a-z2-7]{16})$/i;
-  const MSG_SV = 0, MSG_UPDATE = 1, MSG_AWARE = 2, MSG_HELLO = 3, MSG_FULL = 4;
+  const MSG_SV = 0, MSG_UPDATE = 1, MSG_AWARE = 2, MSG_HELLO = 3, MSG_FULL = 4, MSG_ROOM = 5;
+  const HOST_KEY = "cronoff-live-host";        // the hosted session, kept so a reload can rejoin it
+  const REJOIN_MS = 12 * 60 * 60 * 1000;
 
   let S = null;            // the one live session (one tab at a time), or null
   let libPromise = null;
@@ -55,6 +57,49 @@
   };
   const linkOf = (s) => H.baseUrl() + "#live=" + s.roomId + "." + s.pass;
   const T = () => H.S();
+
+  /* ---------- room rules (view only, end time) and host rejoin ---------- */
+  const locked = () => !!S && S.role === "guest" && S.ro;
+  const roomInfo = (closed) => new TextEncoder().encode(JSON.stringify({ ro: S.ro, left: S.end ? Math.max(1, S.end - Date.now()) : 0, closed: !!closed }));
+  const forgetHost = () => { try { localStorage.removeItem(HOST_KEY); } catch {} };
+  function savedHost() {
+    try {
+      const o = JSON.parse(localStorage.getItem(HOST_KEY) || "null");
+      if (o && Date.now() - o.at < REJOIN_MS && (!o.end || Date.now() < o.end) && H.find(o.fid) && parseLink("#live=" + o.roomId + "." + o.pass)) return o;
+      if (o) forgetHost();
+    } catch {}
+    return null;
+  }
+  // the whole Yjs state is kept, not only the text: a fresh document would double the text for guests who stayed
+  function saveHost() {
+    if (!S || S.role !== "host") return;
+    const text = S.ytext.toString();
+    if (text === S.savedText && Date.now() - S.savedAt < 60000) return;
+    try {
+      const u = S.lib.Y.encodeStateAsUpdate(S.ydoc);
+      let bin = "";
+      for (let i = 0; i < u.length; i += 32768) bin += String.fromCharCode.apply(null, u.subarray(i, i + 32768));
+      localStorage.setItem(HOST_KEY, JSON.stringify({ roomId: S.roomId, pass: S.pass, fid: S.fid, ro: S.ro, end: S.end, at: Date.now(), doc: btoa(bin) }));
+      S.savedText = text; S.savedAt = Date.now();
+    } catch { forgetHost(); }   // storage full: no rejoin, never an old copy
+  }
+  function endSession(key) {   // closed by the host or out of time: the text stays in the tab
+    if (!S) return;
+    if (S.role === "host") broadcast(MSG_ROOM, roomInfo(true));
+    leave({ silent: true });
+    if ($("liveDlg").open) $("liveDlg").close();
+    H.toast(note(key));
+  }
+  // another browser tab of this app may still be hosting it
+  async function hostedElsewhere() {
+    try { return (await navigator.locks.query()).held.some((l) => l.name === HOST_KEY); } catch { return false; }
+  }
+  async function resumeHost() {
+    const o = savedHost();
+    if (!o || (await hostedElsewhere())) { forgetBox(); return say(note("gone"), true); }
+    await begin("host", o.roomId, o.pass, myName(), { resume: o });
+  }
+  function forgetBox() { $("lvBackRow").style.display = "none"; }
 
   /* ---------- the libraries (Yjs, y-protocols, Trystero), loaded when first needed ---------- */
   function loadLib() {
@@ -112,6 +157,7 @@
     }
     S.links.set(key, { nonce, cid, host: !!isHost });
     if (S.refused.has(nonce)) { if (S.role === "host") sendTo(r, peerId, MSG_FULL, new Uint8Array(0)); return false; }
+    if (S.role === "host") sendTo(r, peerId, MSG_ROOM, roomInfo());   // before any text
     if (!known) greet(r, peerId);
     return true;
   }
@@ -162,9 +208,16 @@
         if (typeof h.n === "string" && h.n.length === 16 && Number.isInteger(h.c)) claim(r, peerId, h.n, h.c, h.h);
       } else if (type === MSG_FULL) {
         if (S.role === "guest" && (!p || p.host)) fail(T().err_full, true);
+      } else if (type === MSG_ROOM) {
+        if (S.role !== "guest" || !p || !p.host) return;
+        const o = JSON.parse(new TextDecoder().decode(body.subarray(0, 200)));
+        if (o.closed) return endSession("closed");
+        S.ro = !!o.ro; S.end = o.left > 0 ? Date.now() + o.left : 0;
+        render();
       } else if (type === MSG_SV) {
-        sendTo(r, peerId, MSG_UPDATE, L.Y.encodeStateAsUpdate(S.ydoc, body));
+        if (!locked()) sendTo(r, peerId, MSG_UPDATE, L.Y.encodeStateAsUpdate(S.ydoc, body));
       } else if (type === MSG_UPDATE) {
+        if (S.ro && !(S.role === "guest" && p && p.host)) return;   // view only: the text comes from the host alone
         S.synced = true;
         L.Y.applyUpdate(S.ydoc, body, { remote: true, key });
         if (S.ytext.length > HARD_CHARS) fail(T().err_big);
@@ -184,7 +237,7 @@
   function capFilter(tr) {
     if (!S || !tr.docChanged || tr.annotation(S.REMOTE)) return tr;
     // a guest may not edit the shared tab until the host's text has arrived
-    if (!S.synced && editorsOfTab().some((e) => e.ed.view.state === tr.startState) && (tr.isUserEvent("input") || tr.isUserEvent("delete") || tr.isUserEvent("undo") || tr.isUserEvent("redo"))) { H.toast(note("wait")); return []; }
+    if ((!S.synced || locked()) && editorsOfTab().some((e) => e.ed.view.state === tr.startState) && (tr.isUserEvent("input") || tr.isUserEvent("delete") || tr.isUserEvent("undo") || tr.isUserEvent("redo") || tr.isUserEvent("move"))) { H.toast(note(locked() ? "ro" : "wait")); return []; }
     if (!tr.isUserEvent("input")) return tr;
     const len = tr.newDoc.length;
     if (len <= MAX_CHARS || len <= tr.startState.doc.length || tr.startState.doc.toString() !== S.ytext.toString()) return tr;
@@ -211,7 +264,7 @@
     if (!S) return;
     const hit = H.editors().find((e) => e.ed.view === u.view);
     if (!hit || hit.id !== S.fid) return;
-    if (u.docChanged) for (const tr of u.transactions) if (tr.docChanged && !tr.annotation(S.REMOTE)) localChanges(tr.changes);
+    if (u.docChanged && !locked()) for (const tr of u.transactions) if (tr.docChanged && !tr.annotation(S.REMOTE)) localChanges(tr.changes);
     if ((u.docChanged || u.selectionSet || u.focusChanged) && u.view.hasFocus) sendCursor(u.view);
   }
 
@@ -307,7 +360,8 @@
   const remoteCount = () => people().filter((p) => !p.me).length;
 
   /* ---------- the session ---------- */
-  async function begin(role, roomId, pass, name, silentDlg) {
+  async function begin(role, roomId, pass, name, opts) {
+    const o = opts || {}, back = o.resume;
     const t = T();
     if (S || waiting) return say(t.err_busy, true);
     if (!navigator.onLine) return say(t.err_offline_start, true);
@@ -329,7 +383,7 @@
     const C = window.CM, Y = L.Y;
     let fid, code = "", tabName = "";
     if (role === "host") {
-      const f = H.active();
+      const f = back ? H.find(back.fid) : H.active();
       if (!f) return say(t.err_tabs, true);
       if (f.ro) return say(t.err_ro, true);
       if (f.code.length > MAX_CHARS) return say(t.err_big, true);
@@ -341,7 +395,10 @@
     const ydoc = new Y.Doc();
     const ytext = ydoc.getText("code"), ymeta = ydoc.getMap("meta");
     const LOCAL = { local: true };
-    if (role === "host") ydoc.transact(() => { if (code) ytext.insert(0, code); ymeta.set("name", tabName); }, LOCAL);
+    if (back) {
+      try { Y.applyUpdate(ydoc, Uint8Array.from(atob(back.doc), (c) => c.charCodeAt(0)), LOCAL); }
+      catch (e) { console.warn(e); forgetHost(); ydoc.destroy(); return say(note("gone"), true); }
+    } else if (role === "host") ydoc.transact(() => { if (code) ytext.insert(0, code); ymeta.set("name", tabName); }, LOCAL);
     const aw = new L.awareness.Awareness(ydoc);
     const REMOTE = C.Annotation.define(), eff = C.StateEffect.define();
     const field = C.StateField.define({
@@ -352,15 +409,17 @@
     const ext = [field, C.EditorState.transactionFilter.of(capFilter), C.EditorView.updateListener.of(onViewUpdate)];
     const nm = cleanName(name) || myName() || t.guest(aw.clientID % 100);
     aw.setLocalStateField("user", { name: nm, color: COLORS[aw.clientID % COLORS.length] });
-    S = { role, roomId, pass, fid, lib: L, ydoc, ytext, ymeta, aw, LOCAL, REMOTE, eff, ext, rooms: [], state: "connecting", t0: Date.now(), synced: role === "host", mis: 0, relays: { open: 0, total: 0 }, peerFail: false, nonce: rnd(16), links: new Map(), refused: new Set(), buckets: new Map(), resync: false, saveT: 0, shownKey: "", known: new Map(), curT: 0, err: "" };
+    S = { role, roomId, pass, fid, lib: L, ydoc, ytext, ymeta, aw, LOCAL, REMOTE, eff, ext, rooms: [], state: "connecting", t0: Date.now(), synced: role === "host", mis: 0, relays: { open: 0, total: 0 }, peerFail: false, nonce: rnd(16), links: new Map(), refused: new Set(), buckets: new Map(), resync: false, saveT: 0, shownKey: "", known: new Map(), curT: 0, err: "", ro: role === "host" && !!(back ? back.ro : o.ro), end: back ? back.end : o.mins > 0 ? Date.now() + o.mins * 60000 : 0, savedText: null, savedAt: 0, unlock: null };
     const me = S;
+    if (back && code !== ytext.toString()) pushDiff(ytext.toString(), code);   // the tab was edited since: the tab wins
+    if (role === "host" && navigator.locks) navigator.locks.request(HOST_KEY, () => (S === me ? new Promise((res) => { me.unlock = res; }) : null)).catch(() => {});
 
     ytext.observe((ev, tr) => {
       if (!S || S !== me || tr.origin === LOCAL) return;
       applyRemoteDelta(ev.delta);
     });
     ymeta.observe(() => { if (S === me && role === "guest" && !me.named) { const n = ymeta.get("name"); if (typeof n === "string" && n) { me.named = true; H.renameTab(fid, n); } } });
-    ydoc.on("update", (u, origin) => { if (S !== me) return; if (origin && origin.remote) broadcast(MSG_UPDATE, u, origin.key); else broadcast(MSG_UPDATE, u); });
+    ydoc.on("update", (u, origin) => { if (S !== me) return; if (origin && origin.remote) { if (!me.ro) broadcast(MSG_UPDATE, u, origin.key); } else broadcast(MSG_UPDATE, u); });
     aw.on("update", ({ added, updated, removed }, origin) => {
       if (S !== me) return;
       if (added.concat(updated, removed).includes(aw.clientID)) broadcast(MSG_AWARE, L.awareness.encodeAwarenessUpdate(aw, [aw.clientID]));
@@ -438,13 +497,16 @@
     if (!S) return;
     const f = H.find(S.fid);
     if (!f) { leave({ silent: true }); return; }
+    if (S.end && Date.now() >= S.end) return endSession("expired");
     // keep the shared text equal to what is on screen, even after changes that do not come from typing (History restore, Format, replace in all tabs)
     if (S.resync) { S.resync = false; for (const l of eachLink()) sendTo(l.r, l.id, MSG_SV, S.lib.Y.encodeStateVector(S.ydoc)); }
     const shownKey = H.editors().map((e) => e.id).join();
     if (shownKey !== S.shownKey) { S.shownKey = shownKey; paintCursors(); }
     if (S.saveT) flushRemote(S);
     const eds = editorsOfTab(), cur = eds.length ? eds[0].ed.value : f.code, y = S.ytext.toString();
-    if (cur !== y) {
+    if (locked()) {   // view only: anything changed here (Format, History) goes back to the host's text
+      if (S.synced && cur !== y) { flushRemote(S); H.toast(note("ro")); }
+    } else if (cur !== y) {
       if (++S.mis >= 2) {
         S.mis = 0;
         if (cur.length > MAX_CHARS && cur.length > y.length) { keepOver(y, cur); return; }
@@ -459,6 +521,7 @@
     let open = 0, total = 0;
     for (const r of S.rooms) { try { for (const ws of Object.values(r.lib.getRelaySockets())) { total++; if (ws.readyState === 1) open++; } } catch {} }
     S.relays = { open, total };
+    saveHost();
     if (navigator.onLine && remoteCount() === 0 && Date.now() - (S.lastRejoin || S.t0) > 30000) rejoin();
     render();
   }
@@ -485,7 +548,7 @@
 
   function fail(msg, canRetry) {   // the session cannot go on: stop, keep the text in the tab, say why
     const had = !!S, again = canRetry && S && S.role === "guest" ? { roomId: S.roomId, pass: S.pass } : null;
-    leave({ silent: true });
+    leave({ silent: true, keep: true });
     if (again) pendingJoin = again;
     if (again) openDlg("join");
     say(msg, true);
@@ -498,6 +561,8 @@
     if (s.saveT) flushRemote(s);
     try { s.aw.setLocalState(null); } catch {}   // tell the others at once, so no cursor stays behind
     S = null;
+    if (s.unlock) s.unlock();
+    if (s.role === "host" && !(opts && opts.keep)) forgetHost();
     clearInterval(s.timer); clearTimeout(s.curT);
     try { H.setLiveExt([]); } catch {}
     setTimeout(() => { for (const r of s.rooms) { try { r.room.leave(); } catch {} } }, 150);   // give the goodbye time to leave
@@ -519,13 +584,21 @@
 
   /* ---------- the bar above the tabs and the dialog ---------- */
   const NOTES = {
-    en: { wait: "Wait: the shared text has not arrived yet.", synced: "Synced", syncing: "Syncing, typing is locked", relay: "Custom connection server: " },
-    he: { wait: "רגע: הטקסט המשותף עוד לא הגיע.", synced: "מסונכרן", syncing: "מסנכרן, ההקלדה נעולה", relay: "שרת חיבור מותאם אישית: " },
+    en: { wait: "Wait: the shared text has not arrived yet.", synced: "Synced", syncing: "Syncing, typing is locked", relay: "Custom connection server: ",
+      ro: "View only: only the host can change this code.", roTag: "View only", roBox: "Guests can only view", endLbl: "End the session after", never: "No limit", hour: "1 hour", hours4: "4 hours", hours8: "8 hours",
+      left: "Minutes left: ", endAll: "Close for everyone", closed: "The host closed the live session. The code stays in this tab.", expired: "The live session reached its time limit. The code stays in this tab.",
+      back: "Rejoin your live session", ended: "You closed the live session for everyone.", forget: "Forget it", gone: "That session cannot be rejoined. Start a new one." },
+    he: { wait: "רגע: הטקסט המשותף עוד לא הגיע.", synced: "מסונכרן", syncing: "מסנכרן, ההקלדה נעולה", relay: "שרת חיבור מותאם אישית: ",
+      ro: "צפייה בלבד: רק המארח יכול לשנות את הקוד.", roTag: "צפייה בלבד", roBox: "אורחים יכולים רק לצפות", endLbl: "לסיים את השיתוף אחרי", never: "ללא הגבלה", hour: "שעה", hours4: "4 שעות", hours8: "8 שעות",
+      left: "דקות שנותרו: ", endAll: "סגירה לכולם", closed: "המארח סגר את השיתוף. הקוד נשאר בלשונית הזו.", expired: "זמן השיתוף הסתיים. הקוד נשאר בלשונית הזו.",
+      back: "חזרה לשיתוף שלך", ended: "סגרת את השיתוף לכולם.", forget: "לשכוח", gone: "אי אפשר לחזור לשיתוף הזה. פתחו חדש." },
   };
   const note = (k) => NOTES[window.CronoffI18n && window.CronoffI18n.lang === "he" ? "he" : "en"][k];
   function extras() {
     const out = [], ov = signalOverride();
     if (!S.synced) out.push(note("syncing")); else if (remoteCount() > 0) out.push(note("synced"));
+    if (S.ro) out.push(note("roTag"));
+    if (S.end) out.push(note("left") + Math.max(1, Math.ceil((S.end - Date.now()) / 60000)));
     if (ov) out.push(note("relay") + ov.urls.join(", "));
     return out.map((x) => " · " + x).join("");
   }
@@ -594,6 +667,10 @@
     $("lvJoin").hidden = v !== "join";
     $("lvRun").hidden = v !== "run";
     for (const id of ["lvName", "lvName2"]) $(id).value = myName();
+    for (const [id, k] of [["lvRoT", "roBox"], ["lvEndT", "endLbl"], ["lvBack", "back"], ["lvForget", "forget"], ["lvEndAll", "endAll"]]) $(id).textContent = note(k);
+    ["never", "hour", "hours4", "hours8"].forEach((k, i) => { $("lvEnd").options[i].textContent = note(k); });
+    $("lvBackRow").style.display = !S && savedHost() ? "" : "none";
+    $("lvEndAll").style.display = S && S.role === "host" ? "" : "none";
     if (v !== "run") { $("lvStatus").textContent = ""; $("lvStatus").dataset.kind = ""; }
     if (S) { $("lvLink").value = linkOf(S); $("lvStatus").textContent = stateText().text; }
     if (!dlg.open) dlg.showModal();
@@ -636,10 +713,21 @@
     openDlg("join");
   }
 
+  // the Phase 7i controls are added here so index.html stays as it is
+  function addControls() {
+    $("lvGo").parentNode.insertAdjacentHTML("beforebegin", '<label class="shLbl"><input id="lvRo" type="checkbox"> <span id="lvRoT"></span></label><label id="lvEndT" class="shLbl" for="lvEnd"></label><select id="lvEnd"><option value="0"></option><option value="60"></option><option value="240"></option><option value="480"></option></select>');
+    $("lvStart").insertAdjacentHTML("afterbegin", '<div id="lvBackRow" class="row" style="display:none"><button id="lvForget" type="button"></button><button id="lvBack" type="button" class="primary"></button></div>');
+    $("lvCopy").insertAdjacentHTML("beforebegin", '<button id="lvEndAll" type="button"></button>');
+    $("lvBack").addEventListener("click", resumeHost);
+    $("lvForget").addEventListener("click", () => { forgetHost(); forgetBox(); });
+    $("lvEndAll").addEventListener("click", () => endSession("ended"));
+  }
+
   function wire() {
+    addControls();
     $("lvClose").addEventListener("click", () => $("liveDlg").close());
     $("lvClose3").addEventListener("click", () => $("liveDlg").close());
-    $("lvGo").addEventListener("click", () => { const n = cleanName($("lvName").value); saveName(n); begin("host", rnd(16), rnd(16), n); });
+    $("lvGo").addEventListener("click", () => { const n = cleanName($("lvName").value); saveName(n); begin("host", rnd(16), rnd(16), n, { ro: $("lvRo").checked, mins: +$("lvEnd").value }); });
     $("lvJoinGo").addEventListener("click", () => {
       const p = pendingJoin;
       if (!p) return;
@@ -649,7 +737,7 @@
     });
     $("liveRetry").addEventListener("click", retry);
     $("lvCancelWait").addEventListener("click", () => { cancelWaiting(); $("liveDlg").close(); });
-    window.addEventListener("pagehide", (e) => { if (S && !e.persisted) { try { S.aw.setLocalState(null); } catch {} for (const r of S.rooms) { try { r.room.leave(); } catch {} } } });
+    window.addEventListener("pagehide", (e) => { if (S && !e.persisted) { if (S.saveT) flushRemote(S); S.savedText = null; saveHost(); try { S.aw.setLocalState(null); } catch {} for (const r of S.rooms) { try { r.room.leave(); } catch {} } } });
     $("lvJoinCancel").addEventListener("click", () => { cancelWaiting(); pendingJoin = null; $("liveDlg").close(); });
     $("lvPasteGo").addEventListener("click", () => {
       const p = parseLink($("lvPaste").value);
@@ -667,7 +755,10 @@
     window.addEventListener("online", () => { sig = ""; render(); if (S && remoteCount() === 0) rejoin(); });
     window.addEventListener("offline", () => { sig = ""; render(); });
     document.addEventListener("visibilitychange", () => { if (!document.hidden && S && remoteCount() === 0 && navigator.onLine) rejoin(); });
-    setTimeout(fromHash, 0);
+    setTimeout(async () => {
+      fromHash();
+      if (!S && !pendingJoin && savedHost() && !(await hostedElsewhere())) openDlg("start");   // after a reload: offer to rejoin
+    }, 0);
   }
 
   window.CronoffLive = {
@@ -676,7 +767,7 @@
     isLive: (id) => !!S && S.fid === id,
     active: () => !!S,
     tabClosing: (id) => { if (S && S.fid === id) leave({ silent: true }); },
-    _t: { state: () => S && { id: S.roomId + "." + S.pass, rooms: S.rooms.map((r) => [r.name, r.peers.size]), state: stateText(), people: people().map((p) => p.name), synced: S.synced, relays: S.relays, text: S.ytext.toString() } },
+    _t: { state: () => S && { id: S.roomId + "." + S.pass, rooms: S.rooms.map((r) => [r.name, r.peers.size]), state: stateText(), people: people().map((p) => p.name), synced: S.synced, ro: S.ro, end: S.end, relays: S.relays, text: S.ytext.toString() } },
   };
   wire();
   if (window.CronoffI18n) window.CronoffI18n.onChange(() => { sig = ""; render(); });   // Phase 7c: redraw the bar in the new language

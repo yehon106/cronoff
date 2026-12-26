@@ -99,8 +99,10 @@ Rules for every part: one new conversation and one branch per part. Full files, 
 - Live: typing locked until synced, synced indicator, custom-relay indicator (English and Hebrew).
 - `tests/static.mjs` and `i18n-check` run in CI.
 - Checked in Chromium: backup download and reading it back (same tabs, so nothing new was added). Not tested: restore on a fresh device, Live lock and indicators, other browser tests.
-### Left (7i-2 and 7i-3)
-- Live: close room / expiry, view-only guest, host rejoin.
+### 7i-2 (branch phase-7i-batch2, v55, needs merge)
+- Live: view-only guests, time limit, close for everyone, host rejoin after reload (`collab.js`). New text is English and Hebrew only.
+- Test: `tests/live-7i.mjs` (desktop + Pixel 7), added to CI. `live-7b` and `collab` pass locally. Not checked: real phones, real free relays.
+### Left (7i-3)
 - Split index.html (includes the 7e entry-bundle finding).
 - SEO: per-language URLs for hreflang.
 ### Recommendation only (needs Yehonatan's approval)
