@@ -64,7 +64,7 @@ Rules for every part: one new conversation and one branch per part. Full files, 
 ### Left
 - Verify live: true offline refresh and PWA install.
 
-## 7f: layout, mobile, accessibility (branch phase-7f, needs merge, v51)
+## 7f: layout, mobile, accessibility (merged, PR #28, merge cd6c2c0, live v51)
 - Removed a broken, duplicated CSS block.
 - One scrolling header button row up to 900px (1100px on touch screens), with edge fade and mouse-wheel scroll. German header: 187 to 99px at 768px, 166 to 145px at 360px.
 - Hidden in that compact header: smart completion label, fix note.
@@ -76,10 +76,14 @@ Rules for every part: one new conversation and one branch per part. Full files, 
 - Tests: all 15 scripts in `tests/` pass. `live-7b` "full room" is flaky: in 6 isolated tries it passed 2 on main and 4 on this branch.
 - Left: check on a real phone and tablet after deploy. Fix the flaky full-room refusal in `collab.js` (a third person can stay on "Looking for...").
 
-## 7g: lessons, challenges, meta
-- Hebrew lesson and challenge content + translation structure, RTL punctuation, coach strings.
-- Data validation messages, checks bypassable by printing, hidden lesson tests, challenge hints, wording, stdin order, relative paths.
-- canonical, og:image, h1, hreflang, manifest and icons, install button.
+## 7g: lessons, challenges, meta (branch phase-7g, needs merge, v52)
+- Hebrew text for all 18 lessons and 31 challenges (lessons.he.json, challenges.he.json). Other languages fall back to English. To add one: translate both files, add the code to CONTENT_LANGS in index.html (and to dirOf if right-to-left), add the files to sw.js.
+- Coach, test labels and diff strings translated (20 languages). Right-to-left text for Hebrew content; code stays left-to-right.
+- Damaged entries are reported on screen. Lesson rules ignore text inside strings; literal-answer printing blocked; hidden lesson tests added.
+- Challenge hints, clearer input line order, relative lesson/challenge/manifest/icon paths.
+- canonical, og:image, hidden h1, hreflang (en + x-default only), apple-touch-icon, install window follows the browser's install offer.
+- Test: `tests/lessons-7g.mjs` (desktop + Pixel 7).
+- Left: per-language hreflang needs one URL per language (7i). Hebrew text not reviewed by a person. Real-phone install not checked. `collab` and `live-7b` tests not run for 7g (missing module in the build environment).
 
 ## 7h: upgrades 1-3
 - Daily streak, daily challenge, score.

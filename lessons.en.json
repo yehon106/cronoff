@@ -9,7 +9,11 @@
   "title": "Variables",
   "body": "A variable is a name that holds a value. You make one with `=`:\n\n```\ncolor = \"blue\"\nlevel = 3\n```\n\nYou can give `print()` several things, separated by commas. It puts a space between them.",
   "task": "The program should print `Ada is 36`. Fix the value of `age`.",
-  "hint": "Change the `0` after `age =` to `36`. Do not change the print line."
+  "hint": "Change the `0` after `age =` to `36`. Do not change the print line.",
+  "needs": [
+   "Set age to 36.",
+   "Print the variables, not a typed-in sentence."
+  ]
  },
  "math": {
   "title": "Doing math",
@@ -18,6 +22,9 @@
   "hint": "Write `print(a * b + 3)` under the comment.",
   "needs": [
    "Use the variables, like a * b."
+  ],
+  "avoid": [
+   "Do not type the answer 38. Let Python calculate it."
   ]
  },
  "strings": {
@@ -28,6 +35,10 @@
   "needs": [
    "Use .upper().",
    "Use len()."
+  ],
+  "avoidRaw": [
+   "Print the values from your code, not typed-in answers.",
+   "Print the values from your code, not typed-in answers."
   ]
  },
  "input": {
@@ -56,6 +67,9 @@
   "needs": [
    "Use a for loop.",
    "Use range()."
+  ],
+  "avoidRaw": [
+   "Print the values from your code, not typed-in answers."
   ]
  },
  "accumulate": {
@@ -83,6 +97,10 @@
   "hint": "`fruits.append(\"cherry\")`, then `len(fruits)` and `fruits[-1]`.",
   "needs": [
    "Use .append()."
+  ],
+  "avoidRaw": [
+   "Print the values from your code, not typed-in answers.",
+   "Print the values from your code, not typed-in answers."
   ]
  },
  "list-max": {
