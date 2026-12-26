@@ -182,7 +182,10 @@
 
   // Stops typing / paste / drop that would pass the cap BEFORE it reaches the editor, so nothing is ever sent.
   function capFilter(tr) {
-    if (!S || !tr.docChanged || tr.annotation(S.REMOTE) || !tr.isUserEvent("input")) return tr;
+    if (!S || !tr.docChanged || tr.annotation(S.REMOTE)) return tr;
+    // a guest may not edit the shared tab until the host's text has arrived
+    if (!S.synced && editorsOfTab().some((e) => e.ed.view.state === tr.startState) && (tr.isUserEvent("input") || tr.isUserEvent("delete") || tr.isUserEvent("undo") || tr.isUserEvent("redo"))) { H.toast(note("wait")); return []; }
+    if (!tr.isUserEvent("input")) return tr;
     const len = tr.newDoc.length;
     if (len <= MAX_CHARS || len <= tr.startState.doc.length || tr.startState.doc.toString() !== S.ytext.toString()) return tr;
     H.toast(T().paste_big(MAX_CHARS));
@@ -515,6 +518,17 @@
   }
 
   /* ---------- the bar above the tabs and the dialog ---------- */
+  const NOTES = {
+    en: { wait: "Wait: the shared text has not arrived yet.", synced: "Synced", syncing: "Syncing, typing is locked", relay: "Custom connection server: " },
+    he: { wait: "רגע: הטקסט המשותף עוד לא הגיע.", synced: "מסונכרן", syncing: "מסנכרן, ההקלדה נעולה", relay: "שרת חיבור מותאם אישית: " },
+  };
+  const note = (k) => NOTES[window.CronoffI18n && window.CronoffI18n.lang === "he" ? "he" : "en"][k];
+  function extras() {
+    const out = [], ov = signalOverride();
+    if (!S.synced) out.push(note("syncing")); else if (remoteCount() > 0) out.push(note("synced"));
+    if (ov) out.push(note("relay") + ov.urls.join(", "));
+    return out.map((x) => " · " + x).join("");
+  }
   function stateText() {
     const t = T();
     if (!S) return { kind: "", text: "" };
@@ -532,6 +546,7 @@
     const bar = $("liveBar");
     if (!bar) return;
     const t = T(), st = stateText();
+    if (S) st.text += extras();
     const list = S ? people() : [];
     const key = [!!S, st.kind, st.text, list.map((p) => p.id + p.name + p.color).join(","), !!st.retry, S && S.relays.open, S && S.relays.total, S && S.fid].join("|");
     if (key === sig) return;

@@ -85,7 +85,7 @@ Rules for every part: one new conversation and one branch per part. Full files, 
 - Test: `tests/lessons-7g.mjs` (desktop + Pixel 7).
 - Left: per-language hreflang needs one URL per language (7i). Hebrew text not reviewed by a person. Real-phone install not checked. `collab` and `live-7b` tests not run for 7g (missing module in the build environment).
 
-## 7h: upgrades 1-3 (branch phase-7h, v53, needs merge)
+## 7h: upgrades 1-3 (DONE: merged, PR #30, merge 1c36004, live v53)
 - Progress window (`progress.js`): score, day streak, daily challenge (same for everyone on a date).
 - Learning path in 3 levels; 6 new lessons (24 total, English and Hebrew).
 - Share results, friend table via `#vs=` links, native share button for https://cronoff.vercel.app/ (copy link where unsupported).
@@ -93,7 +93,15 @@ Rules for every part: one new conversation and one branch per part. Full files, 
 - Test: `tests/progress-7h.mjs` (desktop + Pixel 7).
 - Left: new window text is English and Hebrew only (18 other languages show English); Hebrew not reviewed by a person; real-phone share sheet not checked.
 
-## 7i: upgrades 4-6
-- Sync/backup across domains and devices without a required account.
-- Live: close room/expiry, view-only guest, host rejoin, synced indicator, block typing until synced, signaling-override indicator.
-- Split index.html (includes the 7e entry-bundle finding), static regression tests in CI, SEO and one official domain (recommendation only).
+## 7i: upgrades 4-6 (IN PROGRESS)
+### 7i-1 (branch phase-7i-batch1, v54, needs merge)
+- Backup file for all tabs (`backup.js`; command palette: "Back up all tabs" / "Restore from backup"). No account.
+- Live: typing locked until synced, synced indicator, custom-relay indicator (English and Hebrew).
+- `tests/static.mjs` and `i18n-check` run in CI.
+- Checked in Chromium: backup download and reading it back (same tabs, so nothing new was added). Not tested: restore on a fresh device, Live lock and indicators, other browser tests.
+### Left (7i-2 and 7i-3)
+- Live: close room / expiry, view-only guest, host rejoin.
+- Split index.html (includes the 7e entry-bundle finding).
+- SEO: per-language URLs for hreflang.
+### Recommendation only (needs Yehonatan's approval)
+- One official domain, https://cronoff.vercel.app/, with permanent redirects from the others. Ask users of an old domain to back up first: saved tabs do not move between domains.

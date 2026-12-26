@@ -12508,6 +12508,8 @@ box-shadow|Shadow
       { id: "share", label: "Share", title: "Share", group: "File", def: "", kw: "link url copy fork read-only send tab code", run: () => window.CronoffShare.open() },
       { id: "live", label: "Live pair coding", title: "Live pair coding", group: "File", def: "", kw: "together collaborate room cursor invite friend share edit realtime", run: () => $("liveBtn").click() },
       { id: "liveLeave", label: "Leave live session", title: "Leave live session", group: "File", def: "", kw: "stop end disconnect together", enabled: () => !!(window.CronoffLive && window.CronoffLive.active()), run: () => window.CronoffLive.leave() },
+      { id: "backupSave", label: "Back up all tabs", title: "Back up all tabs", group: "File", def: "", kw: "export download file transfer device domain sync", enabled: () => !!window.CronoffBackup, run: () => window.CronoffBackup.save() },
+      { id: "backupLoad", label: "Restore from backup", title: "Restore from backup", group: "File", def: "", kw: "import upload file transfer device domain sync", enabled: () => !!window.CronoffBackup, run: () => window.CronoffBackup.restore() },
       { id: "ghConnect", label: "Connect GitHub", title: "Connect GitHub", group: "GitHub", def: "", kw: "git account token sign in login oauth disconnect", enabled: () => !!window.CronoffGitHub, run: () => window.CronoffGitHub.open("connect") },
       { id: "ghGist", label: "Push to Gist", title: "Push to Gist", group: "GitHub", def: "", kw: "github upload save secret public share tab", enabled: () => !!window.CronoffGitHub, run: () => window.CronoffGitHub.open("gist") },
       { id: "ghRepo", label: "Push to Repo", title: "Push to Repo", group: "GitHub", def: "", kw: "github repository commit branch pull request upload", enabled: () => !!window.CronoffGitHub, run: () => window.CronoffGitHub.open("repo") },
@@ -13341,6 +13343,7 @@ box-shadow|Shadow
       copy_blocked: t("share.copy_blocked", "Your browser did not allow copying. Copy the link below by hand."),
     }),
     find: (id) => files.find((f) => f.id === id) || null,
+    all: () => files.map((f, i) => ({ name: f.name, code: i === active ? codeEl.value : f.code })),
     active: () => (files[active] ? { id: files[active].id, name: files[active].name, ro: !!files[active].ro, code: codeEl.value } : null),
     editors: () => eds.map((ed, n) => ({ ed, id: shown[n] })),
     newTab: (name, code) => {
@@ -13499,5 +13502,6 @@ box-shadow|Shadow
 <script src="/github.js" defer></script>
 <script src="/progress.js" defer></script>
 <script src="collab.js" defer></script>
+<script src="/backup.js" defer></script>
 </body>
 </html>
