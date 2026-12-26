@@ -842,5 +842,7 @@
  "rules.banned": "Twój kod używa czegoś, czego lekcja zabrania.",
  "ls.done_mark": "✓ gotowe",
  "ls.damaged": "Pominięto uszkodzone wpisy: {n}.",
- "coach.read_py": "Wczytaj dane przez `input()` i wypisz przez `print`. Wypisz tylko odpowiedź, bez dodatkowych słów. Dwa pierwsze testy są widoczne, reszta ukryta."
+ "coach.read_py": "Wczytaj dane przez `input()` i wypisz przez `print`. Wypisz tylko odpowiedź, bez dodatkowych słów. Dwa pierwsze testy są widoczne, reszta ukryta.",
+ "cmd.backupSave": "Utwórz kopię wszystkich kart",
+ "cmd.backupLoad": "Przywróć z kopii"
 }

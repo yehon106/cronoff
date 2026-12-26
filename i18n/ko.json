@@ -842,5 +842,7 @@
  "rules.banned": "이 레슨에서 쓰지 말라고 한 것이 코드에 있습니다.",
  "ls.done_mark": "✓ 완료",
  "ls.damaged": "손상된 항목 {n}개를 건너뛰었습니다.",
- "coach.read_py": "`input()`로 입력을 읽고 `print`로 출력하세요. 다른 말 없이 답만 출력하세요. 처음 두 테스트는 보이고 나머지는 숨겨집니다."
+ "coach.read_py": "`input()`로 입력을 읽고 `print`로 출력하세요. 다른 말 없이 답만 출력하세요. 처음 두 테스트는 보이고 나머지는 숨겨집니다.",
+ "cmd.backupSave": "모든 탭 백업",
+ "cmd.backupLoad": "백업에서 복원"
 }

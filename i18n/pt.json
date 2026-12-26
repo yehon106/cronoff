@@ -842,5 +842,7 @@
  "rules.banned": "Seu código usa algo que esta lição pede para não usar.",
  "ls.done_mark": "✓ feito",
  "ls.damaged": "{n} itens danificados foram ignorados.",
- "coach.read_py": "Leia a entrada com `input()` e imprima com `print`. Imprima só a resposta, sem palavras extras. Os dois primeiros testes são exibidos; os outros ficam ocultos."
+ "coach.read_py": "Leia a entrada com `input()` e imprima com `print`. Imprima só a resposta, sem palavras extras. Os dois primeiros testes são exibidos; os outros ficam ocultos.",
+ "cmd.backupSave": "Fazer backup de todas as abas",
+ "cmd.backupLoad": "Restaurar de um backup"
 }

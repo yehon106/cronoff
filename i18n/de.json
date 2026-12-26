@@ -842,5 +842,7 @@
  "rules.banned": "Dein Code benutzt etwas, das du in dieser Lektion nicht benutzen sollst.",
  "ls.done_mark": "✓ erledigt",
  "ls.damaged": "{n} beschädigte Einträge wurden übersprungen.",
- "coach.read_py": "Lies die Eingabe mit `input()` und gib mit `print` aus. Gib nur die Antwort aus, ohne zusätzliche Wörter. Die ersten zwei Tests sind sichtbar, die anderen verborgen."
+ "coach.read_py": "Lies die Eingabe mit `input()` und gib mit `print` aus. Gib nur die Antwort aus, ohne zusätzliche Wörter. Die ersten zwei Tests sind sichtbar, die anderen verborgen.",
+ "cmd.backupSave": "Alle Tabs sichern",
+ "cmd.backupLoad": "Aus Sicherung wiederherstellen"
 }

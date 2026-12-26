@@ -842,5 +842,7 @@
  "rules.banned": "Mã của bạn dùng thứ bài học yêu cầu không dùng.",
  "ls.done_mark": "✓ xong",
  "ls.damaged": "Đã bỏ qua {n} mục bị hỏng.",
- "coach.read_py": "Đọc dữ liệu bằng `input()` và in bằng `print`. Chỉ in đáp án, không thêm chữ. Hai bài kiểm thử đầu được hiện; còn lại bị ẩn."
+ "coach.read_py": "Đọc dữ liệu bằng `input()` và in bằng `print`. Chỉ in đáp án, không thêm chữ. Hai bài kiểm thử đầu được hiện; còn lại bị ẩn.",
+ "cmd.backupSave": "Sao lưu tất cả thẻ",
+ "cmd.backupLoad": "Khôi phục từ bản sao lưu"
 }

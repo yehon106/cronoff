@@ -842,5 +842,7 @@
  "rules.banned": "你的代码使用了本课要求不要使用的内容。",
  "ls.done_mark": "✓ 已完成",
  "ls.damaged": "已跳过 {n} 个损坏的条目。",
- "coach.read_py": "用 `input()` 读取输入，用 `print` 输出。只输出答案，不要多余文字。前两个测试可见，其余隐藏。"
+ "coach.read_py": "用 `input()` 读取输入，用 `print` 输出。只输出答案，不要多余文字。前两个测试可见，其余隐藏。",
+ "cmd.backupSave": "备份所有标签页",
+ "cmd.backupLoad": "从备份恢复"
 }
