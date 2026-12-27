@@ -34,6 +34,15 @@ async function open(opts, signal, url) {
 const text = (page) => page.evaluate(() => document.querySelector(".cm-content").cmView ? "" : [...document.querySelectorAll(".cm-line")].filter((l) => l.offsetParent).map((l) => l.textContent).join("\n"));
 const waitText = (page, want, ms = 20000) => page.waitForFunction((w) => [...document.querySelectorAll(".cm-line")].filter((l) => l.offsetParent).map((l) => l.textContent).join("\n").replace(/\u200b/g, "") === w, want, { timeout: ms });
 
+// Press Enter and wait for the new line. On Android, CodeMirror applies Enter a moment after the key, so text typed
+// straight after it can arrive first and the line break is lost.
+const lineCount = (page) => page.evaluate(() => [...document.querySelectorAll(".cm-line")].filter((l) => l.offsetParent).length);
+const newLine = async (page) => {
+  const n = await lineCount(page);
+  await page.keyboard.press("Enter");
+  await page.waitForFunction((n) => [...document.querySelectorAll(".cm-line")].filter((l) => l.offsetParent).length > n, n);
+};
+
 for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 } }], ["phone", devices["Pixel 7"]]]) {
   const A = await open(opts, SIGNAL);
   // A types, then starts a live session on this tab
@@ -63,11 +72,13 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   // both directions, and a merge of two edits made at the same time
   await B.page.locator(".cm-content:visible").first().click();
   await B.page.keyboard.press("Control+End");
-  await B.page.keyboard.type("\nprint('from bob')");
+  await newLine(B.page);
+  await B.page.keyboard.type("print('from bob')");
   await waitText(A.page, "print('hello')\nprint('from bob')");
   await A.page.locator(".cm-content:visible").first().click();
   await A.page.keyboard.press("Control+Home");
-  await A.page.keyboard.type("# top\n");
+  await A.page.keyboard.type("# top");
+  await newLine(A.page);
   await waitText(B.page, "# top\nprint('hello')\nprint('from bob')");
 
   // the other person's cursor is drawn, with the name
