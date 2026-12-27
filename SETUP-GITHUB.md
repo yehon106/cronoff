@@ -5,7 +5,7 @@ Everything needs the internet. Nothing is queued for later. Loading a public or 
 
 ## Two ways to connect (Settings > GitHub > Connect GitHub)
 
-1. **A personal access token (works everywhere, nothing to set up).** On GitHub make a token with the `gist` and `repo` scopes and a short expiry, paste it, press Connect. It is saved as plain text in this browser's IndexedDB only. Disconnect deletes it.
+1. **A personal access token (works everywhere, nothing to set up).** On GitHub make a token with the `gist` and `public_repo` scopes and a short expiry (for a private repository use a fine-grained token limited to it; the `repo` scope opens all of them), paste it, press Connect. It is saved as plain text in this browser's IndexedDB only. Disconnect deletes it.
 2. **Sign in with GitHub (website only, needs a GitHub OAuth app).** The client secret stays on the server.
    1. GitHub > Settings > Developer settings > OAuth Apps > New OAuth App.
    2. Authorization callback URL: `https://YOUR-SITE/api/github` (for example `https://cronoff.vercel.app/api/github`).

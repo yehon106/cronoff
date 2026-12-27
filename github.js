@@ -24,7 +24,7 @@
   function scopeMessage(need) {
     return need === "gist"
       ? "This token cannot write gists: it is missing the \u201Cgist\u201D permission. Make a new token with the gist scope, then connect again."
-      : "This token cannot write to repositories: it is missing the \u201Crepo\u201D permission. Make a new token with the repo scope, then connect again.";
+      : "This token cannot write to repositories: it is missing the \u201Crepo\u201D permission. Make a new token with the public_repo scope (or repo for private repositories), then connect again.";
   }
   function errFrom(r, j, need) {
     const status = r.status, msg = j && j.message ? String(j.message) : "";
@@ -39,7 +39,7 @@
     if (status === 403 && r.headers.get("x-github-sso")) return new GhError("scope", "This organization wants the token authorized for single sign-on. On GitHub: Settings, Developer settings, Tokens, then Configure SSO.", raw);
     if ((status === 403 || status === 404) && need && auth && Array.isArray(auth.scopes) && !hasScope(need)) return new GhError("scope", scopeMessage(need), raw);
     if (status === 403) return new GhError("scope", "GitHub refused this. The token may lack the permission (gist for Gists, repo for repositories), or the repository does not allow it (protected branch, archived, or needs approval)." + (raw ? " GitHub says: " + raw : ""), raw);
-    if (status === 404) return new GhError("notfound", "GitHub could not find that" + (auth ? ", or this token cannot see it." : ". If it is private, connect GitHub first."), raw);
+    if (status === 404) return new GhError("notfound", "GitHub could not find that" + (auth ? ", or this token cannot see it." : ". If it is private, connect GitHub first.") + (need === "repo" && publicOnly() ? " This connection covers public repositories only. For a private one: Disconnect, tick \u201CAlso allow private repositories\u201D, then sign in again." : ""), raw);
     if (status === 409) return new GhError("conflict", "Conflict: the files changed on GitHub while pushing. Nothing was overwritten.", raw);
     if (status === 422) return new GhError("invalid", "GitHub did not accept this" + (raw ? ": " + raw : "."), raw);
     if (status >= 500) return new GhError("server", "GitHub has a problem right now (error " + status + "). Try again in a minute.", raw);
@@ -64,6 +64,8 @@
     });
   }
   const hasScope = (need) => !auth || auth.scopes === null || (need === "gist" ? auth.scopes.includes("gist") : auth.scopes.includes("repo") || auth.scopes.includes("public_repo"));
+  const publicOnly = () => !!auth && Array.isArray(auth.scopes) && auth.scopes.includes("public_repo") && !auth.scopes.includes("repo");
+  const broad = () => !!auth && Array.isArray(auth.scopes) && auth.scopes.includes("repo");
   async function loadAuth() {
     try { const a = await kv("readonly", (s) => s.get("auth")); if (a && typeof a.token === "string" && typeof a.login === "string") auth = { token: a.token, login: a.login, via: a.via === "oauth" ? "oauth" : "token", scopes: Array.isArray(a.scopes) ? a.scopes : null }; } catch {}
     paintSettings();
@@ -178,15 +180,15 @@
     '<h2 id="ghTitle">GitHub</h2>',
     '<div class="ghView" data-view="connect">',
     '  <p id="ghConnState"></p>',
-    '  <div id="ghOauthBox"><div class="row"><button id="ghOauthBtn" type="button" class="primary">Sign in with GitHub</button></div><p id="ghOauthHint" class="ghHint"></p></div>',
+    '  <div id="ghOauthBox"><label class="ghChk"><input id="ghPriv" type="checkbox"><span>Also allow private repositories</span></label><p class="ghHint">Without the box, Cronoff can write your gists and public repositories only.</p><p class="ghWarn" id="ghPrivWarn" role="note" hidden><b>Warning:</b> GitHub has no narrower option for this sign-in. It gives read and write access to ALL your private repositories, and the key is kept in this browser. To allow just one repository, paste a fine-grained token below instead.</p><div class="row"><button id="ghOauthBtn" type="button" class="primary">Sign in with GitHub</button></div><p id="ghOauthHint" class="ghHint"></p></div>',
     '  <div id="ghTokBox">',
-    '    <label class="ghLbl" for="ghTok">Or paste a personal access token (scopes: gist, repo)</label>',
+    '    <label class="ghLbl" for="ghTok">Or paste a personal access token (scopes: gist, public_repo)</label>',
     '    <input id="ghTok" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ghp_... or github_pat_..." data-lpignore="true" data-1p-ignore="true">',
-    '    <p class="ghWarn" role="note"><b>Warning:</b> the token is saved as plain text in this browser only (IndexedDB), and anyone who can use this browser profile can read it. Do not use this on a shared computer. Give it only the gist and repo scopes and a short expiry. Disconnect deletes it from this browser; also delete it on GitHub when you are done.</p>',
-    '    <p class="ghHint"><a href="https://github.com/settings/tokens/new?scopes=gist,repo&amp;description=Cronoff" target="_blank" rel="noopener noreferrer">Create a token on GitHub</a> (opens in a new tab)</p>',
+    '    <p class="ghWarn" role="note"><b>Warning:</b> the token is saved as plain text in this browser only (IndexedDB), and anyone who can use this browser profile can read it. Do not use this on a shared computer. Give it only the gist and public_repo scopes and a short expiry. The repo scope opens ALL your private repositories: for a private one, use a fine-grained token limited to that repository (Contents and Pull requests: read and write; Gists: read and write). Disconnect deletes it from this browser; also delete it on GitHub when you are done.</p>',
+    '    <p class="ghHint"><a href="https://github.com/settings/tokens/new?scopes=gist,public_repo&amp;description=Cronoff" target="_blank" rel="noopener noreferrer">Create a token on GitHub</a> or a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">fine-grained token</a> (opens in a new tab)</p>',
     '    <div class="row"><button id="ghTokBtn" type="button">Connect with token</button></div>',
     '  </div>',
-    '  <div id="ghConnected" hidden><div class="row"><button id="ghDisc" type="button">Disconnect</button></div></div>',
+    '  <div id="ghConnected" hidden><p class="ghWarn" id="ghBroad" role="note" hidden><b>Warning:</b> this connection can read and change ALL your private repositories. If you do not need that, Disconnect and connect again without it.</p><div class="row"><button id="ghDisc" type="button">Disconnect</button></div></div>',
     '</div>',
     '<div class="ghView" data-view="gist">',
     '  <div id="ghGScopeRow"><label class="ghLbl" id="ghGScopeLbl">What to push</label><div class="row seg" role="group" aria-labelledby="ghGScopeLbl"><button id="ghGOne" type="button" aria-pressed="true">This tab</button><button id="ghGAll" type="button" aria-pressed="false">All tabs</button></div></div>',
@@ -299,10 +301,11 @@
     const on = !!auth;
     $("ghConnState").textContent = on ? "Connected as " + auth.login + (auth.scopes ? " (scopes: " + (auth.scopes.join(", ") || "none") + ")" : "") + "." + (memoryOnly ? " This browser would not save the token, so it is forgotten when you close the page." : "") : "Not connected. Connecting lets Cronoff push your code to your GitHub.";
     $("ghOauthBox").hidden = on; $("ghTokBox").hidden = on; $("ghConnected").hidden = !on;
+    $("ghBroad").hidden = !broad();
     if (!on) $("ghOauthBtn").disabled = oauthReady !== true;
   }
   function afterConnect(a) {
-    const note = Array.isArray(a.scopes) && !hasScope("gist") && !hasScope("repo") ? " This token has neither the gist nor the repo scope, so pushing will not work. Make a new token with both." : "";
+    const note = Array.isArray(a.scopes) && !hasScope("gist") && !hasScope("repo") ? " This token has neither the gist nor a repository scope, so pushing will not work. Make a new token with gist and public_repo." : "";
     H.toast("Connected to GitHub as " + a.login);
     paintConnect();
     if (S.pending) { const v = S.pending; open(v); if (note) showErr(note.trim()); return; }
@@ -622,8 +625,9 @@
     $("ghOauthBtn").addEventListener("click", () => {
       if (navigator.onLine === false) { clearMsg(); showErr(OFFLINE); return; }
       try { H.save(); } catch {}
-      location.href = "/api/github?start=1";
+      location.href = "/api/github?start=1" + ($("ghPriv").checked ? "&private=1" : "");
     });
+    $("ghPriv").addEventListener("change", () => { $("ghPrivWarn").hidden = !$("ghPriv").checked; });
     $("ghTokBtn").addEventListener("click", () => guarded(connectToken));
     $("ghTok").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); guarded(connectToken); } });
     $("ghDisc").addEventListener("click", () => guarded(doDisconnect));
