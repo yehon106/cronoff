@@ -262,7 +262,9 @@ public class MainActivity extends Activity {
         String rel = path.substring(1);
         if (rel.contains("..")) return reply("text/plain", new ByteArrayInputStream(new byte[0]), 404, "Not Found");
         try {
-            return reply(mimeFor(rel), getAssets().open("site/" + rel), 200, "OK");
+            WebResourceResponse r = reply(mimeFor(rel), getAssets().open("site/" + rel), 200, "OK");
+            if (rel.equals("safe-worker.js")) r.getResponseHeaders().put("Content-Security-Policy", "script-src 'self' blob: 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://esm.sh; connect-src 'self' https: wss: data: blob:; worker-src 'none'; frame-ancestors 'self'");
+            return r;
         } catch (IOException e) {
             return reply("text/plain", new ByteArrayInputStream(new byte[0]), 404, "Not Found");   // for example /api/... (the online account service is not part of the app)
         }

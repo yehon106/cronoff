@@ -23,22 +23,27 @@ add("id", "w-safe", String.raw`
   const uOrigin = part("origin"), uPath = part("pathname"), uHost = part("hostname"), uProto = part("protocol"), uHref = part("href");
   const reqUrl = desc(Request.prototype, "url").get;
   const RUNTIME = /^\/(vendor\/|(ts|jscpp|scheme|prolog)\.js$)/, DOTS = /%(2e|2f|5c)/i;
-  const PRIVATE = /^(([^.]+\.)*(localhost|local)|0\.0\.0\.0|(127|10)(\.\d+){3}|192\.168(\.\d+){2}|169\.254(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|\[(::.*|f[cd].*|fe80.*)\])\.?$/i;
+  // One egress rule for shared code (the same as egressOk in app.js): https or wss to a public host NAME only. No IP numbers,
+  // no one-word or local names. A name that is re-pointed at your network (DNS rebinding) fails there: no valid certificate.
+  const PRIVATE = /^\[|^[\d.]+$|^[^.]+\.?$|\.(localhost|local|internal|lan|home|intranet|home\.arpa)\.?$/i;
+  const uUser = part("username"), uPass = part("password");
   const check = (s) => {
     const u = new Url(s, ORIGIN + "/"), proto = apply(uProto, u, []), href = apply(uHref, u, []);
     if (proto === "blob:" || proto === "data:") return href;
     const path = apply(uPath, u, []);
-    if (apply(uOrigin, u, []) === ORIGIN ? !has(RUNTIME, path) || has(DOTS, path) : has(PRIVATE, apply(uHost, u, [])))
+    if (apply(uOrigin, u, []) === ORIGIN ? !has(RUNTIME, path) || has(DOTS, path)
+      : (proto !== "https:" && proto !== "wss:") || has(PRIVATE, apply(uHost, u, [])) || apply(uUser, u, []) || apply(uPass, u, []))
       throw new TypeError("Blocked: shared code cannot reach this address (safe mode).");
     return href;
   };
   const wipe = (obj, name) => { for (let o = obj; o; o = getProto(o)) if (desc(o, name)) delete o[name]; };
   const put = (obj, name, value, writable) => { wipe(obj, name); define(obj, name, { value, writable: !!writable, configurable: false }); };
 
-  for (const n of ["indexedDB", "caches", "Worker", "SharedWorker", "BroadcastChannel", "EventSource", "WebTransport", "WebSocketStream",
+  for (const n of ["indexedDB", "caches", "Worker", "SharedWorker", "BroadcastChannel", "EventSource", "WebTransport", "FontFace", "fonts", "WebSocketStream",
     "webkitRequestFileSystem", "webkitRequestFileSystemSync", "webkitResolveLocalFileSystemURL", "webkitResolveLocalFileSystemSyncURL"]) put(g, n, undefined);
   if (g.navigator.storage) put(g.navigator.storage, "getDirectory", undefined);
   put(g.navigator, "storageBuckets", undefined);
+  put(g.navigator, "sendBeacon", undefined);
 
   const realFetch = g.fetch;
   put(g, "fetch", function fetch(input, init) {
