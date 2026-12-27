@@ -38,7 +38,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=57">
+<link rel="stylesheet" href="/style.css?v=58">
 <script>
 /* Cronoff Phase 3: theme, font and contrast are applied here, in <head>, so the page never flashes the wrong colours.
    The palettes are CSS (search "Phase 3" in style.css). The choices are saved with the other editor settings (key pyro-editset2).
@@ -126,6 +126,7 @@
   <span id="status" role="status" data-i18n="ui.loading_cronoff">Loading Cronoff...</span>
   <span id="smartEl" role="status" title="Which engine gives code suggestions for this tab" data-i18n="ui.smart_completion_basic" data-i18n-title="ui.which_engine_gives_code_suggestions_for">Smart completion: basic</span>
   <button id="retryBtn" hidden title="Try loading this language again" data-i18n="ui.try_again" data-i18n-title="ui.try_loading_this_language_again">Try again</button>
+  <button id="moreBtn" type="button" title="All buttons" aria-label="All buttons" aria-expanded="false" data-i18n-title="ui.all_buttons" data-i18n-aria-label="ui.all_buttons">&#8943;</button>
 </header>
 <div id="dbgBar" role="toolbar" aria-label="Debugger controls" data-i18n-aria-label="ui.debugger_controls">
   <button id="dbgContinue" type="button" title="Continue to the next breakpoint (F8)" disabled data-i18n-title="ui.continue_to_the_next_breakpoint_f8"><span data-i18n="ui.continue">Continue</span><kbd>F8</kbd></button>
@@ -476,7 +477,7 @@
   <div class="row"><button id="pkgClose" type="button" data-i18n="ui.close">Close</button></div>
 </dialog>
 <script>CronoffI18n.start();   /* Phase 5: translate the page above before any program code runs */</script>
-<script src="/runners.js?v=57"></script>
+<script src="/runners.js?v=58"></script>
 
 
 
@@ -496,8 +497,8 @@
 
 
 <script src="/vendor/codemirror/cm.js"></script>
-<script src="/layout.js?v=57"></script>
-<script src="/app.js?v=57"></script>
+<script src="/layout.js?v=58"></script>
+<script src="/app.js?v=58"></script>
 <script src="/github.js" defer></script>
 <script src="/progress.js" defer></script>
 <script src="collab.js" defer></script>
