@@ -845,5 +845,8 @@
  "coach.read_py": "Leia a entrada com `input()` e imprima com `print`. Imprima só a resposta, sem palavras extras. Os dois primeiros testes são exibidos; os outros ficam ocultos.",
  "cmd.backupSave": "Fazer backup de todas as abas",
  "cmd.backupLoad": "Restaurar de um backup",
- "ui.all_buttons": "Todos os botões"
+ "ui.all_buttons": "Todos os botões",
+ "share.trust": "Confiar neste código",
+ "share.trust_title": "Confiar neste código?",
+ "share.trust_text": "Um código confiável pode ler suas outras abas, seus dados salvos e sua pasta aberta. Confie apenas em código que você leu."
 }

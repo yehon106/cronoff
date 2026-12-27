@@ -845,5 +845,8 @@
  "coach.read_py": "`input()`로 입력을 읽고 `print`로 출력하세요. 다른 말 없이 답만 출력하세요. 처음 두 테스트는 보이고 나머지는 숨겨집니다.",
  "cmd.backupSave": "모든 탭 백업",
  "cmd.backupLoad": "백업에서 복원",
- "ui.all_buttons": "모든 버튼"
+ "ui.all_buttons": "모든 버튼",
+ "share.trust": "이 코드 신뢰",
+ "share.trust_title": "이 코드를 신뢰할까요?",
+ "share.trust_text": "신뢰한 코드는 다른 탭, 저장된 데이터, 열린 폴더를 읽을 수 있습니다. 직접 읽어 본 코드만 신뢰하세요."
 }

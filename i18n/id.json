@@ -845,5 +845,8 @@
  "coach.read_py": "Baca masukan dengan `input()` dan cetak dengan `print`. Cetak jawabannya saja, tanpa kata tambahan. Dua tes pertama ditampilkan; lainnya tersembunyi.",
  "cmd.backupSave": "Cadangkan semua tab",
  "cmd.backupLoad": "Pulihkan dari cadangan",
- "ui.all_buttons": "Semua tombol"
+ "ui.all_buttons": "Semua tombol",
+ "share.trust": "Percayai kode ini",
+ "share.trust_title": "Percayai kode ini?",
+ "share.trust_text": "Kode tepercaya dapat membaca tab lain, data tersimpan, dan folder yang terbuka. Percayai hanya kode yang sudah Anda baca."
 }

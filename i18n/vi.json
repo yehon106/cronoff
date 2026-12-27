@@ -845,5 +845,8 @@
  "coach.read_py": "Đọc dữ liệu bằng `input()` và in bằng `print`. Chỉ in đáp án, không thêm chữ. Hai bài kiểm thử đầu được hiện; còn lại bị ẩn.",
  "cmd.backupSave": "Sao lưu tất cả thẻ",
  "cmd.backupLoad": "Khôi phục từ bản sao lưu",
- "ui.all_buttons": "Tất cả nút"
+ "ui.all_buttons": "Tất cả nút",
+ "share.trust": "Tin cậy mã này",
+ "share.trust_title": "Tin cậy mã này?",
+ "share.trust_text": "Mã được tin cậy có thể đọc các tab khác, dữ liệu đã lưu và thư mục đang mở của bạn. Chỉ tin cậy mã bạn đã đọc."
 }
