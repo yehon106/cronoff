@@ -75,6 +75,12 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   assert.equal(await B.page.locator("#shTrust").isVisible(), false, name + ": no trust button while live");
   assert.equal((await tabFlags(A))[0].un, false, name + ": host is trusted before anyone else edits");
 
+  // while live there is no second bar (it squeezed the editor away on a phone); the terminal says it is safe mode
+  assert.equal(await B.page.locator("#shareBar").isVisible(), false, name + ": no share bar on a live tab");
+  assert.match(await B.page.locator("#out").innerText(), /Safe mode/, name + ": guest is told");
+  const room = await B.page.evaluate(() => [...document.querySelectorAll(".cm-scroller")].find((e) => e.offsetParent).getBoundingClientRect().height);
+  assert.ok(room >= 40, name + ": the live editor has room (" + room + "px)");
+
   // both directions, and a merge of two edits made at the same time
   await B.page.locator(".cm-content:visible").first().click();
   await B.page.keyboard.press("Control+End");
@@ -82,6 +88,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   await B.page.keyboard.type("print('from bob')");
   await waitText(A.page, "print('hello')\nprint('from bob')");
   assert.deepStrictEqual((await tabFlags(A))[0], { un: true, lv: true }, name + ": host tab is untrusted after a guest edit");
+  assert.equal(await A.page.locator("#shareBar").isVisible(), false, name + ": no share bar on the host's live tab");
   await A.page.locator(".cm-content:visible").first().click();
   await A.page.keyboard.press("Control+Home");
   await A.page.keyboard.type("# top");
