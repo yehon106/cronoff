@@ -27,4 +27,23 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   console.log("ok " + name);
   await ctx.close();
 }
+// Every interface language has its own Progress window text and direction.
+{
+  const ctx = await browser.newContext({ locale: "en-US", serviceWorkers: "block" });
+  const page = await ctx.newPage();
+  await page.goto(URL);
+  await page.waitForSelector("#pgBtn");
+  const codes = await page.evaluate(() => window.CronoffI18n.languages.map((l) => [l.code, l.dir]));
+  for (const [code, dir] of codes) {
+    await page.evaluate((c) => window.CronoffI18n.setLang(c), code);
+    await page.waitForFunction((c) => window.CronoffI18n.lang === c, code);
+    if (code !== "en") await page.waitForFunction(() => document.getElementById("pgBtn").textContent !== "Progress");
+    await page.click("#pgBtn"); await page.waitForSelector("#pgStats");
+    assert.strictEqual(await page.getAttribute("#pgDlg", "dir"), dir, code);
+    if (code !== "en") assert.doesNotMatch(await page.textContent("#pgDlg h2"), /Your progress/, code);
+    await page.keyboard.press("Escape");
+  }
+  console.log("ok languages " + codes.length);
+  await ctx.close();
+}
 await browser.close();
