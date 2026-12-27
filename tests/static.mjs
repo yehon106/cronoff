@@ -34,5 +34,10 @@ for (const dir of [".", "i18n"]) for (const f of fs.readdirSync(dir).filter((f) 
   if (text.trim()) try { JSON.parse(text); } catch (e) { errors.push(f + ": " + e.message); }
 }
 
+for (const s of JSON.parse(read("manifest.json")).screenshots || []) {
+  const png = fs.existsSync(s.src) ? fs.readFileSync(s.src) : null;
+  check(png && png.readUInt32BE(16) + "x" + png.readUInt32BE(20) === s.sizes, "manifest screenshot missing or wrong size: " + s.src);
+}
+
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 console.log("static checks passed");
