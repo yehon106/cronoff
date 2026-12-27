@@ -53,7 +53,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   await A.page.click("#lvGo");
   await A.page.waitForFunction(() => document.getElementById("lvLink").value.includes("#live="));
   const link = await A.page.inputValue("#lvLink");
-  assert.match(link, /#live=[a-z2-7]{16}\.[a-z2-7]{16}$/, name + ": link shape");
+  assert.match(link, /#live=[a-z2-7]{16}\.[a-z2-7]{16}\.[a-z2-7]{26}$/, name + ": link shape");
   await A.page.click("#lvClose3");
   assert.equal(await A.page.locator("#liveBar").isVisible(), true, name + ": live bar visible");
 

@@ -46,7 +46,7 @@ async function join(hash, name, extra) {
 
 // wrong link: a clear reason, Retry, and leaving removes the empty tab
 {
-  const B = await open({ "cronoff-live-timeout": "3000" }, URL + "/#live=aaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbb");
+  const B = await open({ "cronoff-live-timeout": "3000" }, URL + "/#live=aaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbb.cccccccccccccccccccccccccc");
   const tabs = await B.page.locator(".ftab").count();
   await B.page.click("#lvJoinGo");
   await msg(B, /Nobody answered/);
