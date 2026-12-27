@@ -65,6 +65,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
     assert.equal(await page.locator("#langPick option").count(), 21, "picker has Automatic + 20 languages");
     await page.selectOption("#langPick", "de");
     await page.waitForFunction(() => document.documentElement.lang === "de");
+    await page.waitForFunction((run) => document.getElementById("run").textContent.trim() === run, JSON.parse(fs.readFileSync(path.join(root, "i18n", "de.json"), "utf8"))["ui.run"]);   // the language file arrives after lang is set
     assert.equal((await page.textContent("#run")).trim(), JSON.parse(fs.readFileSync(path.join(root, "i18n", "de.json"), "utf8"))["ui.run"]);
     assert.equal(await page.evaluate(() => localStorage.getItem("cronoff-lang")), "de");
     await page.selectOption("#langPick", "ar");

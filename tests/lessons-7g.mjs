@@ -6,7 +6,7 @@ import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 
 const URL = process.env.URL || "http://localhost:3000";
-const html = fs.readFileSync("index.html", "utf8");
+const html = fs.readFileSync("app.js", "utf8");
 const bare = new Function(html.slice(html.indexOf("const PYTOK ="), html.indexOf("function ruleProblems(f)")) + "return bare;")();
 const lessons = JSON.parse(fs.readFileSync("lessons.json", "utf8")).lessons;
 const solutions = {

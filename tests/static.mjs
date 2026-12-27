@@ -1,6 +1,7 @@
 // Static regression checks, no browser. Run from the repo root: node tests/static.mjs
 import fs from "node:fs";
 import vm from "node:vm";
+import { makeLangPages } from "../tools/make-lang-pages.mjs";
 
 const errors = [];
 const check = (ok, why) => { if (!ok) errors.push(why); };
@@ -17,12 +18,16 @@ check(!!list, "OPTIONAL list not found in sw.js");
 for (const p of list ? JSON.parse("[" + list[1] + "]") : []) check(fs.existsSync("." + p), "sw.js lists a missing file: " + p);
 for (const m of html.matchAll(/<script src="\/?([a-z0-9-]+\.js)"[^>]*><\/script>/g)) check(sw.includes('"/' + m[1] + '"'), "not saved for offline use: " + m[1]);
 
+const version = (sw.match(/cronoff-app-v(\d+)/) || [])[1];
+for (const p of ["style.css", "runners.js", "layout.js", "app.js"]) {
+  check(html.includes('"/' + p + "?v=" + version + '"'), "index.html must load /" + p + "?v=" + version);
+  check(sw.includes('"/' + p + '"'), "not saved for offline use: " + p);
+}
+check(sw.includes('p + "?v=' + version + '"'), "SPLIT in sw.js has an old ?v= number");
+for (const [file, text] of makeLangPages()) check(fs.existsSync(file) && read(file) === text, file + " is out of date: run node tools/make-lang-pages.mjs");
+
 for (const f of fs.readdirSync(".").filter((f) => f.endsWith(".js"))) {
   try { new vm.Script(read(f), { filename: f }); } catch (e) { errors.push(f + ": " + e.message); }
-}
-for (const m of html.matchAll(/<script(?: id="layout-engine")?>([\s\S]*?)<\/script>/g)) {
-  if (!m[1].includes("const DEFAULT_CODE") && !m[0].startsWith('<script id="layout-engine">')) continue;
-  try { new vm.Script(m[1]); } catch (e) { errors.push("index.html script: " + e.message); }
 }
 for (const dir of [".", "i18n"]) for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".json"))) {
   const text = read(dir + "/" + f);
