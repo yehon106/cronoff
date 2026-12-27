@@ -143,6 +143,7 @@ const server = http.createServer(async (req, res) => {
   res.setHeader("Cross-Origin-Opener-Policy", "same-origin");        // Cronoff needs these two to run Python etc. in the browser
   res.setHeader("Cross-Origin-Embedder-Policy", "require-corp");
   const url = new URL(req.url, "http://localhost");
+  if (url.pathname === "/safe-worker.js") res.setHeader("Content-Security-Policy", "script-src 'self' blob: 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://esm.sh; connect-src 'self' https: wss: data: blob:; worker-src 'none'; frame-ancestors 'self'");
   const origin = String(req.headers.origin || "").replace(/\/+$/, "");
   const own = !origin || OWN.has(origin.replace(/^https?:\/\//, "").toLowerCase()) && /^http:\/\//.test(origin);
   const allowed = !own && ALLOW.has(origin);
