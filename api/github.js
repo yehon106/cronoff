@@ -2,7 +2,8 @@
 // Standard OAuth 2.0 "authorization code" flow, all on the server, same pattern as api/google.js.
 // The client secret lives only in Vercel environment variables and never reaches the browser.
 //   GET  /api/github                   -> { ready }            ready=false when the three variables below are not set
-//   GET  /api/github?start=1           -> sends you to GitHub
+//   GET  /api/github?start=1           -> sends you to GitHub (gists and PUBLIC repositories only)
+//   GET  /api/github?start=1&private=1 -> the same, but also asks for private repositories (the person ticked the box)
 //   GET  /api/github?code=&state=      -> GitHub sends you back here; the token is parked in a short-lived, encrypted,
 //                                         HttpOnly cookie and you are sent to /?github=ready
 //   POST /api/github {action:"claim"}  -> hands the parked token to the page once (the page keeps it in IndexedDB only)
@@ -17,7 +18,9 @@ const L = require("./_lib");
 const AUTH_URL = () => process.env.GITHUB_AUTH_URL || "https://github.com/login/oauth/authorize";
 const TOKEN_URL = () => process.env.GITHUB_TOKEN_URL || "https://github.com/login/oauth/access_token";
 const API_URL = () => (process.env.GITHUB_API_URL || "https://api.github.com").replace(/\/$/, "");
-const SCOPE = "gist repo";
+// Least privilege: "repo" is full read and write on every private repository, so it is asked for only when the person opts in.
+const SCOPE = "gist public_repo";
+const SCOPE_PRIVATE = "gist repo";
 const OAUTH_COOKIE = "cronoff_gh_oauth";
 const HAND_COOKIE = "cronoff_gh_hand";
 const COOKIE_PATH = "/api/github";
@@ -67,7 +70,7 @@ module.exports = async (req, res) => {
         const s = crypto.randomBytes(16).toString("hex");
         setCookie(req, res, OAUTH_COOKIE, L.signToken({ s, e: Date.now() + 600000 }, secret), 600);
         const url = new URL(AUTH_URL());
-        url.search = new URLSearchParams({ client_id: clientId, redirect_uri: redirectUri(req), scope: SCOPE, state: s, allow_signup: "true" }).toString();
+        url.search = new URLSearchParams({ client_id: clientId, redirect_uri: redirectUri(req), scope: q.get("private") === "1" ? SCOPE_PRIVATE : SCOPE, state: s, allow_signup: "true" }).toString();
         res.statusCode = 302; res.setHeader("Location", url.toString()); res.setHeader("Cache-Control", "no-store"); return res.end();
       }
 
