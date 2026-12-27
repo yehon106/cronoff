@@ -38,6 +38,7 @@ export function makeLangPages() {
     h = h.replace(/(<meta property="og:title" content=")[^"]*(">)/, (m, a, b) => a + attr(d[0]) + b);
     // translated text in place of every element that has a data-a number
     h = h.replace(/<(\w+)([^<>]*?) data-a="(\d+)"([^<>]*)>[\s\S]*?<\/\1>/g, (m, tag, a, n, b) => "<" + tag + a + b + ">" + (d[n] || "") + "</" + tag + ">");
+    h = h.replace(/(<meta property="og:url" content=")[^"]*(">)/, (m, a, b) => a + SITE + file(lang) + b);
     h = h.split('href="/"').join('href="/?lang=' + lang + '"');
     // the FAQ data for search engines, from the same translated questions and answers
     const faq = { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: lang,
