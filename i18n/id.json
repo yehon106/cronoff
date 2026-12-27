@@ -844,5 +844,6 @@
  "ls.damaged": "{n} entri rusak dilewati.",
  "coach.read_py": "Baca masukan dengan `input()` dan cetak dengan `print`. Cetak jawabannya saja, tanpa kata tambahan. Dua tes pertama ditampilkan; lainnya tersembunyi.",
  "cmd.backupSave": "Cadangkan semua tab",
- "cmd.backupLoad": "Pulihkan dari cadangan"
+ "cmd.backupLoad": "Pulihkan dari cadangan",
+ "ui.all_buttons": "Semua tombol"
 }

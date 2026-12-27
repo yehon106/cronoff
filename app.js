@@ -4035,7 +4035,7 @@ box-shadow|Shadow
     setPanel.hidden = !open;
     gearBtn.setAttribute("aria-expanded", String(open));
     if (open) {
-      const r = gearBtn.getBoundingClientRect();
+      const r = (gearBtn.offsetParent ? gearBtn : $("moreBtn")).getBoundingClientRect();   // short screens hide the button row
       setPanel.style.top = Math.round(r.bottom + 6) + "px";
       setPanel.style.left = Math.max(8, Math.min(Math.round(r.left), window.innerWidth - setPanel.offsetWidth - 8)) + "px";
     }
@@ -4087,6 +4087,18 @@ box-shadow|Shadow
     window.addEventListener("load", mark);
     if (window.CronoffI18n) window.CronoffI18n.onChange(() => setTimeout(mark, 0));
     mark();
+    // More button (phones): every header button at once. A tap on a button, a tap outside or Escape closes it.
+    const more = $("moreBtn");
+    const setOpen = (on) => { row.classList.toggle("open", on); more.setAttribute("aria-expanded", String(on)); mark(); };
+    const isOpen = () => row.classList.contains("open");
+    more.addEventListener("click", () => setOpen(!isOpen()));
+    // Capture: close first, so a panel that a button opens is placed under the closed header.
+    row.addEventListener("click", (e) => { if (isOpen() && e.target.closest("button")) setOpen(false); }, true);
+    document.addEventListener("pointerdown", (e) => { if (isOpen() && !row.contains(e.target) && !more.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !isOpen() || e.defaultPrevented || document.querySelector("dialog[open]")) return;
+      e.preventDefault(); setOpen(false); more.focus();
+    });
   })();
 
   /* ---------- Phase 3: look (theme, font, size, ligatures, high contrast) ---------- */

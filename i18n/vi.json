@@ -844,5 +844,6 @@
  "ls.damaged": "Đã bỏ qua {n} mục bị hỏng.",
  "coach.read_py": "Đọc dữ liệu bằng `input()` và in bằng `print`. Chỉ in đáp án, không thêm chữ. Hai bài kiểm thử đầu được hiện; còn lại bị ẩn.",
  "cmd.backupSave": "Sao lưu tất cả thẻ",
- "cmd.backupLoad": "Khôi phục từ bản sao lưu"
+ "cmd.backupLoad": "Khôi phục từ bản sao lưu",
+ "ui.all_buttons": "Tất cả nút"
 }

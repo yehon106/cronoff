@@ -325,6 +325,7 @@
   }
   /* ---------- phones and tablets ---------- */
   .hbtns { display: contents; }
+  #moreBtn { display: none; }
   #keybar, #pad { display: none; }
   html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
   button, select, label, .ftab, #resizer { touch-action: manipulation; }
@@ -362,6 +363,7 @@
     .by, .brand small, #smartEl, #fixNote { display: none; }
     #lang { flex: 0 1 auto; max-width: 40vw; }
     #run { padding: 7px 16px; }
+    #run, #dbgBtn, #stop { white-space: nowrap; }
     #status { order: 1; flex: 1 1 0; min-width: 0; margin-inline-start: 0; text-align: end; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
     #retryBtn { order: 2; }
     .hbtns { display: flex; order: 3; flex: 1 1 100%; gap: 6px; overflow-x: auto; scrollbar-width: none; }
@@ -372,15 +374,38 @@
     .hbtns.more-r { --fr: transparent; }
     .hbtns.more-l, .hbtns.more-r { -webkit-mask-image: linear-gradient(to right, var(--fl), #000 32px, #000 calc(100% - 32px), var(--fr)); mask-image: linear-gradient(to right, var(--fl), #000 32px, #000 calc(100% - 32px), var(--fr)); }
     .hbtns > button { flex: 0 0 auto; white-space: nowrap; }
+    /* the More button shows every header button at once */
+    #moreBtn { display: inline-block; order: 2; flex: 0 0 auto; min-width: 40px; padding: 4px 8px; font-size: 18px; }
+    #moreBtn[aria-expanded="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    header .hbtns.open { display: flex; order: 5; flex: 1 1 100%; flex-wrap: wrap; max-height: 50dvh; overflow-y: auto; -webkit-mask-image: none; mask-image: none; }
+    .hbtns.open > button:not(.iconbtn) { flex: 1 0 auto; }
     #setPanel { max-width: calc(100vw - 16px); max-height: 75dvh; overflow-y: auto; }
     #setPanel label { white-space: normal; }
     #outSec .tab, #editorSec .tab { padding-left: 8px; padding-right: 8px; }
   }
   @media (max-height: 500px) and (pointer: coarse) {
     header { flex-wrap: nowrap; }
-    .hbtns { order: 2; flex: 1 1 0; min-width: 0; }
-    #status { order: 3; flex: 0 0 auto; max-width: 110px; }
-    #retryBtn { order: 4; }
+    .hbtns { display: none; }
+    header:has(.hbtns.open) { flex-wrap: wrap; }
+    #lang { flex: 0 1 130px; min-width: 80px; }
+    #run, #dbgBtn, #stop { padding-left: 8px; padding-right: 8px; }
+    #status { order: 2; flex: 1 1 0; min-width: 48px; }
+    #retryBtn { order: 3; }
+    #moreBtn { order: 4; }
+  }
+  /* narrow phones: Run, Debug and Stop stay on the first row */
+  @media (max-width: 420px) {
+    header { column-gap: 4px; }
+    header .brand { display: none; }
+    header #lang { flex: 1 1 0; min-width: 104px; }
+    /* second row: saved state, status and More */
+    header #lang, header #run, header #dbgBtn, header #stop { order: -2; }
+    header::before { content: ""; order: -1; flex: 0 0 100%; margin-bottom: -6px; }
+    header #run, header #dbgBtn, header #stop { padding-left: 8px; padding-right: 8px; }
+  }
+  @media (max-width: 359px) {
+    header #run, header #dbgBtn, header #stop { padding-left: 3px; padding-right: 3px; font-size: 11.5px; }
+    header #lang { min-width: 80px; }
   }
   /* ---------- Phase 2: stdin panel + packages ---------- */
   #stdinPanel { flex: 0 0 auto; background: var(--bar); border-top: 1px solid var(--line); }

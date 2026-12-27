@@ -844,5 +844,6 @@
  "ls.damaged": "{n} bozuk kayıt atlandı.",
  "coach.read_py": "Girdiyi `input()` ile okuyun ve `print` ile yazdırın. Yalnızca cevabı yazdırın, fazladan kelime olmasın. İlk iki test gösterilir, diğerleri gizlidir.",
  "cmd.backupSave": "Tüm sekmeleri yedekle",
- "cmd.backupLoad": "Yedekten geri yükle"
+ "cmd.backupLoad": "Yedekten geri yükle",
+ "ui.all_buttons": "Tüm düğmeler"
 }
