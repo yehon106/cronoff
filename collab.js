@@ -416,6 +416,7 @@
 
     ytext.observe((ev, tr) => {
       if (!S || S !== me || tr.origin === LOCAL) return;
+      H.guard(fid);
       applyRemoteDelta(ev.delta);
     });
     ymeta.observe(() => { if (S === me && role === "guest" && !me.named) { const n = ymeta.get("name"); if (typeof n === "string" && n) { me.named = true; H.renameTab(fid, n); } } });

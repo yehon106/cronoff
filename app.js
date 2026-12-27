@@ -706,6 +706,7 @@
         if (f.ro === true) o.ro = true;   // Phase 7: a read-only shared tab stays read-only until Fork
         if (f.chk === true) o.chk = true;   // 7d-4: shared code not yet run or dismissed (survives a reload)
         if (f.un === true || (typeof f.sid === "string" && /^[0-9a-f]{8}:\d{1,2}$/.test(f.sid))) o.un = true;   // 7d-4b: from a share link, runs in safe mode
+        if (f.lv === true) { o.lv = true; o.un = true; }   // live session text: other people wrote it, so it runs in safe mode until trusted
         if (typeof f.cid === "string" && /^[A-Za-z0-9_-]{4,40}$/.test(f.cid)) o.cid = f.cid;   // Phase 8: the tab's id in the cloud and in the history
         if (typeof f.sid === "string" && /^[0-9a-f]{8}:\d{1,2}$/.test(f.sid)) o.sid = f.sid;
         if (f.src === "folder" || f.src === "file") { o.src = f.src; o.eol = f.eol === "\r\n" ? "\r\n" : "\n"; o.saved = typeof f.base === "string" ? f.base : o.code; if (f.src === "folder" && typeof f.path === "string") o.path = f.path; else if (f.src === "folder") o.src = undefined; }   // Phase 6: a tab opened from a folder or with Open files
@@ -1753,7 +1754,14 @@
   function curKey() { return langOf(files[active].name); }
 
   // 7d-4b: "Tabs work together" only links tabs of the same kind, so shared code never reads your own tabs.
-  const linked = (f) => (settings.linkTabs ? files.filter((x) => !!x.un === !!(f && f.un)) : []);
+  // Untrusted tabs link only with tabs from the same share link; a live tab links with nothing.
+  const shareOf = (f) => (f && f.un && f.sid && !f.lv ? f.sid.split(":")[0] : "");
+  const linked = (f) => {
+    if (!settings.linkTabs) return [];
+    if (!f || !f.un) return files.filter((x) => !x.un);
+    const g = shareOf(f);
+    return g ? files.filter((x) => shareOf(x) === g) : [f];
+  };
   const safeNote = (id) => write(window.t("share.safe_mode", "Safe mode: shared code cannot read your saved data or your other tabs.") + "\n", "info", id);
 
   function workerSource(key) {
@@ -4465,7 +4473,7 @@ box-shadow|Shadow
       if (!user) return false;
       if (Object.keys(meta.pend).length) return true;
       for (const f of files) {
-        if (f.ro || !f.cid) continue;
+        if (f.ro || f.un || !f.cid) continue;
         const st = S[f.cid];
         if (st && st.cf) continue;
         if (!pristine(f) && (!st || !st.base || !same(cur(f), st.base))) return true;
@@ -4657,7 +4665,7 @@ box-shadow|Shadow
     async function push() {
       const sendFiles = [], sent = {};
       for (const f of files) {
-        if (f.ro || !f.cid) continue;
+        if (f.ro || f.un || !f.cid) continue;
         const st = S[f.cid];
         if (st && st.cf) continue;
         if (pristine(f) || (st && st.base && same(cur(f), st.base))) continue;
@@ -4682,7 +4690,7 @@ box-shadow|Shadow
     const vstrip = (v) => ({ id: v.id, t: v.t, kind: v.kind, label: v.label, name: v.name, code: v.code });
     async function pushVersions(cid) {
       const st = S[cid];
-      if (!st || !st.rev) return true;
+      if (!st || !st.rev || files.some((f) => f.cid === cid && f.un)) return true;
       let un = (V[cid] || []).filter((v) => !v.s), dl = meta.vdel[cid] || [];
       if (!un.length && !dl.length) return true;
       while (un.length || dl.length) {
@@ -7373,6 +7381,10 @@ box-shadow|Shadow
     let problem = null;                             // { kind: "err" | "warn", text }: shown in the bar instead of the notice
 
     const bar = $("shareBar"), msgEl = $("shMsg"), btnRun = $("shRun"), btnFork = $("shFork"), btnX = $("shDismiss");
+    const btnTrust = document.createElement("button");
+    btnTrust.type = "button"; btnTrust.id = "shTrust"; btnTrust.hidden = true;
+    btnX.parentNode.insertBefore(btnTrust, btnX);
+    const liveTab = (f) => !!(window.CronoffLive && window.CronoffLive.isLive(f.id));
     const dlg = $("shareDlg"), sizeEl = $("shSize"), warnEl = $("shWarn"), urlEl = $("shUrl");
     const btnCopy = $("shCopy"), btnNative = $("shNative"), btnDl = $("shDownload");
 
@@ -7492,9 +7504,12 @@ box-shadow|Shadow
       eds.forEach((ed, n) => { const g = files[pane[n]]; if (ed.setReadOnly) ed.setReadOnly(!!(g && g.ro)); });
       stdinBox.readOnly = ro; $("stdinClear").disabled = ro; $("reset").disabled = ro;
       if (ro) langSel.disabled = true;
-      const note = !!(f && f.chk), kind = problem ? problem.kind : note || ro ? "info" : "";
-      const text = problem ? problem.text : [note ? t("share.check_first", "Shared code. Check it before you run it.") : "", ro ? (note ? t("share.ro_short", "Read-only: you can run it but not change it. Fork to edit.") : t("share.ro_long", "Read-only shared code: you can run it but not change it. Fork to edit it.")) : ""].filter(Boolean).join(" ");
-      const off = runBtn.disabled, s = [kind, text, note, ro, off].join("|");
+      const un = !!(f && f.un), trustable = un && !liveTab(f);
+      const note = !!(f && f.chk), kind = problem ? problem.kind : note || ro || un ? "info" : "";
+      let text = problem ? problem.text : [note ? t("share.check_first", "Shared code. Check it before you run it.") : "", ro ? (note ? t("share.ro_short", "Read-only: you can run it but not change it. Fork to edit.") : t("share.ro_long", "Read-only shared code: you can run it but not change it. Fork to edit it.")) : ""].filter(Boolean).join(" ");
+      if (!text && un) text = t("share.safe_mode", "Safe mode: shared code cannot read your saved data or your other tabs.");
+      btnTrust.textContent = t("share.trust", "Trust this code");
+      const off = runBtn.disabled, s = [kind, text, note, ro, off, trustable, btnTrust.textContent].join("|");
       if (s === sig) return;
       sig = s;
       bar.hidden = !kind;
@@ -7504,7 +7519,20 @@ box-shadow|Shadow
       btnRun.hidden = !(note && !problem); btnRun.disabled = off; btnRun.title = off ? t("share.wait_lang", "Waiting for the language to load") : t("share.run_this", "Run this code");
       btnFork.hidden = !(ro && !problem);
       btnX.hidden = !(problem || note);
+      btnTrust.hidden = !(trustable && !problem);
     }
+    // The only way out of safe mode: the person says so. Not offered while others can still change the tab.
+    async function trust() {
+      const f = files[active];
+      if (!f || !f.un || liveTab(f)) return;
+      const yes = await uiConfirm(t("share.trust_text", "Trusted code can read your other tabs, your saved data and your open folder. Only trust code you have read."), t("share.trust_title", "Trust this code?"), t("share.trust", "Trust this code"), true);
+      if (!yes || liveTab(f)) return;
+      const g = shareOf(f), group = g ? files.filter((x) => shareOf(x) === g) : [f];
+      for (const x of group) if (!liveTab(x)) { delete x.un; delete x.lv; delete x.chk; delete x.sid; }
+      saveFiles(); updateUI();
+      codeEl.focus();
+    }
+    btnTrust.addEventListener("click", trust);
     function fork() {
       const f = files[active];
       if (!f || !f.ro) return;
@@ -7660,10 +7688,16 @@ box-shadow|Shadow
     editors: () => eds.map((ed, n) => ({ ed, id: shown[n] })),
     newTab: (name, code) => {
       if (files.length >= MAX_TABS) return null;
-      const f = { id: newFileId(), name: uniqueName(cleanName(name, "x.py") || "live.py", -1), code: code || "", stdin: "" };
+      const f = { id: newFileId(), name: uniqueName(cleanName(name, "x.py") || "live.py", -1), code: code || "", stdin: "", un: true, lv: true, chk: true };
       files.push(f);
       switchTo(files.length - 1);
       return f.id;
+    },
+    guard: (id) => {                               // someone else changed this tab: safe mode from now on
+      const f = files.find((x) => x.id === id);
+      if (!f || (f.un && f.lv)) return;
+      f.un = true; f.lv = true; f.chk = true;
+      saveFiles(); updateUI();
     },
     setCode: (id, text) => {                      // the tab's saved text follows what the shared text says
       const i = files.findIndex((f) => f.id === id);
@@ -7692,7 +7726,7 @@ box-shadow|Shadow
       shown[0] = null; shown[1] = null;
       switchTo(active); saveFiles();
     },
-    renderTabs: () => renderTabs(),
+    renderTabs: () => { renderTabs(); window.CronoffShare.sync(); },
     setLiveExt: (ext) => eds.forEach((ed) => ed.setLiveExt(ext)),
     toast: (m) => window.CronoffShare.toast(m),
     baseUrl: () => window.CronoffShare._t.baseUrl(),
