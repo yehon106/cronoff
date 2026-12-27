@@ -3169,9 +3169,12 @@ box-shadow|Shadow
   const toItem = (e, src) => ({ label: e.name, kind: e.kind, doc: src ? "from " + src : "", call: e.kind === "f" || e.kind === "c", sig: "" });
   const docItems = (list, kind) => list.map((d) => ({ label: d.label, sig: d.sig, doc: d.doc, kind: /\(/.test(d.sig) ? kind : kind === "m" ? "p" : "v", call: /\(/.test(d.sig), empty: /\(\s*\)/.test(d.sig) }));
 
+  // Text from the editor goes into a RegExp only through this.
+  const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
   // A guess at what a name holds, from where it was given a value.
   function inferType(v, name, lk) {
-    const e = name.replace(/[$]/g, "\\$");
+    const e = reEsc(name);
     let last = null, m;
     const re = lk === "py" ? new RegExp("^\\s*" + e + "\\s*=(?!=)\\s*(.+)$", "gm") : new RegExp("\\b(?:const|let|var)\\s+" + e + "\\s*=\\s*(.+)$|^\\s*" + e + "\\s*=(?!=)\\s*(.+)$", "gm");
     while ((m = re.exec(v))) last = (m[1] || m[2] || "").trim();
@@ -3331,24 +3334,24 @@ box-shadow|Shadow
   }
   function memberItems(ctx) {
     const { k, recv, v } = ctx;
-    const first = recv.split(".")[0];
+    const first = recv.split(".")[0], firstRe = reEsc(first);
     // modules and objects we know by name (math. console. Math. ...)
     let table = AC_DOC[k + ":" + recv];
     if (!table && k === "py") {                                  // import math as m / a tab imported as a name
-      const al = new RegExp("^\\s*import\\s+([\\w.]+)\\s+as\\s+" + first.replace(/[$]/g, "\\$") + "\\s*$", "m").exec(v);
+      const al = new RegExp("^\\s*import\\s+([\\w.]+)\\s+as\\s+" + firstRe + "\\s*$", "m").exec(v);
       if (al) table = AC_DOC["py:" + al[1]];
     }
     if (table) return docItems(table, "m");
     // another tab imported as a name
     if (settings.linkTabs) {
       if (k === "py") {
-        const al = new RegExp("^\\s*import\\s+([\\w.]+)(?:\\s+as\\s+" + first + ")?\\s*$", "m");
-        const asm = new RegExp("^\\s*import\\s+(\\w+)\\s+as\\s+" + first + "\\s*$", "m").exec(v);
-        const mod = asm ? asm[1] : al.test(v) && new RegExp("^\\s*import\\s+" + first + "\\b", "m").test(v) ? first : null;
+        const al = new RegExp("^\\s*import\\s+([\\w.]+)(?:\\s+as\\s+" + firstRe + ")?\\s*$", "m");
+        const asm = new RegExp("^\\s*import\\s+(\\w+)\\s+as\\s+" + firstRe + "\\s*$", "m").exec(v);
+        const mod = asm ? asm[1] : al.test(v) && new RegExp("^\\s*import\\s+" + firstRe + "\\b", "m").test(v) ? first : null;
         const f = mod && tabFor(mod, ["py"]);
         if (f) return exportsOf(f).map((e) => toItem(e, f.name));
       } else if (k === "js" || k === "ts") {
-        const im = new RegExp("\\bimport\\s*\\*\\s*as\\s+" + first + "\\s+from\\s*[\"']\\.{0,2}/?([^\"']+)[\"']|\\b(?:const|let|var)\\s+" + first + "\\s*=\\s*require\\(\\s*[\"']\\.{0,2}/?([^\"']+)[\"']\\s*\\)").exec(v);
+        const im = new RegExp("\\bimport\\s*\\*\\s*as\\s+" + firstRe + "\\s+from\\s*[\"']\\.{0,2}/?([^\"']+)[\"']|\\b(?:const|let|var)\\s+" + firstRe + "\\s*=\\s*require\\(\\s*[\"']\\.{0,2}/?([^\"']+)[\"']\\s*\\)").exec(v);
         const name = im && (im[1] || im[2]);
         const f = name && otherTabs().find((t) => t.name === name || t.name === name + ".js" || t.name === name + ".ts");
         if (f) return exportsOf(f).map((e) => toItem(e, f.name));
@@ -3936,9 +3939,10 @@ box-shadow|Shadow
   const noFix = new Set();               // words you put back yourself: left alone from then on
   function say2(msg) { fixNote.textContent = msg; clearTimeout(fixNoteTimer); fixNoteTimer = setTimeout(() => { fixNote.textContent = ""; }, 4000); }
   const usedElsewhere = (word, start, v) => {
-    const re = new RegExp("(^|[^A-Za-z0-9_$])" + word + "(?![A-Za-z0-9_$])", "gi");
+    const w = reEsc(word);
+    const re = new RegExp("(^|[^A-Za-z0-9_$])" + w + "(?![A-Za-z0-9_$])", "gi");
     let m; while ((m = re.exec(v))) if (m.index + m[1].length !== start) return true;
-    for (const f of otherTabs()) if (new RegExp("(^|[^A-Za-z0-9_$])" + word + "(?![A-Za-z0-9_$])", "i").test(f.code)) return true;
+    for (const f of otherTabs()) if (new RegExp("(^|[^A-Za-z0-9_$])" + w + "(?![A-Za-z0-9_$])", "i").test(f.code)) return true;
     return false;
   };
   function matchCase(typed, target) {
