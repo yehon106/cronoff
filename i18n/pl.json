@@ -845,5 +845,8 @@
  "coach.read_py": "Wczytaj dane przez `input()` i wypisz przez `print`. Wypisz tylko odpowiedź, bez dodatkowych słów. Dwa pierwsze testy są widoczne, reszta ukryta.",
  "cmd.backupSave": "Utwórz kopię wszystkich kart",
  "cmd.backupLoad": "Przywróć z kopii",
- "ui.all_buttons": "Wszystkie przyciski"
+ "ui.all_buttons": "Wszystkie przyciski",
+ "share.trust": "Zaufaj temu kodowi",
+ "share.trust_title": "Zaufać temu kodowi?",
+ "share.trust_text": "Zaufany kod może czytać inne karty, zapisane dane i otwarty folder. Ufaj tylko kodowi, który masz za sobą po przeczytaniu."
 }

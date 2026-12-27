@@ -845,5 +845,8 @@
  "coach.read_py": "Lies die Eingabe mit `input()` und gib mit `print` aus. Gib nur die Antwort aus, ohne zusätzliche Wörter. Die ersten zwei Tests sind sichtbar, die anderen verborgen.",
  "cmd.backupSave": "Alle Tabs sichern",
  "cmd.backupLoad": "Aus Sicherung wiederherstellen",
- "ui.all_buttons": "Alle Schaltflächen"
+ "ui.all_buttons": "Alle Schaltflächen",
+ "share.trust": "Diesem Code vertrauen",
+ "share.trust_title": "Diesem Code vertrauen?",
+ "share.trust_text": "Vertrauenswürdiger Code kann deine anderen Tabs, deine gespeicherten Daten und deinen geöffneten Ordner lesen. Vertraue nur Code, den du gelesen hast."
 }

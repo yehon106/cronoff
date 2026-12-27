@@ -845,5 +845,8 @@
  "coach.read_py": "Lees de invoer met `input()` en toon met `print`. Toon alleen het antwoord, zonder extra woorden. De eerste twee tests zijn zichtbaar; de rest is verborgen.",
  "cmd.backupSave": "Back-up van alle tabbladen maken",
  "cmd.backupLoad": "Herstellen uit back-up",
- "ui.all_buttons": "Alle knoppen"
+ "ui.all_buttons": "Alle knoppen",
+ "share.trust": "Deze code vertrouwen",
+ "share.trust_title": "Deze code vertrouwen?",
+ "share.trust_text": "Vertrouwde code kan je andere tabbladen, opgeslagen gegevens en geopende map lezen. Vertrouw alleen code die je hebt gelezen."
 }

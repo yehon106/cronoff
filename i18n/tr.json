@@ -845,5 +845,8 @@
  "coach.read_py": "Girdiyi `input()` ile okuyun ve `print` ile yazdırın. Yalnızca cevabı yazdırın, fazladan kelime olmasın. İlk iki test gösterilir, diğerleri gizlidir.",
  "cmd.backupSave": "Tüm sekmeleri yedekle",
  "cmd.backupLoad": "Yedekten geri yükle",
- "ui.all_buttons": "Tüm düğmeler"
+ "ui.all_buttons": "Tüm düğmeler",
+ "share.trust": "Bu koda güven",
+ "share.trust_title": "Bu koda güvenilsin mi?",
+ "share.trust_text": "Güvenilen kod diğer sekmelerinizi, kayıtlı verilerinizi ve açık klasörünüzü okuyabilir. Yalnızca okuduğunuz koda güvenin."
 }

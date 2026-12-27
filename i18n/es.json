@@ -845,5 +845,8 @@
  "coach.read_py": "Lee la entrada con `input()` e imprime con `print`. Imprime solo la respuesta, sin palabras de más. Las dos primeras pruebas se muestran; las demás están ocultas.",
  "cmd.backupSave": "Hacer copia de todas las pestañas",
  "cmd.backupLoad": "Restaurar desde una copia",
- "ui.all_buttons": "Todos los botones"
+ "ui.all_buttons": "Todos los botones",
+ "share.trust": "Confiar en este código",
+ "share.trust_title": "¿Confiar en este código?",
+ "share.trust_text": "El código de confianza puede leer tus otras pestañas, tus datos guardados y tu carpeta abierta. Confía solo en código que hayas leído."
 }
