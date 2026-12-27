@@ -844,5 +844,6 @@
  "ls.damaged": "{n} voci danneggiate sono state saltate.",
  "coach.read_py": "Leggi l’input con `input()` e stampa con `print`. Stampa solo la risposta, senza parole in più. I primi due test sono visibili; gli altri sono nascosti.",
  "cmd.backupSave": "Esegui il backup di tutte le schede",
- "cmd.backupLoad": "Ripristina da backup"
+ "cmd.backupLoad": "Ripristina da backup",
+ "ui.all_buttons": "Tutti i pulsanti"
 }

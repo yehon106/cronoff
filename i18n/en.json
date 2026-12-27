@@ -49,6 +49,7 @@
  "ui.which_engine_gives_code_suggestions_for": "Which engine gives code suggestions for this tab",
  "ui.try_again": "Try again",
  "ui.try_loading_this_language_again": "Try loading this language again",
+ "ui.all_buttons": "All buttons",
  "ui.debugger_controls": "Debugger controls",
  "ui.continue_to_the_next_breakpoint_f8": "Continue to the next breakpoint (F8)",
  "ui.continue": "Continue",
@@ -833,6 +834,8 @@
  "cmd.share": "Share",
  "cmd.live": "Live pair coding",
  "cmd.liveLeave": "Leave live session",
+ "cmd.backupSave": "Back up all tabs",
+ "cmd.backupLoad": "Restore from backup",
  "group.GitHub": "GitHub",
  "cmd.ghConnect": "Connect GitHub",
  "cmd.ghGist": "Push to Gist",
@@ -842,7 +845,5 @@
  "cmd.saveVersion": "Save Version",
  "cmd.history": "Open History",
  "cmd.syncNow": "Sync Now",
- "cmd.files": "Toggle Files sidebar",
- "cmd.backupSave": "Back up all tabs",
- "cmd.backupLoad": "Restore from backup"
+ "cmd.files": "Toggle Files sidebar"
 }

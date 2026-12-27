@@ -844,5 +844,6 @@
  "ls.damaged": "壊れた項目を {n} 件スキップしました。",
  "coach.read_py": "入力は `input()` で読み、`print` で出力します。答えだけを出力し、余分な言葉は入れないでください。最初の2つのテストは表示され、残りは非公開です。",
  "cmd.backupSave": "すべてのタブをバックアップ",
- "cmd.backupLoad": "バックアップから復元"
+ "cmd.backupLoad": "バックアップから復元",
+ "ui.all_buttons": "すべてのボタン"
 }

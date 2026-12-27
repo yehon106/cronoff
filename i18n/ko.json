@@ -844,5 +844,6 @@
  "ls.damaged": "손상된 항목 {n}개를 건너뛰었습니다.",
  "coach.read_py": "`input()`로 입력을 읽고 `print`로 출력하세요. 다른 말 없이 답만 출력하세요. 처음 두 테스트는 보이고 나머지는 숨겨집니다.",
  "cmd.backupSave": "모든 탭 백업",
- "cmd.backupLoad": "백업에서 복원"
+ "cmd.backupLoad": "백업에서 복원",
+ "ui.all_buttons": "모든 버튼"
 }

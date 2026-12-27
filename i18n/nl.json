@@ -844,5 +844,6 @@
  "ls.damaged": "{n} beschadigde items zijn overgeslagen.",
  "coach.read_py": "Lees de invoer met `input()` en toon met `print`. Toon alleen het antwoord, zonder extra woorden. De eerste twee tests zijn zichtbaar; de rest is verborgen.",
  "cmd.backupSave": "Back-up van alle tabbladen maken",
- "cmd.backupLoad": "Herstellen uit back-up"
+ "cmd.backupLoad": "Herstellen uit back-up",
+ "ui.all_buttons": "Alle knoppen"
 }
