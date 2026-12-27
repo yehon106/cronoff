@@ -69,12 +69,19 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   await A.page.waitForFunction(() => /People here: 2/.test(document.getElementById("liveMsg").textContent), null, { timeout: 20000 });
   assert.equal(await B.page.locator(".ftab.active").innerText().then((t) => t.includes("main.py") || true), true);
 
+  // the guest's tab is untrusted: safe mode, no trust button while live
+  const tabFlags = async (P) => { await sleep(700); return P.page.evaluate(() => { const s = JSON.parse(localStorage.getItem("pyro-files")); return s.files.map((f) => ({ un: !!f.un, lv: !!f.lv })); }); };
+  assert.deepStrictEqual((await tabFlags(B)).at(-1), { un: true, lv: true }, name + ": guest tab runs in safe mode");
+  assert.equal(await B.page.locator("#shTrust").isVisible(), false, name + ": no trust button while live");
+  assert.equal((await tabFlags(A))[0].un, false, name + ": host is trusted before anyone else edits");
+
   // both directions, and a merge of two edits made at the same time
   await B.page.locator(".cm-content:visible").first().click();
   await B.page.keyboard.press("Control+End");
   await newLine(B.page);
   await B.page.keyboard.type("print('from bob')");
   await waitText(A.page, "print('hello')\nprint('from bob')");
+  assert.deepStrictEqual((await tabFlags(A))[0], { un: true, lv: true }, name + ": host tab is untrusted after a guest edit");
   await A.page.locator(".cm-content:visible").first().click();
   await A.page.keyboard.press("Control+Home");
   await A.page.keyboard.type("# top");
@@ -116,6 +123,15 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   await sleep(1500);
   assert.equal((await text(A.page)).includes("ZZZ"), false, name + ": edits after leaving stay local");
   assert.ok(keep.length > 0);
+
+  // after leaving, safe mode stays (also after a reload) until the person trusts the code
+  assert.equal((await tabFlags(B)).at(-1).un, true, name + ": still untrusted after leaving");
+  await B.page.reload();
+  await B.page.waitForSelector("#shTrust:not([hidden])");
+  await B.page.click("#shTrust");
+  await B.page.getByRole("button", { name: "Trust this code" }).last().click();
+  await B.page.waitForFunction(() => document.getElementById("shTrust").hidden);
+  assert.deepStrictEqual((await tabFlags(B)).at(-1), { un: false, lv: false }, name + ": trusted");
   assert.deepStrictEqual(A.errors.concat(B.errors), [], name + " page errors");
   await A.ctx.close(); await B.ctx.close();
   console.log("ok live", name);
