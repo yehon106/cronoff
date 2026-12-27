@@ -9,6 +9,14 @@
 //   RUNNER_HEADERS  optional   extra headers as JSON, e.g. {"X-RapidAPI-Key":"...","X-RapidAPI-Host":"..."}
 //   ACCESS_CODE     optional   if set, the site asks for this code before running server languages
 //   JUDGE0_IDS      optional   JSON to override Judge0 language ids, e.g. {"java":62}
+//   RUN_PER_MINUTE  optional   runs per minute for ALL visitors together (default 60)
+//   RUN_PER_DAY     optional   runs per day for ALL visitors together (default 2000)
+//
+// The limits are counted in the accounts database (Upstash, see _lib.js), so they hold across all server instances.
+// Without a database they are counted per instance only.
+
+const crypto = require("crypto");
+const db = require("./_lib");
 
 const LANGS = {
   java:   { piston: "java",   file: "Main.java", judge0: 62 },
@@ -18,13 +26,45 @@ const LANGS = {
   kotlin: { piston: "kotlin", file: "Main.kt",   judge0: 78 },
 };
 const MAX_CODE = 64 * 1024, MAX_STDIN = 16 * 1024, MAX_OUT = 64 * 1024;
-const hits = new Map();   // ip -> recent request times (per server instance, best effort)
+const PER_IP = 12;                      // runs per minute per visitor
+const BAD_PER_IP = 10, BAD_ALL = 200;   // wrong access codes per 10 minutes: per visitor, and everyone together
 
-function limited(ip) {
-  const now = Date.now(), list = (hits.get(ip) || []).filter((t) => now - t < 60000);
-  list.push(now); hits.set(ip, list);
-  if (hits.size > 5000) hits.clear();
-  return list.length > 12;   // 12 runs per minute per visitor
+const mem = new Map();   // fallback counters when there is no database: key -> { n, end }
+function memBump(key, by, seconds) {
+  const now = Date.now();
+  if (mem.size > 5000) for (const [k, v] of mem) if (v.end <= now) mem.delete(k);
+  let e = mem.get(key);
+  if (!e || e.end <= now) { e = { n: 0, end: now + seconds * 1000 }; mem.set(key, e); }
+  return (e.n += by);
+}
+// Count one hit and say whether the limit is passed. A database error is thrown: the caller refuses the run.
+const over = async (key, max, seconds) => (db.dbReady() ? db.overLimit(key, max, seconds) : memBump(key, 1, seconds) > max);
+const undo = async (key, seconds) => { if (db.dbReady()) await db.pipe([["DECR", key], ["EXPIRE", key, seconds, "NX"]]); else memBump(key, -1, seconds); };
+const sha = (s) => crypto.createHash("sha256").update(String(s)).digest();
+const num = (v, d) => (Number(v) > 0 ? Number(v) : d);
+
+// Returns null when the access code is fine, or the refusal. The attempt is counted BEFORE the comparison and given back
+// on success, so a burst of parallel guesses cannot slip past the limit.
+async function checkCode(req, ip) {
+  const want = process.env.ACCESS_CODE;
+  if (!want) return null;
+  const got = req.headers["x-access-code"];
+  const wrong = [401, { error: "access-code", message: "Wrong or missing access code." }];
+  if (!got) return wrong;
+  const mine = "rl:runbad:" + ip, all = "rl:runbad:all";
+  const slow = [429, { error: "slow-down", message: "Too many wrong access codes. Wait 10 minutes." }];
+  if (await over(mine, BAD_PER_IP, 600)) return slow;
+  if (await over(all, BAD_ALL, 600)) return slow;
+  if (!crypto.timingSafeEqual(sha(got), sha(want))) return wrong;
+  await undo(mine, 600); await undo(all, 600);
+  return null;
+}
+async function checkRate(ip) {
+  const slow = (message) => [429, { error: "slow-down", message }];
+  if (await over("rl:run:ip:" + ip, PER_IP, 60)) return slow("Too many runs. Wait a minute.");
+  if (await over("rl:run:all", num(process.env.RUN_PER_MINUTE, 60), 60)) return slow("The code server is busy. Wait a minute.");
+  if (await over("rl:run:day:" + db.today(), num(process.env.RUN_PER_DAY, 2000), 90000)) return [429, { error: "daily-limit", message: "The code server is out of runs for today. Try again tomorrow." }];
+  return null;
 }
 const clip = (s) => { s = String(s == null ? "" : s); return s.length > MAX_OUT ? s.slice(0, MAX_OUT) + "\n... output cut" : s; };
 const send = (res, code, body) => { res.statusCode = code; res.setHeader("Content-Type", "application/json"); res.setHeader("Cache-Control", "no-store"); res.end(JSON.stringify(body)); };
@@ -32,15 +72,17 @@ const send = (res, code, body) => { res.statusCode = code; res.setHeader("Conten
 module.exports = async function handler(req, res) {
   if (req.method === "GET") return send(res, 200, { ready: !!process.env.RUNNER_URL });   // lets the site know whether to offer server languages
   if (req.method !== "POST") return send(res, 405, { error: "POST only" });
-  try {   // only this site may call it from a browser
+  try {   // only this site may call it from a browser; with no access code, a call that does not say where it comes from is refused too
     const o = req.headers.origin;
-    if (o && new URL(o).host !== req.headers.host) return send(res, 403, { error: "Not allowed from this site." });
+    if (o ? new URL(o).host !== req.headers.host : !process.env.ACCESS_CODE) return send(res, 403, { error: "Not allowed from this site." });
   } catch { return send(res, 403, { error: "Bad origin." }); }
   const base = (process.env.RUNNER_URL || "").replace(/\/+$/, "");
   if (!base) return send(res, 503, { error: "no-server", message: "No code server is connected yet. Add RUNNER_URL in Vercel (see SETUP-SERVER.md)." });
-  if (process.env.ACCESS_CODE && req.headers["x-access-code"] !== process.env.ACCESS_CODE) return send(res, 401, { error: "access-code", message: "Wrong or missing access code." });
-  const ip = String(req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "?").split(",")[0].trim();
-  if (limited(ip)) return send(res, 429, { error: "slow-down", message: "Too many runs. Wait a minute." });
+  const ip = db.clientIp(req);
+  try {
+    const no = await checkCode(req, ip);
+    if (no) return send(res, no[0], no[1]);
+  } catch { return send(res, 503, { error: "runner", message: "The code server is not available right now." }); }
 
   let b = req.body;
   if (typeof b === "string") { try { b = JSON.parse(b); } catch { b = null; } }
@@ -50,6 +92,11 @@ module.exports = async function handler(req, res) {
   if (!L) return send(res, 400, { error: "bad-language", message: "This language is not available on the server." });
   if (!code.trim()) return send(res, 400, { error: "empty", message: "Nothing to run." });
   if (code.length > MAX_CODE || stdin.length > MAX_STDIN) return send(res, 413, { error: "too-big", message: "Code or input is too large." });
+
+  try {
+    const no = await checkRate(ip);
+    if (no) return send(res, no[0], no[1]);
+  } catch { return send(res, 503, { error: "runner", message: "The code server is not available right now." }); }
 
   const type = (process.env.RUNNER_TYPE || "piston").toLowerCase();
   const headers = { "Content-Type": "application/json" };
