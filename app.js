@@ -7504,8 +7504,9 @@ box-shadow|Shadow
       eds.forEach((ed, n) => { const g = files[pane[n]]; if (ed.setReadOnly) ed.setReadOnly(!!(g && g.ro)); });
       stdinBox.readOnly = ro; $("stdinClear").disabled = ro; $("reset").disabled = ro;
       if (ro) langSel.disabled = true;
-      const un = !!(f && f.un), trustable = un && !liveTab(f);
-      const note = !!(f && f.chk), kind = problem ? problem.kind : note || ro || un ? "info" : "";
+      // While the tab is live its own bar is above it: a second bar would squeeze the editor away on a phone.
+      const live = !!f && liveTab(f), un = !!(f && f.un) && !live, trustable = un;
+      const note = !!(f && f.chk) && !live, kind = problem ? problem.kind : note || ro || un ? "info" : "";
       let text = problem ? problem.text : [note ? t("share.check_first", "Shared code. Check it before you run it.") : "", ro ? (note ? t("share.ro_short", "Read-only: you can run it but not change it. Fork to edit.") : t("share.ro_long", "Read-only shared code: you can run it but not change it. Fork to edit it.")) : ""].filter(Boolean).join(" ");
       if (!text && un) text = t("share.safe_mode", "Safe mode: shared code cannot read your saved data or your other tabs.");
       btnTrust.textContent = t("share.trust", "Trust this code");
@@ -7691,13 +7692,14 @@ box-shadow|Shadow
       const f = { id: newFileId(), name: uniqueName(cleanName(name, "x.py") || "live.py", -1), code: code || "", stdin: "", un: true, lv: true, chk: true };
       files.push(f);
       switchTo(files.length - 1);
+      safeNote(f.id);
       return f.id;
     },
     guard: (id) => {                               // someone else changed this tab: safe mode from now on
       const f = files.find((x) => x.id === id);
       if (!f || (f.un && f.lv)) return;
       f.un = true; f.lv = true; f.chk = true;
-      saveFiles(); updateUI();
+      saveFiles(); updateUI(); safeNote(id);
     },
     setCode: (id, text) => {                      // the tab's saved text follows what the shared text says
       const i = files.findIndex((f) => f.id === id);
