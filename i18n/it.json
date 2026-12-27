@@ -809,7 +809,7 @@
  "share.native_title": "Cronoff - codice condiviso",
  "share.native_text": "Codice condiviso da Cronoff. Controllalo prima di eseguirlo.",
  "share.too_big": "Questo codice è troppo grande per un link (più di 2 MB). Scaricalo come file.",
- "share.safe_mode": "Modalità sicura: il codice condiviso non può leggere i tuoi dati salvati né le altre schede.",
+ "share.safe_mode": "Modalità sicura: il codice condiviso non può leggere i tuoi dati salvati né le altre schede. Può comunque usare Internet, quindi non inserire password o segreti.",
  "offline.title": "Uso offline",
  "offline.now": "Sei offline",
  "offline.partial": "Download offline incompleto",

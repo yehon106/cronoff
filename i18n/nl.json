@@ -809,7 +809,7 @@
  "share.native_title": "Cronoff - gedeelde code",
  "share.native_text": "Code gedeeld vanuit Cronoff. Controleer die voordat je hem uitvoert.",
  "share.too_big": "Deze code is te groot voor een link (meer dan 2 MB). Download hem als bestand.",
- "share.safe_mode": "Veilige modus: gedeelde code kan je opgeslagen gegevens en andere tabbladen niet lezen.",
+ "share.safe_mode": "Veilige modus: gedeelde code kan je opgeslagen gegevens en andere tabbladen niet lezen. De code kan nog wel internet gebruiken, typ er dus geen wachtwoorden of geheimen in.",
  "offline.title": "Offline gebruik",
  "offline.now": "Je bent offline",
  "offline.partial": "Offline download niet compleet",
