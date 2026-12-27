@@ -809,7 +809,7 @@
  "share.native_title": "Cronoff - 共享代码",
  "share.native_text": "来自 Cronoff 的共享代码。运行前请先检查。",
  "share.too_big": "代码太大，无法放入链接（超过 2 MB）。请改为下载文件。",
- "share.safe_mode": "安全模式：分享的代码无法读取你保存的数据或其他标签页。",
+ "share.safe_mode": "安全模式：分享的代码无法读取你保存的数据或其他标签页。它仍可访问互联网，请勿在其中输入密码或机密信息。",
  "offline.title": "离线使用",
  "offline.now": "你已离线",
  "offline.partial": "离线下载未完成",

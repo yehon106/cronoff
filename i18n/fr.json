@@ -809,7 +809,7 @@
  "share.native_title": "Cronoff - code partagé",
  "share.native_text": "Code partagé depuis Cronoff. Vérifiez-le avant de l'exécuter.",
  "share.too_big": "Ce code est trop gros pour un lien (plus de 2 MB). Téléchargez-le sous forme de fichier.",
- "share.safe_mode": "Mode sécurisé : le code partagé ne peut lire ni vos données enregistrées ni vos autres onglets.",
+ "share.safe_mode": "Mode sécurisé : le code partagé ne peut lire ni vos données enregistrées ni vos autres onglets. Il peut toujours utiliser Internet : n’y saisissez ni mots de passe ni secrets.",
  "offline.title": "Utilisation hors ligne",
  "offline.now": "Vous êtes hors ligne",
  "offline.partial": "Téléchargement hors ligne incomplet",

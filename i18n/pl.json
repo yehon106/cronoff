@@ -809,7 +809,7 @@
  "share.native_title": "Cronoff - udostępniony kod",
  "share.native_text": "Kod udostępniony z Cronoff. Sprawdź go przed uruchomieniem.",
  "share.too_big": "Ten kod jest zbyt duży na link (ponad 2 MB). Pobierz go jako plik.",
- "share.safe_mode": "Tryb bezpieczny: udostępniony kod nie może odczytać zapisanych danych ani innych kart.",
+ "share.safe_mode": "Tryb bezpieczny: udostępniony kod nie może odczytać zapisanych danych ani innych kart. Nadal może korzystać z internetu, więc nie wpisuj w nim haseł ani tajnych danych.",
  "offline.title": "Praca offline",
  "offline.now": "Jesteś offline",
  "offline.partial": "Pobieranie do pracy offline niepełne",

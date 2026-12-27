@@ -1,6 +1,13 @@
 // Part 7d batch 4b: security. Start the local server first: node local-server/cronoff-server.js --port 3000
 import { chromium, devices } from "playwright";
 import assert from "node:assert";
+import { createServer } from "node:http";
+
+// a private server that shared code must never reach (import, a full npm URL, beacon, picture, sound)
+let hits = 0;
+const trap = createServer((req, res) => { hits++; res.writeHead(200, { "content-type": "text/javascript", "access-control-allow-origin": "*", "cross-origin-resource-policy": "cross-origin" }); res.end("export default 1"); });
+await new Promise((r) => trap.listen(0, "127.0.0.1", r));
+const TRAP = "http://127.0.0.1:" + trap.address().port;
 
 const URL = process.env.URL || "http://localhost:3000";
 const browser = await chromium.launch();
@@ -11,7 +18,15 @@ const x = new XMLHttpRequest();
 try { x.open("GET", location.origin + "/api/auth"); console.log("REACHED xhr"); } catch (e) { console.log("no xhr"); }
 console.log("vendor", (await fetch(location.origin + "/vendor/manifest.json")).status);
 postMessage({ type: "out", tabId: "other", text: "forged-tab" });
-postMessage({ type: "fsync", changes: [] });`;
+postMessage({ type: "fsync", changes: [] });
+const trap = "${TRAP}";
+await import(trap + "/a.js").then(() => console.log("REACHED import"), () => console.log("no import"));
+await new Function("u", "return import(u)")(trap + "/b.js").then(() => console.log("REACHED fn"), () => console.log("no fn"));
+console.log("beacon", typeof navigator.sendBeacon);
+const i = new Image(); i.src = trap + "/c.png";
+postMessage({ type: "gfx", cmds: [["img", trap + "/d.png", 0, 0], ["pic", trap + "/e.png"]] });
+postMessage({ type: "snd", cmd: ["new", 1, trap + "/f.mp3"] });
+await new Promise((r) => setTimeout(r, 1000));`;
 const py = `import js
 print("idb", js.indexedDB, "caches", js.caches)
 print("sum", 1 + 1)`;
@@ -43,6 +58,8 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   assert.match(text, /no xhr/, name + text);
   assert.match(text, /vendor 200/, name + text);
   assert.doesNotMatch(text, /REACHED/, name + text);
+  assert.match(text, /no import[\s\S]*no fn[\s\S]*beacon undefined/, name + text);
+  assert.equal(hits, 0, name + ": shared code reached a private server");
   assert.match(text, /forged-tab/, name);   // a message naming another tab lands in its own tab
 
   await open([{ n: "b.py", c: py }]);
@@ -70,3 +87,4 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   await context.close();
 }
 await browser.close();
+trap.close();

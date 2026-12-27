@@ -809,7 +809,7 @@
  "share.native_title": "Cronoff - geteilter Code",
  "share.native_text": "Von Cronoff geteilter Code. Prüfe ihn, bevor du ihn ausführst.",
  "share.too_big": "Dieser Code ist zu groß für einen Link (mehr als 2 MB). Lade ihn stattdessen als Datei herunter.",
- "share.safe_mode": "Sicherer Modus: Geteilter Code kann weder deine gespeicherten Daten noch deine anderen Tabs lesen.",
+ "share.safe_mode": "Sicherer Modus: Geteilter Code kann weder deine gespeicherten Daten noch deine anderen Tabs lesen. Er kann weiterhin das Internet nutzen, gib darin also keine Passwörter oder Geheimnisse ein.",
  "offline.title": "Offline-Nutzung",
  "offline.now": "Du bist offline",
  "offline.partial": "Offline-Download unvollständig",

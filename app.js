@@ -1762,7 +1762,7 @@
     const g = shareOf(f);
     return g ? files.filter((x) => shareOf(x) === g) : [f];
   };
-  const safeNote = (id) => write(window.t("share.safe_mode", "Safe mode: shared code cannot read your saved data or your other tabs.") + "\n", "info", id);
+  const safeNote = (id) => write(window.t("share.safe_mode", "Safe mode: shared code cannot read your saved data or your other tabs. It can still use the internet, so do not type passwords or secrets into it.") + "\n", "info", id);
 
   function workerSource(key) {
     const L = LANGS[key];
@@ -1825,8 +1825,13 @@
       r.dbytes = new Uint8Array(dsab, 16);
     } else { r.i32 = r.bytes = r.gsab = r.gi32 = r.gkeys = r.dflag = r.dbytes = null; }
     const url = URL.createObjectURL(new Blob([(r.safe ? $("w-safe").textContent : "") + workerSource(key)], { type: "text/javascript" }));
-    r.worker = new Worker(url);
+    // Shared code runs in a worker loaded from safe-worker.js: its own Content-Security-Policy also limits import().
+    r.worker = new Worker(r.safe ? "safe-worker.js" : url);
     r.worker.onmessage = (ev) => onMsg(key, ev, r);
+    if (r.safe) {
+      r.worker.onerror = () => { if (r.state === "loading") onMsg(key, { data: { type: "fail", text: "safe-worker.js could not be loaded" } }, r); };
+      r.worker.postMessage({ cronoffBoot: url });
+    }
     r.worker.postMessage({ type: "init", sab, gsab: r.gsab || undefined, dsab, dbgBase: VENDOR });
     r.state = "loading"; r.label = ""; r.owner = null;
   }
@@ -1901,6 +1906,27 @@
   }
 
   const SAFE_MSGS = new Set(["ready", "fail", "check", "out", "input", "inputmore", "done", "clock", "gfx", "gfxshow", "snd", "errline", "dbg", "dbgack"]);
+  // Messages a worker may send only for the run it is working on right now.
+  const RUN_MSGS = new Set(["out", "input", "inputmore", "done", "clock", "gfx", "gfxshow", "snd", "errline", "dbg", "fsync"]);
+  // Files to copy back to the folder: at most 100, 2 MB each, 16 MB in total.
+  function fsChanges(list) {
+    const out = []; let total = 0;
+    for (const c of Array.isArray(list) ? list.slice(0, 100) : []) {
+      if (!c || typeof c.name !== "string" || c.name.length > 300 || !(c.data instanceof Uint8Array)) continue;
+      if (c.data.byteLength > 2097152 || total + c.data.byteLength > 16777216) continue;
+      total += c.data.byteLength; out.push({ name: c.name, data: c.data });
+    }
+    return out;
+  }
+  // One egress rule for shared code (the same as PRIVATE in runners.js), used for pictures and sounds the page loads for it.
+  function egressOk(url) {
+    try {
+      const u = new URL(String(url), location.href);
+      if (u.protocol === "data:" || u.protocol === "blob:") return true;
+      if (u.origin === location.origin) return /^\/vendor\//.test(u.pathname) && !/%(2e|2f|5c)/i.test(u.pathname);
+      return u.protocol === "https:" && !u.username && !u.password && !/^\[|^[\d.]+$|^[^.]+\.?$|\.(localhost|local|internal|lan|home|intranet|home\.arpa)\.?$/i.test(u.hostname);
+    } catch { return false; }
+  }
   function onMsg(key, ev, slot) {
     const m = ev.data;
     if (slot.safe) {   // 7d-4b: shared code can post anything, so nothing else gets through and it cannot name another tab
@@ -1908,6 +1934,11 @@
       if (m.type !== "ready" && m.type !== "fail" && m.type !== "check") { if (!slot.owner) return; m.tabId = slot.owner; }
     }
     const id = m.tabId, run = id ? runs[id] : null;
+    if (!m) return;
+    if (RUN_MSGS.has(m.type) && !(run && run.slot === slot && slot.owner === id)) return;
+    if (m.type === "dbgack" && !slot.owner) return;
+    if (m.type === "npm" && (!slot.owner || typeof m.spec !== "string" || m.spec.length > 200)) return;
+    if ((m.type === "pkgres" || m.type === "pkglog") && !(key === "py" && !slot.safe && slot.owner === "pkg")) return;
     if (m.type === "dbg" || m.type === "dbgack") { if (window.CronoffDebug) window.CronoffDebug.onWorker(m, slot, id); return; }   // Phase 11
     if (m.type === "done" && window.CronoffDebug) window.CronoffDebug.finished(id);
     if (m.type === "ide") { return; }   // Phase 10: answers from the smart-completion worker never come through here
@@ -1917,7 +1948,12 @@
       return;
     }
     if (m.type === "npm") { npmSeen(m.spec, m.ok); return; }
-    if (m.type === "fsync") { if (window.CronoffFS) window.CronoffFS.applySync(m.changes || [], id, m.skipped | 0); return; }   // Phase 6: files the Python program wrote
+    if (m.type === "fsync") {   // only your own Python run with a mounted folder, once per run
+      if (key !== "py" || slot.safe || !(run.fs && run.fs.sync) || run.synced) return;
+      run.synced = true;
+      if (window.CronoffFS) window.CronoffFS.applySync(fsChanges(m.changes), id, m.skipped | 0);
+      return;
+    }   // Phase 6: files the Python program wrote
     if (m.type === "inputmore") { if (run && run.pending) giveChunk(run, slot); return; }
     if (m.type === "clock") { if (run) run.loading = !m.on; return; }   // downloads do not count against the time limit
     if (m.type === "ready") {
@@ -1945,9 +1981,9 @@
       pump();
     } else if (m.type === "gfx" || m.type === "gfxshow" || m.type === "snd") {
       if (!run || !gfxAllowed(run, id)) return;
-      if (m.type === "gfx") gfxApply(m.cmds);
+      if (m.type === "gfx") gfxApply(m.cmds, slot.safe);
       else if (m.type === "gfxshow") gfxShow();
-      else sndApply(m.cmd);
+      else sndApply(m.cmd, slot.safe);
     } else if (m.type === "errline") {
       if (run) { run.errLine = m.line | 0; run.errFile = m.file || ""; }
     } else if (m.type === "check") {
@@ -2098,7 +2134,7 @@
     gfxWrap.style.display = "block";
     if (wasHidden) gfxEl.focus({ preventScroll: true });
   }
-  function gfxApply(cmds) {
+  function gfxApply(cmds, safe) {
     gfxShow();
     if (!gctx) return;
     for (const c of cmds) {
@@ -2115,6 +2151,7 @@
           g.addColorStop(0, c[5]); g.addColorStop(1, c[6]);
           gctx.fillStyle = g; gctx.strokeStyle = g;
         } else if (c[0] === "pic") {
+          if (safe && !egressOk(c[1])) continue;
           const el = gfxEl, url = c[1];
           picQ = picQ.then(() => new Promise((res) => {
             const im = new Image();
@@ -2135,6 +2172,7 @@
             im.src = url;
           }));
         } else if (c[0] === "img") {
+          if (safe && !egressOk(c[1])) continue;
           let im = gImgs.get(c[1]);
           if (!im) { im = new Image(); im.crossOrigin = "anonymous"; im.src = c[1]; gImgs.set(c[1], im); }
           if (im.complete && im.naturalWidth) {
@@ -2180,8 +2218,9 @@
     for (const a of auds.values()) { try { a.pause(); } catch {} }
     auds.clear();
   }
-  function sndApply(c) {
+  function sndApply(c, safe) {
     try {
+      if (safe && (c[0] === "new" || c[0] === "src") && c[2] && !egressOk(c[2])) c = [c[0], c[1], ""];
       if (c[0] === "beep") {
         sndInit();
         if (!actx) return;
@@ -2245,7 +2284,9 @@
     fr.setAttribute("sandbox", f.un ? "allow-scripts allow-forms" : "allow-scripts allow-modals allow-forms allow-popups allow-pointer-lock allow-downloads");   // 7d-4b
     if (f.un) safeNote(id);
     fr.title = window.t("run.preview_of", "Preview of {name}", { name: f.name });
-    fr.srcdoc = t.html.slice(0, cut) + PV_HOOK + t.html.slice(cut);
+    // Shared pages: the same egress rule as far as a CSP can say it (https only).
+    const csp = f.un ? '<meta http-equiv="Content-Security-Policy" content="default-src https: data: blob: \'unsafe-inline\' \'unsafe-eval\'; connect-src https: wss: data: blob:; form-action https:">' : "";
+    fr.srcdoc = t.html.slice(0, cut) + csp + PV_HOOK + t.html.slice(cut);
     fr.dataset.inlined = String(t.n);
     if (previews[id]) previews[id].remove();
     previews[id] = fr;
@@ -5518,7 +5559,7 @@ box-shadow|Shadow
       const done = [];
       for (const c of changes) {
         const p = cleanPath(c.name);
-        if (!p) continue;
+        if (!p || p.split("/").some((s) => HIDE.has(s))) continue;
         try {
           const fh = await handleAt(p, true);
           const w = await fh.createWritable(); await w.write(c.data); await w.close();
@@ -7508,7 +7549,7 @@ box-shadow|Shadow
       const live = !!f && liveTab(f), un = !!(f && f.un) && !live, trustable = un;
       const note = !!(f && f.chk) && !live, kind = problem ? problem.kind : note || ro || un ? "info" : "";
       let text = problem ? problem.text : [note ? t("share.check_first", "Shared code. Check it before you run it.") : "", ro ? (note ? t("share.ro_short", "Read-only: you can run it but not change it. Fork to edit.") : t("share.ro_long", "Read-only shared code: you can run it but not change it. Fork to edit it.")) : ""].filter(Boolean).join(" ");
-      if (!text && un) text = t("share.safe_mode", "Safe mode: shared code cannot read your saved data or your other tabs.");
+      if (!text && un) text = t("share.safe_mode", "Safe mode: shared code cannot read your saved data or your other tabs. It can still use the internet, so do not type passwords or secrets into it.");
       btnTrust.textContent = t("share.trust", "Trust this code");
       const off = runBtn.disabled, s = [kind, text, note, ro, off, trustable, btnTrust.textContent].join("|");
       if (s === sig) return;
