@@ -11,10 +11,10 @@ fs.mkdirSync(path.resolve(__dirname, "..", "src-tauri"), { recursive: true });
 fs.copyFileSync(path.join(root, "icon-512.png"), path.resolve(__dirname, "..", "src-tauri", "app-icon.png"));
 
 // Native languages from the config folder (window.__croExtra) get entries in the language picker.
-const idx = path.join(site, "index.html");
+const idx = path.join(site, "app.js");
 let html = fs.readFileSync(idx, "utf8");
 const marker = '"println print readLine String Int Double Boolean List MutableList Map mapOf listOf arrayOf main");';
-if (html.split(marker).length !== 2) { console.error("Could not find the place to add native languages in index.html"); process.exit(1); }
+if (html.split(marker).length !== 2) { console.error("Could not find the place to add native languages in app.js"); process.exit(1); }
 html = html.replace(marker, marker + `
   if (window.__croExtra) {
     const taken = new Set(), rem = new Set();

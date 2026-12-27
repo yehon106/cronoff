@@ -49,3 +49,4 @@ jobs:
           node tests/tabs-7d.mjs
           node tests/perf-7e.mjs
           node tests/progress-7h.mjs
+          node tests/split-7i.mjs

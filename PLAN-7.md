@@ -93,7 +93,7 @@ Rules for every part: one new conversation and one branch per part. Full files, 
 - Test: `tests/progress-7h.mjs` (desktop + Pixel 7).
 - Left: new window text is English and Hebrew only (18 other languages show English); Hebrew not reviewed by a person; real-phone share sheet not checked.
 
-## 7i: upgrades 4-6 (IN PROGRESS)
+## 7i: upgrades 4-6 (DONE once batch 3 is merged)
 ### 7i-1 (branch phase-7i-batch1, v54, needs merge)
 - Backup file for all tabs (`backup.js`; command palette: "Back up all tabs" / "Restore from backup"). No account.
 - Live: typing locked until synced, synced indicator, custom-relay indicator (English and Hebrew).
@@ -102,8 +102,12 @@ Rules for every part: one new conversation and one branch per part. Full files, 
 ### 7i-2 (branch phase-7i-batch2, v55, needs merge)
 - Live: view-only guests, time limit, close for everyone, host rejoin after reload (`collab.js`). New text is English and Hebrew only.
 - Test: `tests/live-7i.mjs` (desktop + Pixel 7), added to CI. `live-7b` and `collab` pass locally. Not checked: real phones, real free relays.
-### Left (7i-3)
-- Split index.html (includes the 7e entry-bundle finding).
-- SEO: per-language URLs for hreflang.
+### 7i-3 (branch phase-7i-batch3, v56, needs merge)
+- index.html split into style.css, runners.js (worker sources, helpers, example game), layout.js and app.js. No build step. index.html: 831 KB to 54 KB; the total download is about the same (nothing is loaded later).
+- The four parts are loaded with `?v=56`. On every APP_CACHE bump change that number in index.html and in SPLIT in sw.js (tests/static.mjs checks). CONTENT_LANGS (7g note) is now in app.js.
+- One About page per language (about-xx.html) with its own URL, canonical and hreflang; written by `node tools/make-lang-pages.mjs` (static.mjs fails when out of date). Their links open `/?lang=xx`, used only when no language was chosen on the device. Added to the sitemap.
+- The app page "/" keeps hreflang en + x-default only: it is one address for all languages.
+- Test: `tests/split-7i.mjs` (desktop + Pixel 7), added to CI.
+- Not checked: real phones, desktop/Android/native builds, translation quality.
 ### Recommendation only (needs Yehonatan's approval)
 - One official domain, https://cronoff.vercel.app/, with permanent redirects from the others. Ask users of an old domain to back up first: saved tabs do not move between domains.

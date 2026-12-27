@@ -1,7 +1,7 @@
 // Phase 5: checks the interface language files. Run from the repo root:
 //   node tests/i18n-check.mjs            fails if any language is missing a key (or has an extra one), if a {placeholder} or an HTML tag differs, or if en.json does not match the page
-//   node tests/i18n-check.mjs --write    rewrites i18n/en.json from index.html (do this after you change an English text), then checks
-// The English text lives next to the code: t("key", "English text", vars) in index.html and data-i18n="key" in the HTML. en.json is built from them.
+//   node tests/i18n-check.mjs --write    rewrites i18n/en.json from the page (do this after you change an English text), then checks
+// The English text lives next to the code: t("key", "English text", vars) in app.js and layout.js and data-i18n="key" in the HTML. en.json is built from them.
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -9,6 +9,7 @@ const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const acorn = require(path.join(root, "vendor", "acorn", "acorn.js"));
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const app = fs.readFileSync(path.join(root, "app.js"), "utf8"), layout = fs.readFileSync(path.join(root, "layout.js"), "utf8");
 const engine = fs.readFileSync(path.join(root, "i18n.js"), "utf8");
 const write = process.argv.includes("--write");
 const errors = [];
@@ -25,7 +26,7 @@ const add = (key, en, where) => {
 };
 
 // 1) static HTML: data-i18n / data-i18n-title / -placeholder / -aria-label / -alt
-const bodyStart = html.indexOf("<body>"), bodyEnd = html.indexOf('<script id="w-common"');
+const bodyStart = html.indexOf("<body>"), bodyEnd = html.indexOf('<script src="/runners.js');
 const body = html.slice(bodyStart, bodyEnd);
 for (const m of body.matchAll(/<(\w+)((?:\s[^<>]*)?)>/g)) {
   const [tag, name, attrs] = [m[0], m[1], m[2]];
@@ -41,11 +42,9 @@ for (const m of body.matchAll(/<(\w+)((?:\s[^<>]*)?)>/g)) {
 }
 
 // 2) program code: t("key", "English", vars) and window.t(...)
-const a0 = html.indexOf('<script id="layout-engine">') + '<script id="layout-engine">'.length, a1 = html.indexOf("</script>", a0);
-const m0 = html.indexOf("<script>\n  const DEFAULT_CODE") + "<script>".length, m1 = html.indexOf("</script>", m0);
 const walk = (node, fn) => { if (!node || typeof node.type !== "string") return; fn(node); for (const k of Object.keys(node)) { const v = node[k]; if (Array.isArray(v)) v.forEach((x) => x && typeof x.type === "string" && walk(x, fn)); else if (v && typeof v.type === "string") walk(v, fn); } };
 const dynamic = [];
-for (const code of [html.slice(a0, a1), html.slice(m0, m1)]) {
+for (const code of [layout, app]) {
   const ast = acorn.parse(code, { ecmaVersion: 2022 });
   walk(ast, (n) => {
     if (n.type !== "CallExpression") return;
@@ -57,10 +56,10 @@ for (const code of [html.slice(a0, a1), html.slice(m0, m1)]) {
     dynamic.push([key, en.value]);
   });
 }
-for (const [k, v] of dynamic) add(k, v, "index.html code");
+for (const [k, v] of dynamic) add(k, v, "app code");
 
 // 3) command palette: keys are built from the command id (cmd.<id>, cmd.<id>.label, group.<group>)
-const cmdBlock = html.slice(html.indexOf("const CMDS = ["), html.indexOf("const CD = () => window.CronoffDebug;"));
+const cmdBlock = app.slice(app.indexOf("const CMDS = ["), app.indexOf("const CD = () => window.CronoffDebug;"));
 for (const m of cmdBlock.matchAll(/\{ id: "(\w+)", label: "([^"]*)", title: (?:"([^"]*)"|\(\) =>)[^]*?group: "([^"]*)"/g)) {
   const [, id, label, title, group] = m;
   add("group." + group, group, "command group");
@@ -72,7 +71,7 @@ for (const m of cmdBlock.matchAll(/\{ id: "(\w+)", label: "([^"]*)", title: (?:"
 const HARD_LIMIT = 0;
 const SINKS = new Set(["uiAlert", "uiConfirm", "uiDialog", "askName", "say", "write", "alert", "confirm", "warnText"]);
 const hard = [];
-for (const [file, code] of [["index.html", html.slice(m0, m1)], ["github.js", fs.readFileSync(path.join(root, "github.js"), "utf8")]]) {
+for (const [file, code] of [["app.js", app], ["github.js", fs.readFileSync(path.join(root, "github.js"), "utf8")]]) {
   walk(acorn.parse(code, { ecmaVersion: 2022 }), (n) => {
     if (n.type !== "CallExpression" || !SINKS.has(n.callee.name)) return;
     const scan = (x) => {

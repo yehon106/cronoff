@@ -172,6 +172,11 @@
 
   // Start: use the copy saved in localStorage, so every t() call that runs while the page starts already has its text (no waiting for a file, also offline).
   choice = saved();
+  // The language pages (about-xx.html) link to /?lang=xx. It only counts while no language was chosen here.
+  try {
+    var asked = new URLSearchParams(location.search).get("lang");
+    if (choice === "auto" && known(asked)) { choice = asked; localStorage.setItem(KEY, asked); }
+  } catch (e) {}
   cur = resolve(choice); api.lang = cur; setDir(cur); dict = cur === "en" ? null : readCache(cur); hadCache = !!dict;
   api.ready = Promise.resolve();
   // Then get the current file (the service worker also keeps it for offline use). First time in a language: reload once, so texts made at startup are translated too.
