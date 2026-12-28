@@ -121,7 +121,7 @@
  "ui.runs_at_once": "Aynı anda çalıştırma",
  "ui.auto_indent": "Otomatik girinti",
  "ui.autocomplete_suggestions": "Otomatik tamamlama önerileri",
- "ui.python_smart_completion_adds_15_mb": "Python akıllı tamamlama (çevrimdışı önbelleğe ~15 MB ekler)",
+ "ui.python_smart_completion_size": "Python akıllı tamamlama (çevrimdışı önbelleğe ~5 MB ekler)",
  "ui.auto_correct_typos": "Yazım hatalarını otomatik düzelt",
  "ui.type_for_if_def_class_and": "for, if, def, class... yaz ve doldurulacak yerleri olan tüm kalıbı almak için Tab'a bas (Tab bunlar arasında geçer).",
  "ui.patterns_for_if_def": "Kalıplar (for, if, def...)",
@@ -857,5 +857,6 @@
  "ui.tip_suggest": "Yazarken bir öneri listesi çıkar (dosyanızdaki ve diğer sekmelerdeki sözcükler, yerleşik adlar, noktadan sonra modülün içeriği, HTML etiketleri). Ok tuşlarından sonra Tab veya Enter birini seçer. Ctrl+Boşluk listeyi istediğiniz zaman açar.",
  "ui.tip_py_smart": "Kodunuzu tanıyan öneriler, ( yazarken imza yardımı ve üzerine gelince belge göstermek için Python çalıştırıcısında Jedi kullanır. Başlangıçta değil, ilk kez Python düzenlediğinizde yüklenir. Çevrimdışı kullanım için kendi önbelleğine kaydedilir; bunu kapattığınızda silinir.",
  "ui.tip_autocorrect": "Kesin olarak yazım hatası olan bir sözcüğü (pritn, retrun, teh, recieve) bitirdiğinizde otomatik düzeltilir. Hemen ardından Backspace yazdığınızı geri getirir. Kendi adlarınıza asla dokunulmaz.",
- "ui.tip_server_url": "İsteğe bağlı. Bu sitenin kod sunucusunu kullanmak için boş bırakın. Bu sayfadan kendi bilgisayarınızdaki sunucuyu kullanmak için adresini yazın, örneğin http://localhost:3000 (yerel sunucu kılavuzuna bakın)."
+ "ui.tip_server_url": "İsteğe bağlı. Bu sitenin kod sunucusunu kullanmak için boş bırakın. Bu sayfadan kendi bilgisayarınızdaki sunucuyu kullanmak için adresini yazın, örneğin http://localhost:3000 (yerel sunucu kılavuzuna bakın).",
+ "lang.big_download": "{name} için bir defalık yaklaşık {mb} MB indirme gerekiyor."
 }

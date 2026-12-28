@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found - Cronoff</title>
+<link rel="icon" href="/icon-192.png">
+<style>
+  :root { color-scheme: light dark; --bg: #fff; --ink: #1b1f24; --btn: #2563eb; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #15181d; --ink: #e8eaed; } }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; box-sizing: border-box; background: var(--bg); color: var(--ink); font-family: system-ui, sans-serif; text-align: center; }
+  img { width: 72px; height: 72px; }
+  h1 { margin: 0; font-size: 24px; }
+  p { margin: 0; }
+  a { margin-top: 8px; padding: 10px 18px; border-radius: 8px; background: var(--btn); color: #fff; text-decoration: none; }
+</style>
+</head>
+<body>
+<img src="/icon-192.png" alt="Cronoff">
+<h1 id="h">Page not found</h1>
+<p id="p">This address does not exist.</p>
+<a id="a" href="/">Go to Cronoff</a>
+<script>
+  var T = {"en":["Page not found","This address does not exist.","Go to Cronoff"],"he":["הדף לא נמצא","הכתובת הזו לא קיימת.","אל Cronoff"],"ar":["الصفحة غير موجودة","هذا العنوان غير موجود.","الانتقال إلى Cronoff"],"fa":["صفحه پیدا نشد","این نشانی وجود ندارد.","رفتن به Cronoff"],"es":["Página no encontrada","Esta dirección no existe.","Ir a Cronoff"],"fr":["Page introuvable","Cette adresse n'existe pas.","Aller à Cronoff"],"de":["Seite nicht gefunden","Diese Adresse gibt es nicht.","Zu Cronoff"],"it":["Pagina non trovata","Questo indirizzo non esiste.","Vai a Cronoff"],"pt":["Página não encontrada","Este endereço não existe.","Ir para o Cronoff"],"nl":["Pagina niet gevonden","Dit adres bestaat niet.","Naar Cronoff"],"pl":["Nie znaleziono strony","Ten adres nie istnieje.","Przejdź do Cronoff"],"ru":["Страница не найдена","Такого адреса не существует.","Перейти в Cronoff"],"uk":["Сторінку не знайдено","Такої адреси не існує.","Перейти до Cronoff"],"tr":["Sayfa bulunamadı","Bu adres mevcut değil.","Cronoff'a git"],"hi":["पेज नहीं मिला","यह पता मौजूद नहीं है।","Cronoff पर जाएँ"],"id":["Halaman tidak ditemukan","Alamat ini tidak ada.","Buka Cronoff"],"vi":["Không tìm thấy trang","Địa chỉ này không tồn tại.","Đến Cronoff"],"zh":["找不到页面","此地址不存在。","前往 Cronoff"],"ja":["ページが見つかりません","このアドレスは存在しません。","Cronoff へ移動"],"ko":["페이지를 찾을 수 없습니다","존재하지 않는 주소입니다.","Cronoff로 이동"]};
+  var saved = "";
+  try { saved = localStorage.getItem("cronoff-lang") || ""; } catch (e) {}
+  var list = [saved].concat(navigator.languages || [navigator.language || "en"]);
+  for (var i = 0; i < list.length; i++) {
+    var l = String(list[i]).slice(0, 2).toLowerCase();
+    if (l === "iw") l = "he";
+    if (l === "in") l = "id";
+    if (!T.hasOwnProperty(l)) continue;
+    document.documentElement.lang = l;
+    document.documentElement.dir = /^(he|ar|fa)$/.test(l) ? "rtl" : "ltr";
+    document.getElementById("h").textContent = T[l][0];
+    document.getElementById("p").textContent = T[l][1];
+    document.getElementById("a").textContent = T[l][2];
+    document.title = T[l][0] + " - Cronoff";
+    break;
+  }
+</script>
+</body>
+</html>

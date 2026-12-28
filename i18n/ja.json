@@ -121,7 +121,7 @@
  "ui.runs_at_once": "同時実行数",
  "ui.auto_indent": "自動インデント",
  "ui.autocomplete_suggestions": "オートコンプリートの候補",
- "ui.python_smart_completion_adds_15_mb": "Python のスマート補完（オフラインキャッシュが約 15 MB 増えます）",
+ "ui.python_smart_completion_size": "Python のスマート補完（オフラインキャッシュが約 5 MB 増えます）",
  "ui.auto_correct_typos": "入力ミスを自動修正",
  "ui.type_for_if_def_class_and": "for、if、def、class... と入力して Tab を押すと、入力用の穴が付いた完全なひな形が出ます（Tab で穴の間を移動）。",
  "ui.patterns_for_if_def": "パターン（for、if、def...）",
@@ -857,5 +857,6 @@
  "ui.tip_suggest": "入力中に候補の一覧が表示されます（このファイルやほかのタブの単語、組み込み名、ドットの後のモジュールの中身、HTML タグ）。矢印キーの後に Tab か Enter で選択します。Ctrl+Space でいつでも開けます。",
  "ui.tip_py_smart": "Python 実行環境内の Jedi を使い、コードを理解した候補、( 入力時の引数ヘルプ、ホバー時のドキュメントを表示します。起動時ではなく、初めて Python を編集するときに読み込みます。オフライン用に専用キャッシュへ保存し、オフにすると削除します。",
  "ui.tip_autocorrect": "確実に打ち間違いの単語（pritn、retrun、teh、recieve）を入力し終えると、自動で修正します。直後に Backspace を押すと入力したとおりに戻ります。自分で付けた名前は変更しません。",
- "ui.tip_server_url": "任意。このサイトのコードサーバーを使う場合は空欄にします。このページから自分のパソコンのサーバーを使う場合は、そのアドレスを入力します（例：http://localhost:3000。ローカルサーバーの手引きを参照）。"
+ "ui.tip_server_url": "任意。このサイトのコードサーバーを使う場合は空欄にします。このページから自分のパソコンのサーバーを使う場合は、そのアドレスを入力します（例：http://localhost:3000。ローカルサーバーの手引きを参照）。",
+ "lang.big_download": "{name} は初回のみ約 {mb} MB のダウンロードが必要です。"
 }

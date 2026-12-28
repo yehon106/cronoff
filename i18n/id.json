@@ -121,7 +121,7 @@
  "ui.runs_at_once": "Proses bersamaan",
  "ui.auto_indent": "Indentasi otomatis",
  "ui.autocomplete_suggestions": "Saran pelengkapan otomatis",
- "ui.python_smart_completion_adds_15_mb": "Pelengkapan cerdas Python (menambah ~15 MB ke cache offline)",
+ "ui.python_smart_completion_size": "Pelengkapan cerdas Python (menambah ~5 MB ke cache offline)",
  "ui.auto_correct_typos": "Koreksi salah ketik otomatis",
  "ui.type_for_if_def_class_and": "Ketik for, if, def, class... lalu tekan Tab untuk mendapat pola lengkap dengan bagian yang bisa diisi (Tab berpindah di antaranya).",
  "ui.patterns_for_if_def": "Pola (for, if, def...)",
@@ -857,5 +857,6 @@
  "ui.tip_suggest": "Saat Anda mengetik, muncul daftar saran (kata dari berkas Anda dan tab lain, nama bawaan, isi modul setelah titik, tag HTML). Tab atau Enter setelah memakai tombol panah memilih satu. Ctrl+Spasi membukanya kapan saja.",
  "ui.tip_py_smart": "Memakai Jedi di dalam penjalan Python untuk saran yang mengenal kode Anda, bantuan tanda tangan fungsi saat mengetik ( dan dokumentasi saat diarahkan. Dimuat saat pertama kali Anda mengedit Python, tidak pernah saat mulai. Disimpan untuk luring di cache tersendiri, yang dihapus saat opsi ini dimatikan.",
  "ui.tip_autocorrect": "Saat Anda selesai mengetik kata yang pasti salah ketik (pritn, retrun, teh, recieve), kata itu diperbaiki otomatis. Backspace tepat setelahnya mengembalikan ketikan Anda. Nama buatan Anda tidak pernah diubah.",
- "ui.tip_server_url": "Opsional. Kosongkan untuk memakai server kode situs ini. Untuk memakai server di komputer Anda dari halaman ini, ketik alamatnya, misalnya http://localhost:3000 (lihat panduan server lokal)."
+ "ui.tip_server_url": "Opsional. Kosongkan untuk memakai server kode situs ini. Untuk memakai server di komputer Anda dari halaman ini, ketik alamatnya, misalnya http://localhost:3000 (lihat panduan server lokal).",
+ "lang.big_download": "{name} perlu mengunduh sekitar {mb} MB satu kali."
 }

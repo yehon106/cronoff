@@ -1503,7 +1503,7 @@
     syncLang();
   }
   function addTab() {
-    if (files.length >= MAX_TABS) return;
+    if (files.length >= MAX_TABS) { uiAlert(t("sync.no_room_text", "Close a tab first: {n} tabs are open.", { n: MAX_TABS }), t("sync.no_room", "No room for a new tab")); return; }
     files.push({ id: newFileId(), name: uniqueName("untitled." + newExt(), -1), code: "", stdin: "" });
     switchTo(files.length - 1);
     codeEl.focus();
@@ -1644,7 +1644,11 @@
     plus.textContent = "+";
     plus.title = t("ui.new_file", "New file");
     plus.setAttribute("aria-label", t("ui.new_file", "New file"));
-    plus.disabled = files.length >= MAX_TABS;
+    if (files.length >= MAX_TABS) {   // L7: still clickable, so touch screens can read why no tab is added
+      plus.setAttribute("aria-disabled", "true");
+      plus.style.opacity = ".45";
+      plus.title = t("sync.no_room_text", "Close a tab first: {n} tabs are open.", { n: MAX_TABS });
+    }
     plus.addEventListener("click", addTab);
     tabsEl.appendChild(plus);
     const act = tabsEl.querySelector(".ftab.active");
@@ -1789,6 +1793,7 @@
     else if (run && run.slot && run.slot.state !== "ready") t = window.t("run.starting", "Starting a new {name} runner...", { name: nm });
     else if (!crossOriginIsolated) t = window.t("status.not_isolated", "This browser cannot run code here. Reload the page, or open it in Chrome, Edge, Firefox or Safari.");
     else if (!k) t = window.t("status.unknown_type", "Unknown file type. Rename it to {list}.", { list: EXT_LIST });
+    else if (!r && BIG_FIRST[k]) t = bigText(k);
     else if (!r || r.state === "loading") t = window.t("status.loading_lang", "Loading {name}...", { name: nm });
     else if (r.state === "fail") {
       const why = String(r.error || "").split("\n")[0].replace(/^(Uncaught )?Error: /, "").slice(0, 150);
@@ -1797,7 +1802,9 @@
     else t = r.label + (offline[k] ? " \u00b7 " + window.t("status.offline_ready", "offline ready") : "");
     statusEl.textContent = t;
     statusEl.dataset.src = (r && r.src) || "";
-    retryBtn.hidden = !(r && r.state === "fail" && !noWorker && !rem);
+    const bigWait = !!(k && BIG_FIRST[k] && !r && crossOriginIsolated);
+    retryBtn.hidden = !(bigWait || (r && r.state === "fail" && !noWorker && !rem));
+    retryBtn.textContent = bigWait ? window.t("ui.download", "Download") : window.t("ui.try_again", "Try again");
     if (window.CronoffShare) window.CronoffShare.sync();   // Phase 7: read-only state and the shared-code notice
     if (window.CronoffDebug) window.CronoffDebug.refresh();   // Phase 11: the Debug button
     if (window.CronoffIde) window.CronoffIde.refresh();   // Phase 10: which smart-completion engine this tab uses
@@ -1835,7 +1842,8 @@
   }
   retryBtn.addEventListener("click", () => {
     const k = curKey(), r = k && rt[k];
-    if (r && r.state === "fail") { r.tries = 0; clearTimeout(r.retryT); startSlot(k, r); updateUI(); }
+    if (k && BIG_FIRST[k] && !r) askBig(k);
+    else if (r && r.state === "fail") { r.tries = 0; clearTimeout(r.retryT); startSlot(k, r); updateUI(); }
   });
   window.addEventListener("online", () => {          // the internet is back: try everything that failed right now
     for (const k in pool) for (const x of pool[k]) if (x.state === "fail" && pool[k][0] === x) { x.tries = 0; clearTimeout(x.retryT); startSlot(k, x); }
@@ -1897,9 +1905,25 @@
   }, 15000);
 
   // Load the runtime for the open file's language (once; retried if it failed).
+  // L10: a big first download is declared and confirmed before it starts.
+  const BIG_FIRST = { rb: 30 };   // MB; the same size as the note in sw.js
+  const bigText = (k) => window.t("lang.big_download", "{name} needs a one-time download of about {mb} MB.", { name: LANGS[k].name, mb: BIG_FIRST[k] });
+  let asking = false;
+  async function askBig(k) {
+    if (asking) return;
+    asking = true;
+    let ok = false;
+    try { ok = localStorage.getItem("cronoff-big-" + k) === "1" || !!(await caches.match(RUBY_BASE + "ruby+stdlib.wasm")) || !!(await caches.match(LANGS[k].probe)); } catch {}
+    if (!ok) ok = await uiConfirm(bigText(k), LANGS[k].name, window.t("ui.download", "Download"));
+    asking = false;
+    if (!ok) { updateUI(); return; }
+    try { localStorage.setItem("cronoff-big-" + k, "1"); } catch {}
+    if (!rt[k]) startRt(k);
+  }
   function syncLang() {
     const k = curKey();
-    if (k && !LANGS[k].remote && !LANGS[k].preview && !LANGS[k].assets && (!rt[k] || rt[k].state === "fail")) startRt(k);
+    if (k && BIG_FIRST[k] && !rt[k]) askBig(k);
+    else if (k && !LANGS[k].remote && !LANGS[k].preview && !LANGS[k].assets && (!rt[k] || rt[k].state === "fail")) startRt(k);
     updateUI();
   }
 
@@ -3544,7 +3568,7 @@ box-shadow|Shadow
       if (k === "py") why = !settings.pySmart ? "Python smart completion is off (Settings). Basic suggestions: keywords, snippets and words from your tabs. Hover docs are off."
         : st.jedi === "failed" ? "Jedi could not load (" + st.jediWhy + "). Basic suggestions. Turn the setting off and on to try again."
         : st.jedi === "ready" ? "Jedi, in its own background Python: running programs are never slowed down by it."
-        : "Jedi loads when you first edit Python (about 15 MB, saved for offline use) in its own background Python. Basic suggestions until it is ready.";
+        : "Jedi loads when you first edit Python (about 5 MB, saved for offline use) in its own background Python. Basic suggestions until it is ready.";
       else if (k === "js" || k === "ts") why = st.ts === "failed" ? "The TypeScript service could not load (" + st.tsWhy + "). Basic suggestions."
         : st.ts === "ready" ? "TypeScript language service (suggestions, hover types, signature help" + (k === "ts" ? ", error underlines)." : ", and underlines for a few sure mistakes).")
         : "The TypeScript service loads when you first edit JavaScript or TypeScript, and is then saved for offline use. Basic suggestions until it is ready.";
@@ -6748,7 +6772,10 @@ box-shadow|Shadow
             i = files.length - 1;
           }
           $("lsDlg").open && $("lsDlg").close();
-          shownFor = ""; switchTo(i); coachSync();
+          shownFor = ""; switchTo(i);
+          // L5: a lesson tab that is already open but empty gets the starter code (a tab with code in it is never overwritten)
+          if (!files[i].ro && !files[i].code.trim()) setTabCode(files[i], starterOf("ls", it));
+          coachSync();
         });
       }
       function openChallenge(id, lang) {
@@ -6844,7 +6871,7 @@ box-shadow|Shadow
       { id: "dbgRestart", label: "Restart debugging", title: "Restart debugging", group: "Debug", def: "Mod+Shift+F5", kw: "again", passWhenOff: true, enabled: () => CD().isActive(), run: () => CD().stop(true) },
       { id: "toggleBp", label: "Toggle Breakpoint", title: "Toggle Breakpoint", group: "Debug", def: "F9", kw: "line stop dot", passWhenOff: true, enabled: () => !!curEd.toggleBp, run: () => CD().toggleAtCursor() },
       { id: "clearBps", label: "Clear All Breakpoints", title: "Clear All Breakpoints", group: "Debug", def: "", kw: "remove delete every dots", enabled: () => CD().hasBps(), run: () => CD().clearAll() },
-      { id: "newTab", label: "New tab", title: "New tab", group: "Tabs", def: "Alt+N", kw: "file create add", enabled: () => files.length < MAX_TABS, run: () => addTab() },
+      { id: "newTab", label: "New tab", title: "New tab", group: "Tabs", def: "Alt+N", kw: "file create add", run: () => addTab() },
       { id: "closeTab", label: "Close tab", title: "Close tab", group: "Tabs", def: "Alt+Shift+W", kw: "file remove delete", enabled: () => files.length > 1, run: () => closeTab(active) },
       { id: "language", label: "Switch language", title: "Switch language", group: "Editor", def: "Alt+Shift+L", kw: "python javascript sql lua ruby c++", enabled: () => !langSel.disabled, level: langLevel },
       { id: "theme", label: "Change theme", title: "Change theme", group: "Look", def: "Alt+T", kw: "colors dark light", level: themeLevel },
@@ -7607,7 +7634,7 @@ box-shadow|Shadow
       press("shScopeOne", st.scope === "one"); press("shScopeAll", st.scope === "all");
       press("shModeRo", st.mode === "r"); press("shModeFork", st.mode === "f");
       $("shModeHint").textContent = HINT[st.mode];
-      urlEl.hidden = true; warnEl.hidden = true; btnDl.hidden = true;
+      urlEl.hidden = $("shUrlLbl").hidden = true; warnEl.hidden = true; btnDl.hidden = true;
       $("shStdin").hidden = !collect(st.scope).some((x) => x.i);
       link = ""; btnCopy.disabled = btnNative.disabled = true;
       sizeEl.textContent = t("share.building", "Building the link...");
@@ -7625,6 +7652,7 @@ box-shadow|Shadow
       }
       if (my !== seq) return;
       link = url;
+      urlEl.value = url; urlEl.hidden = $("shUrlLbl").hidden = false;   // L8: always readable and selectable
       const n = url.length, long = n > MAX_LINK;
       sizeEl.textContent = t("share.length", "Link length: {n} characters.", { n: n.toLocaleString(window.CronoffI18n.lang) }) + (st.scope === "all" ? " " + t("share.tabs_count", "({n} tabs)", { n: files.length }) : "");
       warnEl.hidden = !long;
@@ -7650,7 +7678,7 @@ box-shadow|Shadow
       return ok;
     }
     function manual() {                              // copying was refused: show the link so it can be copied by hand
-      urlEl.value = link; urlEl.hidden = false; urlEl.focus(); urlEl.select();
+      urlEl.value = link; urlEl.hidden = $("shUrlLbl").hidden = false; urlEl.focus(); urlEl.select();
       sizeEl.textContent = t("share.copy_blocked", "Your browser did not allow copying. Copy the link below by hand.");
     }
     function openDlg() {
@@ -7674,6 +7702,7 @@ box-shadow|Shadow
       try { await navigator.share({ title: t("share.native_title", "Cronoff - shared code"), text: t("share.native_text", "Code shared from Cronoff. Check it before you run it."), url: link }); dlg.close(); }
       catch (e) { if (e && e.name === "AbortError") return; if (await copyText(link)) { dlg.close(); toast(window.t("out.copied", "Copied")); } else manual(); }
     });
+    urlEl.addEventListener("focus", () => urlEl.select());
     btnDl.addEventListener("click", () => {
       dlg.close();
       if (st.scope === "all" && window.CronoffFS) window.CronoffFS.downloadZip(); else $("download").click();

@@ -121,7 +121,7 @@
  "ui.runs_at_once": "Ejecuciones a la vez",
  "ui.auto_indent": "Sangría automática",
  "ui.autocomplete_suggestions": "Sugerencias de autocompletado",
- "ui.python_smart_completion_adds_15_mb": "Autocompletado inteligente de Python (suma ~15 MB a la caché sin conexión)",
+ "ui.python_smart_completion_size": "Autocompletado inteligente de Python (suma ~5 MB a la caché sin conexión)",
  "ui.auto_correct_typos": "Corregir erratas automáticamente",
  "ui.type_for_if_def_class_and": "Escribe for, if, def, class... y pulsa Tab para obtener el patrón completo con huecos para rellenar (Tab salta entre ellos).",
  "ui.patterns_for_if_def": "Patrones (for, if, def...)",
@@ -857,5 +857,6 @@
  "ui.tip_suggest": "Mientras escribes aparece una lista de sugerencias (palabras de tu archivo y de otras pestañas, nombres integrados, el contenido de un módulo tras un punto, etiquetas HTML). Tab o Enter, después de usar las flechas, elige una. Ctrl+Espacio la abre en cualquier momento.",
  "ui.tip_py_smart": "Usa Jedi dentro del ejecutor de Python para ofrecer sugerencias que conocen tu código, ayuda de firma al escribir ( y documentación al pasar el cursor. Se carga la primera vez que editas Python, nunca al iniciar. Se guarda para usarlo sin conexión en su propia caché, que se borra al desactivar esta opción.",
  "ui.tip_autocorrect": "Cuando terminas una palabra que es una errata segura (pritn, retrun, teh, recieve), se corrige sola. Retroceso justo después recupera lo que escribiste. Tus propios nombres nunca se tocan.",
- "ui.tip_server_url": "Opcional. Déjalo vacío para usar el servidor de código de este sitio. Para usar desde esta página el servidor de tu ordenador, escribe su dirección, por ejemplo http://localhost:3000 (consulta la guía del servidor local)."
+ "ui.tip_server_url": "Opcional. Déjalo vacío para usar el servidor de código de este sitio. Para usar desde esta página el servidor de tu ordenador, escribe su dirección, por ejemplo http://localhost:3000 (consulta la guía del servidor local).",
+ "lang.big_download": "{name} necesita una descarga única de unos {mb} MB."
 }

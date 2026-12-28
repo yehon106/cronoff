@@ -121,7 +121,7 @@
  "ui.runs_at_once": "Tegelijk uitvoeren",
  "ui.auto_indent": "Automatisch inspringen",
  "ui.autocomplete_suggestions": "Suggesties voor automatisch aanvullen",
- "ui.python_smart_completion_adds_15_mb": "Slim aanvullen voor Python (voegt ~15 MB toe aan de offline cache)",
+ "ui.python_smart_completion_size": "Slim aanvullen voor Python (voegt ~5 MB toe aan de offline cache)",
  "ui.auto_correct_typos": "Typefouten automatisch corrigeren",
  "ui.type_for_if_def_class_and": "Typ for, if, def, class... en druk op Tab voor het hele patroon met plekken om in te vullen (Tab springt tussen de plekken).",
  "ui.patterns_for_if_def": "Patronen (for, if, def...)",
@@ -857,5 +857,6 @@
  "ui.tip_suggest": "Terwijl je typt verschijnt een lijst met suggesties (woorden uit je bestand en andere tabbladen, ingebouwde namen, de inhoud van een module na een punt, HTML-tags). Tab of Enter kiest er een na gebruik van de pijltjestoetsen. Ctrl+Spatie opent de lijst op elk moment.",
  "ui.tip_py_smart": "Gebruikt Jedi in de Python-uitvoerder voor suggesties die je code kennen, hulp bij de signatuur tijdens het typen van ( en documentatie bij aanwijzen. Wordt geladen als je voor het eerst Python bewerkt, nooit bij het opstarten. Opgeslagen voor offline gebruik in een eigen cache, die wordt gewist als je dit uitzet.",
  "ui.tip_autocorrect": "Als je een woord afmaakt dat zeker een typfout is (pritn, retrun, teh, recieve), wordt het voor je verbeterd. Backspace direct daarna zet terug wat je typte. Je eigen namen worden nooit aangepast.",
- "ui.tip_server_url": "Optioneel. Laat leeg om de codeserver van deze site te gebruiken. Wil je vanaf deze pagina de server op je eigen computer gebruiken, typ dan het adres, bijvoorbeeld http://localhost:3000 (zie de handleiding voor de lokale server)."
+ "ui.tip_server_url": "Optioneel. Laat leeg om de codeserver van deze site te gebruiken. Wil je vanaf deze pagina de server op je eigen computer gebruiken, typ dan het adres, bijvoorbeeld http://localhost:3000 (zie de handleiding voor de lokale server).",
+ "lang.big_download": "{name} moet eenmalig ongeveer {mb} MB downloaden."
 }

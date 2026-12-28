@@ -38,7 +38,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=64">
+<link rel="stylesheet" href="/style.css?v=65">
 <script>
 /* Cronoff Phase 3: theme, font and contrast are applied here, in <head>, so the page never flashes the wrong colours.
    The palettes are CSS (search "Phase 3" in style.css). The choices are saved with the other editor settings (key pyro-editset2).
@@ -207,7 +207,7 @@
   <label title="How many programs may run at the same time in different tabs. More runs need more memory; phones are held to 2." data-i18n-title="ui.how_many_programs_may_run_at"><span data-i18n="ui.runs_at_once">Runs at once</span> <select id="maxRuns" aria-label="Runs at once" data-i18n-aria-label="ui.runs_at_once"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
   <label title="Enter keeps the indent (and adds 4 after a line ending in : or an opening bracket). In Python, Enter on if/for/def/else... with no colon adds the colon. Backspace in leading spaces removes 4. Tab and Shift+Tab indent and un-indent." data-i18n-title="ui.tip_auto_indent"><input type="checkbox" data-set="autoIndent"> <span data-i18n="ui.auto_indent">Auto-indent</span></label>
   <label title="While you type, a list of suggestions appears (words from your file and other tabs, built-in names, what is inside a module after a dot, HTML tags). Tab or Enter after using the arrows picks one. Ctrl+Space opens it any time." data-i18n-title="ui.tip_suggest"><input type="checkbox" data-set="suggest"> <span data-i18n="ui.autocomplete_suggestions">Autocomplete suggestions</span></label>
-  <label title="Uses Jedi inside the Python runner for suggestions that know your code, signature help while typing ( and hover docs. Loaded the first time you edit Python, never at start-up. Saved for offline use in its own cache, which is deleted when you turn this off." data-i18n-title="ui.tip_py_smart"><input type="checkbox" data-set="pySmart"> <span data-i18n="ui.python_smart_completion_adds_15_mb">Python smart completion (adds ~15 MB to offline cache)</span></label>
+  <label title="Uses Jedi inside the Python runner for suggestions that know your code, signature help while typing ( and hover docs. Loaded the first time you edit Python, never at start-up. Saved for offline use in its own cache, which is deleted when you turn this off." data-i18n-title="ui.tip_py_smart"><input type="checkbox" data-set="pySmart"> <span data-i18n="ui.python_smart_completion_size">Python smart completion (adds ~5 MB to offline cache)</span></label>
   <label title="When you finish a word that is a typo we are sure about (pritn, retrun, teh, recieve), it is fixed for you. Backspace right after puts back what you typed. Your own names are never touched." data-i18n-title="ui.tip_autocorrect"><input type="checkbox" data-set="autocorrect"> <span data-i18n="ui.auto_correct_typos">Auto-correct typos</span></label>
   <label title="Type for, if, def, class... and press Tab to get the whole pattern with places to fill in (Tab moves between them)." data-i18n-title="ui.type_for_if_def_class_and"><input type="checkbox" data-set="snippets"> <span data-i18n="ui.patterns_for_if_def">Patterns (for, if, def...)</span></label>
   <label title="Optional. Leave empty to use this site's own code server. To use the server on your own computer from this page, type its address, for example http://localhost:3000 (see the local server guide)." data-i18n-title="ui.tip_server_url"><span data-i18n="ui.code_server_address">Code server address</span> <input id="serverUrl" type="text" placeholder="(this site)" spellcheck="false" autocapitalize="off" style="width:150px" data-i18n-placeholder="ui.this_site"></label>
@@ -378,6 +378,7 @@
   <p id="shStdin" data-i18n="share.has_input" hidden>This link also contains the text from the Input box.</p>
   <div id="shSize" role="status"></div>
   <div id="shWarn" role="alert" hidden></div>
+  <label id="shUrlLbl" class="shLbl" for="shUrl" data-i18n="ui.share_link" hidden>Share link</label>
   <input id="shUrl" type="text" readonly hidden aria-label="Share link" spellcheck="false" autocomplete="off" data-i18n-aria-label="ui.share_link">
   <div class="row"><button id="shClose" type="button" data-i18n="ui.close">Close</button><button id="shDownload" type="button" hidden data-i18n="ui.download_as_file">Download as file</button><button id="shCopy" type="button" class="primary" disabled data-i18n="ui.copy_link">Copy link</button><button id="shNative" type="button" hidden disabled data-i18n="ui.share2">Share...</button></div>
 </dialog>
@@ -477,7 +478,7 @@
   <div class="row"><button id="pkgClose" type="button" data-i18n="ui.close">Close</button></div>
 </dialog>
 <script>CronoffI18n.start();   /* Phase 5: translate the page above before any program code runs */</script>
-<script src="/runners.js?v=64"></script>
+<script src="/runners.js?v=65"></script>
 
 
 
@@ -497,8 +498,8 @@
 
 
 <script src="/vendor/codemirror/cm.js"></script>
-<script src="/layout.js?v=64"></script>
-<script src="/app.js?v=64"></script>
+<script src="/layout.js?v=65"></script>
+<script src="/app.js?v=65"></script>
 <script src="/github.js" defer></script>
 <script src="/progress.js" defer></script>
 <script src="collab.js" defer></script>

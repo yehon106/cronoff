@@ -121,7 +121,7 @@
  "ui.runs_at_once": "Số lần chạy cùng lúc",
  "ui.auto_indent": "Tự động thụt lề",
  "ui.autocomplete_suggestions": "Gợi ý tự hoàn thành",
- "ui.python_smart_completion_adds_15_mb": "Tự hoàn thành thông minh cho Python (thêm ~15 MB vào bộ nhớ đệm ngoại tuyến)",
+ "ui.python_smart_completion_size": "Tự hoàn thành thông minh cho Python (thêm ~5 MB vào bộ nhớ đệm ngoại tuyến)",
  "ui.auto_correct_typos": "Tự sửa lỗi gõ",
  "ui.type_for_if_def_class_and": "Gõ for, if, def, class... rồi nhấn Tab để có mẫu đầy đủ với các chỗ để điền (Tab chuyển giữa các chỗ đó).",
  "ui.patterns_for_if_def": "Mẫu (for, if, def...)",
@@ -857,5 +857,6 @@
  "ui.tip_suggest": "Khi bạn gõ sẽ hiện danh sách gợi ý (từ trong tệp của bạn và các thẻ khác, tên dựng sẵn, nội dung mô-đun sau dấu chấm, thẻ HTML). Tab hoặc Enter sau khi dùng phím mũi tên để chọn. Ctrl+Space mở danh sách bất cứ lúc nào.",
  "ui.tip_py_smart": "Dùng Jedi bên trong trình chạy Python để gợi ý hiểu mã của bạn, trợ giúp chữ ký khi gõ ( và tài liệu khi rê chuột. Được tải lần đầu bạn sửa mã Python, không bao giờ khi khởi động. Lưu để dùng ngoại tuyến trong bộ nhớ đệm riêng, bị xóa khi bạn tắt tùy chọn này.",
  "ui.tip_autocorrect": "Khi bạn gõ xong một từ chắc chắn sai chính tả (pritn, retrun, teh, recieve), nó được sửa cho bạn. Nhấn Backspace ngay sau đó để lấy lại chữ đã gõ. Tên do bạn đặt không bao giờ bị sửa.",
- "ui.tip_server_url": "Không bắt buộc. Để trống để dùng máy chủ mã của trang này. Để dùng máy chủ trên máy tính của bạn từ trang này, hãy nhập địa chỉ, ví dụ http://localhost:3000 (xem hướng dẫn máy chủ cục bộ)."
+ "ui.tip_server_url": "Không bắt buộc. Để trống để dùng máy chủ mã của trang này. Để dùng máy chủ trên máy tính của bạn từ trang này, hãy nhập địa chỉ, ví dụ http://localhost:3000 (xem hướng dẫn máy chủ cục bộ).",
+ "lang.big_download": "{name} cần tải xuống một lần khoảng {mb} MB."
 }

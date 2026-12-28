@@ -121,7 +121,7 @@
  "ui.runs_at_once": "同时运行数",
  "ui.auto_indent": "自动缩进",
  "ui.autocomplete_suggestions": "自动补全建议",
- "ui.python_smart_completion_adds_15_mb": "Python 智能补全（会使离线缓存增加约 15 MB）",
+ "ui.python_smart_completion_size": "Python 智能补全（会使离线缓存增加约 5 MB）",
  "ui.auto_correct_typos": "自动纠正拼写错误",
  "ui.type_for_if_def_class_and": "输入 for、if、def、class... 然后按 Tab，即可得到带填空位置的完整模板（Tab 在各位置之间跳转）。",
  "ui.patterns_for_if_def": "模板（for、if、def...）",
@@ -857,5 +857,6 @@
  "ui.tip_suggest": "输入时会显示建议列表（当前文件和其他标签页中的词、内置名称、点号后的模块内容、HTML 标签）。用方向键选择后按 Tab 或 Enter 确认。Ctrl+Space 可随时打开。",
  "ui.tip_py_smart": "在 Python 运行器中使用 Jedi，提供理解你代码的建议、输入 ( 时的签名帮助和悬停文档。首次编辑 Python 时才加载，启动时从不加载。保存在单独的缓存中供离线使用，关闭此选项时删除。",
  "ui.tip_autocorrect": "当你输完一个确定是拼写错误的词（pritn、retrun、teh、recieve）时，会自动改正。紧接着按退格键可恢复原来的输入。你自己起的名称绝不会被改动。",
- "ui.tip_server_url": "可选。留空则使用本站的代码服务器。若要在本页面使用你自己电脑上的服务器，请输入其地址，例如 http://localhost:3000（参见本地服务器指南）。"
+ "ui.tip_server_url": "可选。留空则使用本站的代码服务器。若要在本页面使用你自己电脑上的服务器，请输入其地址，例如 http://localhost:3000（参见本地服务器指南）。",
+ "lang.big_download": "{name} 需要一次性下载约 {mb} MB。"
 }
