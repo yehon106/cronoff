@@ -12,6 +12,7 @@
   const API = "https://api.github.com";
   const DB = "cronoff-github", LINKS = "cronoff-gh-links", PROJ = "cronoff-project";
   const MAX_FILE = 400000;                       // characters: a bigger gist file is skipped when loading (a tab cannot hold it comfortably)
+  const MAX_ANSWER = 25000000;                   // bytes: the biggest API answer that is read
   const MAX_SHAS = 200;
 
   /* ---------- errors, in plain words ---------- */
@@ -75,13 +76,39 @@
     try { await kv("readwrite", (s) => s.put({ token: a.token, login: a.login, via: a.via, scopes: a.scopes, at: Date.now() }, "auth")); } catch { memoryOnly = true; }
     paintSettings();
   }
+  async function revoke(token) {                  // true = GitHub confirmed that the key no longer works
+    try {
+      const r = await fetch("/api/github", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "x-cronoff": "1" }, body: JSON.stringify({ action: "revoke", token }), signal: timeLimit() });
+      const j = await r.json();
+      return !!(r.ok && j && j.revoked);
+    } catch { return false; }
+  }
+  const goneText = (d) => !d.old || d.old.via !== "oauth" ? "Disconnected. The token is deleted from this browser. If you made it by hand, also delete it on GitHub (Settings, Developer settings, Tokens)."
+    : d.revoked ? "Disconnected. The token is deleted from this browser and GitHub cancelled it."
+    : "Disconnected. The token is deleted from this browser, but GitHub did not confirm that it was cancelled. Revoke Cronoff on GitHub (Settings, Applications).";
   async function disconnect() {
     const old = auth;
     auth = null; memoryOnly = false;
     try { await kv("readwrite", (s) => s.delete("auth")); } catch {}
     paintSettings();
-    if (old && old.via === "oauth") { try { fetch("/api/github", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "x-cronoff": "1" }, body: JSON.stringify({ action: "revoke", token: old.token }) }).catch(() => {}); } catch {} }
-    return old;
+    const revoked = !!old && old.via === "oauth" && await revoke(old.token);
+    return { old, revoked };
+  }
+
+  /* ---------- reading answers: a time limit and a size limit ---------- */
+  const timeLimit = () => window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined;
+  async function readText(r, max) {               // stops the download as soon as it passes max bytes
+    const tooBig = () => new GhError("invalid", "The answer from GitHub is too big to open.");
+    if (!r.body || !r.body.getReader) { const t = await r.text(); if (t.length > max) throw tooBig(); return t; }
+    const rd = r.body.getReader(), dec = new TextDecoder();
+    let n = 0, out = "";
+    for (;;) {
+      const { done, value } = await rd.read();
+      if (done) return out + dec.decode();
+      n += value.byteLength;
+      if (n > max) { rd.cancel().catch(() => {}); throw tooBig(); }
+      out += dec.decode(value, { stream: true });
+    }
   }
 
   /* ---------- one place that talks to GitHub ---------- */
@@ -95,10 +122,11 @@
     if (body !== undefined) headers["Content-Type"] = "application/json";
     let r;
     try {
-      r = await fetch(API + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), cache: "no-store", credentials: "omit", signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined });
+      r = await fetch(API + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), cache: "no-store", credentials: "omit", signal: timeLimit() });
     } catch { throw new GhError("network", OFFLINE); }
     let j = null;
-    try { const t = await r.text(); j = t ? JSON.parse(t) : null; } catch {}
+    try { const t = await readText(r, MAX_ANSWER); j = t ? JSON.parse(t) : null; }
+    catch (e) { if (r.ok && method === "GET") throw e instanceof GhError ? e : new GhError("network", OFFLINE); }
     if (!r.ok) throw errFrom(r, j, opts.need);
     return { status: r.status, json: j, headers: r.headers };
   }
@@ -252,7 +280,7 @@
   function setBusy(on) {
     S.busy = on;
     dlg.setAttribute("aria-busy", on ? "true" : "false");
-    for (const b of dlg.querySelectorAll("button")) b.disabled = on;
+    for (const b of dlg.querySelectorAll("button, input")) b.disabled = on;
     if (!on) { paintConnect(); paintGist(); paintRepoHints(); }
   }
   async function guarded(fn) {                     // run one action: one at a time, errors in plain words
@@ -346,9 +374,9 @@
     await guarded(async () => { const a = await claimOauth(); afterConnect(a); });
   }
   async function doDisconnect() {
-    const old = await disconnect();
+    const d = await disconnect();
     paintConnect(); S.pending = "";
-    showOk([old && old.via === "oauth" ? "Disconnected. The token is deleted from this browser and GitHub was asked to cancel it." : "Disconnected. The token is deleted from this browser. If you made it by hand, also delete it on GitHub (Settings, Developer settings, Tokens)."]);
+    showOk([goneText(d)]);
     checkOauth();
   }
 
@@ -377,6 +405,11 @@
     if (!hasScope("gist")) throw new GhError("scope", scopeMessage("gist"));
     const tabs = H.tabs(S.scope), full = tabs.filter((t) => t.code.trim() !== ""), skipped = tabs.length - full.length;
     if (!full.length) throw new GhError("invalid", "GitHub does not allow empty files in a gist. Type something in the tab first.");
+    const names = new Set();                       // a gist has no folders: two tabs with one name would become one file
+    for (const t of full) {
+      if (names.has(t.name)) throw new GhError("invalid", "Two tabs are both named \u201C" + t.name + "\u201D. A gist can hold only one of them. Rename one and push again.");
+      names.add(t.name);
+    }
     const files = {}; for (const t of full) files[t.name] = { content: t.code };
     const desc = $("ghGDesc").value.trim(), lk = link().gist, update = !!lk && S.gistMode === "update";
     prog(update ? "Updating the gist..." : "Creating the gist...");
@@ -416,7 +449,8 @@
       if (f.truncated || code === null) {
         const raw = httpsUrl(f.raw_url, "gist.githubusercontent.com");
         if (!raw || (f.size | 0) > MAX_FILE * 2) { notes.push(f.filename + " is too big"); continue; }
-        try { const rr = await fetch(raw, { cache: "no-store", credentials: "omit" }); if (!rr.ok) throw 0; code = await rr.text(); } catch { notes.push(f.filename + " could not be downloaded"); continue; }
+        try { const rr = await fetch(raw, { cache: "no-store", credentials: "omit", signal: timeLimit() }); if (!rr.ok) throw 0; code = await readText(rr, MAX_FILE * 2); }
+        catch (e) { notes.push(f.filename + (e instanceof GhError ? " is too big" : " could not be downloaded")); continue; }
       }
       if (code.length > MAX_FILE) { notes.push(f.filename + " is too big"); continue; }
       if (code.indexOf("\u0000") >= 0) { notes.push(f.filename + " is not a text file"); continue; }
@@ -433,7 +467,7 @@
   }
 
   /* ---------- Push to repository ---------- */
-  const parseRepo = (s) => { const m = /^\s*([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+?)(?:\.git)?\s*$/.exec(String(s || "")); return m ? m[1] + "/" + m[2] : null; };
+  const parseRepo = (s) => { const m = /^\s*([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+?)(?:\.git)?\s*$/.exec(String(s || "")); return m && ![m[1], m[2]].some((x) => x === "." || x === "..") ? m[1] + "/" + m[2] : null; };
   function openRepo() {
     const n = H.tabCount(), lk = link().repo || {};
     S.repoScope = n > 1 ? S.repoScope : "one";
@@ -669,12 +703,12 @@
     on("ghSetGist", () => open("gist"));
     on("ghSetRepo", () => open("repo"));
     on("ghSetLoad", () => open("load"));
-    on("ghDisconnect", async () => { await disconnect(); H.toast("Disconnected from GitHub. The token is deleted from this browser."); });
+    on("ghDisconnect", async () => { H.toast(goneText(await disconnect())); });
   }
 
   window.CronoffGitHub = {
     open, connected: () => !!auth,
-    _t: { parseGistId, blobSha, cleanDir, okBranch, b64, errFrom, GhError },
+    _t: { parseRepo, parseGistId, blobSha, cleanDir, okBranch, b64, errFrom, GhError },
   };
   bindSettings();
   loadAuth().then(() => fromRedirect());

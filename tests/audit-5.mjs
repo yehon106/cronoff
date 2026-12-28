@@ -64,5 +64,79 @@ await page.goto(URL + "/404.html");
 assert.equal(await page.getAttribute("a", "href"), "/");
 
 assert.deepEqual(errors, []);
+// Audit part 6 (B7-B9)
+const p6 = await (await browser.newContext({ serviceWorkers: "block" })).newPage();
+p6.on("pageerror", (e) => errors.push(e.message));
+await p6.goto(URL);
+await p6.waitForFunction(() => window.CronoffTests && window.CronoffGitHub);
+
+// B8: ".." is not a repository owner or name
+assert.deepEqual(await p6.evaluate(() => ["../x", "x/..", "a/.", "a/..git", "me/repo.git", "me/a..b"].map(window.CronoffGitHub._t.parseRepo)), [null, null, null, null, "me/repo", "me/a..b"]);
+
+// B7: names with ".." are refused, a good one is loaded by a safe-mode worker and the list stays capped
+await p6.evaluate(() => localStorage.setItem("cronoff-npm", JSON.stringify(Array.from({ length: 100 }, (_, i) => "old" + i))));
+await p6.reload();
+await p6.waitForFunction(() => window.CronoffTests);
+const workers = [];
+p6.on("worker", (w) => workers.push(w.url()));
+await p6.context().route("https://esm.sh/**", (r) => r.fulfill({ contentType: "text/javascript", headers: { "access-control-allow-origin": "*", "cross-origin-resource-policy": "cross-origin" }, body: "if (self.indexedDB) throw new Error('not safe'); export default 1;" }));
+await p6.click("#pkgBtn");
+await p6.click("#pkgTabJs");
+assert.match(await p6.innerText("#npmWarn"), /runs its code/);
+for (const bad of ["..", "lodash/../x", "@../x"]) {
+  await p6.fill("#npmName", bad);
+  await p6.click("#npmAdd");
+  assert.match(await p6.innerText("#pkgMsg"), /lodash/, bad);
+}
+assert.equal(workers.length, 0);
+await p6.fill("#npmName", "newpkg");
+await p6.click("#npmAdd");
+await p6.waitForFunction(() => JSON.parse(localStorage.getItem("cronoff-npm")).includes("newpkg"));
+assert.ok(workers.some((u) => u.endsWith("/safe-worker.js")));
+assert.equal(await p6.evaluate(() => JSON.parse(localStorage.getItem("cronoff-npm")).length), 100);
+await p6.click("#pkgClose");
+
+// B9: a fork stays in safe mode until the person presses Trust, which leaves it
+await p6.click("#shareBtn");
+await p6.waitForSelector("#shUrl:visible");
+const link = await p6.inputValue("#shUrl");
+const p9 = await (await browser.newContext({ serviceWorkers: "block" })).newPage();
+p9.on("pageerror", (e) => errors.push(e.message));
+await p9.goto(link);
+await p9.waitForSelector("#shFork:visible");
+await p9.click("#shFork");
+await p9.waitForSelector("#shTrust:visible");
+await p9.click("#shTrust");
+await p9.locator("dialog[open]").getByRole("button", { name: "Trust this code" }).click();
+await p9.waitForSelector("#shareBar", { state: "hidden" });
+
+// B8: two tabs with one name are not pushed to a gist as one file
+const p8 = await (await browser.newContext({ serviceWorkers: "block" })).newPage();
+p8.on("pageerror", (e) => errors.push(e.message));
+let posted = 0;
+await p8.route("https://api.github.com/**", (r) => {
+  if (r.request().method() === "POST") posted++;
+  return r.fulfill({ contentType: "application/json", headers: { "access-control-allow-origin": "*", "access-control-expose-headers": "x-oauth-scopes", "x-oauth-scopes": "gist" }, body: JSON.stringify({ login: "me" }) });
+});
+await p8.addInitScript(() => {
+  if (!sessionStorage.getItem("seeded")) {
+    sessionStorage.setItem("seeded", "1");
+    const f = (id) => ({ id, name: "main.py", code: "print(1)", stdin: "" });
+    localStorage.setItem("pyro-files", JSON.stringify({ files: [f("faaaaaa1"), f("faaaaaa2")], active: 0 }));
+  }
+});
+await p8.goto(URL);
+await p8.waitForFunction(() => window.CronoffGitHub);
+await p8.evaluate(() => window.CronoffGitHub.open("connect"));
+await p8.fill("#ghTok", "ghp_" + "a".repeat(36));
+await p8.click("#ghTokBtn");
+await p8.waitForSelector("#ghOk:visible");
+await p8.evaluate(() => window.CronoffGitHub.open("gist"));
+await p8.click("#ghGAll");
+await p8.click("#ghGGo");
+await p8.waitForSelector("#ghErr:visible");
+assert.match(await p8.innerText("#ghErr"), /both named/);
+assert.equal(posted, 0);
+
 await browser.close();
 console.log("audit-5: ok");
