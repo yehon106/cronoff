@@ -1,0 +1,229 @@
+{
+ "hello": {
+  "title": "Nói xin chào",
+  "body": "Chương trình là một danh sách các lệnh. Máy tính chạy chúng từ trên xuống dưới.\n\n`print()` hiện văn bản lên màn hình. Văn bản đặt trong dấu nháy:\n\n```\nprint(\"Hi there\")\n```\n\nVăn bản trong dấu nháy gọi là chuỗi.",
+  "task": "Sửa chương trình để in ra đúng `Hello, Cronoff!`",
+  "hint": "Chỉ cần đổi các từ trong dấu nháy. Giữ nguyên chữ hoa và dấu câu."
+ },
+ "variables": {
+  "title": "Biến",
+  "body": "Biến là một cái tên giữ một giá trị. Tạo biến bằng `=`:\n\n```\ncolor = \"blue\"\nlevel = 3\n```\n\nBạn có thể đưa cho `print()` nhiều thứ, cách nhau bằng dấu phẩy. Nó chèn dấu cách ở giữa.",
+  "task": "Chương trình phải in `Ada is 36`. Sửa giá trị của `age`.",
+  "hint": "Đổi `0` sau `age =` thành `36`. Đừng sửa dòng print.",
+  "needs": [
+   "Đặt age bằng 36.",
+   "Hãy in các biến, đừng gõ sẵn cả câu."
+  ]
+ },
+ "math": {
+  "title": "Làm toán",
+  "body": "Python biết tính toán. Các dấu là `+` cộng, `-` trừ, `*` nhân và `/` chia. Dấu ngoặc dùng như ở trường.\n\n```\nprint(2 + 3 * 4)\n```\n\nLệnh này in 14, vì phép nhân làm trước.",
+  "task": "In `a` nhân `b`, cộng 3. Dùng biến, đừng dùng kết quả tính sẵn.",
+  "hint": "Viết `print(a * b + 3)` dưới dòng chú thích.",
+  "needs": [
+   "Dùng biến, ví dụ a * b."
+  ],
+  "avoid": [
+   "Đừng gõ đáp án 38. Hãy để Python tính."
+  ]
+ },
+ "strings": {
+  "title": "Làm việc với văn bản",
+  "body": "Chuỗi có các phương thức: công cụ nhỏ gọi bằng dấu chấm.\n\n```\nword = \"cat\"\nprint(word.upper())\nprint(len(word))\n```\n\n`.upper()` đổi thành chữ hoa. `len()` đếm số ký tự.",
+  "task": "In `word` bằng chữ hoa, rồi in số chữ cái của nó. Hai dòng.",
+  "hint": "Dùng `word.upper()` cho dòng đầu và `len(word)` cho dòng thứ hai.",
+  "needs": [
+   "Dùng .upper().",
+   "Dùng len()."
+  ],
+  "avoidRaw": [
+   "In giá trị từ mã của bạn, đừng gõ sẵn đáp án.",
+   "In giá trị từ mã của bạn, đừng gõ sẵn đáp án."
+  ]
+ },
+ "input": {
+  "title": "Hỏi người dùng",
+  "body": "`input()` chờ người dùng gõ một dòng rồi trả về dưới dạng chuỗi.\n\n```\nname = input()\nprint(\"Hi \" + name)\n```\n\nTrong Cronoff, trình chấm sẽ gõ các dòng thay bạn. Khi bạn tự bấm Chạy, hãy dùng ô Đầu vào bên dưới trình soạn thảo.",
+  "task": "Đọc một cái tên bằng `input()` và in `Hello, NAME!`.",
+  "hint": "Đặt `input()` sau `name =`. Dấu `+` nối các chuỗi.",
+  "needs": [
+   "Dùng input()."
+  ]
+ },
+ "if-else": {
+  "title": "Ra quyết định",
+  "body": "`if` chỉ chạy mã khi điều gì đó đúng. `elif` thử điều kiện khác. `else` chạy khi không có gì khớp. Các dòng bên trong thụt vào 4 dấu cách.\n\n```\nif n > 10:\n    print(\"big\")\nelse:\n    print(\"small\")\n```\n\nSo sánh: `==` bằng, `!=` khác, `<` `>` `<=` `>=`.",
+  "task": "Đọc một số. In `positive`, `negative` hoặc `zero`.",
+  "hint": "Bạn cần `if`, `elif` và `else`. So sánh với 0.",
+  "needs": [
+   "Dùng if."
+  ]
+ },
+ "for-loop": {
+  "title": "Lặp với for",
+  "body": "Vòng lặp `for` lặp lại mã. `range(1, 4)` cho 1, 2, 3 (không gồm số cuối).\n\n```\nfor i in range(1, 4):\n    print(i)\n```\n\nBiến `i` lần lượt nhận từng giá trị.",
+  "task": "Dùng vòng lặp `for` để in các số từ 1 đến 5, mỗi số một dòng.",
+  "hint": "`range(1, 6)` dừng trước 6.",
+  "needs": [
+   "Dùng vòng lặp for.",
+   "Dùng range()."
+  ],
+  "avoidRaw": [
+   "In giá trị từ mã của bạn, đừng gõ sẵn đáp án."
+  ]
+ },
+ "accumulate": {
+  "title": "Cộng dồn",
+  "body": "Vòng lặp có thể tạo dần kết quả. Bắt đầu tổng bằng 0 và cộng thêm mỗi lần:\n\n```\ntotal = 0\nfor i in range(1, 4):\n    total = total + i\n```\n\nSau vòng lặp, `total` bằng 6.",
+  "task": "Đọc `n`. In tổng 1 + 2 + ... + n.",
+  "hint": "Lặp với `range(1, n + 1)`, mỗi lần cộng `i` vào `total`.",
+  "needs": [
+   "Dùng vòng lặp."
+  ]
+ },
+ "while-loop": {
+  "title": "Lặp với while",
+  "body": "`while` lặp khi điều kiện còn đúng. Hãy thay đổi gì đó trong vòng lặp, nếu không nó không bao giờ dừng.\n\n```\nn = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\n```",
+  "task": "Đọc `n`. Đếm ngược từ `n` về 1, mỗi số một dòng, rồi in `Liftoff!`.",
+  "hint": "In `n` rồi trừ 1, khi `n > 0`. In `Liftoff!` sau vòng lặp, không phải bên trong.",
+  "needs": [
+   "Dùng vòng lặp while."
+  ]
+ },
+ "lists": {
+  "title": "Danh sách",
+  "body": "Danh sách giữ nhiều giá trị theo thứ tự. Đếm từ 0. `-1` là phần tử cuối.\n\n```\nitems = [\"a\", \"b\"]\nitems.append(\"c\")\nprint(items[0], len(items))\n```",
+  "task": "Thêm `\"cherry\"` vào `fruits`. Rồi in số lượng quả, và in quả cuối cùng.",
+  "hint": "`fruits.append(\"cherry\")`, rồi `len(fruits)` và `fruits[-1]`.",
+  "needs": [
+   "Dùng .append()."
+  ],
+  "avoidRaw": [
+   "In giá trị từ mã của bạn, đừng gõ sẵn đáp án.",
+   "In giá trị từ mã của bạn, đừng gõ sẵn đáp án."
+  ]
+ },
+ "list-max": {
+  "title": "Duyệt danh sách",
+  "body": "`for item in my_list:` đi qua từng giá trị. Nhớ giá trị tốt nhất đến lúc này trong một biến.\n\n```\nbest = nums[0]\nfor x in nums:\n    if x > best:\n        best = x\n```",
+  "task": "Đọc các số trên một dòng. In số lớn nhất. Làm bằng vòng lặp, không dùng `max()`.",
+  "hint": "Bắt đầu với `best = nums[0]`. Cập nhật khi thấy số lớn hơn.",
+  "needs": [
+   "Dùng vòng lặp for."
+  ],
+  "avoid": [
+   "Đừng dùng max()."
+  ]
+ },
+ "functions": {
+  "title": "Hàm",
+  "body": "Hàm là một khối mã có tên. `def` tạo hàm. `return` trả về một giá trị.\n\n```\ndef double(x):\n    return x * 2\n\nprint(double(4))\n```",
+  "task": "Hoàn thành `square` để nó trả về `x` nhân với chính nó.",
+  "hint": "Thay `pass` bằng `return x * x`.",
+  "needs": [
+   "Dùng return."
+  ]
+ },
+ "parameters": {
+  "title": "Nhiều tham số",
+  "body": "Hàm có thể nhận nhiều đầu vào, gọi là tham số. Ngăn cách chúng bằng dấu phẩy.\n\n```\ndef add(a, b):\n    return a + b\n```",
+  "task": "Hoàn thành `area` để nó trả về diện tích hình chữ nhật (rộng nhân cao).",
+  "hint": "`return width * height`",
+  "needs": [
+   "Dùng return."
+  ]
+ },
+ "dicts": {
+  "title": "Từ điển",
+  "body": "Từ điển lưu các cặp: khóa và giá trị. Tra giá trị bằng khóa.\n\n```\nages = {\"Ann\": 31}\nprint(ages[\"Ann\"])\nprint(ages.get(\"Zed\", \"?\"))\n```\n\n`.get(key, other)` trả về `other` khi thiếu khóa, thay vì báo lỗi.",
+  "task": "Đọc một cái tên. In tuổi của người đó từ `ages`, hoặc `unknown` nếu không có tên.",
+  "hint": "`ages.get(name, \"unknown\")` làm việc đó trong một dòng."
+ },
+ "split-join": {
+  "title": "Tách và nối",
+  "body": "`.split()` cắt chuỗi thành danh sách các từ. `\"-\".join(words)` ghép danh sách lại với `-` giữa các từ.\n\n```\nwords = \"a b c\".split()\nprint(\"-\".join(words))\n```",
+  "task": "Đọc một câu. In số từ, rồi in các từ nối bằng `-`.",
+  "hint": "Hai dòng: `len(words)` và `\"-\".join(words)`.",
+  "needs": [
+   "Dùng .split().",
+   "Dùng .join()."
+  ]
+ },
+ "try-except": {
+  "title": "Xử lý lỗi",
+  "body": "Có những việc có thể thất bại, như `int(\"abc\")`. `try` chạy mã, còn `except` bắt lỗi để chương trình chạy tiếp.\n\n```\ntry:\n    n = int(text)\nexcept ValueError:\n    print(\"oops\")\n```",
+  "task": "Đọc một dòng. In `number` nếu là số nguyên, ngược lại in `not a number`.",
+  "hint": "Thử `int(text)`. Nếu nó báo `ValueError`, in `not a number`.",
+  "needs": [
+   "Dùng try.",
+   "Dùng except."
+  ]
+ },
+ "comprehension": {
+  "title": "List comprehension",
+  "body": "List comprehension tạo danh sách trong một dòng.\n\n```\ndoubles = [x * 2 for x in range(1, 4)]\nprint(doubles)\n```\n\nLệnh này in `[2, 4, 6]`.",
+  "task": "Đọc `n`. In danh sách bình phương từ 1 đến n bằng list comprehension.",
+  "hint": "`[i * i for i in range(1, n + 1)]`",
+  "needs": [
+   "Dùng list comprehension: [ ... for ... in ... ]."
+  ]
+ },
+ "classes": {
+  "title": "Lớp",
+  "body": "Lớp là bản thiết kế cho đối tượng. `__init__` chạy khi bạn tạo đối tượng. `self` là chính đối tượng đó.\n\n```\nclass Cat:\n    def __init__(self, name):\n        self.name = name\n\n    def hi(self):\n        print(self.name)\n```",
+  "task": "Hoàn thành `speak` để in `NAME says woof!` với tên của chú chó.",
+  "hint": "Thay `pass` bằng `print(self.name, \"says woof!\")`.",
+  "needs": [
+   "Dùng self.name."
+  ]
+ },
+ "sets": {
+  "title": "Tập hợp",
+  "body": "`set` chỉ giữ mỗi giá trị một lần.\n\n```\nlen(set([1, 1, 2]))  # 2\n```",
+  "task": "Đọc một dòng từ và in số từ khác nhau.",
+  "needs": [
+   "Dùng điều bài học này dạy."
+  ]
+ },
+ "sorting": {
+  "title": "Sắp xếp",
+  "body": "`sorted(x)` trả về danh sách mới đã sắp xếp. `print(*x)` in các phần tử cách nhau bằng dấu cách.",
+  "task": "In các số từ nhỏ đến lớn, cách nhau bằng dấu cách.",
+  "needs": [
+   "Dùng điều bài học này dạy."
+  ]
+ },
+ "counting": {
+  "title": "Đếm",
+  "body": "Từ điển có thể đếm: `counts[c] = counts.get(c, 0) + 1`.",
+  "task": "In chữ cái xuất hiện nhiều nhất (chỉ có đúng một).",
+  "needs": [
+   "Dùng điều bài học này dạy."
+  ]
+ },
+ "recursion": {
+  "title": "Đệ quy",
+  "body": "Hàm có thể tự gọi chính nó. Nó cần một trường hợp để dừng.",
+  "task": "Viết `fact(n)` sao cho nó tự gọi chính nó và trả về 1·2·…·n.",
+  "needs": [
+   "Dùng điều bài học này dạy.",
+   "Dùng điều bài học này dạy."
+  ]
+ },
+ "stack": {
+  "title": "Ngăn xếp",
+  "body": "Ngăn xếp là vào sau ra trước: `append` thêm và `pop` lấy ra. Nó giúp ghép cặp dấu ngoặc.",
+  "task": "In `yes` nếu các ngoặc tròn cân bằng, ngược lại in `no`.",
+  "needs": [
+   "Dùng điều bài học này dạy."
+  ]
+ },
+ "primes": {
+  "title": "Số nguyên tố",
+  "body": "Số nguyên tố không có ước nào ngoài 1 và chính nó. `%` cho số dư.",
+  "task": "In mọi số nguyên tố từ 2 đến n, cách nhau bằng dấu cách.",
+  "needs": [
+   "Dùng điều bài học này dạy."
+  ]
+ }
+}

@@ -6407,7 +6407,7 @@ box-shadow|Shadow
     // (see onMsg) instead of the console, so the console of the tab never changes. Lessons and challenges reuse it.
     const TESTS = (() => {
       const PKEY = "cronoff-progress", LIM = 5;
-      const CONTENT_LANGS = { ls: ["he", "ar", "fa", "es"], ch: ["he"] };   // languages with their own lesson (ls) and challenge (ch) text; any other falls back to English
+      const CONTENT_LANGS = { ls: ["he", "ar", "fa", "es", "fr", "de", "it", "pt", "nl", "pl", "ru", "uk", "tr", "hi", "id", "vi", "zh", "ja", "ko"], ch: ["he"] };   // languages with their own lesson (ls) and challenge (ch) text; any other falls back to English
       const contentLang = (kind) => { const l = window.CronoffI18n && window.CronoffI18n.lang; return CONTENT_LANGS[kind].includes(l) ? l : "en"; };
       const dirOf = (l) => (["he", "ar", "fa"].includes(l) ? "rtl" : "ltr");
       const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };

@@ -45,7 +45,7 @@ for (const f of ["lessons", "challenges"]) assert.deepStrictEqual(Object.keys(JS
 // every translated lesson file: same lessons, same fields, same list lengths, same code blocks as English
 const enText = JSON.parse(fs.readFileSync("lessons.en.json"));
 const codeOf = (s) => s.match(/```[\s\S]*?```/g) || [];
-for (const code of ["he", "ar", "fa", "es"]) {
+for (const code of ["he", "ar", "fa", "es", "fr", "de", "it", "pt", "nl", "pl", "ru", "uk", "tr", "hi", "id", "vi", "zh", "ja", "ko"]) {
   const tr = JSON.parse(fs.readFileSync("lessons." + code + ".json"));
   assert.deepStrictEqual(Object.keys(tr).sort(), Object.keys(enText).sort(), code);
   for (const [id, e] of Object.entries(enText)) {

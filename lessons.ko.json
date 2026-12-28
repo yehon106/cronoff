@@ -1,0 +1,229 @@
+{
+ "hello": {
+  "title": "인사하기",
+  "body": "프로그램은 명령의 목록입니다. 컴퓨터는 위에서 아래로 차례대로 실행합니다.\n\n`print()`는 화면에 글자를 보여 줍니다. 글자는 따옴표 안에 씁니다.\n\n```\nprint(\"Hi there\")\n```\n\n따옴표 안의 글자를 문자열이라고 합니다.",
+  "task": "정확히 `Hello, Cronoff!`를 출력하도록 프로그램을 바꾸세요.",
+  "hint": "따옴표 안의 말만 바꾸면 됩니다. 대문자와 문장 부호는 그대로 두세요."
+ },
+ "variables": {
+  "title": "변수",
+  "body": "변수는 값을 담는 이름입니다. `=`로 만듭니다.\n\n```\ncolor = \"blue\"\nlevel = 3\n```\n\n`print()`에는 쉼표로 구분해 여러 개를 넣을 수 있습니다. 사이에 빈칸이 들어갑니다.",
+  "task": "프로그램이 `Ada is 36`을 출력해야 합니다. `age`의 값을 고치세요.",
+  "hint": "`age =` 뒤의 `0`을 `36`으로 바꾸세요. print 줄은 바꾸지 마세요.",
+  "needs": [
+   "age를 36으로 정하세요.",
+   "직접 쓴 문장이 아니라 변수를 출력하세요."
+  ]
+ },
+ "math": {
+  "title": "계산하기",
+  "body": "파이썬은 계산을 할 수 있습니다. 기호는 `+` 더하기, `-` 빼기, `*` 곱하기, `/` 나누기입니다. 괄호는 학교에서 배운 것과 같습니다.\n\n```\nprint(2 + 3 * 4)\n```\n\n곱셈을 먼저 하므로 14가 출력됩니다.",
+  "task": "`a` 곱하기 `b`, 더하기 3을 출력하세요. 계산한 숫자가 아니라 변수를 사용하세요.",
+  "hint": "주석 아래에 `print(a * b + 3)`을 쓰세요.",
+  "needs": [
+   "a * b처럼 변수를 사용하세요."
+  ],
+  "avoid": [
+   "정답 38을 직접 입력하지 마세요. 파이썬이 계산하게 하세요."
+  ]
+ },
+ "strings": {
+  "title": "글자 다루기",
+  "body": "문자열에는 메서드가 있습니다. 점을 찍어 부르는 작은 도구입니다.\n\n```\nword = \"cat\"\nprint(word.upper())\nprint(len(word))\n```\n\n`.upper()`는 대문자로 바꿉니다. `len()`은 글자 수를 셉니다.",
+  "task": "`word`를 대문자로 출력한 다음 글자 수를 출력하세요. 두 줄입니다.",
+  "hint": "첫 줄은 `word.upper()`, 둘째 줄은 `len(word)`를 사용하세요.",
+  "needs": [
+   ".upper()를 사용하세요.",
+   "len()을 사용하세요."
+  ],
+  "avoidRaw": [
+   "직접 입력한 답이 아니라 코드의 값을 출력하세요.",
+   "직접 입력한 답이 아니라 코드의 값을 출력하세요."
+  ]
+ },
+ "input": {
+  "title": "사용자에게 묻기",
+  "body": "`input()`은 사용자가 한 줄을 입력할 때까지 기다렸다가 문자열로 돌려줍니다.\n\n```\nname = input()\nprint(\"Hi \" + name)\n```\n\nCronoff에서는 채점기가 대신 입력합니다. 직접 실행을 누를 때는 편집기 아래의 입력 칸을 사용하세요.",
+  "task": "`input()`으로 이름을 읽고 `Hello, NAME!`을 출력하세요.",
+  "hint": "`name =` 뒤에 `input()`을 쓰세요. `+`는 문자열을 이어 붙입니다.",
+  "needs": [
+   "input()을 사용하세요."
+  ]
+ },
+ "if-else": {
+  "title": "판단하기",
+  "body": "`if`는 조건이 참일 때만 코드를 실행합니다. `elif`는 다른 조건을 확인합니다. 아무것도 맞지 않으면 `else`가 실행됩니다. 안쪽 줄은 빈칸 4개만큼 들여 씁니다.\n\n```\nif n > 10:\n    print(\"big\")\nelse:\n    print(\"small\")\n```\n\n비교: `==` 같다, `!=` 다르다, `<` `>` `<=` `>=`.",
+  "task": "숫자를 읽고 `positive`, `negative`, `zero` 중 하나를 출력하세요.",
+  "hint": "`if`, `elif`, `else`가 필요합니다. 0과 비교하세요.",
+  "needs": [
+   "if를 사용하세요."
+  ]
+ },
+ "for-loop": {
+  "title": "for로 반복하기",
+  "body": "`for` 반복문은 코드를 반복합니다. `range(1, 4)`는 1, 2, 3을 줍니다(끝 숫자는 포함되지 않습니다).\n\n```\nfor i in range(1, 4):\n    print(i)\n```\n\n변수 `i`는 각 값을 차례로 가집니다.",
+  "task": "`for` 반복문으로 1부터 5까지의 숫자를 한 줄에 하나씩 출력하세요.",
+  "hint": "`range(1, 6)`은 6 앞에서 멈춥니다.",
+  "needs": [
+   "for 반복문을 사용하세요.",
+   "range()를 사용하세요."
+  ],
+  "avoidRaw": [
+   "직접 입력한 답이 아니라 코드의 값을 출력하세요."
+  ]
+ },
+ "accumulate": {
+  "title": "더해 나가기",
+  "body": "반복문으로 결과를 쌓을 수 있습니다. 합계를 0에서 시작해 매번 더합니다.\n\n```\ntotal = 0\nfor i in range(1, 4):\n    total = total + i\n```\n\n반복이 끝나면 `total`은 6입니다.",
+  "task": "`n`을 읽고 1 + 2 + ... + n의 합을 출력하세요.",
+  "hint": "`range(1, n + 1)`로 반복하면서 매번 `i`를 `total`에 더하세요.",
+  "needs": [
+   "반복문을 사용하세요."
+  ]
+ },
+ "while-loop": {
+  "title": "while로 반복하기",
+  "body": "`while`은 조건이 참인 동안 반복합니다. 반복문 안에서 무언가를 바꾸지 않으면 끝나지 않습니다.\n\n```\nn = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\n```",
+  "task": "`n`을 읽고 `n`부터 1까지 한 줄에 하나씩 거꾸로 센 다음 `Liftoff!`를 출력하세요.",
+  "hint": "`n > 0`인 동안 `n`을 출력하고 1을 빼세요. `Liftoff!`는 반복문 안이 아니라 끝난 뒤에 출력하세요.",
+  "needs": [
+   "while 반복문을 사용하세요."
+  ]
+ },
+ "lists": {
+  "title": "리스트",
+  "body": "리스트는 여러 값을 순서대로 담습니다. 번호는 0부터 셉니다. `-1`은 마지막 값입니다.\n\n```\nitems = [\"a\", \"b\"]\nitems.append(\"c\")\nprint(items[0], len(items))\n```",
+  "task": "`fruits`에 `\"cherry\"`를 추가하세요. 그런 다음 과일이 몇 개인지 출력하고 마지막 과일을 출력하세요.",
+  "hint": "`fruits.append(\"cherry\")` 다음에 `len(fruits)`와 `fruits[-1]`을 쓰세요.",
+  "needs": [
+   ".append()를 사용하세요."
+  ],
+  "avoidRaw": [
+   "직접 입력한 답이 아니라 코드의 값을 출력하세요.",
+   "직접 입력한 답이 아니라 코드의 값을 출력하세요."
+  ]
+ },
+ "list-max": {
+  "title": "리스트 돌아보기",
+  "body": "`for item in my_list:`는 모든 값을 하나씩 방문합니다. 지금까지 가장 좋은 값을 변수에 기억하세요.\n\n```\nbest = nums[0]\nfor x in nums:\n    if x > best:\n        best = x\n```",
+  "task": "한 줄에 있는 숫자들을 읽고 가장 큰 수를 출력하세요. `max()` 말고 반복문으로 하세요.",
+  "hint": "`best = nums[0]`으로 시작하세요. 더 큰 수를 보면 바꾸세요.",
+  "needs": [
+   "for 반복문을 사용하세요."
+  ],
+  "avoid": [
+   "max()를 사용하지 마세요."
+  ]
+ },
+ "functions": {
+  "title": "함수",
+  "body": "함수는 이름이 있는 코드 묶음입니다. `def`로 만듭니다. `return`은 값을 돌려줍니다.\n\n```\ndef double(x):\n    return x * 2\n\nprint(double(4))\n```",
+  "task": "`square`가 `x`에 자기 자신을 곱한 값을 돌려주도록 완성하세요.",
+  "hint": "`pass`를 `return x * x`로 바꾸세요.",
+  "needs": [
+   "return을 사용하세요."
+  ]
+ },
+ "parameters": {
+  "title": "매개변수가 여러 개일 때",
+  "body": "함수는 매개변수라고 하는 여러 입력을 받을 수 있습니다. 쉼표로 구분합니다.\n\n```\ndef add(a, b):\n    return a + b\n```",
+  "task": "`area`가 직사각형의 넓이(가로 곱하기 세로)를 돌려주도록 완성하세요.",
+  "hint": "`return width * height`",
+  "needs": [
+   "return을 사용하세요."
+  ]
+ },
+ "dicts": {
+  "title": "딕셔너리",
+  "body": "딕셔너리는 키와 값의 쌍을 저장합니다. 키로 값을 찾습니다.\n\n```\nages = {\"Ann\": 31}\nprint(ages[\"Ann\"])\nprint(ages.get(\"Zed\", \"?\"))\n```\n\n키가 없으면 `.get(key, other)`는 오류 대신 `other`를 돌려줍니다.",
+  "task": "이름을 읽고 `ages`에서 그 사람의 나이를 출력하세요. 이름이 없으면 `unknown`을 출력하세요.",
+  "hint": "`ages.get(name, \"unknown\")`이면 한 줄로 됩니다."
+ },
+ "split-join": {
+  "title": "나누고 합치기",
+  "body": "`.split()`은 문자열을 단어 리스트로 나눕니다. `\"-\".join(words)`는 단어 사이에 `-`를 넣어 다시 합칩니다.\n\n```\nwords = \"a b c\".split()\nprint(\"-\".join(words))\n```",
+  "task": "문장을 읽고 단어 수를 출력한 다음 `-`로 이은 단어들을 출력하세요.",
+  "hint": "두 줄입니다: `len(words)`와 `\"-\".join(words)`.",
+  "needs": [
+   ".split()을 사용하세요.",
+   ".join()을 사용하세요."
+  ]
+ },
+ "try-except": {
+  "title": "오류 처리하기",
+  "body": "`int(\"abc\")`처럼 실패할 수 있는 작업이 있습니다. `try`는 코드를 실행하고 `except`는 오류를 잡아 프로그램이 계속 돌게 합니다.\n\n```\ntry:\n    n = int(text)\nexcept ValueError:\n    print(\"oops\")\n```",
+  "task": "한 줄을 읽어 정수이면 `number`, 아니면 `not a number`를 출력하세요.",
+  "hint": "`int(text)`를 시도하세요. `ValueError`가 나면 `not a number`를 출력하세요.",
+  "needs": [
+   "try를 사용하세요.",
+   "except를 사용하세요."
+  ]
+ },
+ "comprehension": {
+  "title": "리스트 컴프리헨션",
+  "body": "리스트 컴프리헨션은 한 줄로 리스트를 만듭니다.\n\n```\ndoubles = [x * 2 for x in range(1, 4)]\nprint(doubles)\n```\n\n`[2, 4, 6]`이 출력됩니다.",
+  "task": "`n`을 읽고 리스트 컴프리헨션으로 1부터 n까지의 제곱 리스트를 출력하세요.",
+  "hint": "`[i * i for i in range(1, n + 1)]`",
+  "needs": [
+   "리스트 컴프리헨션을 사용하세요: [ ... for ... in ... ]."
+  ]
+ },
+ "classes": {
+  "title": "클래스",
+  "body": "클래스는 객체의 설계도입니다. 객체를 만들 때 `__init__`이 실행됩니다. `self`는 객체 자신입니다.\n\n```\nclass Cat:\n    def __init__(self, name):\n        self.name = name\n\n    def hi(self):\n        print(self.name)\n```",
+  "task": "`speak`가 개의 이름을 써서 `NAME says woof!`를 출력하도록 완성하세요.",
+  "hint": "`pass`를 `print(self.name, \"says woof!\")`로 바꾸세요.",
+  "needs": [
+   "self.name을 사용하세요."
+  ]
+ },
+ "sets": {
+  "title": "집합",
+  "body": "`set`은 각 값을 한 번만 담습니다.\n\n```\nlen(set([1, 1, 2]))  # 2\n```",
+  "task": "단어가 있는 한 줄을 읽고 서로 다른 단어가 몇 개인지 출력하세요.",
+  "needs": [
+   "이번 수업에서 배운 것을 사용하세요."
+  ]
+ },
+ "sorting": {
+  "title": "정렬",
+  "body": "`sorted(x)`는 순서대로 정렬한 새 리스트를 돌려줍니다. `print(*x)`는 항목을 빈칸으로 구분해 출력합니다.",
+  "task": "숫자를 작은 것부터 큰 것 순서로 빈칸으로 구분해 출력하세요.",
+  "needs": [
+   "이번 수업에서 배운 것을 사용하세요."
+  ]
+ },
+ "counting": {
+  "title": "세기",
+  "body": "딕셔너리로 개수를 셀 수 있습니다: `counts[c] = counts.get(c, 0) + 1`.",
+  "task": "가장 자주 나오는 글자를 출력하세요(딱 하나입니다).",
+  "needs": [
+   "이번 수업에서 배운 것을 사용하세요."
+  ]
+ },
+ "recursion": {
+  "title": "재귀",
+  "body": "함수는 자기 자신을 호출할 수 있습니다. 멈추는 경우가 필요합니다.",
+  "task": "자기 자신을 호출해 1·2·…·n을 돌려주는 `fact(n)`을 작성하세요.",
+  "needs": [
+   "이번 수업에서 배운 것을 사용하세요.",
+   "이번 수업에서 배운 것을 사용하세요."
+  ]
+ },
+ "stack": {
+  "title": "스택",
+  "body": "스택은 나중에 넣은 것이 먼저 나옵니다. `append`로 넣고 `pop`으로 꺼냅니다. 괄호 짝을 맞출 때 유용합니다.",
+  "task": "소괄호의 짝이 맞으면 `yes`, 아니면 `no`를 출력하세요.",
+  "needs": [
+   "이번 수업에서 배운 것을 사용하세요."
+  ]
+ },
+ "primes": {
+  "title": "소수",
+  "body": "소수는 1과 자기 자신 말고는 약수가 없습니다. `%`는 나머지를 줍니다.",
+  "task": "2부터 n까지의 모든 소수를 빈칸으로 구분해 출력하세요.",
+  "needs": [
+   "이번 수업에서 배운 것을 사용하세요."
+  ]
+ }
+}
