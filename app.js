@@ -5064,7 +5064,16 @@ box-shadow|Shadow
   const pkgNorm = (s) => String(s).toLowerCase().replace(/[-_.]+/g, "-");
   const specName = (s) => pkgNorm(String(s).split(/[\[<>=!~;\s]/)[0]);
   const PY_SPEC = /^[A-Za-z0-9][A-Za-z0-9._-]*(\[[A-Za-z0-9,._ -]+\])?\s*([<>=!~]=?\s*[^\s,]+(\s*,\s*[<>=!~]=?\s*[^\s,]+)*)?$/;
-  const NPM_SPEC = /^(@[a-z0-9~._-]+\/)?[a-z0-9~._-]+(@[^\s/]+)?(\/[^\s]*)?$/i;
+  const NPM_SPEC = /^(@[a-z0-9~._-]+\/)?[a-z0-9~._-]+(@[^\s\/?#%\\]+)?(\/[a-z0-9~._@-]+)*$/i;
+  // No "..", and no part that starts with a dot: esm.sh would resolve those to a different address.
+  const npmSpecOk = (s) => typeof s === "string" && s.length <= 100 && NPM_SPEC.test(s) && !s.includes("..") && !s.split("/").some((p) => p.startsWith("."));
+  const NPM_MAX = 100;   // the same number loadList keeps: the newest names stay
+  function npmKeep(spec) {
+    if (npmSaved.includes(spec)) return false;
+    npmSaved.push(spec); if (npmSaved.length > NPM_MAX) npmSaved.splice(0, npmSaved.length - NPM_MAX);
+    saveList(NPMKEY, npmSaved);
+    return true;
+  }
   function pkgSay(t, ok) { pkgMsg.textContent = t || ""; pkgMsg.className = ok ? "ok" : ""; }
   function pkgLock(on) { pkgBusy = on; for (const id of ["pkgInstall", "pkgRefresh", "npmAdd", "npmClear"]) $(id).disabled = on; pkgDlg.querySelectorAll("li button").forEach((b) => { b.disabled = on; }); }
   function pkgItem(ul, name, note, onRemove) {
@@ -5088,8 +5097,7 @@ box-shadow|Shadow
     if (!npmListEl.children.length) { const li = document.createElement("li"); li.className = "empty"; li.textContent = "Nothing saved yet. Any module a program imports is saved automatically."; npmListEl.appendChild(li); }
   }
   function npmSeen(spec, ok) {
-    if (!ok || /^https?:/.test(spec) || npmSaved.includes(spec)) return;
-    npmSaved.push(spec); saveList(NPMKEY, npmSaved);
+    if (!ok || !npmSpecOk(spec) || !npmKeep(spec)) return;
     if (pkgDlg.open) renderNpm();
   }
   // Python runner that is free for a package job (starts it when needed).
@@ -5111,9 +5119,14 @@ box-shadow|Shadow
     const x = await pySlot();
     const id = "p" + (++pkgSeq);
     x.owner = "pkg";
+    const w = x.worker;
     try {
       return await new Promise((resolve, reject) => {
-        const t = setTimeout(() => { delete pkgWait[id]; reject(new Error("Timed out after 3 minutes. Check your connection and try again.")); }, 180000);
+        const t = setTimeout(() => {
+          delete pkgWait[id];
+          if (x.worker === w) { startSlot("py", x); updateUI(); }   // the old worker is still busy with this job: replace it before anything else can use it
+          reject(new Error("Timed out after 3 minutes. Check your connection and try again."));
+        }, 180000);
         pkgWait[id] = { log: (s) => pkgSay(s), done: (m) => { clearTimeout(t); resolve(m); } };
         x.worker.postMessage(Object.assign({ type: "pkg", id }, msg));
       });
@@ -5154,25 +5167,31 @@ box-shadow|Shadow
     if (r.error) { pkgSay(r.error); return; }
     absorb(r.list); pkgSay("");
   }));
-  // Throwaway worker: loads one module so esm.sh and the service worker save it. Package code never runs in the page itself.
+  // Throwaway worker: loads one module so esm.sh and the service worker save it. Loading a package runs its top-level code,
+  // so this worker is a safe-mode one (safe-worker.js): no saved data, no other tabs, none of this site's API.
   function npmPreload(spec) {
     return new Promise((res) => {
-      const src = "import(" + JSON.stringify("https://esm.sh/" + spec) + ").then(()=>postMessage({ok:true}),(e)=>postMessage({ok:false,error:String((e&&e.message)||e)}))";
-      let w;
-      try { w = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" }))); } catch (e) { res({ ok: false, error: String(e.message || e) }); return; }
-      const t = setTimeout(() => { w.terminate(); res({ ok: false, error: "Timed out after 30 seconds." }); }, 30000);
-      w.onmessage = (ev) => { clearTimeout(t); w.terminate(); res(ev.data); };
-      w.onerror = () => { clearTimeout(t); w.terminate(); res({ ok: false, error: "The module could not be loaded." }); };
+      const src = $("w-safe").textContent + "\nimport(" + JSON.stringify("https://esm.sh/" + spec) + ").then(()=>postMessage({ok:true}),(e)=>postMessage({ok:false,error:String((e&&e.message)||e)}))";
+      let w, url, timer;
+      const done = (r) => { clearTimeout(timer); if (w) w.terminate(); if (url) URL.revokeObjectURL(url); res(r); };
+      try {
+        url = URL.createObjectURL(new Blob([src], { type: "text/javascript" }));
+        w = new Worker("safe-worker.js");
+      } catch (e) { done({ ok: false, error: String(e.message || e) }); return; }
+      timer = setTimeout(() => done({ ok: false, error: "Timed out after 30 seconds." }), 30000);
+      w.onmessage = (ev) => done({ ok: !!(ev.data && ev.data.ok === true), error: String((ev.data && ev.data.error) || "") });
+      w.onerror = () => done({ ok: false, error: "The module could not be loaded." });
+      w.postMessage({ cronoffBoot: url });
     });
   }
   $("npmAdd").addEventListener("click", () => {
     const spec = npmName.value.trim();
-    if (!NPM_SPEC.test(spec) || spec.length > 100) { pkgSay(t("pkg.need_npm", "Type an npm package name, for example lodash or dayjs@1.11.10.")); return; }
+    if (!npmSpecOk(spec)) { pkgSay(t("pkg.need_npm", "Type an npm package name, for example lodash or dayjs@1.11.10.")); return; }
     pkgRun(async () => {
       pkgSay(t("pkg.loading_npm", "Loading {name} from esm.sh ...", { name: spec }));
       const r = await npmPreload(spec);
       if (!r.ok) { pkgSay(navigator.onLine ? "Cannot load \"" + spec + "\" from esm.sh: " + String(r.error || "").slice(0, 200) : "You are offline, and \"" + spec + "\" was not saved yet."); return; }
-      if (!npmSaved.includes(spec)) { npmSaved.push(spec); saveList(NPMKEY, npmSaved); }
+      npmKeep(spec);
       npmName.value = "";
       pkgSay(t("pkg.saved_npm", "Saved {name}. It now works offline.", { name: spec }), true);
     });

@@ -752,6 +752,7 @@ function scanNpm(sources, proj) {
   const add = (sp) => {
     if (!sp || /^[./]/.test(sp)) return;
     if (!/^https:\/\//.test(sp) && !/^(@[\w.~-]+\/)?[\w.~-]+(@[^\s"'\/]+)?(\/[^\s"']*)?$/.test(sp)) return;   // must look like a package name or an https URL
+    if (!/^https:/.test(sp) && sp.split("/").some((p) => p === "." || p === "..")) return;
     if (tabHasModule(sp, proj)) return;
     found.add(sp);
   };
