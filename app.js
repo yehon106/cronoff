@@ -1679,6 +1679,7 @@
   function spanOf(it) {
     const span = document.createElement("span");
     if (it.cls) span.className = it.cls;
+    if (it.cls && it.cls !== "err" && /[\u0590-\u08FF]/.test(it.text)) span.dir = "rtl";   // translated terminal lines keep their word order
     span.textContent = it.text;
     return span;
   }
@@ -1805,6 +1806,7 @@
   }
 
   if (window.CronoffI18n) window.CronoffI18n.onChange(() => updateUI());
+  if (window.CronoffI18n) window.CronoffI18n.canReload = () => !Object.keys(runs).length && !queue.length && $("liveBar").hidden && $("fsClose").hidden;
   function startSlot(key, r) {
     if (!crossOriginIsolated && !r.dbgForce) { updateUI(); return; }   // Phase 11: the debugger's fallback mode may start a runner without shared memory
     if (r.worker) r.worker.terminate();
@@ -6639,10 +6641,13 @@ box-shadow|Shadow
           for (const p of seg.split(/\n\s*\n/)) {
             if (!p.trim()) continue;
             const para = mk("p");
-            p.trim().split("`").forEach((s, j) => para.append(j % 2 ? mk("code", "", s) : document.createTextNode(s)));
-            box.append(para);
+            box.append(inline(para, p.trim()));
           }
         });
+      }
+      function inline(el, src) {   // `x` becomes <code>, so it stays left-to-right inside Hebrew text
+        String(src || "").split("`").forEach((s, j) => el.append(j % 2 ? mk("code", "", s) : document.createTextNode(s)));
+        return el;
       }
       const levelName = (l) => ({ easy: t("ui.easy", "Easy"), medium: t("ui.medium", "Medium"), hard: t("ui.hard", "Hard") }[l] || l);
       let shownFor = "", hintOn = false;
@@ -6666,8 +6671,8 @@ box-shadow|Shadow
           else {
             const b = mk("div", "cText"); b.dir = dirOf(tx.lang); b.lang = tx.lang;
             blocks(b, kind === "ls" ? tx.body : tx.text); cBody.append(b);
-            if (kind === "ls") { const task = mk("p", "cTask"); task.append(mk("strong", "", t("coach.task", "Your task: ")), mk("bdi", "", tx.task)); b.append(task); }
-            if (tx.hint) { const hint = mk("p", "cHint", t("coach.hint_text", "Hint: {hint}", { hint: tx.hint })); hint.id = "cHintP"; hint.hidden = true; b.append(hint); }
+            if (kind === "ls") { const task = mk("p", "cTask"); task.append(mk("strong", "", t("coach.task", "Your task: ")), inline(mk("bdi"), tx.task)); b.append(task); }
+            if (tx.hint) { const hint = inline(mk("p", "cHint"), t("coach.hint_text", "Hint: {hint}", { hint: tx.hint })); hint.id = "cHintP"; hint.hidden = true; b.append(hint); }
             if (kind === "ch") {
               const how = mk("div", "cText"); how.dir = window.CronoffI18n ? window.CronoffI18n.dir() : "ltr";
               blocks(how, langOf(f.name) === "js" ? t("coach.read_js", "Read the input with `prompt()` and print with `console.log`. Print only the answer, no extra words. The first two tests are shown; the others are hidden.")
@@ -6691,7 +6696,7 @@ box-shadow|Shadow
         if (!o) return;
         const bad = o.results.filter((x) => x.state !== "pass");
         cRes.append(mk("p", o.all ? "cOk" : "cBad", t("tests.passed", "{n} of {total} tests passed", { n: o.passed, total: o.results.length }) + "."));
-        o.rules.forEach((m) => { const p = mk("p", "cBad", m); p.dir = "auto"; cRes.append(p); });
+        o.rules.forEach((m) => { const p = inline(mk("p", "cBad"), m); p.dir = "auto"; cRes.append(p); });
         const first = bad[0];
         if (first) { const c = f.tests.cases[o.results.indexOf(first)], box = mk("div"); cRes.append(box); if (c) { cRes.insertBefore(mk("p", "cNote", t("coach.first_fail", "First failing test: ") + (first.hidden ? t("coach.hidden_test", "a hidden test") : t("coach.input", "Input") + " \u2066" + JSON.stringify(c.input) + "\u2069")), box); } detail(box, c || {}, first); }
       }

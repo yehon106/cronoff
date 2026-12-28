@@ -833,3 +833,7 @@
   html[dir="rtl"] #stdinHint { white-space: normal; min-width: 0; }
   html[dir="rtl"] #status { unicode-bidi: plaintext; }
   html[dir="rtl"] :is(#lsList span, #chList span, #exList span, #cTitle, #cBody p, #cBody li) { unicode-bidi: plaintext; }
+  /* Audit 4b (L3): inline code and English terms are isolated, each output line takes its own direction. */
+  html[dir="rtl"] :is(code, kbd, bdi[dir="ltr"]) { unicode-bidi: isolate; }
+  html[dir="rtl"] #out { unicode-bidi: plaintext; }
+  #out span[dir="rtl"] { unicode-bidi: isolate; }
