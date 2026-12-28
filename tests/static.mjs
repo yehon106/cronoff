@@ -27,6 +27,11 @@ for (const p of ["style.css", "runners.js", "layout.js", "app.js"]) {
 check(sw.includes('p + "?v=' + version + '"'), "SPLIT in sw.js has an old ?v= number");
 for (const [file, text] of makeLangPages()) check(fs.existsSync(file) && read(file) === text, file + " is out of date: run node tools/make-lang-pages.mjs");
 
+// Audit part 5
+check(fs.existsSync("404.html") && read("404.html").includes('href="/"'), "404.html with a link home is missing");
+check(!/15 ?MB/.test(html + read("app.js")), "old Jedi download size (15 MB) is back");
+check(read("app.js").includes("BIG_FIRST = { rb: 30 }") && sw.includes("about 30 MB"), "Ruby download size differs between app.js and sw.js");
+
 for (const f of fs.readdirSync(".").filter((f) => f.endsWith(".js"))) {
   try { new vm.Script(read(f), { filename: f }); } catch (e) { errors.push(f + ": " + e.message); }
 }
