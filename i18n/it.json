@@ -121,7 +121,7 @@
  "ui.runs_at_once": "Esecuzioni contemporanee",
  "ui.auto_indent": "Rientro automatico",
  "ui.autocomplete_suggestions": "Suggerimenti di completamento automatico",
- "ui.python_smart_completion_adds_15_mb": "Completamento intelligente di Python (aggiunge ~15 MB alla cache offline)",
+ "ui.python_smart_completion_size": "Completamento intelligente di Python (aggiunge ~5 MB alla cache offline)",
  "ui.auto_correct_typos": "Correggi automaticamente i refusi",
  "ui.type_for_if_def_class_and": "Scrivi for, if, def, class... e premi Tab per ottenere il modello completo con i punti da compilare (Tab si sposta tra di essi).",
  "ui.patterns_for_if_def": "Modelli (for, if, def...)",
@@ -857,5 +857,6 @@
  "ui.tip_suggest": "Mentre scrivi appare un elenco di suggerimenti (parole del tuo file e delle altre schede, nomi predefiniti, il contenuto di un modulo dopo un punto, tag HTML). Tab o Invio, dopo aver usato le frecce, ne sceglie uno. Ctrl+Spazio lo apre in qualsiasi momento.",
  "ui.tip_py_smart": "Usa Jedi nell’esecutore Python per suggerimenti che conoscono il tuo codice, aiuto sulla firma mentre scrivi ( e documentazione al passaggio del mouse. Viene caricato la prima volta che modifichi Python, mai all’avvio. Salvato per l’uso offline in una cache propria, eliminata quando disattivi l’opzione.",
  "ui.tip_autocorrect": "Quando finisci una parola che è sicuramente un refuso (pritn, retrun, teh, recieve), viene corretta per te. Backspace subito dopo ripristina ciò che avevi scritto. I tuoi nomi non vengono mai toccati.",
- "ui.tip_server_url": "Facoltativo. Lascia vuoto per usare il server di codice di questo sito. Per usare da questa pagina il server sul tuo computer, digita il suo indirizzo, per esempio http://localhost:3000 (vedi la guida del server locale)."
+ "ui.tip_server_url": "Facoltativo. Lascia vuoto per usare il server di codice di questo sito. Per usare da questa pagina il server sul tuo computer, digita il suo indirizzo, per esempio http://localhost:3000 (vedi la guida del server locale).",
+ "lang.big_download": "{name} richiede un download una tantum di circa {mb} MB."
 }

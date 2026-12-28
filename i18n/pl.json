@@ -121,7 +121,7 @@
  "ui.runs_at_once": "Jednoczesne uruchomienia",
  "ui.auto_indent": "Automatyczne wcięcia",
  "ui.autocomplete_suggestions": "Podpowiedzi autouzupełniania",
- "ui.python_smart_completion_adds_15_mb": "Inteligentne uzupełnianie Pythona (dodaje ok. 15 MB do pamięci offline)",
+ "ui.python_smart_completion_size": "Inteligentne uzupełnianie Pythona (dodaje ok. 5 MB do pamięci offline)",
  "ui.auto_correct_typos": "Automatycznie poprawiaj literówki",
  "ui.type_for_if_def_class_and": "Wpisz for, if, def, class... i naciśnij Tab, aby dostać cały wzorzec z miejscami do uzupełnienia (Tab przechodzi między nimi).",
  "ui.patterns_for_if_def": "Wzorce (for, if, def...)",
@@ -857,5 +857,6 @@
  "ui.tip_suggest": "Podczas pisania pojawia się lista podpowiedzi (słowa z twojego pliku i innych kart, nazwy wbudowane, zawartość modułu po kropce, znaczniki HTML). Tab lub Enter po użyciu strzałek wybiera jedną. Ctrl+Spacja otwiera listę w dowolnej chwili.",
  "ui.tip_py_smart": "Używa Jedi w środowisku Pythona, aby dawać podpowiedzi znające twój kod, pomoc o sygnaturze podczas wpisywania ( i dokumentację po najechaniu. Ładowane przy pierwszej edycji Pythona, nigdy przy starcie. Zapisywane do pracy offline we własnej pamięci podręcznej, usuwanej po wyłączeniu tej opcji.",
  "ui.tip_autocorrect": "Gdy skończysz słowo, które na pewno jest literówką (pritn, retrun, teh, recieve), zostanie poprawione. Backspace zaraz potem przywraca to, co wpisano. Twoje własne nazwy nigdy nie są zmieniane.",
- "ui.tip_server_url": "Opcjonalne. Zostaw puste, aby używać serwera kodu tej strony. Aby z tej strony korzystać z serwera na własnym komputerze, wpisz jego adres, np. http://localhost:3000 (zobacz przewodnik po serwerze lokalnym)."
+ "ui.tip_server_url": "Opcjonalne. Zostaw puste, aby używać serwera kodu tej strony. Aby z tej strony korzystać z serwera na własnym komputerze, wpisz jego adres, np. http://localhost:3000 (zobacz przewodnik po serwerze lokalnym).",
+ "lang.big_download": "{name} wymaga jednorazowego pobrania około {mb} MB."
 }

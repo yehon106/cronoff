@@ -121,7 +121,7 @@
  "ui.runs_at_once": "동시 실행 수",
  "ui.auto_indent": "자동 들여쓰기",
  "ui.autocomplete_suggestions": "자동 완성 제안",
- "ui.python_smart_completion_adds_15_mb": "Python 스마트 완성(오프라인 캐시에 약 15MB 추가)",
+ "ui.python_smart_completion_size": "Python 스마트 완성(오프라인 캐시에 약 5MB 추가)",
  "ui.auto_correct_typos": "오타 자동 수정",
  "ui.type_for_if_def_class_and": "for, if, def, class... 를 입력하고 Tab을 누르면 채울 자리가 있는 전체 틀이 나옵니다(Tab으로 자리 사이를 이동).",
  "ui.patterns_for_if_def": "패턴(for, if, def...)",
@@ -857,5 +857,6 @@
  "ui.tip_suggest": "입력하는 동안 제안 목록이 나타납니다(현재 파일과 다른 탭의 단어, 내장 이름, 점 뒤의 모듈 내용, HTML 태그). 화살표 키로 고른 뒤 Tab이나 Enter로 선택합니다. Ctrl+Space로 언제든 열 수 있습니다.",
  "ui.tip_py_smart": "Python 실행기 안의 Jedi를 사용해 코드를 이해하는 제안, ( 입력 중 시그니처 도움말, 마우스를 올리면 문서를 보여 줍니다. 시작할 때가 아니라 Python을 처음 편집할 때 불러옵니다. 오프라인용으로 별도 캐시에 저장하며, 이 옵션을 끄면 삭제됩니다.",
  "ui.tip_autocorrect": "확실한 오타(pritn, retrun, teh, recieve)인 단어를 다 입력하면 자동으로 고쳐 줍니다. 바로 Backspace를 누르면 입력한 그대로 되돌립니다. 직접 지은 이름은 바꾸지 않습니다.",
- "ui.tip_server_url": "선택 사항입니다. 이 사이트의 코드 서버를 쓰려면 비워 두세요. 이 페이지에서 내 컴퓨터의 서버를 쓰려면 주소를 입력하세요. 예: http://localhost:3000 (로컬 서버 안내 참고)."
+ "ui.tip_server_url": "선택 사항입니다. 이 사이트의 코드 서버를 쓰려면 비워 두세요. 이 페이지에서 내 컴퓨터의 서버를 쓰려면 주소를 입력하세요. 예: http://localhost:3000 (로컬 서버 안내 참고).",
+ "lang.big_download": "{name}은(는) 처음 한 번 약 {mb} MB를 다운로드해야 합니다."
 }

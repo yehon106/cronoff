@@ -121,7 +121,7 @@
  "ui.runs_at_once": "Gleichzeitige Läufe",
  "ui.auto_indent": "Automatisches Einrücken",
  "ui.autocomplete_suggestions": "Autovervollständigungs-Vorschläge",
- "ui.python_smart_completion_adds_15_mb": "Intelligente Python-Vervollständigung (fügt dem Offline-Cache ~15 MB hinzu)",
+ "ui.python_smart_completion_size": "Intelligente Python-Vervollständigung (fügt dem Offline-Cache ~5 MB hinzu)",
  "ui.auto_correct_typos": "Tippfehler automatisch korrigieren",
  "ui.type_for_if_def_class_and": "Tippe for, if, def, class... und drücke Tab, um das ganze Muster mit auszufüllenden Stellen zu erhalten (Tab springt zwischen ihnen).",
  "ui.patterns_for_if_def": "Muster (for, if, def...)",
@@ -857,5 +857,6 @@
  "ui.tip_suggest": "Beim Tippen erscheint eine Vorschlagsliste (Wörter aus deiner Datei und anderen Tabs, eingebaute Namen, der Inhalt eines Moduls nach einem Punkt, HTML-Tags). Tab oder Enter wählt nach Benutzung der Pfeiltasten einen aus. Strg+Leertaste öffnet sie jederzeit.",
  "ui.tip_py_smart": "Nutzt Jedi im Python-Ausführer für Vorschläge, die deinen Code kennen, Signaturhilfe beim Tippen von ( und Dokumentation beim Überfahren. Wird erst beim ersten Bearbeiten von Python geladen, nie beim Start. Für die Offline-Nutzung in einem eigenen Cache gespeichert, der beim Ausschalten gelöscht wird.",
  "ui.tip_autocorrect": "Wenn du ein Wort beendest, das sicher ein Tippfehler ist (pritn, retrun, teh, recieve), wird es für dich korrigiert. Die Rücktaste direkt danach stellt deine Eingabe wieder her. Deine eigenen Namen werden nie verändert.",
- "ui.tip_server_url": "Optional. Leer lassen, um den Code-Server dieser Seite zu nutzen. Um von hier aus den Server auf deinem eigenen Computer zu nutzen, gib seine Adresse ein, z. B. http://localhost:3000 (siehe die Anleitung zum lokalen Server)."
+ "ui.tip_server_url": "Optional. Leer lassen, um den Code-Server dieser Seite zu nutzen. Um von hier aus den Server auf deinem eigenen Computer zu nutzen, gib seine Adresse ein, z. B. http://localhost:3000 (siehe die Anleitung zum lokalen Server).",
+ "lang.big_download": "{name} muss einmalig etwa {mb} MB herunterladen."
 }

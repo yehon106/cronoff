@@ -121,7 +121,7 @@
  "ui.runs_at_once": "Exécutions simultanées",
  "ui.auto_indent": "Indentation automatique",
  "ui.autocomplete_suggestions": "Suggestions de saisie semi-automatique",
- "ui.python_smart_completion_adds_15_mb": "Complétion intelligente pour Python (ajoute ~15 Mo au cache hors ligne)",
+ "ui.python_smart_completion_size": "Complétion intelligente pour Python (ajoute ~5 Mo au cache hors ligne)",
  "ui.auto_correct_typos": "Corriger automatiquement les fautes de frappe",
  "ui.type_for_if_def_class_and": "Tapez for, if, def, class... puis appuyez sur Tab pour obtenir le modèle complet avec des emplacements à remplir (Tab passe de l'un à l'autre).",
  "ui.patterns_for_if_def": "Modèles (for, if, def...)",
@@ -857,5 +857,6 @@
  "ui.tip_suggest": "Pendant la saisie, une liste de suggestions apparaît (mots de votre fichier et des autres onglets, noms intégrés, contenu d’un module après un point, balises HTML). Tab ou Entrée, après les flèches, en choisit une. Ctrl+Espace l’ouvre à tout moment.",
  "ui.tip_py_smart": "Utilise Jedi dans l’exécuteur Python pour des suggestions qui connaissent votre code, l’aide sur la signature quand vous tapez ( et la documentation au survol. Chargé à la première modification de code Python, jamais au démarrage. Enregistré pour le hors ligne dans son propre cache, supprimé si vous désactivez cette option.",
  "ui.tip_autocorrect": "Quand vous terminez un mot qui est à coup sûr une faute de frappe (pritn, retrun, teh, recieve), il est corrigé pour vous. Retour arrière juste après rétablit ce que vous aviez tapé. Vos propres noms ne sont jamais modifiés.",
- "ui.tip_server_url": "Facultatif. Laissez vide pour utiliser le serveur de code de ce site. Pour utiliser depuis cette page le serveur de votre ordinateur, saisissez son adresse, par exemple http://localhost:3000 (voir le guide du serveur local)."
+ "ui.tip_server_url": "Facultatif. Laissez vide pour utiliser le serveur de code de ce site. Pour utiliser depuis cette page le serveur de votre ordinateur, saisissez son adresse, par exemple http://localhost:3000 (voir le guide du serveur local).",
+ "lang.big_download": "{name} nécessite un téléchargement unique d'environ {mb} Mo."
 }

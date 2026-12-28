@@ -121,7 +121,7 @@
  "ui.runs_at_once": "Execuções simultâneas",
  "ui.auto_indent": "Recuo automático",
  "ui.autocomplete_suggestions": "Sugestões de autocompletar",
- "ui.python_smart_completion_adds_15_mb": "Autocompletar inteligente do Python (adiciona ~15 MB ao cache offline)",
+ "ui.python_smart_completion_size": "Autocompletar inteligente do Python (adiciona ~5 MB ao cache offline)",
  "ui.auto_correct_typos": "Corrigir erros de digitação automaticamente",
  "ui.type_for_if_def_class_and": "Digite for, if, def, class... e pressione Tab para obter o padrão completo com lugares para preencher (Tab alterna entre eles).",
  "ui.patterns_for_if_def": "Padrões (for, if, def...)",
@@ -857,5 +857,6 @@
  "ui.tip_suggest": "Enquanto você digita, aparece uma lista de sugestões (palavras do seu arquivo e de outras abas, nomes embutidos, o conteúdo de um módulo após um ponto, tags HTML). Tab ou Enter, depois de usar as setas, escolhe uma. Ctrl+Espaço a abre a qualquer momento.",
  "ui.tip_py_smart": "Usa o Jedi no executor de Python para sugestões que conhecem o seu código, ajuda de assinatura ao digitar ( e documentação ao passar o mouse. Carregado na primeira vez que você edita Python, nunca na inicialização. Salvo para uso offline em um cache próprio, apagado quando você desliga a opção.",
  "ui.tip_autocorrect": "Quando você termina uma palavra que é com certeza um erro de digitação (pritn, retrun, teh, recieve), ela é corrigida para você. Backspace logo depois restaura o que você digitou. Seus próprios nomes nunca são alterados.",
- "ui.tip_server_url": "Opcional. Deixe vazio para usar o servidor de código deste site. Para usar a partir desta página o servidor do seu computador, digite o endereço, por exemplo http://localhost:3000 (veja o guia do servidor local)."
+ "ui.tip_server_url": "Opcional. Deixe vazio para usar o servidor de código deste site. Para usar a partir desta página o servidor do seu computador, digite o endereço, por exemplo http://localhost:3000 (veja o guia do servidor local).",
+ "lang.big_download": "{name} precisa de um download único de cerca de {mb} MB."
 }
