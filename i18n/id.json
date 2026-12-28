@@ -848,5 +848,8 @@
  "ui.all_buttons": "Semua tombol",
  "share.trust": "Percayai kode ini",
  "share.trust_title": "Percayai kode ini?",
- "share.trust_text": "Kode tepercaya dapat membaca tab lain, data tersimpan, dan folder yang terbuka. Percayai hanya kode yang sudah Anda baca."
+ "share.trust_text": "Kode tepercaya dapat membaca tab lain, data tersimpan, dan folder yang terbuka. Percayai hanya kode yang sudah Anda baca.",
+ "lang.unavailable": "tidak tersedia",
+ "lang.this_pc": "PC ini",
+ "lang.online": "daring"
 }

@@ -848,5 +848,8 @@
  "ui.all_buttons": "Tous les boutons",
  "share.trust": "Faire confiance à ce code",
  "share.trust_title": "Faire confiance à ce code ?",
- "share.trust_text": "Un code de confiance peut lire vos autres onglets, vos données enregistrées et votre dossier ouvert. Ne faites confiance qu’à du code que vous avez lu."
+ "share.trust_text": "Un code de confiance peut lire vos autres onglets, vos données enregistrées et votre dossier ouvert. Ne faites confiance qu’à du code que vous avez lu.",
+ "lang.unavailable": "indisponible",
+ "lang.this_pc": "ce PC",
+ "lang.online": "en ligne"
 }

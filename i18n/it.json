@@ -848,5 +848,8 @@
  "ui.all_buttons": "Tutti i pulsanti",
  "share.trust": "Considera attendibile",
  "share.trust_title": "Considerare attendibile questo codice?",
- "share.trust_text": "Il codice attendibile può leggere le altre schede, i dati salvati e la cartella aperta. Fidati solo del codice che hai letto."
+ "share.trust_text": "Il codice attendibile può leggere le altre schede, i dati salvati e la cartella aperta. Fidati solo del codice che hai letto.",
+ "lang.unavailable": "non disponibile",
+ "lang.this_pc": "questo PC",
+ "lang.online": "in rete"
 }

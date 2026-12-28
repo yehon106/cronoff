@@ -848,5 +848,8 @@
  "ui.all_buttons": "Wszystkie przyciski",
  "share.trust": "Zaufaj temu kodowi",
  "share.trust_title": "Zaufać temu kodowi?",
- "share.trust_text": "Zaufany kod może czytać inne karty, zapisane dane i otwarty folder. Ufaj tylko kodowi, który masz za sobą po przeczytaniu."
+ "share.trust_text": "Zaufany kod może czytać inne karty, zapisane dane i otwarty folder. Ufaj tylko kodowi, który masz za sobą po przeczytaniu.",
+ "lang.unavailable": "niedostępny",
+ "lang.this_pc": "ten komputer",
+ "lang.online": "w sieci"
 }

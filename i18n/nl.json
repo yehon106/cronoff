@@ -848,5 +848,8 @@
  "ui.all_buttons": "Alle knoppen",
  "share.trust": "Deze code vertrouwen",
  "share.trust_title": "Deze code vertrouwen?",
- "share.trust_text": "Vertrouwde code kan je andere tabbladen, opgeslagen gegevens en geopende map lezen. Vertrouw alleen code die je hebt gelezen."
+ "share.trust_text": "Vertrouwde code kan je andere tabbladen, opgeslagen gegevens en geopende map lezen. Vertrouw alleen code die je hebt gelezen.",
+ "lang.unavailable": "niet beschikbaar",
+ "lang.this_pc": "deze pc",
+ "lang.online": "via internet"
 }

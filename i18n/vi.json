@@ -848,5 +848,8 @@
  "ui.all_buttons": "Tất cả nút",
  "share.trust": "Tin cậy mã này",
  "share.trust_title": "Tin cậy mã này?",
- "share.trust_text": "Mã được tin cậy có thể đọc các tab khác, dữ liệu đã lưu và thư mục đang mở của bạn. Chỉ tin cậy mã bạn đã đọc."
+ "share.trust_text": "Mã được tin cậy có thể đọc các tab khác, dữ liệu đã lưu và thư mục đang mở của bạn. Chỉ tin cậy mã bạn đã đọc.",
+ "lang.unavailable": "không dùng được",
+ "lang.this_pc": "máy này",
+ "lang.online": "trực tuyến"
 }
