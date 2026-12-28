@@ -848,5 +848,8 @@
  "ui.all_buttons": "Tüm düğmeler",
  "share.trust": "Bu koda güven",
  "share.trust_title": "Bu koda güvenilsin mi?",
- "share.trust_text": "Güvenilen kod diğer sekmelerinizi, kayıtlı verilerinizi ve açık klasörünüzü okuyabilir. Yalnızca okuduğunuz koda güvenin."
+ "share.trust_text": "Güvenilen kod diğer sekmelerinizi, kayıtlı verilerinizi ve açık klasörünüzü okuyabilir. Yalnızca okuduğunuz koda güvenin.",
+ "lang.unavailable": "kullanılamıyor",
+ "lang.this_pc": "bu bilgisayar",
+ "lang.online": "çevrimiçi"
 }

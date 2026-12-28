@@ -848,5 +848,8 @@
  "ui.all_buttons": "Todos los botones",
  "share.trust": "Confiar en este código",
  "share.trust_title": "¿Confiar en este código?",
- "share.trust_text": "El código de confianza puede leer tus otras pestañas, tus datos guardados y tu carpeta abierta. Confía solo en código que hayas leído."
+ "share.trust_text": "El código de confianza puede leer tus otras pestañas, tus datos guardados y tu carpeta abierta. Confía solo en código que hayas leído.",
+ "lang.unavailable": "no disponible",
+ "lang.this_pc": "este equipo",
+ "lang.online": "en línea"
 }

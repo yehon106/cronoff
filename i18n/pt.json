@@ -848,5 +848,8 @@
  "ui.all_buttons": "Todos os botões",
  "share.trust": "Confiar neste código",
  "share.trust_title": "Confiar neste código?",
- "share.trust_text": "Um código confiável pode ler suas outras abas, seus dados salvos e sua pasta aberta. Confie apenas em código que você leu."
+ "share.trust_text": "Um código confiável pode ler suas outras abas, seus dados salvos e sua pasta aberta. Confie apenas em código que você leu.",
+ "lang.unavailable": "indisponível",
+ "lang.this_pc": "este PC",
+ "lang.online": "na internet"
 }

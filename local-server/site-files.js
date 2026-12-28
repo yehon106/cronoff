@@ -16,4 +16,10 @@ function listSiteFiles(root) {
   }
   return files.sort();
 }
-module.exports = { listSiteFiles, SKIP, SITE_DIRS };
+// Vendor folders committed in the repo (get-vendor.js downloads the others). The desktop and Android builds copy every one.
+// tests/static.mjs fails when the site asks for a vendor folder that is in neither place.
+const COMMITTED_VENDOR = ["acorn", "codemirror", "fonts", "jedi", "prettier", "ruff", "sqlformatter", "typescript"];
+function copyVendor(root, site) {
+  for (const dir of COMMITTED_VENDOR) fs.cpSync(path.join(root, "vendor", dir), path.join(site, "vendor", dir), { recursive: true });
+}
+module.exports = { listSiteFiles, copyVendor, COMMITTED_VENDOR, SKIP, SITE_DIRS };

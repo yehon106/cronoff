@@ -848,5 +848,8 @@
  "ui.all_buttons": "Alle Schaltflächen",
  "share.trust": "Diesem Code vertrauen",
  "share.trust_title": "Diesem Code vertrauen?",
- "share.trust_text": "Vertrauenswürdiger Code kann deine anderen Tabs, deine gespeicherten Daten und deinen geöffneten Ordner lesen. Vertraue nur Code, den du gelesen hast."
+ "share.trust_text": "Vertrauenswürdiger Code kann deine anderen Tabs, deine gespeicherten Daten und deinen geöffneten Ordner lesen. Vertraue nur Code, den du gelesen hast.",
+ "lang.unavailable": "nicht verfügbar",
+ "lang.this_pc": "dieser PC",
+ "lang.online": "Internet"
 }

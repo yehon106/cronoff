@@ -16,10 +16,19 @@ for (const f of ["prettier", "sqlformatter", "ruff", "fonts", "acorn"].flatMap((
 assert.strictEqual(val("VENDOR_HASH"), h.digest("hex").slice(0, 10), "VENDOR_HASH in sw.js is out of date");
 
 const PORT = 3457, URL = "http://localhost:" + PORT;
+// The server looks for installed compilers before it listens: seconds on a CI machine. So wait until it answers.
+async function ready(server) {
+  for (let i = 0; i < 240; i++) {
+    if (server.exitCode !== null) throw new Error("the local server stopped with code " + server.exitCode);
+    if (await fetch(URL).then((r) => r.ok, () => false)) return;
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  throw new Error("the local server did not answer at " + URL + " within 60 seconds");
+}
 const browser = await chromium.launch();
 for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 } }], ["phone", devices["Pixel 7"]]]) {
   const server = spawn("node", ["local-server/cronoff-server.js", "--port", String(PORT)], { stdio: "ignore" });
-  await new Promise((r) => setTimeout(r, 1500));
+  await ready(server);
   const context = await browser.newContext(opts);
   const page = await context.newPage();
   const errors = [];

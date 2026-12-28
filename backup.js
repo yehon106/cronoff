@@ -11,7 +11,7 @@
   var MAX_FILE = 5 * 1024 * 1024;
 
   function save() {
-    var tabs = H.all();
+    var tabs = H.backupTabs();
     if (!tabs.length) { H.toast(t("none")); return; }
     var text = JSON.stringify({ app: "cronoff", v: 1, saved: new Date().toISOString(), tabs: tabs }, null, 1);
     if (window.cronoffAndroid) {
@@ -32,7 +32,9 @@
     if (!d || d.app !== "cronoff" || d.v !== 1 || !Array.isArray(d.tabs) || !d.tabs.length) throw new Error("format");
     return d.tabs.map(function (x) {
       if (!x || typeof x.name !== "string" || typeof x.code !== "string") throw new Error("tab");
-      return { name: x.name.slice(0, 80), code: x.code };
+      var o = { name: x.name.slice(0, 80), code: x.code };   // the editor checks the rest (CronoffLiveHost.openTabs)
+      ["stdin", "tests", "bps", "ch", "ls", "un"].forEach(function (k) { if (x[k] !== undefined) o[k] = x[k]; });
+      return o;
     });
   }
 

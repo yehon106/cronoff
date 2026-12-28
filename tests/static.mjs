@@ -1,6 +1,7 @@
 // Static regression checks, no browser. Run from the repo root: node tests/static.mjs
 import fs from "node:fs";
 import vm from "node:vm";
+import { createRequire } from "node:module";
 import { makeLangPages } from "../tools/make-lang-pages.mjs";
 
 const errors = [];
@@ -38,6 +39,18 @@ for (const s of JSON.parse(read("manifest.json")).screenshots || []) {
   const png = fs.existsSync(s.src) ? fs.readFileSync(s.src) : null;
   check(png && png.readUInt32BE(16) + "x" + png.readUInt32BE(20) === s.sizes, "manifest screenshot missing or wrong size: " + s.src);
 }
+
+// Desktop and Android builds: every vendor folder the site asks for is downloaded (get-vendor.js) or copied (site-files.js).
+const { COMMITTED_VENDOR } = createRequire(import.meta.url)("../local-server/site-files.js");
+const fetched = [...read("local-server/get-vendor.js").matchAll(/out: "([a-z]+)", (?:optional: true, )?files:/g)].map((m) => m[1]);
+for (const f of ["index.html", "app.js", "layout.js", "runners.js", "sw.js"]) for (const m of read(f).matchAll(/vendor\/([a-z]+)\//g))
+  check(COMMITTED_VENDOR.includes(m[1]) || fetched.includes(m[1]), f + ": vendor/" + m[1] + " is missing from the desktop and Android builds");
+for (const dir of COMMITTED_VENDOR) check(fs.existsSync("vendor/" + dir), "vendor/" + dir + " is listed but not in the repo");
+for (const f of ["desktop/scripts/prepare-site.js", "make-android-app.js"]) check(read(f).includes("copyVendor(root, site)"), f + " must copy the committed vendor folders");
+
+// Every test file runs in CI (static.mjs and i18n-check.mjs have their own lines there).
+const workflow = read(".github/workflows/test.yml");
+for (const f of fs.readdirSync("tests").filter((f) => f.endsWith(".mjs"))) check(new RegExp("(^|[ /])" + f.replace(/\.mjs$/, "") + "([ ;]|\\.mjs|$)", "m").test(workflow), "tests/" + f + " does not run in CI");
 
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 console.log("static checks passed");
