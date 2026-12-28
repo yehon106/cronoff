@@ -11,8 +11,17 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), "cronoff-"));
 fs.cpSync(".", dir, { recursive: true, filter: (f) => !/(^|[\\/])(\.git|node_modules)$/.test(f) });
 
 const PORT = 3458, URL = "http://localhost:" + PORT;
+// The server looks for installed compilers before it listens: seconds on a CI machine. So wait until it answers.
+async function ready(server) {
+  for (let i = 0; i < 240; i++) {
+    if (server.exitCode !== null) throw new Error("the local server stopped with code " + server.exitCode);
+    if (await fetch(URL).then((r) => r.ok, () => false)) return;
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  throw new Error("the local server did not answer at " + URL + " within 60 seconds");
+}
 const server = spawn("node", [path.join(dir, "local-server/cronoff-server.js"), "--port", String(PORT)], { cwd: dir, stdio: "ignore" });
-await new Promise((r) => setTimeout(r, 1500));
+await ready(server);
 const browser = await chromium.launch();
 try {
   for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 } }], ["phone", devices["Pixel 7"]]]) {
