@@ -70,6 +70,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
     assert.equal(await page.evaluate(() => localStorage.getItem("cronoff-lang")), "de");
     await page.selectOption("#langPick", "ar");
     await page.waitForFunction(() => document.documentElement.dir === "rtl");
+    await page.locator("#setPanel").waitFor({ state: "visible" });   // a language change reloads the page and opens Settings again
     await page.reload();
     await page.waitForFunction(() => window.CronoffI18n);
     assert.equal(await page.evaluate(() => document.documentElement.lang), "ar", "choice is remembered");

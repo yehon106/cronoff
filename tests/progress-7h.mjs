@@ -36,7 +36,8 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   const codes = await page.evaluate(() => window.CronoffI18n.languages.map((l) => [l.code, l.dir]));
   for (const [code, dir] of codes) {
     await page.evaluate((c) => window.CronoffI18n.setLang(c), code);
-    await page.waitForFunction((c) => window.CronoffI18n.lang === c, code);
+    await page.waitForFunction((c) => window.CronoffI18n && window.CronoffI18n.lang === c, code);   // a new language reloads the page
+    await page.waitForLoadState("load"); await page.waitForSelector("#pgBtn");
     if (code !== "en") await page.waitForFunction(() => document.getElementById("pgBtn").textContent !== "Progress");
     await page.click("#pgBtn"); await page.waitForSelector("#pgStats");
     assert.strictEqual(await page.getAttribute("#pgDlg", "dir"), dir, code);

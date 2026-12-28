@@ -240,11 +240,13 @@
     me.in = me.in.then(async () => {
       if (S !== me) return;
       const p = me.links.get(key);
-      if (p && me.refused.has(p.nonce)) return;
+      const refused = !!p && me.refused.has(p.nonce);
+      // A guest can learn about the other guests first and count the host as one person too many. Its "room is full" order is signed, so it still counts.
+      if (refused && !(me.role === "guest" && d[0] === MSG_SIGNED)) return;
       if (d[0] !== MSG_SIGNED) return handle(r, peerId, d[0], d.subarray(1), false);
       if (me.role !== "guest") return;
       const m = await unseal(me, d.subarray(1));
-      if (!m || S !== me) return;
+      if (!m || S !== me || (refused && m.type !== MSG_FULL)) return;
       if (m.type === MSG_ROOM) {
         if (m.seq <= me.lastSeq) return;   // an old order sent again
         me.lastSeq = m.seq;
