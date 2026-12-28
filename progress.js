@@ -25,8 +25,9 @@
     ko: { btn: "진행 상황", title: "나의 진행 상황", score: "점수", streak: "연속 일수", daily: "오늘의 도전", solve: "오늘 문제 풀기", done: "✓ 오늘 완료", path: "학습 경로", l1: "레벨 1: 기초", l2: "레벨 2: 구성 요소", l3: "레벨 3: 문제 해결", friends: "친구", none: "아직 친구가 없습니다. 결과를 보내세요. 친구가 결과를 보내면 여기에서 링크를 여세요.", you: "나", name: "이름", share: "내 결과 공유", app: "Cronoff 공유", close: "닫기", copied: "링크를 복사했습니다", manual: "이 링크를 복사하세요:", bad: "결과 링크가 손상되었습니다.", msg: "내 Cronoff 점수: {s}, 연속 {k}일. 이길 수 있나요?", appMsg: "Cronoff: 브라우저에서 코드를 실행하세요.", days: "{k}일", on: "{d} 기준", load: "불러오지 못했습니다. 한 번 연결하면 이후에는 오프라인에서도 작동합니다." }
   };
   function lang() { var c = window.CronoffI18n && window.CronoffI18n.lang; return STR.hasOwnProperty(c) ? c : "en"; }
-  // Lesson and challenge titles exist only in English and Hebrew.
-  function dataLang() { return lang() === "he" ? "he" : "en"; }
+  // Lesson titles exist in English, Hebrew, Arabic, Persian and Spanish; challenge titles only in English and Hebrew.
+  function lessonLang() { return ["he", "ar", "fa", "es"].indexOf(lang()) >= 0 ? lang() : "en"; }
+  function challengeLang() { return lang() === "he" ? "he" : "en"; }
   function t(k, v) { return STR[lang()][k].replace(/\{(\w)\}/g, function (m, x) { return v[x]; }); }
   function read(key) { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { return {}; } }
   function meta() { var m = read(META); return { days: m.days || {}, daily: m.daily || {}, friends: Array.isArray(m.friends) ? m.friends : [], name: m.name || "" }; }
@@ -36,9 +37,9 @@
 
   function getJson(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
   function load() {
-    var l = dataLang();
+    var l = lessonLang(), c = challengeLang();
     if (loaded === l) return Promise.resolve();
-    return Promise.all([getJson("lessons.json"), getJson("challenges.json"), getJson("lessons." + l + ".json"), getJson("challenges." + l + ".json")]).then(function (a) {
+    return Promise.all([getJson("lessons.json"), getJson("challenges.json"), getJson("lessons." + l + ".json"), getJson("challenges." + c + ".json")]).then(function (a) {
       lessons = a[0].lessons; challenges = a[1].challenges; titles = a[2]; chTitles = a[3]; loaded = l;
     });
   }

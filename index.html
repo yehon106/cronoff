@@ -38,7 +38,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=62">
+<link rel="stylesheet" href="/style.css?v=63">
 <script>
 /* Cronoff Phase 3: theme, font and contrast are applied here, in <head>, so the page never flashes the wrong colours.
    The palettes are CSS (search "Phase 3" in style.css). The choices are saved with the other editor settings (key pyro-editset2).
@@ -198,19 +198,19 @@
     <div class="setRow"><button id="ghConnect" type="button" aria-haspopup="dialog" data-i18n="ui.connect_github">Connect GitHub</button> <button id="ghDisconnect" type="button" hidden title="Delete the token from this browser" data-i18n="ui.disconnect" data-i18n-title="ui.delete_the_token_from_this_browser">Disconnect</button></div>
     <div class="setRow"><button id="ghSetGist" type="button" aria-haspopup="dialog" data-i18n="ui.push_to_gist">Push to Gist</button> <button id="ghSetRepo" type="button" aria-haspopup="dialog" data-i18n="ui.push_to_repo">Push to repo</button> <button id="ghSetLoad" type="button" aria-haspopup="dialog" data-i18n="ui.load_gist">Load Gist</button></div>
   </div>
-  <label title="On: every tab can use the others. Python: import utils (utils.py). JavaScript and TypeScript: import / export or require(&quot;./utils.js&quot;). Lua: require(&quot;utils&quot;). Other tabs' files (text, json) can be opened too in Python. Off: each tab runs alone."><input type="checkbox" data-set="linkTabs"> <span data-i18n="ui.tabs_work_together_import_each_other">Tabs work together (import each other)</span></label>
+  <label title="On: every tab can use the others. Python: import utils (utils.py). JavaScript and TypeScript: import / export or require(&quot;./utils.js&quot;). Lua: require(&quot;utils&quot;). Other tabs' files (text, json) can be opened too in Python. Off: each tab runs alone." data-i18n-title="ui.tip_link_tabs"><input type="checkbox" data-set="linkTabs"> <span data-i18n="ui.tabs_work_together_import_each_other">Tabs work together (import each other)</span></label>
   <button id="gameBtn" title="Adds 7 tabs: a complete little game (Star Dodger) built from several files that import each other. Run the game.js tab." data-i18n="ui.add_the_example_game_7_tabs" data-i18n-title="ui.adds_7_tabs_a_complete_little">Add the example game (7 tabs)</button>
   <label title="While typing, stop at the right edge of the editor so lines never scroll sideways." data-i18n-title="ui.stopper_title"><input type="checkbox" data-set="stopper"> <span data-i18n="ui.stopper">Stop typing at the right edge</span></label>
   <label title="Typing ( [ { or a quote adds the closing one" data-i18n-title="ui.typing_or_a_quote_adds_the"><input type="checkbox" data-set="autoClose"> <span data-i18n="ui.auto_close_brackets_and_quotes">Auto-close brackets and quotes</span></label>
   <label title="Off (default): Enter leaves the closers we added on the same line and starts a new line below. On: Enter deletes the closers we added." data-i18n-title="ui.off_default_enter_leaves_the_closers"><input type="checkbox" data-set="enterRemoves"> <span data-i18n="ui.enter_removes_our_closer">Enter removes our closer</span></label>
   <label title="Underline problems such as unmatched brackets and unclosed strings in red, with a message bar under the editor" data-i18n-title="ui.underline_problems_such_as_unmatched_bra"><input type="checkbox" data-set="markers"> <span data-i18n="ui.red_markers">Red markers</span></label>
   <label title="How many programs may run at the same time in different tabs. More runs need more memory; phones are held to 2." data-i18n-title="ui.how_many_programs_may_run_at"><span data-i18n="ui.runs_at_once">Runs at once</span> <select id="maxRuns" aria-label="Runs at once" data-i18n-aria-label="ui.runs_at_once"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
-  <label title="Enter keeps the indent (and adds 4 after a line ending in : or an opening bracket). In Python, Enter on if/for/def/else... with no colon adds the colon. Backspace in leading spaces removes 4. Tab and Shift+Tab indent and un-indent."><input type="checkbox" data-set="autoIndent"> <span data-i18n="ui.auto_indent">Auto-indent</span></label>
-  <label title="While you type, a list of suggestions appears (words from your file and other tabs, built-in names, what is inside a module after a dot, HTML tags). Tab or Enter after using the arrows picks one. Ctrl+Space opens it any time."><input type="checkbox" data-set="suggest"> <span data-i18n="ui.autocomplete_suggestions">Autocomplete suggestions</span></label>
-  <label title="Uses Jedi inside the Python runner for suggestions that know your code, signature help while typing ( and hover docs. Loaded the first time you edit Python, never at start-up. Saved for offline use in its own cache, which is deleted when you turn this off."><input type="checkbox" data-set="pySmart"> <span data-i18n="ui.python_smart_completion_adds_15_mb">Python smart completion (adds ~15 MB to offline cache)</span></label>
-  <label title="When you finish a word that is a typo we are sure about (pritn, retrun, teh, recieve), it is fixed for you. Backspace right after puts back what you typed. Your own names are never touched."><input type="checkbox" data-set="autocorrect"> <span data-i18n="ui.auto_correct_typos">Auto-correct typos</span></label>
+  <label title="Enter keeps the indent (and adds 4 after a line ending in : or an opening bracket). In Python, Enter on if/for/def/else... with no colon adds the colon. Backspace in leading spaces removes 4. Tab and Shift+Tab indent and un-indent." data-i18n-title="ui.tip_auto_indent"><input type="checkbox" data-set="autoIndent"> <span data-i18n="ui.auto_indent">Auto-indent</span></label>
+  <label title="While you type, a list of suggestions appears (words from your file and other tabs, built-in names, what is inside a module after a dot, HTML tags). Tab or Enter after using the arrows picks one. Ctrl+Space opens it any time." data-i18n-title="ui.tip_suggest"><input type="checkbox" data-set="suggest"> <span data-i18n="ui.autocomplete_suggestions">Autocomplete suggestions</span></label>
+  <label title="Uses Jedi inside the Python runner for suggestions that know your code, signature help while typing ( and hover docs. Loaded the first time you edit Python, never at start-up. Saved for offline use in its own cache, which is deleted when you turn this off." data-i18n-title="ui.tip_py_smart"><input type="checkbox" data-set="pySmart"> <span data-i18n="ui.python_smart_completion_adds_15_mb">Python smart completion (adds ~15 MB to offline cache)</span></label>
+  <label title="When you finish a word that is a typo we are sure about (pritn, retrun, teh, recieve), it is fixed for you. Backspace right after puts back what you typed. Your own names are never touched." data-i18n-title="ui.tip_autocorrect"><input type="checkbox" data-set="autocorrect"> <span data-i18n="ui.auto_correct_typos">Auto-correct typos</span></label>
   <label title="Type for, if, def, class... and press Tab to get the whole pattern with places to fill in (Tab moves between them)." data-i18n-title="ui.type_for_if_def_class_and"><input type="checkbox" data-set="snippets"> <span data-i18n="ui.patterns_for_if_def">Patterns (for, if, def...)</span></label>
-  <label title="Optional. Leave empty to use this site's own code server. To use the server on your own computer from this page, type its address, for example http://localhost:3000 (see the local server guide)."><span data-i18n="ui.code_server_address">Code server address</span> <input id="serverUrl" type="text" placeholder="(this site)" spellcheck="false" autocapitalize="off" style="width:150px" data-i18n-placeholder="ui.this_site"></label>
+  <label title="Optional. Leave empty to use this site's own code server. To use the server on your own computer from this page, type its address, for example http://localhost:3000 (see the local server guide)." data-i18n-title="ui.tip_server_url"><span data-i18n="ui.code_server_address">Code server address</span> <input id="serverUrl" type="text" placeholder="(this site)" spellcheck="false" autocapitalize="off" style="width:150px" data-i18n-placeholder="ui.this_site"></label>
   <a href="/about.html" target="_blank" rel="noopener" style="font-size:12px;color:var(--accent)" data-i18n="ui.about">About Cronoff</a>
   <a href="https://discord.gg/PJXSjV5kYY" target="_blank" rel="noopener" style="font-size:12px;color:var(--accent)">Discord (English)</a>
   <div style="font-size:11px;opacity:.6">Editor build: codemirror-6</div>
@@ -477,7 +477,7 @@
   <div class="row"><button id="pkgClose" type="button" data-i18n="ui.close">Close</button></div>
 </dialog>
 <script>CronoffI18n.start();   /* Phase 5: translate the page above before any program code runs */</script>
-<script src="/runners.js?v=62"></script>
+<script src="/runners.js?v=63"></script>
 
 
 
@@ -497,8 +497,8 @@
 
 
 <script src="/vendor/codemirror/cm.js"></script>
-<script src="/layout.js?v=62"></script>
-<script src="/app.js?v=62"></script>
+<script src="/layout.js?v=63"></script>
+<script src="/app.js?v=63"></script>
 <script src="/github.js" defer></script>
 <script src="/progress.js" defer></script>
 <script src="collab.js" defer></script>

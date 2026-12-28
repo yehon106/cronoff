@@ -6407,9 +6407,9 @@ box-shadow|Shadow
     // (see onMsg) instead of the console, so the console of the tab never changes. Lessons and challenges reuse it.
     const TESTS = (() => {
       const PKEY = "cronoff-progress", LIM = 5;
-      const CONTENT_LANGS = ["en", "he"];   // languages that have lesson and challenge text; any other falls back to English
-      const contentLang = () => { const l = window.CronoffI18n && window.CronoffI18n.lang; return CONTENT_LANGS.includes(l) ? l : "en"; };
-      const dirOf = (l) => (l === "he" ? "rtl" : "ltr");
+      const CONTENT_LANGS = { ls: ["he", "ar", "fa", "es"], ch: ["he"] };   // languages with their own lesson (ls) and challenge (ch) text; any other falls back to English
+      const contentLang = (kind) => { const l = window.CronoffI18n && window.CronoffI18n.lang; return CONTENT_LANGS[kind].includes(l) ? l : "en"; };
+      const dirOf = (l) => (["he", "ar", "fa"].includes(l) ? "rtl" : "ltr");
       const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
       const progress = () => { try { const p = JSON.parse(localStorage.getItem(PKEY) || "null"); return { ch: (p && p.ch) || {}, ls: (p && p.ls) || {} }; } catch { return { ch: {}, ls: {} }; } };
       const saveProgress = (p) => { try { localStorage.setItem(PKEY, JSON.stringify(p)); } catch {} };
@@ -6602,7 +6602,7 @@ box-shadow|Shadow
       const FILES = { ls: ["lessons.json", "lessons.", "lessons"], ch: ["challenges.json", "challenges.", "challenges"] };   // relative, so a copy in a sub-folder works
       async function getJson(u) { const r = await fetch(u); if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }
       async function load(kind) {
-        const lang = contentLang();
+        const lang = contentLang(kind);
         if (data[kind] && data[kind + "L"] === lang) return true;
         try {
           const f = FILES[kind];
