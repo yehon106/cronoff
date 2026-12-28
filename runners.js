@@ -1727,6 +1727,19 @@ const gfxInclude = {
   },
 };
 
+// JSCPP has no implicit "return 0" at the end of main, so one is added before its closing brace (same line: line numbers stay).
+// Braces are counted in a copy where strings and comments are blanked.
+function returnZero(src) {
+  const bare = src.replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\/\/.*|\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " "));
+  const m = /\bint\s+main\s*\([^)]*\)\s*\{/.exec(bare);
+  if (!m) return src;
+  for (let i = m.index + m[0].length, depth = 1; i < bare.length; i++) {
+    if (bare[i] === "{") depth++;
+    else if (bare[i] === "}" && !--depth) return src.slice(0, i) + " return 0; " + src.slice(i);
+  }
+  return src;
+}
+
 const LANG = {
   async init() {
     importScripts(BASE + "jscpp.js");
@@ -1736,7 +1749,7 @@ const LANG = {
     // JSCPP asks for input only when the program reads it; we answer with a line typed in the page.
     // JSCPP does not know "std::", so it is removed (strings and comments are left as they are).
     const src = code.replace(/("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\/\/.*|\/\*[\s\S]*?\*\/)|\bstd\s*::\s*/g, (m, keep) => keep || "");
-    try { JSCPP.run(src, "", {
+    try { JSCPP.run(returnZero(src), "", {
       stdio: { drain: () => { const s = readLine(); if (s === null) throw new Error("No more input: the program read past the end of the Input box."); return s + "\n"; }, write: (s) => emit(s) },
       includes: { "gfx.h": gfxInclude, gfx: gfxInclude },
       unsigned_overflow: "warn",

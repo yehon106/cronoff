@@ -146,7 +146,7 @@
   .shLbl { margin: 12px 0 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
   #shSize { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
   #shWarn { margin: 8px 0 0; padding: 8px 10px; font-size: 12.5px; line-height: 1.4; color: var(--ink); border: 1px solid var(--err); border-radius: 6px; }
-  #shUrl { font-size: 12px; }
+  #shUrl { font-size: 12px; width: 100%; box-sizing: border-box; user-select: text; }
   /* Phase 6: live pair coding */
   #liveBar { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 12px; font-size: 12.5px; color: var(--ink); background: var(--bar); border-bottom: 1px solid var(--line); border-inline-start: 3px solid var(--accent); }
   #liveBar[hidden] { display: none; }
