@@ -521,8 +521,18 @@ const LANG = {
     pyodide = await pyoStart();
     pyodide.setStdout({ raw: O.handle });
     pyodide.setStderr({ raw: E.handle });
-    // autoEOF off: with it on, a line over 8 KB was cut and the rest looked like end of input
-    this._stdin = () => pyodide.setStdin({ stdin: () => readLine(), autoEOF: false });
+    // one line per read: the "stdin" option with autoEOF off kept asking until its buffer was full, so a correct program was
+    // told it ran out of input. A long line is handed over in pieces, so nothing is cut.
+    this._stdin = () => {
+      let left = null;
+      pyodide.setStdin({ read: (buf) => {
+        if (!left) { const s = readLine(); if (s === null) return 0; left = new TextEncoder().encode(s + "\n"); }
+        const n = Math.min(left.length, buf.length);
+        buf.set(left.subarray(0, n));
+        left = n < left.length ? left.subarray(n) : null;
+        return n;
+      } });
+    };
     this._stdin();
     pyodide.registerJsModule("gfx", gfxApi);   // import gfx
     // each look-alike gets its own namespace so their helpers do not clash

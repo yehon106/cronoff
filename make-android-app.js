@@ -39,6 +39,7 @@ plugins {
 write("gradle.properties", String.raw`
 org.gradle.jvmargs=-Xmx3g -Dfile.encoding=UTF-8
 android.nonTransitiveRClass=true
+android.useAndroidX=true
 `);
 
 write("app/build.gradle", String.raw`
@@ -55,7 +56,7 @@ android {
         minSdk 24
         targetSdk 34
         versionCode ` + versionCode + String.raw`
-        versionName '1.0'
+        versionName '1.0.` + versionCode + String.raw`'
     }
 
     signingConfigs {
@@ -78,6 +79,10 @@ android {
         abortOnError false
         checkReleaseBuilds false
     }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
 }
 `);
 
@@ -134,7 +139,6 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
 import android.util.Base64;
-import android.webkit.JavascriptInterface;
 import android.webkit.MimeTypeMap;
 import android.webkit.ServiceWorkerClient;
 import android.webkit.ServiceWorkerController;
@@ -145,12 +149,20 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 
+import androidx.webkit.JavaScriptReplyProxy;
+import androidx.webkit.WebMessageCompat;
+import androidx.webkit.WebViewCompat;
+import androidx.webkit.WebViewFeature;
+
+import org.json.JSONArray;
+
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -162,7 +174,7 @@ public class MainActivity extends Activity {
     static final String HOST = "appassets.androidplatform.net";
     private WebView web;
 
-    @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
+    @SuppressLint("SetJavaScriptEnabled")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -177,7 +189,21 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setUserAgentString(s.getUserAgentString() + " CronoffAndroid/1.0");
 
-        web.addJavascriptInterface(new Bridge(), "cronoffAndroid");
+        // Saving files: only the app's own page, and only its top frame, may ask. Frames (previews, user code) are refused.
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
+            WebViewCompat.addWebMessageListener(web, "cronoffBridge", Collections.singleton("https://" + HOST), new WebViewCompat.WebMessageListener() {
+                @Override
+                public void onPostMessage(WebView view, WebMessageCompat message, Uri origin, boolean isMainFrame, JavaScriptReplyProxy reply) {
+                    if (!isMainFrame || !HOST.equals(origin.getHost())) return;
+                    try {
+                        JSONArray a = new JSONArray(message.getData());
+                        save(a.getString(0), a.getString(1), a.getString(2));
+                    } catch (Exception e) {
+                        toast("Could not save the file");
+                    }
+                }
+            });
+        }
         web.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
@@ -186,9 +212,18 @@ public class MainActivity extends Activity {
             }
 
             @Override
+            public void onPageFinished(WebView view, String url) {   // runs in the top frame only
+                if (url != null && url.startsWith("https://" + HOST + "/")) view.evaluateJavascript(
+                    "if (window.cronoffBridge) window.cronoffAndroid = { save: function (n, m, d) { window.cronoffBridge.postMessage(JSON.stringify([n, m, d])); } };", null);
+            }
+
+            @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri u = request.getUrl();
-                if (HOST.equals(u.getHost())) return false;
+                String scheme = u.getScheme() == null ? "" : u.getScheme().toLowerCase(Locale.ROOT);
+                if ("https".equals(scheme) && HOST.equals(u.getHost())) return false;
+                // only web and mail links leave the app: intent:, file:, content: and the rest are dropped
+                if (!request.isForMainFrame() || !(scheme.equals("https") || scheme.equals("http") || scheme.equals("mailto"))) return true;
                 try {
                     startActivity(new Intent(Intent.ACTION_VIEW, u));    // other websites open in the normal browser
                 } catch (ActivityNotFoundException ignored) { }
@@ -271,45 +306,42 @@ public class MainActivity extends Activity {
     }
 
     // ---------- the Download button: saves the file into the Downloads folder ----------
-    private class Bridge {
-        @JavascriptInterface
-        public void save(String name, String mime, String base64) {
-            try {
-                byte[] data = Base64.decode(base64, Base64.DEFAULT);
-                if (data.length > 20 * 1024 * 1024) throw new IOException("too big");
-                StringBuilder sb = new StringBuilder();
-                String raw = name == null ? "" : name;
-                for (int i = 0; i < raw.length(); i++) {
-                    char c = raw.charAt(i);
-                    sb.append(c < 32 || "\\/:*?\"<>|".indexOf(c) >= 0 ? '_' : c);
-                }
-                String safe = sb.toString().trim();
-                if (safe.isEmpty() || safe.startsWith(".")) safe = "cronoff-" + safe;
-                String type = (mime == null || mime.isEmpty()) ? "text/plain" : mime;
-                String where;
-                if (Build.VERSION.SDK_INT >= 29) {
-                    ContentValues v = new ContentValues();
-                    v.put(MediaStore.MediaColumns.DISPLAY_NAME, safe);
-                    v.put(MediaStore.MediaColumns.MIME_TYPE, type);
-                    v.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
-                    Uri u = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
-                    if (u == null) throw new IOException("no file");
-                    OutputStream os = getContentResolver().openOutputStream(u);
-                    if (os == null) throw new IOException("no stream");
-                    try { os.write(data); } finally { os.close(); }
-                    where = "Downloads";
-                } else {
-                    File dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
-                    if (dir == null) throw new IOException("no folder");
-                    dir.mkdirs();
-                    FileOutputStream os = new FileOutputStream(new File(dir, safe));
-                    try { os.write(data); } finally { os.close(); }
-                    where = dir.getAbsolutePath();
-                }
-                toast("Saved " + safe + " in " + where);
-            } catch (Exception e) {
-                toast("Could not save the file");
+    private void save(String name, String mime, String base64) {
+        try {
+            byte[] data = Base64.decode(base64, Base64.DEFAULT);
+            if (data.length > 20 * 1024 * 1024) throw new IOException("too big");
+            StringBuilder sb = new StringBuilder();
+            String raw = name == null ? "" : name;
+            for (int i = 0; i < raw.length(); i++) {
+                char c = raw.charAt(i);
+                sb.append(c < 32 || "\\/:*?\"<>|".indexOf(c) >= 0 ? '_' : c);
             }
+            String safe = sb.toString().trim();
+            if (safe.isEmpty() || safe.startsWith(".")) safe = "cronoff-" + safe;
+            String type = (mime == null || mime.isEmpty()) ? "text/plain" : mime;
+            String where;
+            if (Build.VERSION.SDK_INT >= 29) {
+                ContentValues v = new ContentValues();
+                v.put(MediaStore.MediaColumns.DISPLAY_NAME, safe);
+                v.put(MediaStore.MediaColumns.MIME_TYPE, type);
+                v.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+                Uri u = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+                if (u == null) throw new IOException("no file");
+                OutputStream os = getContentResolver().openOutputStream(u);
+                if (os == null) throw new IOException("no stream");
+                try { os.write(data); } finally { os.close(); }
+                where = "Downloads";
+            } else {
+                File dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+                if (dir == null) throw new IOException("no folder");
+                dir.mkdirs();
+                FileOutputStream os = new FileOutputStream(new File(dir, safe));
+                try { os.write(data); } finally { os.close(); }
+                where = dir.getAbsolutePath();
+            }
+            toast("Saved " + safe + " in " + where);
+        } catch (Exception e) {
+            toast("Could not save the file");
         }
     }
 
@@ -325,7 +357,7 @@ public class MainActivity extends Activity {
 // ---------- the website itself goes inside the app ----------
 const site = path.join(app, "assets", "site");
 fs.mkdirSync(site, { recursive: true });
-const { listSiteFiles } = require(path.join(root, "local-server", "site-files.js"));
+const { listSiteFiles, copyVendor } = require(path.join(root, "local-server", "site-files.js"));
 for (const name of listSiteFiles(root)) { fs.mkdirSync(path.dirname(path.join(site, name)), { recursive: true }); fs.copyFileSync(path.join(root, name), path.join(site, name)); }   // names like i18n/en.json sit in a folder
 const iconDir = path.join(app, "res", "mipmap-xxxhdpi");
 fs.mkdirSync(iconDir, { recursive: true });
@@ -333,13 +365,8 @@ fs.copyFileSync(path.join(root, "icon-192.png"), path.join(iconDir, "ic_launcher
 
 require(path.join(root, "local-server", "get-vendor.js")).ensureVendor({ out: path.join(site, "vendor"), ruby: true }).then((r) => {
   if (r.failed.length) { console.error("Could not download: " + r.failed.map((f) => f.name).join(", ")); process.exit(1); }
-  // the editor (CodeMirror 6) is committed in vendor/codemirror, not downloaded: copy it into the app
-  fs.cpSync(path.join(root, "vendor", "codemirror"), path.join(site, "vendor", "codemirror"), { recursive: true });
-  // acorn (Phase 11 JavaScript debugger) is committed too
-  fs.cpSync(path.join(root, "vendor", "acorn"), path.join(site, "vendor", "acorn"), { recursive: true });
-  // Phase 3: the editor fonts (JetBrains Mono, Fira Code, Cascadia Code) are committed too
-  fs.cpSync(path.join(root, "vendor", "fonts"), path.join(site, "vendor", "fonts"), { recursive: true });
-  for (const f of ["index.html", "sw.js", "manifest.json", "vendor/codemirror/cm.js", "vendor/pyodide/pyodide.asm.wasm", "vendor/pyodide/pyodide.js", "vendor/pyodide/python_stdlib.zip", "vendor/pyodide/pyodide-lock.json", "vendor/sqljs/sql-wasm.wasm", "vendor/wasmoon/glue.wasm"]) {
+  copyVendor(root, site);   // the vendor folders committed in the repo (editor, fonts, formatters, completion, TypeScript)
+  for (const f of ["index.html", "sw.js", "manifest.json", "vendor/codemirror/cm.js", "vendor/prettier/standalone.js", "vendor/ruff/ruff_wasm_bg.wasm", "vendor/sqlformatter/sql-formatter.min.js", "vendor/typescript/typescript.js", "vendor/pyodide/pyodide.asm.wasm", "vendor/pyodide/pyodide.js", "vendor/pyodide/python_stdlib.zip", "vendor/pyodide/pyodide-lock.json", "vendor/sqljs/sql-wasm.wasm", "vendor/wasmoon/glue.wasm"]) {
     if (!fs.existsSync(path.join(site, f))) { console.error("Missing from the app: " + f); process.exit(1); }   // never build an app without Python
   }
   console.log("Android project ready in android-build (versionCode " + versionCode + ", " + fs.readdirSync(site).length + " items in the site)");

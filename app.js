@@ -851,26 +851,22 @@
     Atomics.store(r.i32, 0, run.pending.length ? 2 : 1);
     Atomics.notify(r.i32, 0);
   }
-  // The program asked for a line: answer from the Input box, or say clearly that there is no more.
+  // The program asked for a line: answer from the Input box, or tell it there is no more. Reading to the end is normal
+  // (sys.stdin.read(), "for line in sys.stdin"), so the red note is printed only if the run then fails.
   function feedStdin(run, r, id) {
     if (!r.i32) {      // debugger fallback mode: answered by message
       let line = null;
       if (run.stdinPos < run.stdinLines.length) line = run.stdinLines[run.stdinPos++];
-      else if (!run.stdinWarned) { run.stdinWarned = true; write(window.t("run.no_input", "[No more input: the program asked for more lines than the Input box has. Add lines to the Input box and press Run again.]") + "\n", "err", id); }
+      else run.stdinShort = true;
       r.worker.postMessage({ type: "dbgin", line });
       return;
     }
     if (run.stdinPos < run.stdinLines.length) {
       giveLine(run, r, run.stdinLines[run.stdinPos++]);
       return;
-    } else {
-      r.i32[1] = -1;   // end of input
-      if (!run.stdinWarned) {
-        run.stdinWarned = true;
-        const b = bufOf(id), last = b.items.length ? b.items[b.items.length - 1].text : "";
-        write((last && !last.endsWith("\n") ? "\n" : "") + window.t("run.no_input", "[No more input: the program asked for more lines than the Input box has. Add lines to the Input box and press Run again.]") + "\n", "err", id);
-      }
     }
+    run.stdinShort = true;
+    r.i32[1] = -1;   // end of input
     Atomics.store(r.i32, 0, 1);
     Atomics.notify(r.i32, 0);
   }
@@ -1347,8 +1343,7 @@
   function setSplit(mode) {
     if (isNarrow() && mode !== "none") { L.split = mode; L.splitLast = mode; saveLayout(); applyLayout(); return; }   // remembered for when the window is wide again
     if (mode !== "none" && files.length < 2) {   // two panes need two tabs: make a new empty one
-      const k = curKey();
-      files.push({ id: newFileId(), name: uniqueName("untitled." + (k ? LANGS[k].exts[0] : "py"), -1), code: "", stdin: "" });
+      files.push({ id: newFileId(), name: uniqueName("untitled." + newExt(), -1), code: "", stdin: "" });
     }
     if (mode === "none") {
       if (L.split !== "none") L.splitLast = L.split;
@@ -1509,8 +1504,7 @@
   }
   function addTab() {
     if (files.length >= MAX_TABS) return;
-    const k = curKey();
-    files.push({ id: newFileId(), name: uniqueName("untitled." + (k ? LANGS[k].exts[0] : "py"), -1), code: "", stdin: "" });
+    files.push({ id: newFileId(), name: uniqueName("untitled." + newExt(), -1), code: "", stdin: "" });
     switchTo(files.length - 1);
     codeEl.focus();
   }
@@ -1752,6 +1746,8 @@
   }
   function gRt() { const run = gfxOwner && runs[gfxOwner]; return run ? run.slot : null; }
   function curKey() { return langOf(files[active].name); }
+  const usable = (k) => !!(k && LANGS[k] && (!LANGS[k].remote || serverReady));   // server languages need a connected code server
+  const newExt = () => { const k = curKey(); return usable(k) ? LANGS[k].exts[0] : "py"; };   // a new file never gets a dead language
 
   // 7d-4b: "Tabs work together" only links tabs of the same kind, so shared code never reads your own tabs.
   // Untrusted tabs link only with tabs from the same share link; a live tab links with nothing.
@@ -2012,6 +2008,7 @@
       delete runs[id];
       if (slot.owner === id) slot.owner = null;
       tabMark[id] = run.err && id !== tid() ? "err" : "";
+      if (run.err && run.stdinShort) write(window.t("run.no_input", "[No more input: the program asked for more lines than the Input box has. Add lines to the Input box and press Run again.]") + "\n", "err", id);
       if (run.err) {                  // remember where it failed; shown as a red marker while the code stays the same
         const line = run.errLine || errLineFrom(run.key, run.errText);
         const other = run.errFile ? files.find((f) => f.name === run.errFile) : null;   // the error may be in another tab
@@ -2365,9 +2362,9 @@
   function buildLangOptions() {
     while (langSel.options.length > 1) langSel.remove(1);
     for (const k in LANGS) {
-      if (LANGS[k].remote && !serverReady) continue;
-      const o = document.createElement("option");
-      o.value = k; o.textContent = LANGS[k].name + (LANGS[k].remote ? (serverLocal ? " (this PC)" : " (online)") : "");
+      const o = document.createElement("option");   // without a server they stay listed but disabled, so an old file still shows its language
+      o.value = k; o.disabled = !usable(k);
+      o.textContent = LANGS[k].name + (!LANGS[k].remote ? "" : " (" + (!serverReady ? window.t("lang.unavailable", "unavailable") : serverLocal ? window.t("lang.this_pc", "this PC") : window.t("lang.online", "online")) + ")");
       langSel.appendChild(o);
     }
     langSel.value = curKey() || "";
@@ -6262,7 +6259,7 @@ box-shadow|Shadow
       const q = $("exSearch").value.trim().toLowerCase(), only = $("exLang").value, list = $("exList");
       list.textContent = "";
       for (const k in LANGS) {
-        if (only && k !== only) continue;
+        if ((only && k !== only) || !usable(k)) continue;
         for (const ex of (examples && examples[k]) || []) {
           if (q && !(ex.title + " " + LANGS[k].name + " " + ex.code).toLowerCase().includes(q)) continue;
           const b = document.createElement("button"), t = document.createElement("span"), l = document.createElement("small");
@@ -6285,10 +6282,11 @@ box-shadow|Shadow
     }
     async function openExamples() {
       const sel = $("exLang");
-      if (!sel.options.length) {
-        sel.add(new Option(t("ex.all_languages", "All languages"), ""));
-        for (const k in LANGS) sel.add(new Option(LANGS[k].name, k));
-      }
+      const picked = sel.value;   // rebuilt each time: a server can be connected or dropped, and the interface language can change
+      sel.length = 0;
+      sel.add(new Option(t("ex.all_languages", "All languages"), ""));
+      for (const k in LANGS) if (usable(k)) sel.add(new Option(LANGS[k].name, k));
+      sel.value = usable(picked) ? picked : "";
       $("exMsg").textContent = "";
       $("exDlg").showModal();
       drawExamples();
@@ -7726,6 +7724,25 @@ box-shadow|Shadow
     }),
     find: (id) => files.find((f) => f.id === id) || null,
     all: () => files.map((f, i) => ({ name: f.name, code: i === active ? codeEl.value : f.code })),
+    // Backup and restore (backup.js). A restored tab is checked like a saved one; a tab that ran in safe mode still does.
+    backupTabs: () => files.map((f, i) => {
+      const o = { name: f.name, code: i === active ? codeEl.value : f.code, stdin: f.stdin || "" };
+      if (f.tests) o.tests = f.tests;
+      if (f.bps && f.bps.length) o.bps = f.bps;
+      if (f.ch) o.ch = f.ch;
+      if (f.ls) o.ls = f.ls;
+      if (f.un) o.un = true;
+      return o;
+    }),
+    openTabs: (list) => {
+      const add = list.map((x) => readTab({ name: x.name, code: x.code, stdin: x.stdin, tests: x.tests, bps: x.bps, ch: x.ch, ls: x.ls, un: x.un === true })).filter(Boolean);
+      if (!add.length) return false;
+      if (files.length + add.length > MAX_TABS) { window.CronoffShare.toast(t("live.err_tabs", "There is no room for a new tab. Close a tab and try again.")); return false; }
+      for (const o of add) files.push(Object.assign(o, { id: newFileId(), name: uniqueName(cleanName(o.name, "main.py") || "main.py", -1) }));
+      switchTo(files.length - add.length);
+      saveFiles();
+      return true;
+    },
     active: () => (files[active] ? { id: files[active].id, name: files[active].name, ro: !!files[active].ro, code: codeEl.value } : null),
     editors: () => eds.map((ed, n) => ({ ed, id: shown[n] })),
     newTab: (name, code) => {
