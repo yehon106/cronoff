@@ -851,5 +851,11 @@
  "share.trust_text": "Güvenilen kod diğer sekmelerinizi, kayıtlı verilerinizi ve açık klasörünüzü okuyabilir. Yalnızca okuduğunuz koda güvenin.",
  "lang.unavailable": "kullanılamıyor",
  "lang.this_pc": "bu bilgisayar",
- "lang.online": "çevrimiçi"
+ "lang.online": "çevrimiçi",
+ "ui.tip_link_tabs": "Açık: her sekme diğerlerini kullanabilir. Python: import utils (utils.py). JavaScript ve TypeScript: import / export veya require(\"./utils.js\"). Lua: require(\"utils\"). Python’da diğer sekmelerin dosyaları (metin, json) da açılabilir. Kapalı: her sekme tek başına çalışır.",
+ "ui.tip_auto_indent": "Enter girintiyi korur (: veya açma paranteziyle biten satırdan sonra 4 ekler). Python’da iki nokta olmadan if/for/def/else... satırında Enter iki noktayı ekler. Baştaki boşluklarda Backspace 4 boşluk siler. Tab ve Shift+Tab girintiyi artırır ve azaltır.",
+ "ui.tip_suggest": "Yazarken bir öneri listesi çıkar (dosyanızdaki ve diğer sekmelerdeki sözcükler, yerleşik adlar, noktadan sonra modülün içeriği, HTML etiketleri). Ok tuşlarından sonra Tab veya Enter birini seçer. Ctrl+Boşluk listeyi istediğiniz zaman açar.",
+ "ui.tip_py_smart": "Kodunuzu tanıyan öneriler, ( yazarken imza yardımı ve üzerine gelince belge göstermek için Python çalıştırıcısında Jedi kullanır. Başlangıçta değil, ilk kez Python düzenlediğinizde yüklenir. Çevrimdışı kullanım için kendi önbelleğine kaydedilir; bunu kapattığınızda silinir.",
+ "ui.tip_autocorrect": "Kesin olarak yazım hatası olan bir sözcüğü (pritn, retrun, teh, recieve) bitirdiğinizde otomatik düzeltilir. Hemen ardından Backspace yazdığınızı geri getirir. Kendi adlarınıza asla dokunulmaz.",
+ "ui.tip_server_url": "İsteğe bağlı. Bu sitenin kod sunucusunu kullanmak için boş bırakın. Bu sayfadan kendi bilgisayarınızdaki sunucuyu kullanmak için adresini yazın, örneğin http://localhost:3000 (yerel sunucu kılavuzuna bakın)."
 }

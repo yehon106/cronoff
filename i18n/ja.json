@@ -851,5 +851,11 @@
  "share.trust_text": "信頼したコードは、他のタブ、保存データ、開いているフォルダーを読み取れます。内容を確認したコードだけを信頼してください。",
  "lang.unavailable": "利用不可",
  "lang.this_pc": "このPC",
- "lang.online": "オンライン"
+ "lang.online": "オンライン",
+ "ui.tip_link_tabs": "オン：各タブはほかのタブを利用できます。Python：import utils（utils.py）。JavaScript と TypeScript：import / export または require(\"./utils.js\")。Lua：require(\"utils\")。Python ではほかのタブのファイル（テキスト、json）も開けます。オフ：各タブは単独で実行されます。",
+ "ui.tip_auto_indent": "Enter でインデントを維持します（: や開き括弧で終わる行の後は 4 追加）。Python ではコロンのない if/for/def/else... の行で Enter を押すとコロンが追加されます。行頭の空白で Backspace を押すと 4 文字削除します。Tab と Shift+Tab でインデントを増減します。",
+ "ui.tip_suggest": "入力中に候補の一覧が表示されます（このファイルやほかのタブの単語、組み込み名、ドットの後のモジュールの中身、HTML タグ）。矢印キーの後に Tab か Enter で選択します。Ctrl+Space でいつでも開けます。",
+ "ui.tip_py_smart": "Python 実行環境内の Jedi を使い、コードを理解した候補、( 入力時の引数ヘルプ、ホバー時のドキュメントを表示します。起動時ではなく、初めて Python を編集するときに読み込みます。オフライン用に専用キャッシュへ保存し、オフにすると削除します。",
+ "ui.tip_autocorrect": "確実に打ち間違いの単語（pritn、retrun、teh、recieve）を入力し終えると、自動で修正します。直後に Backspace を押すと入力したとおりに戻ります。自分で付けた名前は変更しません。",
+ "ui.tip_server_url": "任意。このサイトのコードサーバーを使う場合は空欄にします。このページから自分のパソコンのサーバーを使う場合は、そのアドレスを入力します（例：http://localhost:3000。ローカルサーバーの手引きを参照）。"
 }

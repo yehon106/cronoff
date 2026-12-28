@@ -851,5 +851,11 @@
  "share.trust_text": "Um código confiável pode ler suas outras abas, seus dados salvos e sua pasta aberta. Confie apenas em código que você leu.",
  "lang.unavailable": "indisponível",
  "lang.this_pc": "este PC",
- "lang.online": "na internet"
+ "lang.online": "na internet",
+ "ui.tip_link_tabs": "Ligado: cada aba pode usar as outras. Python: import utils (utils.py). JavaScript e TypeScript: import / export ou require(\"./utils.js\"). Lua: require(\"utils\"). Em Python também é possível abrir os arquivos de outras abas (texto, json). Desligado: cada aba é executada sozinha.",
+ "ui.tip_auto_indent": "Enter mantém o recuo (e adiciona 4 após uma linha terminada em : ou em um parêntese de abertura). Em Python, Enter em if/for/def/else... sem os dois-pontos os adiciona. Backspace nos espaços iniciais remove 4. Tab e Shift+Tab aumentam e diminuem o recuo.",
+ "ui.tip_suggest": "Enquanto você digita, aparece uma lista de sugestões (palavras do seu arquivo e de outras abas, nomes embutidos, o conteúdo de um módulo após um ponto, tags HTML). Tab ou Enter, depois de usar as setas, escolhe uma. Ctrl+Espaço a abre a qualquer momento.",
+ "ui.tip_py_smart": "Usa o Jedi no executor de Python para sugestões que conhecem o seu código, ajuda de assinatura ao digitar ( e documentação ao passar o mouse. Carregado na primeira vez que você edita Python, nunca na inicialização. Salvo para uso offline em um cache próprio, apagado quando você desliga a opção.",
+ "ui.tip_autocorrect": "Quando você termina uma palavra que é com certeza um erro de digitação (pritn, retrun, teh, recieve), ela é corrigida para você. Backspace logo depois restaura o que você digitou. Seus próprios nomes nunca são alterados.",
+ "ui.tip_server_url": "Opcional. Deixe vazio para usar o servidor de código deste site. Para usar a partir desta página o servidor do seu computador, digite o endereço, por exemplo http://localhost:3000 (veja o guia do servidor local)."
 }

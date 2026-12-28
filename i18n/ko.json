@@ -851,5 +851,11 @@
  "share.trust_text": "신뢰한 코드는 다른 탭, 저장된 데이터, 열린 폴더를 읽을 수 있습니다. 직접 읽어 본 코드만 신뢰하세요.",
  "lang.unavailable": "사용 불가",
  "lang.this_pc": "이 PC",
- "lang.online": "온라인"
+ "lang.online": "온라인",
+ "ui.tip_link_tabs": "켜짐: 모든 탭이 다른 탭을 사용할 수 있습니다. Python: import utils (utils.py). JavaScript와 TypeScript: import / export 또는 require(\"./utils.js\"). Lua: require(\"utils\"). Python에서는 다른 탭의 파일(텍스트, json)도 열 수 있습니다. 꺼짐: 각 탭이 따로 실행됩니다.",
+ "ui.tip_auto_indent": "Enter는 들여쓰기를 유지합니다(: 또는 여는 괄호로 끝나는 줄 다음에는 4칸 추가). Python에서 콜론 없는 if/for/def/else... 줄에서 Enter를 누르면 콜론이 추가됩니다. 줄 앞 공백에서 Backspace는 4칸을 지웁니다. Tab과 Shift+Tab으로 들여쓰기와 내어쓰기를 합니다.",
+ "ui.tip_suggest": "입력하는 동안 제안 목록이 나타납니다(현재 파일과 다른 탭의 단어, 내장 이름, 점 뒤의 모듈 내용, HTML 태그). 화살표 키로 고른 뒤 Tab이나 Enter로 선택합니다. Ctrl+Space로 언제든 열 수 있습니다.",
+ "ui.tip_py_smart": "Python 실행기 안의 Jedi를 사용해 코드를 이해하는 제안, ( 입력 중 시그니처 도움말, 마우스를 올리면 문서를 보여 줍니다. 시작할 때가 아니라 Python을 처음 편집할 때 불러옵니다. 오프라인용으로 별도 캐시에 저장하며, 이 옵션을 끄면 삭제됩니다.",
+ "ui.tip_autocorrect": "확실한 오타(pritn, retrun, teh, recieve)인 단어를 다 입력하면 자동으로 고쳐 줍니다. 바로 Backspace를 누르면 입력한 그대로 되돌립니다. 직접 지은 이름은 바꾸지 않습니다.",
+ "ui.tip_server_url": "선택 사항입니다. 이 사이트의 코드 서버를 쓰려면 비워 두세요. 이 페이지에서 내 컴퓨터의 서버를 쓰려면 주소를 입력하세요. 예: http://localhost:3000 (로컬 서버 안내 참고)."
 }

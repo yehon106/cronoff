@@ -851,5 +851,11 @@
  "share.trust_text": "Zaufany kod może czytać inne karty, zapisane dane i otwarty folder. Ufaj tylko kodowi, który masz za sobą po przeczytaniu.",
  "lang.unavailable": "niedostępny",
  "lang.this_pc": "ten komputer",
- "lang.online": "w sieci"
+ "lang.online": "w sieci",
+ "ui.tip_link_tabs": "Włączone: każda karta może korzystać z pozostałych. Python: import utils (utils.py). JavaScript i TypeScript: import / export lub require(\"./utils.js\"). Lua: require(\"utils\"). W Pythonie można też otwierać pliki z innych kart (tekst, json). Wyłączone: każda karta działa osobno.",
+ "ui.tip_auto_indent": "Enter zachowuje wcięcie (i dodaje 4 po wierszu kończącym się na : lub nawiasem otwierającym). W Pythonie Enter przy if/for/def/else... bez dwukropka dodaje dwukropek. Backspace w początkowych spacjach usuwa 4. Tab i Shift+Tab zwiększają i zmniejszają wcięcie.",
+ "ui.tip_suggest": "Podczas pisania pojawia się lista podpowiedzi (słowa z twojego pliku i innych kart, nazwy wbudowane, zawartość modułu po kropce, znaczniki HTML). Tab lub Enter po użyciu strzałek wybiera jedną. Ctrl+Spacja otwiera listę w dowolnej chwili.",
+ "ui.tip_py_smart": "Używa Jedi w środowisku Pythona, aby dawać podpowiedzi znające twój kod, pomoc o sygnaturze podczas wpisywania ( i dokumentację po najechaniu. Ładowane przy pierwszej edycji Pythona, nigdy przy starcie. Zapisywane do pracy offline we własnej pamięci podręcznej, usuwanej po wyłączeniu tej opcji.",
+ "ui.tip_autocorrect": "Gdy skończysz słowo, które na pewno jest literówką (pritn, retrun, teh, recieve), zostanie poprawione. Backspace zaraz potem przywraca to, co wpisano. Twoje własne nazwy nigdy nie są zmieniane.",
+ "ui.tip_server_url": "Opcjonalne. Zostaw puste, aby używać serwera kodu tej strony. Aby z tej strony korzystać z serwera na własnym komputerze, wpisz jego adres, np. http://localhost:3000 (zobacz przewodnik po serwerze lokalnym)."
 }

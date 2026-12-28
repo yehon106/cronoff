@@ -851,5 +851,11 @@
  "share.trust_text": "Il codice attendibile può leggere le altre schede, i dati salvati e la cartella aperta. Fidati solo del codice che hai letto.",
  "lang.unavailable": "non disponibile",
  "lang.this_pc": "questo PC",
- "lang.online": "in rete"
+ "lang.online": "in rete",
+ "ui.tip_link_tabs": "Attivo: ogni scheda può usare le altre. Python: import utils (utils.py). JavaScript e TypeScript: import / export o require(\"./utils.js\"). Lua: require(\"utils\"). In Python si possono aprire anche i file delle altre schede (testo, json). Disattivo: ogni scheda gira da sola.",
+ "ui.tip_auto_indent": "Invio mantiene il rientro (e aggiunge 4 dopo una riga che termina con : o con una parentesi aperta). In Python, Invio su if/for/def/else... senza i due punti li aggiunge. Backspace negli spazi iniziali ne rimuove 4. Tab e Maiusc+Tab aumentano e riducono il rientro.",
+ "ui.tip_suggest": "Mentre scrivi appare un elenco di suggerimenti (parole del tuo file e delle altre schede, nomi predefiniti, il contenuto di un modulo dopo un punto, tag HTML). Tab o Invio, dopo aver usato le frecce, ne sceglie uno. Ctrl+Spazio lo apre in qualsiasi momento.",
+ "ui.tip_py_smart": "Usa Jedi nell’esecutore Python per suggerimenti che conoscono il tuo codice, aiuto sulla firma mentre scrivi ( e documentazione al passaggio del mouse. Viene caricato la prima volta che modifichi Python, mai all’avvio. Salvato per l’uso offline in una cache propria, eliminata quando disattivi l’opzione.",
+ "ui.tip_autocorrect": "Quando finisci una parola che è sicuramente un refuso (pritn, retrun, teh, recieve), viene corretta per te. Backspace subito dopo ripristina ciò che avevi scritto. I tuoi nomi non vengono mai toccati.",
+ "ui.tip_server_url": "Facoltativo. Lascia vuoto per usare il server di codice di questo sito. Per usare da questa pagina il server sul tuo computer, digita il suo indirizzo, per esempio http://localhost:3000 (vedi la guida del server locale)."
 }

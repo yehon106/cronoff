@@ -851,5 +851,11 @@
  "share.trust_text": "Vertrouwde code kan je andere tabbladen, opgeslagen gegevens en geopende map lezen. Vertrouw alleen code die je hebt gelezen.",
  "lang.unavailable": "niet beschikbaar",
  "lang.this_pc": "deze pc",
- "lang.online": "via internet"
+ "lang.online": "via internet",
+ "ui.tip_link_tabs": "Aan: elk tabblad kan de andere gebruiken. Python: import utils (utils.py). JavaScript en TypeScript: import / export of require(\"./utils.js\"). Lua: require(\"utils\"). In Python kun je ook bestanden van andere tabbladen (tekst, json) openen. Uit: elk tabblad draait alleen.",
+ "ui.tip_auto_indent": "Enter behoudt de inspringing (en voegt er 4 toe na een regel die eindigt op : of een openingshaakje). In Python voegt Enter op if/for/def/else... zonder dubbele punt die toe. Backspace in voorloopspaties verwijdert er 4. Tab en Shift+Tab springen in en uit.",
+ "ui.tip_suggest": "Terwijl je typt verschijnt een lijst met suggesties (woorden uit je bestand en andere tabbladen, ingebouwde namen, de inhoud van een module na een punt, HTML-tags). Tab of Enter kiest er een na gebruik van de pijltjestoetsen. Ctrl+Spatie opent de lijst op elk moment.",
+ "ui.tip_py_smart": "Gebruikt Jedi in de Python-uitvoerder voor suggesties die je code kennen, hulp bij de signatuur tijdens het typen van ( en documentatie bij aanwijzen. Wordt geladen als je voor het eerst Python bewerkt, nooit bij het opstarten. Opgeslagen voor offline gebruik in een eigen cache, die wordt gewist als je dit uitzet.",
+ "ui.tip_autocorrect": "Als je een woord afmaakt dat zeker een typfout is (pritn, retrun, teh, recieve), wordt het voor je verbeterd. Backspace direct daarna zet terug wat je typte. Je eigen namen worden nooit aangepast.",
+ "ui.tip_server_url": "Optioneel. Laat leeg om de codeserver van deze site te gebruiken. Wil je vanaf deze pagina de server op je eigen computer gebruiken, typ dan het adres, bijvoorbeeld http://localhost:3000 (zie de handleiding voor de lokale server)."
 }

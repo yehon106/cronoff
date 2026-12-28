@@ -42,6 +42,20 @@ for (const [id, cheat] of [["variables", 'print("Ada is 36")'], ["math", 'x = "a
 console.log("ok rules and tests");
 
 for (const f of ["lessons", "challenges"]) assert.deepStrictEqual(Object.keys(JSON.parse(fs.readFileSync(f + ".he.json"))).sort(), Object.keys(JSON.parse(fs.readFileSync(f + ".en.json"))).sort());
+// every translated lesson file: same lessons, same fields, same list lengths, same code blocks as English
+const enText = JSON.parse(fs.readFileSync("lessons.en.json"));
+const codeOf = (s) => s.match(/```[\s\S]*?```/g) || [];
+for (const code of ["he", "ar", "fa", "es"]) {
+  const tr = JSON.parse(fs.readFileSync("lessons." + code + ".json"));
+  assert.deepStrictEqual(Object.keys(tr).sort(), Object.keys(enText).sort(), code);
+  for (const [id, e] of Object.entries(enText)) {
+    const x = tr[id], at = code + " " + id;
+    if (code !== "he") assert.deepStrictEqual(Object.keys(x).sort(), Object.keys(e).sort(), at);
+    for (const k of ["needs", "avoid", "avoidRaw"]) if (x[k]) assert.strictEqual(x[k].length, (e[k] || []).length, at + " " + k);
+    if (code !== "he") assert.deepStrictEqual(codeOf(x.body), codeOf(e.body), at + " code blocks");
+  }
+}
+console.log("ok translated lesson files");
 
 const browser = await chromium.launch();
 for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 } }], ["phone", devices["Pixel 7"]]]) {
