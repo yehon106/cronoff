@@ -851,5 +851,11 @@
  "share.trust_text": "Kode tepercaya dapat membaca tab lain, data tersimpan, dan folder yang terbuka. Percayai hanya kode yang sudah Anda baca.",
  "lang.unavailable": "tidak tersedia",
  "lang.this_pc": "PC ini",
- "lang.online": "daring"
+ "lang.online": "daring",
+ "ui.tip_link_tabs": "Aktif: setiap tab dapat memakai tab lain. Python: import utils (utils.py). JavaScript dan TypeScript: import / export atau require(\"./utils.js\"). Lua: require(\"utils\"). Di Python, berkas tab lain (teks, json) juga bisa dibuka. Nonaktif: setiap tab berjalan sendiri.",
+ "ui.tip_auto_indent": "Enter mempertahankan indentasi (dan menambah 4 setelah baris yang diakhiri : atau kurung buka). Di Python, Enter pada if/for/def/else... tanpa titik dua akan menambahkannya. Backspace pada spasi awal menghapus 4. Tab dan Shift+Tab menambah dan mengurangi indentasi.",
+ "ui.tip_suggest": "Saat Anda mengetik, muncul daftar saran (kata dari berkas Anda dan tab lain, nama bawaan, isi modul setelah titik, tag HTML). Tab atau Enter setelah memakai tombol panah memilih satu. Ctrl+Spasi membukanya kapan saja.",
+ "ui.tip_py_smart": "Memakai Jedi di dalam penjalan Python untuk saran yang mengenal kode Anda, bantuan tanda tangan fungsi saat mengetik ( dan dokumentasi saat diarahkan. Dimuat saat pertama kali Anda mengedit Python, tidak pernah saat mulai. Disimpan untuk luring di cache tersendiri, yang dihapus saat opsi ini dimatikan.",
+ "ui.tip_autocorrect": "Saat Anda selesai mengetik kata yang pasti salah ketik (pritn, retrun, teh, recieve), kata itu diperbaiki otomatis. Backspace tepat setelahnya mengembalikan ketikan Anda. Nama buatan Anda tidak pernah diubah.",
+ "ui.tip_server_url": "Opsional. Kosongkan untuk memakai server kode situs ini. Untuk memakai server di komputer Anda dari halaman ini, ketik alamatnya, misalnya http://localhost:3000 (lihat panduan server lokal)."
 }

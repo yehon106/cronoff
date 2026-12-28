@@ -851,5 +851,11 @@
  "share.trust_text": "El código de confianza puede leer tus otras pestañas, tus datos guardados y tu carpeta abierta. Confía solo en código que hayas leído.",
  "lang.unavailable": "no disponible",
  "lang.this_pc": "este equipo",
- "lang.online": "en línea"
+ "lang.online": "en línea",
+ "ui.tip_link_tabs": "Activado: cada pestaña puede usar las demás. Python: import utils (utils.py). JavaScript y TypeScript: import / export o require(\"./utils.js\"). Lua: require(\"utils\"). En Python también se pueden abrir los archivos de otras pestañas (texto, json). Desactivado: cada pestaña se ejecuta sola.",
+ "ui.tip_auto_indent": "Enter conserva la sangría (y añade 4 tras una línea que termina en : o en un paréntesis de apertura). En Python, Enter en un if/for/def/else... sin dos puntos los añade. Retroceso en los espacios iniciales borra 4. Tab y Mayús+Tab aumentan y reducen la sangría.",
+ "ui.tip_suggest": "Mientras escribes aparece una lista de sugerencias (palabras de tu archivo y de otras pestañas, nombres integrados, el contenido de un módulo tras un punto, etiquetas HTML). Tab o Enter, después de usar las flechas, elige una. Ctrl+Espacio la abre en cualquier momento.",
+ "ui.tip_py_smart": "Usa Jedi dentro del ejecutor de Python para ofrecer sugerencias que conocen tu código, ayuda de firma al escribir ( y documentación al pasar el cursor. Se carga la primera vez que editas Python, nunca al iniciar. Se guarda para usarlo sin conexión en su propia caché, que se borra al desactivar esta opción.",
+ "ui.tip_autocorrect": "Cuando terminas una palabra que es una errata segura (pritn, retrun, teh, recieve), se corrige sola. Retroceso justo después recupera lo que escribiste. Tus propios nombres nunca se tocan.",
+ "ui.tip_server_url": "Opcional. Déjalo vacío para usar el servidor de código de este sitio. Para usar desde esta página el servidor de tu ordenador, escribe su dirección, por ejemplo http://localhost:3000 (consulta la guía del servidor local)."
 }

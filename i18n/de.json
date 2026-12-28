@@ -851,5 +851,11 @@
  "share.trust_text": "Vertrauenswürdiger Code kann deine anderen Tabs, deine gespeicherten Daten und deinen geöffneten Ordner lesen. Vertraue nur Code, den du gelesen hast.",
  "lang.unavailable": "nicht verfügbar",
  "lang.this_pc": "dieser PC",
- "lang.online": "Internet"
+ "lang.online": "Internet",
+ "ui.tip_link_tabs": "An: Jeder Tab kann die anderen verwenden. Python: import utils (utils.py). JavaScript und TypeScript: import / export oder require(\"./utils.js\"). Lua: require(\"utils\"). In Python lassen sich auch Dateien anderer Tabs (Text, json) öffnen. Aus: Jeder Tab läuft für sich.",
+ "ui.tip_auto_indent": "Enter behält die Einrückung bei (und fügt nach einer Zeile, die mit : oder einer öffnenden Klammer endet, 4 hinzu). In Python ergänzt Enter bei if/for/def/else... ohne Doppelpunkt den Doppelpunkt. Rücktaste in führenden Leerzeichen entfernt 4. Tab und Umschalt+Tab rücken ein und aus.",
+ "ui.tip_suggest": "Beim Tippen erscheint eine Vorschlagsliste (Wörter aus deiner Datei und anderen Tabs, eingebaute Namen, der Inhalt eines Moduls nach einem Punkt, HTML-Tags). Tab oder Enter wählt nach Benutzung der Pfeiltasten einen aus. Strg+Leertaste öffnet sie jederzeit.",
+ "ui.tip_py_smart": "Nutzt Jedi im Python-Ausführer für Vorschläge, die deinen Code kennen, Signaturhilfe beim Tippen von ( und Dokumentation beim Überfahren. Wird erst beim ersten Bearbeiten von Python geladen, nie beim Start. Für die Offline-Nutzung in einem eigenen Cache gespeichert, der beim Ausschalten gelöscht wird.",
+ "ui.tip_autocorrect": "Wenn du ein Wort beendest, das sicher ein Tippfehler ist (pritn, retrun, teh, recieve), wird es für dich korrigiert. Die Rücktaste direkt danach stellt deine Eingabe wieder her. Deine eigenen Namen werden nie verändert.",
+ "ui.tip_server_url": "Optional. Leer lassen, um den Code-Server dieser Seite zu nutzen. Um von hier aus den Server auf deinem eigenen Computer zu nutzen, gib seine Adresse ein, z. B. http://localhost:3000 (siehe die Anleitung zum lokalen Server)."
 }

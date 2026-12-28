@@ -851,5 +851,11 @@
  "share.trust_text": "Un code de confiance peut lire vos autres onglets, vos données enregistrées et votre dossier ouvert. Ne faites confiance qu’à du code que vous avez lu.",
  "lang.unavailable": "indisponible",
  "lang.this_pc": "ce PC",
- "lang.online": "en ligne"
+ "lang.online": "en ligne",
+ "ui.tip_link_tabs": "Activé : chaque onglet peut utiliser les autres. Python : import utils (utils.py). JavaScript et TypeScript : import / export ou require(\"./utils.js\"). Lua : require(\"utils\"). En Python, les fichiers des autres onglets (texte, json) peuvent aussi être ouverts. Désactivé : chaque onglet s’exécute seul.",
+ "ui.tip_auto_indent": "Entrée conserve l’indentation (et ajoute 4 après une ligne finissant par : ou par une parenthèse ouvrante). En Python, Entrée sur if/for/def/else... sans deux-points les ajoute. Retour arrière dans les espaces de début en supprime 4. Tab et Maj+Tab indentent et désindentent.",
+ "ui.tip_suggest": "Pendant la saisie, une liste de suggestions apparaît (mots de votre fichier et des autres onglets, noms intégrés, contenu d’un module après un point, balises HTML). Tab ou Entrée, après les flèches, en choisit une. Ctrl+Espace l’ouvre à tout moment.",
+ "ui.tip_py_smart": "Utilise Jedi dans l’exécuteur Python pour des suggestions qui connaissent votre code, l’aide sur la signature quand vous tapez ( et la documentation au survol. Chargé à la première modification de code Python, jamais au démarrage. Enregistré pour le hors ligne dans son propre cache, supprimé si vous désactivez cette option.",
+ "ui.tip_autocorrect": "Quand vous terminez un mot qui est à coup sûr une faute de frappe (pritn, retrun, teh, recieve), il est corrigé pour vous. Retour arrière juste après rétablit ce que vous aviez tapé. Vos propres noms ne sont jamais modifiés.",
+ "ui.tip_server_url": "Facultatif. Laissez vide pour utiliser le serveur de code de ce site. Pour utiliser depuis cette page le serveur de votre ordinateur, saisissez son adresse, par exemple http://localhost:3000 (voir le guide du serveur local)."
 }
