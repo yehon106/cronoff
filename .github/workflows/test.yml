@@ -7,7 +7,7 @@ on:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -15,6 +15,7 @@ jobs:
           node-version: 22
       - run: node tests/static.mjs
       - run: node tests/i18n-check.mjs
+      - run: node tests/api-audit3.mjs
       - run: npm install --no-save playwright@1.63.0 aedes ws
       - run: npx playwright install --with-deps chromium
       - run: |
@@ -40,13 +41,17 @@ jobs:
             exit 1
           fi
 
-          node tests/smoke.mjs
-          node tests/tests-challenges.mjs
-          node tests/collab.mjs
-          node tests/live-7i.mjs
-          node tests/run-7d.mjs
-          node tests/runtimes-7d.mjs
-          node tests/tabs-7d.mjs
-          node tests/perf-7e.mjs
-          node tests/progress-7h.mjs
-          node tests/split-7i.mjs
+          # every test runs even after one fails; the step fails at the end with the list
+          failed=""
+          for t in smoke tests-challenges collab live-7b live-7i run-7d runtimes-7d tabs-7d perf-7e progress-7h split-7i share-7d security-7d fixes-7a i18n lessons-7g indicators-7e offline-7e audit-4; do
+            echo "::group::$t"
+            timeout 360 node "tests/$t.mjs" || failed="$failed $t"
+            echo "::endgroup::"
+          done
+          if [ -n "$failed" ]; then echo "Failed:$failed"; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-results
+          path: test-results/
+          if-no-files-found: ignore
