@@ -1,0 +1,229 @@
+{
+ "hello": {
+  "title": "Merhaba de",
+  "body": "Program, bir talimat listesidir. Bilgisayar bunları yukarıdan aşağıya çalıştırır.\n\n`print()` ekranda metin gösterir. Metin tırnak içine yazılır:\n\n```\nprint(\"Hi there\")\n```\n\nTırnak içindeki metne dize (string) denir.",
+  "task": "Programı tam olarak `Hello, Cronoff!` yazdıracak şekilde değiştir.",
+  "hint": "Yalnızca tırnak içindeki sözcüklerin değişmesi gerekiyor. Büyük harfleri ve noktalamayı koru."
+ },
+ "variables": {
+  "title": "Değişkenler",
+  "body": "Değişken, bir değeri tutan bir addır. `=` ile oluşturulur:\n\n```\ncolor = \"blue\"\nlevel = 3\n```\n\n`print()` içine virgülle ayırarak birden fazla şey verebilirsin. Aralarına boşluk koyar.",
+  "task": "Program `Ada is 36` yazdırmalı. `age` değerini düzelt.",
+  "hint": "`age =` sonrasındaki `0` yerine `36` yaz. print satırını değiştirme.",
+  "needs": [
+   "age değerini 36 yap.",
+   "Elle yazılmış bir cümleyi değil, değişkenleri yazdır."
+  ]
+ },
+ "math": {
+  "title": "Matematik yapmak",
+  "body": "Python hesap yapabilir. İşaretler: `+` topla, `-` çıkar, `*` çarp ve `/` böl. Parantezler okuldaki gibi çalışır.\n\n```\nprint(2 + 3 * 4)\n```\n\nBu 14 yazdırır, çünkü önce çarpma yapılır.",
+  "task": "`a` çarpı `b` artı 3 yazdır. Hazır sayıyı değil, değişkenleri kullan.",
+  "hint": "Yorumun altına `print(a * b + 3)` yaz.",
+  "needs": [
+   "Değişkenleri kullan, örneğin a * b."
+  ],
+  "avoid": [
+   "Cevap olan 38'i yazma. Python hesaplasın."
+  ]
+ },
+ "strings": {
+  "title": "Metinle çalışmak",
+  "body": "Dizelerin metotları vardır: nokta ile çağırdığın küçük araçlar.\n\n```\nword = \"cat\"\nprint(word.upper())\nprint(len(word))\n```\n\n`.upper()` büyük harfe çevirir. `len()` karakterleri sayar.",
+  "task": "`word` değişkenini büyük harflerle yazdır, sonra kaç harfi olduğunu yazdır. İki satır.",
+  "hint": "İlk satır için `word.upper()`, ikincisi için `len(word)` kullan.",
+  "needs": [
+   ".upper() kullan.",
+   "len() kullan."
+  ],
+  "avoidRaw": [
+   "Elle yazılmış cevapları değil, kodundaki değerleri yazdır.",
+   "Elle yazılmış cevapları değil, kodundaki değerleri yazdır."
+  ]
+ },
+ "input": {
+  "title": "Kullanıcıya sormak",
+  "body": "`input()` kişinin bir satır yazmasını bekler ve onu dize olarak verir.\n\n```\nname = input()\nprint(\"Hi \" + name)\n```\n\nCronoff'ta denetleyici satırları senin yerine yazar. Kendin Çalıştır düğmesine bastığında, düzenleyicinin altındaki Girdi kutusunu kullan.",
+  "task": "`input()` ile bir ad oku ve `Hello, NAME!` yazdır.",
+  "hint": "`name =` sonrasına `input()` koy. `+` dizeleri birleştirir.",
+  "needs": [
+   "input() kullan."
+  ]
+ },
+ "if-else": {
+  "title": "Karar vermek",
+  "body": "`if` yalnızca bir şey doğruysa kodu çalıştırır. `elif` başka bir koşul dener. `else` hiçbiri tutmadığında çalışır. İçerideki satırlar 4 boşluk girintilidir.\n\n```\nif n > 10:\n    print(\"big\")\nelse:\n    print(\"small\")\n```\n\nKarşılaştırmalar: `==` eşit, `!=` eşit değil, `<` `>` `<=` `>=`.",
+  "task": "Bir sayı oku. `positive`, `negative` veya `zero` yazdır.",
+  "hint": "`if`, `elif` ve `else` gerekiyor. 0 ile karşılaştır.",
+  "needs": [
+   "if kullan."
+  ]
+ },
+ "for-loop": {
+  "title": "for ile tekrar",
+  "body": "`for` döngüsü kodu tekrarlar. `range(1, 4)` 1, 2, 3 verir (bitiş sayısı dahil değildir).\n\n```\nfor i in range(1, 4):\n    print(i)\n```\n\n`i` değişkeni sırayla her değeri alır.",
+  "task": "1'den 5'e kadar sayıları her satıra bir tane yazdırmak için `for` döngüsü kullan.",
+  "hint": "`range(1, 6)` 6'dan önce durur.",
+  "needs": [
+   "for döngüsü kullan.",
+   "range() kullan."
+  ],
+  "avoidRaw": [
+   "Elle yazılmış cevapları değil, kodundaki değerleri yazdır."
+  ]
+ },
+ "accumulate": {
+  "title": "Toplamak",
+  "body": "Döngü bir sonuç biriktirebilir. Toplamı 0'dan başlat ve her seferinde üzerine ekle:\n\n```\ntotal = 0\nfor i in range(1, 4):\n    total = total + i\n```\n\nDöngüden sonra `total` 6 olur.",
+  "task": "`n` oku. 1 + 2 + ... + n toplamını yazdır.",
+  "hint": "`range(1, n + 1)` ile döngü kur ve her seferinde `i` değerini `total` değişkenine ekle.",
+  "needs": [
+   "Bir döngü kullan."
+  ]
+ },
+ "while-loop": {
+  "title": "while ile tekrar",
+  "body": "`while` koşul doğru kaldıkça tekrarlar. Döngünün içinde bir şeyi değiştir, yoksa hiç bitmez.\n\n```\nn = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\n```",
+  "task": "`n` oku. `n` değerinden 1'e geri say, her satıra bir sayı, sonra `Liftoff!` yazdır.",
+  "hint": "`n > 0` iken `n` yazdır ve 1 çıkar. `Liftoff!` yazısını döngünün içinde değil, sonrasında yazdır.",
+  "needs": [
+   "while döngüsü kullan."
+  ]
+ },
+ "lists": {
+  "title": "Listeler",
+  "body": "Liste, birçok değeri sırayla tutar. Sayma 0'dan başlar. `-1` sonuncudur.\n\n```\nitems = [\"a\", \"b\"]\nitems.append(\"c\")\nprint(items[0], len(items))\n```",
+  "task": "`fruits` listesine `\"cherry\"` ekle. Sonra kaç meyve olduğunu ve sonuncusunu yazdır.",
+  "hint": "`fruits.append(\"cherry\")`, sonra `len(fruits)` ve `fruits[-1]`.",
+  "needs": [
+   ".append() kullan."
+  ],
+  "avoidRaw": [
+   "Elle yazılmış cevapları değil, kodundaki değerleri yazdır.",
+   "Elle yazılmış cevapları değil, kodundaki değerleri yazdır."
+  ]
+ },
+ "list-max": {
+  "title": "Liste üzerinde dönmek",
+  "body": "`for item in my_list:` her değeri gezer. Şimdiye kadarki en iyisini bir değişkende tut.\n\n```\nbest = nums[0]\nfor x in nums:\n    if x > best:\n        best = x\n```",
+  "task": "Tek satırdaki sayıları oku. En büyüğünü yazdır. `max()` ile değil, döngüyle yap.",
+  "hint": "`best = nums[0]` ile başla. Daha büyüğünü görünce güncelle.",
+  "needs": [
+   "for döngüsü kullan."
+  ],
+  "avoid": [
+   "max() kullanma."
+  ]
+ },
+ "functions": {
+  "title": "Fonksiyonlar",
+  "body": "Fonksiyon, adı olan bir kod bloğudur. `def` onu oluşturur. `return` bir değer geri gönderir.\n\n```\ndef double(x):\n    return x * 2\n\nprint(double(4))\n```",
+  "task": "`square` fonksiyonunu `x` çarpı kendisini döndürecek şekilde tamamla.",
+  "hint": "`pass` yerine `return x * x` yaz.",
+  "needs": [
+   "return kullan."
+  ]
+ },
+ "parameters": {
+  "title": "Birden fazla parametre",
+  "body": "Bir fonksiyon, parametre denen birkaç girdi alabilir. Onları virgülle ayır.\n\n```\ndef add(a, b):\n    return a + b\n```",
+  "task": "`area` fonksiyonunu dikdörtgenin alanını (genişlik çarpı yükseklik) döndürecek şekilde tamamla.",
+  "hint": "`return width * height`",
+  "needs": [
+   "return kullan."
+  ]
+ },
+ "dicts": {
+  "title": "Sözlükler",
+  "body": "Sözlük çiftler saklar: bir anahtar ve değeri. Değeri anahtarıyla bulursun.\n\n```\nages = {\"Ann\": 31}\nprint(ages[\"Ann\"])\nprint(ages.get(\"Zed\", \"?\"))\n```\n\n`.get(key, other)` anahtar yoksa hata yerine `other` verir.",
+  "task": "Bir ad oku. O kişinin yaşını `ages` içinden yazdır; ad yoksa `unknown` yazdır.",
+  "hint": "`ages.get(name, \"unknown\")` bunu tek satırda yapar."
+ },
+ "split-join": {
+  "title": "Bölmek ve birleştirmek",
+  "body": "`.split()` bir dizeyi sözcük listesine böler. `\"-\".join(words)` listeyi sözcüklerin arasına `-` koyarak yeniden birleştirir.\n\n```\nwords = \"a b c\".split()\nprint(\"-\".join(words))\n```",
+  "task": "Bir cümle oku. Kaç sözcük olduğunu, sonra `-` ile birleştirilmiş sözcükleri yazdır.",
+  "hint": "İki satır: `len(words)` ve `\"-\".join(words)`.",
+  "needs": [
+   ".split() kullan.",
+   ".join() kullan."
+  ]
+ },
+ "try-except": {
+  "title": "Hataları yakalamak",
+  "body": "Bazı şeyler başarısız olabilir, örneğin `int(\"abc\")`. `try` kodu çalıştırır, `except` hatayı yakalar ve program devam eder.\n\n```\ntry:\n    n = int(text)\nexcept ValueError:\n    print(\"oops\")\n```",
+  "task": "Bir satır oku. Tam sayıysa `number`, değilse `not a number` yazdır.",
+  "hint": "`int(text)` dene. `ValueError` verirse `not a number` yazdır.",
+  "needs": [
+   "try kullan.",
+   "except kullan."
+  ]
+ },
+ "comprehension": {
+  "title": "Liste üreteçleri",
+  "body": "Liste üreteci, tek satırda bir liste kurar.\n\n```\ndoubles = [x * 2 for x in range(1, 4)]\nprint(doubles)\n```\n\nBu `[2, 4, 6]` yazdırır.",
+  "task": "`n` oku. Liste üreteci kullanarak 1'den n'ye kadar sayıların karelerinin listesini yazdır.",
+  "hint": "`[i * i for i in range(1, n + 1)]`",
+  "needs": [
+   "Liste üreteci kullan: [ ... for ... in ... ]."
+  ]
+ },
+ "classes": {
+  "title": "Sınıflar",
+  "body": "Sınıf, nesneler için bir kalıptır. `__init__` bir nesne oluşturduğunda çalışır. `self` nesnenin kendisidir.\n\n```\nclass Cat:\n    def __init__(self, name):\n        self.name = name\n\n    def hi(self):\n        print(self.name)\n```",
+  "task": "`speak` metodunu köpeğin adıyla `NAME says woof!` yazdıracak şekilde tamamla.",
+  "hint": "`pass` yerine `print(self.name, \"says woof!\")` yaz.",
+  "needs": [
+   "self.name kullan."
+  ]
+ },
+ "sets": {
+  "title": "Kümeler",
+  "body": "`set` her değeri yalnızca bir kez tutar.\n\n```\nlen(set([1, 1, 2]))  # 2\n```",
+  "task": "Bir satır sözcük oku ve kaç farklı sözcük olduğunu yazdır.",
+  "needs": [
+   "Bu derste öğretileni kullan."
+  ]
+ },
+ "sorting": {
+  "title": "Sıralama",
+  "body": "`sorted(x)` sıralı yeni bir liste döndürür. `print(*x)` öğeleri boşlukla yazdırır.",
+  "task": "Sayıları küçükten büyüğe, boşlukla ayırarak yazdır.",
+  "needs": [
+   "Bu derste öğretileni kullan."
+  ]
+ },
+ "counting": {
+  "title": "Saymak",
+  "body": "Sözlük sayabilir: `counts[c] = counts.get(c, 0) + 1`.",
+  "task": "En sık geçen harfi yazdır (tam olarak bir tane var).",
+  "needs": [
+   "Bu derste öğretileni kullan."
+  ]
+ },
+ "recursion": {
+  "title": "Özyineleme",
+  "body": "Bir fonksiyon kendini çağırabilir. Duracağı bir durum gerekir.",
+  "task": "`fact(n)` fonksiyonunu kendini çağıracak ve 1·2·…·n döndürecek şekilde yaz.",
+  "needs": [
+   "Bu derste öğretileni kullan.",
+   "Bu derste öğretileni kullan."
+  ]
+ },
+ "stack": {
+  "title": "Yığınlar",
+  "body": "Yığında son giren ilk çıkar: `append` ekler, `pop` çıkarır. Parantezleri eşleştirmeye yarar.",
+  "task": "Yuvarlak parantezler dengeliyse `yes`, değilse `no` yazdır.",
+  "needs": [
+   "Bu derste öğretileni kullan."
+  ]
+ },
+ "primes": {
+  "title": "Asal sayılar",
+  "body": "Asal sayının 1 ve kendisinden başka böleni yoktur. `%` kalanı verir.",
+  "task": "2'den n'ye kadar tüm asal sayıları boşlukla ayırarak yazdır.",
+  "needs": [
+   "Bu derste öğretileni kullan."
+  ]
+ }
+}

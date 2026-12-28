@@ -1,0 +1,229 @@
+{
+ "hello": {
+  "title": "Zeg hallo",
+  "body": "Een programma is een lijst met instructies. De computer voert ze van boven naar beneden uit.\n\n`print()` toont tekst op het scherm. De tekst staat tussen aanhalingstekens:\n\n```\nprint(\"Hi there\")\n```\n\nTekst tussen aanhalingstekens heet een string.",
+  "task": "Pas het programma aan zodat het precies `Hello, Cronoff!` afdrukt.",
+  "hint": "Alleen de woorden tussen de aanhalingstekens hoeven te veranderen. Houd de hoofdletters en leestekens."
+ },
+ "variables": {
+  "title": "Variabelen",
+  "body": "Een variabele is een naam die een waarde bewaart. Je maakt er een met `=`:\n\n```\ncolor = \"blue\"\nlevel = 3\n```\n\nJe kunt `print()` meerdere dingen geven, gescheiden door komma's. Er komt een spatie tussen.",
+  "task": "Het programma moet `Ada is 36` afdrukken. Verbeter de waarde van `age`.",
+  "hint": "Verander de `0` na `age =` in `36`. Verander de print-regel niet.",
+  "needs": [
+   "Zet age op 36.",
+   "Druk de variabelen af, niet een uitgetypte zin."
+  ]
+ },
+ "math": {
+  "title": "Rekenen",
+  "body": "Python kan rekenen. De tekens zijn `+` optellen, `-` aftrekken, `*` vermenigvuldigen en `/` delen. Haakjes werken zoals op school.\n\n```\nprint(2 + 3 * 4)\n```\n\nDit drukt 14 af, omdat vermenigvuldigen voorgaat.",
+  "task": "Druk `a` keer `b`, plus 3, af. Gebruik de variabelen, niet het uitgerekende getal.",
+  "hint": "Schrijf `print(a * b + 3)` onder het commentaar.",
+  "needs": [
+   "Gebruik de variabelen, zoals a * b."
+  ],
+  "avoid": [
+   "Typ niet het antwoord 38. Laat Python het uitrekenen."
+  ]
+ },
+ "strings": {
+  "title": "Werken met tekst",
+  "body": "Strings hebben methoden: kleine hulpmiddelen die je met een punt aanroept.\n\n```\nword = \"cat\"\nprint(word.upper())\nprint(len(word))\n```\n\n`.upper()` maakt hoofdletters. `len()` telt de tekens.",
+  "task": "Druk `word` in hoofdletters af en daarna hoeveel letters het heeft. Twee regels.",
+  "hint": "Gebruik `word.upper()` voor de eerste regel en `len(word)` voor de tweede.",
+  "needs": [
+   "Gebruik .upper().",
+   "Gebruik len()."
+  ],
+  "avoidRaw": [
+   "Druk de waarden uit je code af, geen uitgetypte antwoorden.",
+   "Druk de waarden uit je code af, geen uitgetypte antwoorden."
+  ]
+ },
+ "input": {
+  "title": "De gebruiker iets vragen",
+  "body": "`input()` wacht tot iemand een regel typt en geeft die terug als string.\n\n```\nname = input()\nprint(\"Hi \" + name)\n```\n\nIn Cronoff typt de controle de regels voor je. Als je zelf op Uitvoeren drukt, gebruik dan het vak Invoer onder de editor.",
+  "task": "Lees een naam met `input()` en druk `Hello, NAME!` af.",
+  "hint": "Zet `input()` achter `name =`. De `+` plakt strings aan elkaar.",
+  "needs": [
+   "Gebruik input()."
+  ]
+ },
+ "if-else": {
+  "title": "Keuzes maken",
+  "body": "`if` voert code alleen uit als iets waar is. `elif` probeert een andere test. `else` draait als niets klopte. De regels erbinnen springen 4 spaties in.\n\n```\nif n > 10:\n    print(\"big\")\nelse:\n    print(\"small\")\n```\n\nVergelijkingen: `==` gelijk, `!=` niet gelijk, `<` `>` `<=` `>=`.",
+  "task": "Lees een getal. Druk `positive`, `negative` of `zero` af.",
+  "hint": "Je hebt `if`, `elif` en `else` nodig. Vergelijk met 0.",
+  "needs": [
+   "Gebruik if."
+  ]
+ },
+ "for-loop": {
+  "title": "Herhalen met for",
+  "body": "Een `for`-lus herhaalt code. `range(1, 4)` geeft 1, 2, 3 (het eindgetal telt niet mee).\n\n```\nfor i in range(1, 4):\n    print(i)\n```\n\nDe variabele `i` krijgt om de beurt elke waarde.",
+  "task": "Gebruik een `for`-lus om de getallen 1 tot en met 5 af te drukken, één per regel.",
+  "hint": "`range(1, 6)` stopt vóór 6.",
+  "needs": [
+   "Gebruik een for-lus.",
+   "Gebruik range()."
+  ],
+  "avoidRaw": [
+   "Druk de waarden uit je code af, geen uitgetypte antwoorden."
+  ]
+ },
+ "accumulate": {
+  "title": "Optellen",
+  "body": "Een lus kan een resultaat opbouwen. Begin met een totaal van 0 en tel er steeds iets bij op:\n\n```\ntotal = 0\nfor i in range(1, 4):\n    total = total + i\n```\n\nNa de lus is `total` gelijk aan 6.",
+  "task": "Lees `n`. Druk de som 1 + 2 + ... + n af.",
+  "hint": "Loop met `range(1, n + 1)` en tel steeds `i` op bij `total`.",
+  "needs": [
+   "Gebruik een lus."
+  ]
+ },
+ "while-loop": {
+  "title": "Herhalen met while",
+  "body": "`while` herhaalt zolang een test waar blijft. Verander iets binnen de lus, anders stopt hij nooit.\n\n```\nn = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\n```",
+  "task": "Lees `n`. Tel af van `n` naar 1, één getal per regel, en druk daarna `Liftoff!` af.",
+  "hint": "Druk `n` af en trek er 1 vanaf, zolang `n > 0`. Druk `Liftoff!` na de lus af, niet erin.",
+  "needs": [
+   "Gebruik een while-lus."
+  ]
+ },
+ "lists": {
+  "title": "Lijsten",
+  "body": "Een lijst bewaart meerdere waarden op volgorde. Tel vanaf 0. `-1` is de laatste.\n\n```\nitems = [\"a\", \"b\"]\nitems.append(\"c\")\nprint(items[0], len(items))\n```",
+  "task": "Voeg `\"cherry\"` toe aan `fruits`. Druk daarna af hoeveel vruchten er zijn, en druk de laatste af.",
+  "hint": "`fruits.append(\"cherry\")`, daarna `len(fruits)` en `fruits[-1]`.",
+  "needs": [
+   "Gebruik .append()."
+  ],
+  "avoidRaw": [
+   "Druk de waarden uit je code af, geen uitgetypte antwoorden.",
+   "Druk de waarden uit je code af, geen uitgetypte antwoorden."
+  ]
+ },
+ "list-max": {
+  "title": "Door een lijst lopen",
+  "body": "`for item in my_list:` bezoekt elke waarde. Onthoud de beste tot nu toe in een variabele.\n\n```\nbest = nums[0]\nfor x in nums:\n    if x > best:\n        best = x\n```",
+  "task": "Lees getallen op één regel. Druk de grootste af. Doe het met een lus, niet met `max()`.",
+  "hint": "Begin met `best = nums[0]`. Werk het bij als je iets groters ziet.",
+  "needs": [
+   "Gebruik een for-lus."
+  ],
+  "avoid": [
+   "Gebruik max() niet."
+  ]
+ },
+ "functions": {
+  "title": "Functies",
+  "body": "Een functie is een blok code met een naam. `def` maakt er een. `return` geeft een waarde terug.\n\n```\ndef double(x):\n    return x * 2\n\nprint(double(4))\n```",
+  "task": "Maak `square` af zodat het `x` keer zichzelf teruggeeft.",
+  "hint": "Vervang `pass` door `return x * x`.",
+  "needs": [
+   "Gebruik return."
+  ]
+ },
+ "parameters": {
+  "title": "Meer dan één parameter",
+  "body": "Een functie kan meerdere invoerwaarden krijgen, parameters genoemd. Scheid ze met komma's.\n\n```\ndef add(a, b):\n    return a + b\n```",
+  "task": "Maak `area` af zodat het de oppervlakte van een rechthoek teruggeeft (breedte keer hoogte).",
+  "hint": "`return width * height`",
+  "needs": [
+   "Gebruik return."
+  ]
+ },
+ "dicts": {
+  "title": "Woordenboeken",
+  "body": "Een dictionary bewaart paren: een sleutel en zijn waarde. Je zoekt een waarde op met de sleutel.\n\n```\nages = {\"Ann\": 31}\nprint(ages[\"Ann\"])\nprint(ages.get(\"Zed\", \"?\"))\n```\n\n`.get(key, other)` geeft `other` als de sleutel ontbreekt, in plaats van een fout.",
+  "task": "Lees een naam. Druk de leeftijd van die persoon uit `ages` af, of `unknown` als de naam er niet in staat.",
+  "hint": "`ages.get(name, \"unknown\")` doet het in één regel."
+ },
+ "split-join": {
+  "title": "Splitsen en samenvoegen",
+  "body": "`.split()` knipt een string in een lijst met woorden. `\"-\".join(words)` plakt een lijst weer aan elkaar met `-` tussen de woorden.\n\n```\nwords = \"a b c\".split()\nprint(\"-\".join(words))\n```",
+  "task": "Lees een zin. Druk af hoeveel woorden hij heeft en daarna de woorden verbonden met `-`.",
+  "hint": "Twee regels: `len(words)` en `\"-\".join(words)`.",
+  "needs": [
+   "Gebruik .split().",
+   "Gebruik .join()."
+  ]
+ },
+ "try-except": {
+  "title": "Fouten afhandelen",
+  "body": "Sommige dingen kunnen misgaan, zoals `int(\"abc\")`. `try` voert code uit en `except` vangt de fout op, zodat het programma doorgaat.\n\n```\ntry:\n    n = int(text)\nexcept ValueError:\n    print(\"oops\")\n```",
+  "task": "Lees een regel. Druk `number` af als het een geheel getal is, anders `not a number`.",
+  "hint": "Probeer `int(text)`. Geeft dat een `ValueError`, druk dan `not a number` af.",
+  "needs": [
+   "Gebruik try.",
+   "Gebruik except."
+  ]
+ },
+ "comprehension": {
+  "title": "List comprehensions",
+  "body": "Een list comprehension bouwt een lijst in één regel.\n\n```\ndoubles = [x * 2 for x in range(1, 4)]\nprint(doubles)\n```\n\nDit drukt `[2, 4, 6]` af.",
+  "task": "Lees `n`. Druk een lijst af met de kwadraten van 1 tot en met n, met een list comprehension.",
+  "hint": "`[i * i for i in range(1, n + 1)]`",
+  "needs": [
+   "Gebruik een list comprehension: [ ... for ... in ... ]."
+  ]
+ },
+ "classes": {
+  "title": "Klassen",
+  "body": "Een klasse is een bouwtekening voor objecten. `__init__` draait als je er een maakt. `self` is het object zelf.\n\n```\nclass Cat:\n    def __init__(self, name):\n        self.name = name\n\n    def hi(self):\n        print(self.name)\n```",
+  "task": "Maak `speak` af zodat het `NAME says woof!` afdrukt, met de naam van de hond.",
+  "hint": "Vervang `pass` door `print(self.name, \"says woof!\")`.",
+  "needs": [
+   "Gebruik self.name."
+  ]
+ },
+ "sets": {
+  "title": "Verzamelingen",
+  "body": "Een `set` bewaart elke waarde maar één keer.\n\n```\nlen(set([1, 1, 2]))  # 2\n```",
+  "task": "Lees een regel met woorden en druk af hoeveel verschillende woorden erin staan.",
+  "needs": [
+   "Gebruik wat deze les leert."
+  ]
+ },
+ "sorting": {
+  "title": "Sorteren",
+  "body": "`sorted(x)` geeft een nieuwe, gesorteerde lijst terug. `print(*x)` drukt de items af met spaties.",
+  "task": "Druk de getallen af van klein naar groot, gescheiden door spaties.",
+  "needs": [
+   "Gebruik wat deze les leert."
+  ]
+ },
+ "counting": {
+  "title": "Tellen",
+  "body": "Een dictionary kan tellen: `counts[c] = counts.get(c, 0) + 1`.",
+  "task": "Druk de letter af die het vaakst voorkomt (er is er precies één).",
+  "needs": [
+   "Gebruik wat deze les leert."
+  ]
+ },
+ "recursion": {
+  "title": "Recursie",
+  "body": "Een functie kan zichzelf aanroepen. Er is een geval nodig dat stopt.",
+  "task": "Schrijf `fact(n)` zo dat het zichzelf aanroept en 1·2·…·n teruggeeft.",
+  "needs": [
+   "Gebruik wat deze les leert.",
+   "Gebruik wat deze les leert."
+  ]
+ },
+ "stack": {
+  "title": "Stapels",
+  "body": "Bij een stapel gaat de laatste er als eerste uit: `append` voegt toe en `pop` haalt weg. Handig om haakjes te koppelen.",
+  "task": "Druk `yes` af als de ronde haakjes in balans zijn, anders `no`.",
+  "needs": [
+   "Gebruik wat deze les leert."
+  ]
+ },
+ "primes": {
+  "title": "Priemgetallen",
+  "body": "Een priemgetal heeft geen delers behalve 1 en zichzelf. `%` geeft de rest.",
+  "task": "Druk alle priemgetallen van 2 tot en met n af, gescheiden door spaties.",
+  "needs": [
+   "Gebruik wat deze les leert."
+  ]
+ }
+}

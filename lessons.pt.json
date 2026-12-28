@@ -1,0 +1,229 @@
+{
+ "hello": {
+  "title": "Diga olá",
+  "body": "Um programa é uma lista de instruções. O computador as executa de cima para baixo.\n\n`print()` mostra texto na tela. O texto vai entre aspas:\n\n```\nprint(\"Hi there\")\n```\n\nTexto entre aspas se chama string.",
+  "task": "Altere o programa para que ele imprima exatamente `Hello, Cronoff!`",
+  "hint": "Só as palavras dentro das aspas precisam mudar. Mantenha as maiúsculas e a pontuação."
+ },
+ "variables": {
+  "title": "Variáveis",
+  "body": "Uma variável é um nome que guarda um valor. Você cria uma com `=`:\n\n```\ncolor = \"blue\"\nlevel = 3\n```\n\nVocê pode passar várias coisas ao `print()`, separadas por vírgulas. Ele coloca um espaço entre elas.",
+  "task": "O programa deve imprimir `Ada is 36`. Corrija o valor de `age`.",
+  "hint": "Troque o `0` depois de `age =` por `36`. Não altere a linha do print.",
+  "needs": [
+   "Defina age como 36.",
+   "Imprima as variáveis, não uma frase digitada."
+  ]
+ },
+ "math": {
+  "title": "Fazendo contas",
+  "body": "Python sabe calcular. Os sinais são `+` somar, `-` subtrair, `*` multiplicar e `/` dividir. Os parênteses funcionam como na escola.\n\n```\nprint(2 + 3 * 4)\n```\n\nIsso imprime 14, porque a multiplicação vem primeiro.",
+  "task": "Imprima `a` vezes `b`, mais 3. Use as variáveis, não o número pronto.",
+  "hint": "Escreva `print(a * b + 3)` abaixo do comentário.",
+  "needs": [
+   "Use as variáveis, como a * b."
+  ],
+  "avoid": [
+   "Não digite a resposta 38. Deixe o Python calculá-la."
+  ]
+ },
+ "strings": {
+  "title": "Trabalhando com texto",
+  "body": "Strings têm métodos: pequenas ferramentas que você chama com um ponto.\n\n```\nword = \"cat\"\nprint(word.upper())\nprint(len(word))\n```\n\n`.upper()` deixa em maiúsculas. `len()` conta os caracteres.",
+  "task": "Imprima `word` em maiúsculas e depois quantas letras ela tem. Duas linhas.",
+  "hint": "Use `word.upper()` na primeira linha e `len(word)` na segunda.",
+  "needs": [
+   "Use .upper().",
+   "Use len()."
+  ],
+  "avoidRaw": [
+   "Imprima os valores a partir do seu código, não respostas digitadas.",
+   "Imprima os valores a partir do seu código, não respostas digitadas."
+  ]
+ },
+ "input": {
+  "title": "Perguntando ao usuário",
+  "body": "`input()` espera a pessoa digitar uma linha e a devolve como string.\n\n```\nname = input()\nprint(\"Hi \" + name)\n```\n\nNo Cronoff, o corretor digita as linhas por você. Quando você mesmo apertar Executar, use a caixa Entrada abaixo do editor.",
+  "task": "Leia um nome com `input()` e imprima `Hello, NAME!`.",
+  "hint": "Coloque `input()` depois de `name =`. O `+` junta strings.",
+  "needs": [
+   "Use input()."
+  ]
+ },
+ "if-else": {
+  "title": "Tomando decisões",
+  "body": "`if` executa o código só quando algo é verdadeiro. `elif` testa outra condição. `else` roda quando nenhuma deu certo. As linhas de dentro são recuadas com 4 espaços.\n\n```\nif n > 10:\n    print(\"big\")\nelse:\n    print(\"small\")\n```\n\nComparações: `==` igual, `!=` diferente, `<` `>` `<=` `>=`.",
+  "task": "Leia um número. Imprima `positive`, `negative` ou `zero`.",
+  "hint": "Você precisa de `if`, `elif` e `else`. Compare com 0.",
+  "needs": [
+   "Use if."
+  ]
+ },
+ "for-loop": {
+  "title": "Repetindo com for",
+  "body": "Um laço `for` repete código. `range(1, 4)` gera 1, 2, 3 (o número final não entra).\n\n```\nfor i in range(1, 4):\n    print(i)\n```\n\nA variável `i` recebe cada valor, um de cada vez.",
+  "task": "Use um laço `for` para imprimir os números de 1 a 5, um por linha.",
+  "hint": "`range(1, 6)` para antes do 6.",
+  "needs": [
+   "Use um laço for.",
+   "Use range()."
+  ],
+  "avoidRaw": [
+   "Imprima os valores a partir do seu código, não respostas digitadas."
+  ]
+ },
+ "accumulate": {
+  "title": "Somando valores",
+  "body": "Um laço pode montar um resultado. Comece um total em 0 e some a ele a cada volta:\n\n```\ntotal = 0\nfor i in range(1, 4):\n    total = total + i\n```\n\nDepois do laço, `total` é 6.",
+  "task": "Leia `n`. Imprima a soma 1 + 2 + ... + n.",
+  "hint": "Faça o laço com `range(1, n + 1)` e some `i` a `total` a cada volta.",
+  "needs": [
+   "Use um laço."
+  ]
+ },
+ "while-loop": {
+  "title": "Repetindo com while",
+  "body": "`while` repete enquanto uma condição for verdadeira. Mude algo dentro do laço, senão ele nunca termina.\n\n```\nn = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\n```",
+  "task": "Leia `n`. Faça a contagem regressiva de `n` até 1, um número por linha, e depois imprima `Liftoff!`.",
+  "hint": "Imprima `n` e subtraia 1, enquanto `n > 0`. Imprima `Liftoff!` depois do laço, não dentro dele.",
+  "needs": [
+   "Use um laço while."
+  ]
+ },
+ "lists": {
+  "title": "Listas",
+  "body": "Uma lista guarda vários valores em ordem. A contagem começa em 0. `-1` é o último.\n\n```\nitems = [\"a\", \"b\"]\nitems.append(\"c\")\nprint(items[0], len(items))\n```",
+  "task": "Adicione `\"cherry\"` a `fruits`. Depois imprima quantas frutas há e imprima a última.",
+  "hint": "`fruits.append(\"cherry\")`, depois `len(fruits)` e `fruits[-1]`.",
+  "needs": [
+   "Use .append()."
+  ],
+  "avoidRaw": [
+   "Imprima os valores a partir do seu código, não respostas digitadas.",
+   "Imprima os valores a partir do seu código, não respostas digitadas."
+  ]
+ },
+ "list-max": {
+  "title": "Percorrendo uma lista",
+  "body": "`for item in my_list:` visita cada valor. Guarde em uma variável o melhor até agora.\n\n```\nbest = nums[0]\nfor x in nums:\n    if x > best:\n        best = x\n```",
+  "task": "Leia números em uma linha. Imprima o maior. Faça com um laço, não com `max()`.",
+  "hint": "Comece com `best = nums[0]`. Atualize quando encontrar algo maior.",
+  "needs": [
+   "Use um laço for."
+  ],
+  "avoid": [
+   "Não use max()."
+  ]
+ },
+ "functions": {
+  "title": "Funções",
+  "body": "Uma função é um bloco de código com nome. `def` cria uma. `return` devolve um valor.\n\n```\ndef double(x):\n    return x * 2\n\nprint(double(4))\n```",
+  "task": "Complete `square` para que ela retorne `x` vezes ele mesmo.",
+  "hint": "Troque `pass` por `return x * x`.",
+  "needs": [
+   "Use return."
+  ]
+ },
+ "parameters": {
+  "title": "Mais de um parâmetro",
+  "body": "Uma função pode receber várias entradas, chamadas parâmetros. Separe-as com vírgulas.\n\n```\ndef add(a, b):\n    return a + b\n```",
+  "task": "Complete `area` para que ela retorne a área de um retângulo (largura vezes altura).",
+  "hint": "`return width * height`",
+  "needs": [
+   "Use return."
+  ]
+ },
+ "dicts": {
+  "title": "Dicionários",
+  "body": "Um dicionário guarda pares: uma chave e seu valor. Você busca um valor pela chave.\n\n```\nages = {\"Ann\": 31}\nprint(ages[\"Ann\"])\nprint(ages.get(\"Zed\", \"?\"))\n```\n\n`.get(key, other)` devolve `other` quando a chave não existe, em vez de um erro.",
+  "task": "Leia um nome. Imprima a idade dessa pessoa a partir de `ages`, ou `unknown` se o nome não estiver lá.",
+  "hint": "`ages.get(name, \"unknown\")` faz isso em uma linha."
+ },
+ "split-join": {
+  "title": "Dividindo e juntando",
+  "body": "`.split()` corta uma string em uma lista de palavras. `\"-\".join(words)` cola a lista de volta com `-` entre as palavras.\n\n```\nwords = \"a b c\".split()\nprint(\"-\".join(words))\n```",
+  "task": "Leia uma frase. Imprima quantas palavras ela tem e depois as palavras unidas com `-`.",
+  "hint": "Duas linhas: `len(words)` e `\"-\".join(words)`.",
+  "needs": [
+   "Use .split().",
+   "Use .join()."
+  ]
+ },
+ "try-except": {
+  "title": "Tratando erros",
+  "body": "Algumas coisas podem falhar, como `int(\"abc\")`. `try` executa o código e `except` captura o erro para o programa continuar.\n\n```\ntry:\n    n = int(text)\nexcept ValueError:\n    print(\"oops\")\n```",
+  "task": "Leia uma linha. Imprima `number` se for um número inteiro, senão `not a number`.",
+  "hint": "Tente `int(text)`. Se der `ValueError`, imprima `not a number`.",
+  "needs": [
+   "Use try.",
+   "Use except."
+  ]
+ },
+ "comprehension": {
+  "title": "Compreensões de lista",
+  "body": "Uma compreensão de lista cria uma lista em uma linha.\n\n```\ndoubles = [x * 2 for x in range(1, 4)]\nprint(doubles)\n```\n\nIsso imprime `[2, 4, 6]`.",
+  "task": "Leia `n`. Imprima uma lista com os quadrados de 1 a n, usando uma compreensão de lista.",
+  "hint": "`[i * i for i in range(1, n + 1)]`",
+  "needs": [
+   "Use uma compreensão de lista: [ ... for ... in ... ]."
+  ]
+ },
+ "classes": {
+  "title": "Classes",
+  "body": "Uma classe é um molde para objetos. `__init__` roda quando você cria um. `self` é o próprio objeto.\n\n```\nclass Cat:\n    def __init__(self, name):\n        self.name = name\n\n    def hi(self):\n        print(self.name)\n```",
+  "task": "Complete `speak` para que imprima `NAME says woof!`, usando o nome do cachorro.",
+  "hint": "Troque `pass` por `print(self.name, \"says woof!\")`.",
+  "needs": [
+   "Use self.name."
+  ]
+ },
+ "sets": {
+  "title": "Conjuntos",
+  "body": "Um `set` guarda cada valor só uma vez.\n\n```\nlen(set([1, 1, 2]))  # 2\n```",
+  "task": "Leia uma linha de palavras e imprima quantas palavras diferentes há.",
+  "needs": [
+   "Use o que esta lição ensina."
+  ]
+ },
+ "sorting": {
+  "title": "Ordenação",
+  "body": "`sorted(x)` retorna uma nova lista em ordem. `print(*x)` imprime os itens separados por espaços.",
+  "task": "Imprima os números do menor para o maior, separados por espaços.",
+  "needs": [
+   "Use o que esta lição ensina."
+  ]
+ },
+ "counting": {
+  "title": "Contagem",
+  "body": "Um dicionário pode contar: `counts[c] = counts.get(c, 0) + 1`.",
+  "task": "Imprima a letra que aparece mais vezes (há exatamente uma).",
+  "needs": [
+   "Use o que esta lição ensina."
+  ]
+ },
+ "recursion": {
+  "title": "Recursão",
+  "body": "Uma função pode chamar a si mesma. Ela precisa de um caso que pare.",
+  "task": "Escreva `fact(n)` de modo que chame a si mesma e retorne 1·2·…·n.",
+  "needs": [
+   "Use o que esta lição ensina.",
+   "Use o que esta lição ensina."
+  ]
+ },
+ "stack": {
+  "title": "Pilhas",
+  "body": "Numa pilha, o último a entrar é o primeiro a sair: `append` adiciona e `pop` remove. Ajuda a parear parênteses.",
+  "task": "Imprima `yes` se os parênteses estiverem balanceados, senão `no`.",
+  "needs": [
+   "Use o que esta lição ensina."
+  ]
+ },
+ "primes": {
+  "title": "Números primos",
+  "body": "Um número primo não tem divisor além de 1 e dele mesmo. `%` dá o resto.",
+  "task": "Imprima todos os primos de 2 até n, separados por espaços.",
+  "needs": [
+   "Use o que esta lição ensina."
+  ]
+ }
+}

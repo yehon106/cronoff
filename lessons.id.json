@@ -1,0 +1,229 @@
+{
+ "hello": {
+  "title": "Ucapkan halo",
+  "body": "Program adalah daftar perintah. Komputer menjalankannya dari atas ke bawah.\n\n`print()` menampilkan teks di layar. Teksnya ditulis di dalam tanda kutip:\n\n```\nprint(\"Hi there\")\n```\n\nTeks dalam tanda kutip disebut string.",
+  "task": "Ubah program agar mencetak persis `Hello, Cronoff!`",
+  "hint": "Hanya kata-kata di dalam tanda kutip yang perlu diubah. Pertahankan huruf besar dan tanda bacanya."
+ },
+ "variables": {
+  "title": "Variabel",
+  "body": "Variabel adalah nama yang menyimpan nilai. Buat dengan `=`:\n\n```\ncolor = \"blue\"\nlevel = 3\n```\n\nKamu bisa memberi `print()` beberapa hal, dipisahkan koma. Ia menaruh spasi di antaranya.",
+  "task": "Program harus mencetak `Ada is 36`. Perbaiki nilai `age`.",
+  "hint": "Ganti `0` setelah `age =` menjadi `36`. Jangan ubah baris print.",
+  "needs": [
+   "Atur age menjadi 36.",
+   "Cetak variabelnya, bukan kalimat yang diketik langsung."
+  ]
+ },
+ "math": {
+  "title": "Berhitung",
+  "body": "Python bisa berhitung. Tandanya `+` tambah, `-` kurang, `*` kali, dan `/` bagi. Tanda kurung bekerja seperti di sekolah.\n\n```\nprint(2 + 3 * 4)\n```\n\nIni mencetak 14, karena perkalian didahulukan.",
+  "task": "Cetak `a` kali `b`, ditambah 3. Pakai variabel, bukan angka jadinya.",
+  "hint": "Tulis `print(a * b + 3)` di bawah komentar.",
+  "needs": [
+   "Pakai variabel, misalnya a * b."
+  ],
+  "avoid": [
+   "Jangan ketik jawaban 38. Biarkan Python menghitungnya."
+  ]
+ },
+ "strings": {
+  "title": "Mengolah teks",
+  "body": "String punya method: alat kecil yang dipanggil dengan titik.\n\n```\nword = \"cat\"\nprint(word.upper())\nprint(len(word))\n```\n\n`.upper()` membuat huruf besar. `len()` menghitung karakter.",
+  "task": "Cetak `word` dalam huruf besar, lalu cetak jumlah hurufnya. Dua baris.",
+  "hint": "Pakai `word.upper()` untuk baris pertama dan `len(word)` untuk baris kedua.",
+  "needs": [
+   "Pakai .upper().",
+   "Pakai len()."
+  ],
+  "avoidRaw": [
+   "Cetak nilai dari kodemu, bukan jawaban yang diketik langsung.",
+   "Cetak nilai dari kodemu, bukan jawaban yang diketik langsung."
+  ]
+ },
+ "input": {
+  "title": "Bertanya ke pengguna",
+  "body": "`input()` menunggu orang mengetik satu baris lalu mengembalikannya sebagai string.\n\n```\nname = input()\nprint(\"Hi \" + name)\n```\n\nDi Cronoff, pemeriksa mengetikkan barisnya untukmu. Saat kamu sendiri menekan Jalankan, pakai kotak Masukan di bawah editor.",
+  "task": "Baca nama dengan `input()` lalu cetak `Hello, NAME!`.",
+  "hint": "Taruh `input()` setelah `name =`. Tanda `+` menyambung string.",
+  "needs": [
+   "Pakai input()."
+  ]
+ },
+ "if-else": {
+  "title": "Membuat keputusan",
+  "body": "`if` menjalankan kode hanya jika sesuatu benar. `elif` mencoba syarat lain. `else` berjalan jika tidak ada yang cocok. Baris di dalamnya menjorok 4 spasi.\n\n```\nif n > 10:\n    print(\"big\")\nelse:\n    print(\"small\")\n```\n\nPerbandingan: `==` sama, `!=` tidak sama, `<` `>` `<=` `>=`.",
+  "task": "Baca sebuah angka. Cetak `positive`, `negative`, atau `zero`.",
+  "hint": "Kamu perlu `if`, `elif`, dan `else`. Bandingkan dengan 0.",
+  "needs": [
+   "Pakai if."
+  ]
+ },
+ "for-loop": {
+  "title": "Mengulang dengan for",
+  "body": "Perulangan `for` mengulang kode. `range(1, 4)` memberi 1, 2, 3 (angka akhir tidak ikut).\n\n```\nfor i in range(1, 4):\n    print(i)\n```\n\nVariabel `i` mengambil tiap nilai secara bergiliran.",
+  "task": "Pakai perulangan `for` untuk mencetak angka 1 sampai 5, satu per baris.",
+  "hint": "`range(1, 6)` berhenti sebelum 6.",
+  "needs": [
+   "Pakai perulangan for.",
+   "Pakai range()."
+  ],
+  "avoidRaw": [
+   "Cetak nilai dari kodemu, bukan jawaban yang diketik langsung."
+  ]
+ },
+ "accumulate": {
+  "title": "Menjumlahkan",
+  "body": "Perulangan bisa menyusun hasil. Mulai total dari 0 dan tambahkan setiap kali:\n\n```\ntotal = 0\nfor i in range(1, 4):\n    total = total + i\n```\n\nSetelah perulangan, `total` bernilai 6.",
+  "task": "Baca `n`. Cetak jumlah 1 + 2 + ... + n.",
+  "hint": "Ulangi dengan `range(1, n + 1)`, dan tambahkan `i` ke `total` setiap kali.",
+  "needs": [
+   "Pakai perulangan."
+  ]
+ },
+ "while-loop": {
+  "title": "Mengulang dengan while",
+  "body": "`while` mengulang selama syaratnya benar. Ubah sesuatu di dalam perulangan, kalau tidak ia tak akan berhenti.\n\n```\nn = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\n```",
+  "task": "Baca `n`. Hitung mundur dari `n` ke 1, satu angka per baris, lalu cetak `Liftoff!`.",
+  "hint": "Cetak `n`, lalu kurangi 1, selama `n > 0`. Cetak `Liftoff!` setelah perulangan, bukan di dalamnya.",
+  "needs": [
+   "Pakai perulangan while."
+  ]
+ },
+ "lists": {
+  "title": "List",
+  "body": "List menyimpan banyak nilai secara berurutan. Hitungan mulai dari 0. `-1` adalah yang terakhir.\n\n```\nitems = [\"a\", \"b\"]\nitems.append(\"c\")\nprint(items[0], len(items))\n```",
+  "task": "Tambahkan `\"cherry\"` ke `fruits`. Lalu cetak ada berapa buah, dan cetak yang terakhir.",
+  "hint": "`fruits.append(\"cherry\")`, lalu `len(fruits)` dan `fruits[-1]`.",
+  "needs": [
+   "Pakai .append()."
+  ],
+  "avoidRaw": [
+   "Cetak nilai dari kodemu, bukan jawaban yang diketik langsung.",
+   "Cetak nilai dari kodemu, bukan jawaban yang diketik langsung."
+  ]
+ },
+ "list-max": {
+  "title": "Menelusuri list",
+  "body": "`for item in my_list:` mengunjungi setiap nilai. Ingat yang terbaik sejauh ini dalam variabel.\n\n```\nbest = nums[0]\nfor x in nums:\n    if x > best:\n        best = x\n```",
+  "task": "Baca angka-angka dalam satu baris. Cetak yang terbesar. Lakukan dengan perulangan, bukan `max()`.",
+  "hint": "Mulai dengan `best = nums[0]`. Perbarui saat menemukan yang lebih besar.",
+  "needs": [
+   "Pakai perulangan for."
+  ],
+  "avoid": [
+   "Jangan pakai max()."
+  ]
+ },
+ "functions": {
+  "title": "Fungsi",
+  "body": "Fungsi adalah blok kode yang diberi nama. `def` membuatnya. `return` mengirim nilai kembali.\n\n```\ndef double(x):\n    return x * 2\n\nprint(double(4))\n```",
+  "task": "Lengkapi `square` agar mengembalikan `x` dikali dirinya sendiri.",
+  "hint": "Ganti `pass` dengan `return x * x`.",
+  "needs": [
+   "Pakai return."
+  ]
+ },
+ "parameters": {
+  "title": "Lebih dari satu parameter",
+  "body": "Fungsi bisa menerima beberapa masukan, disebut parameter. Pisahkan dengan koma.\n\n```\ndef add(a, b):\n    return a + b\n```",
+  "task": "Lengkapi `area` agar mengembalikan luas persegi panjang (lebar kali tinggi).",
+  "hint": "`return width * height`",
+  "needs": [
+   "Pakai return."
+  ]
+ },
+ "dicts": {
+  "title": "Dictionary",
+  "body": "Dictionary menyimpan pasangan: kunci dan nilainya. Cari nilai lewat kuncinya.\n\n```\nages = {\"Ann\": 31}\nprint(ages[\"Ann\"])\nprint(ages.get(\"Zed\", \"?\"))\n```\n\n`.get(key, other)` memberi `other` saat kunci tidak ada, bukan galat.",
+  "task": "Baca sebuah nama. Cetak umur orang itu dari `ages`, atau `unknown` jika namanya tidak ada.",
+  "hint": "`ages.get(name, \"unknown\")` melakukannya dalam satu baris."
+ },
+ "split-join": {
+  "title": "Memecah dan menggabung",
+  "body": "`.split()` memotong string menjadi list kata. `\"-\".join(words)` menyambung list kembali dengan `-` di antara kata.\n\n```\nwords = \"a b c\".split()\nprint(\"-\".join(words))\n```",
+  "task": "Baca sebuah kalimat. Cetak jumlah katanya, lalu kata-katanya yang digabung dengan `-`.",
+  "hint": "Dua baris: `len(words)` dan `\"-\".join(words)`.",
+  "needs": [
+   "Pakai .split().",
+   "Pakai .join()."
+  ]
+ },
+ "try-except": {
+  "title": "Menangani galat",
+  "body": "Ada hal yang bisa gagal, seperti `int(\"abc\")`. `try` menjalankan kode, dan `except` menangkap galatnya agar program tetap berjalan.\n\n```\ntry:\n    n = int(text)\nexcept ValueError:\n    print(\"oops\")\n```",
+  "task": "Baca satu baris. Cetak `number` jika itu bilangan bulat, jika tidak `not a number`.",
+  "hint": "Coba `int(text)`. Jika muncul `ValueError`, cetak `not a number`.",
+  "needs": [
+   "Pakai try.",
+   "Pakai except."
+  ]
+ },
+ "comprehension": {
+  "title": "List comprehension",
+  "body": "List comprehension menyusun list dalam satu baris.\n\n```\ndoubles = [x * 2 for x in range(1, 4)]\nprint(doubles)\n```\n\nIni mencetak `[2, 4, 6]`.",
+  "task": "Baca `n`. Cetak list kuadrat dari 1 sampai n dengan list comprehension.",
+  "hint": "`[i * i for i in range(1, n + 1)]`",
+  "needs": [
+   "Pakai list comprehension: [ ... for ... in ... ]."
+  ]
+ },
+ "classes": {
+  "title": "Class",
+  "body": "Class adalah cetakan untuk objek. `__init__` berjalan saat kamu membuatnya. `self` adalah objek itu sendiri.\n\n```\nclass Cat:\n    def __init__(self, name):\n        self.name = name\n\n    def hi(self):\n        print(self.name)\n```",
+  "task": "Lengkapi `speak` agar mencetak `NAME says woof!` memakai nama anjingnya.",
+  "hint": "Ganti `pass` dengan `print(self.name, \"says woof!\")`.",
+  "needs": [
+   "Pakai self.name."
+  ]
+ },
+ "sets": {
+  "title": "Set",
+  "body": "`set` menyimpan tiap nilai hanya sekali.\n\n```\nlen(set([1, 1, 2]))  # 2\n```",
+  "task": "Baca satu baris kata dan cetak ada berapa kata yang berbeda.",
+  "needs": [
+   "Pakai yang diajarkan pelajaran ini."
+  ]
+ },
+ "sorting": {
+  "title": "Mengurutkan",
+  "body": "`sorted(x)` mengembalikan list baru yang terurut. `print(*x)` mencetak isinya dengan spasi.",
+  "task": "Cetak angka dari yang terkecil ke terbesar, dipisahkan spasi.",
+  "needs": [
+   "Pakai yang diajarkan pelajaran ini."
+  ]
+ },
+ "counting": {
+  "title": "Menghitung",
+  "body": "Dictionary bisa menghitung: `counts[c] = counts.get(c, 0) + 1`.",
+  "task": "Cetak huruf yang paling sering muncul (hanya ada satu).",
+  "needs": [
+   "Pakai yang diajarkan pelajaran ini."
+  ]
+ },
+ "recursion": {
+  "title": "Rekursi",
+  "body": "Fungsi bisa memanggil dirinya sendiri. Ia perlu kasus yang menghentikannya.",
+  "task": "Tulis `fact(n)` agar memanggil dirinya sendiri dan mengembalikan 1·2·…·n.",
+  "needs": [
+   "Pakai yang diajarkan pelajaran ini.",
+   "Pakai yang diajarkan pelajaran ini."
+  ]
+ },
+ "stack": {
+  "title": "Stack",
+  "body": "Stack itu masuk terakhir, keluar pertama: `append` menambah dan `pop` mengambil. Berguna untuk memasangkan kurung.",
+  "task": "Cetak `yes` jika tanda kurungnya seimbang, jika tidak `no`.",
+  "needs": [
+   "Pakai yang diajarkan pelajaran ini."
+  ]
+ },
+ "primes": {
+  "title": "Bilangan prima",
+  "body": "Bilangan prima tidak punya pembagi selain 1 dan dirinya sendiri. `%` memberi sisa bagi.",
+  "task": "Cetak semua bilangan prima dari 2 sampai n, dipisahkan spasi.",
+  "needs": [
+   "Pakai yang diajarkan pelajaran ini."
+  ]
+ }
+}

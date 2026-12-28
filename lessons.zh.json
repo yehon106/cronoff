@@ -1,0 +1,229 @@
+{
+ "hello": {
+  "title": "打个招呼",
+  "body": "程序是一串指令。计算机从上到下依次执行它们。\n\n`print()` 在屏幕上显示文字。文字要放在引号里：\n\n```\nprint(\"Hi there\")\n```\n\n引号里的文字叫做字符串。",
+  "task": "修改程序，让它准确输出 `Hello, Cronoff!`",
+  "hint": "只需要改引号里的文字。保留大写字母和标点。"
+ },
+ "variables": {
+  "title": "变量",
+  "body": "变量是保存一个值的名字。用 `=` 创建：\n\n```\ncolor = \"blue\"\nlevel = 3\n```\n\n你可以给 `print()` 传入多个内容，用逗号分隔。它会在中间加一个空格。",
+  "task": "程序应该输出 `Ada is 36`。改正 `age` 的值。",
+  "hint": "把 `age =` 后面的 `0` 改成 `36`。不要改 print 那一行。",
+  "needs": [
+   "把 age 设为 36。",
+   "要打印变量，而不是手打的句子。"
+  ]
+ },
+ "math": {
+  "title": "做算术",
+  "body": "Python 会计算。符号有 `+` 加、`-` 减、`*` 乘和 `/` 除。括号的用法和学校里一样。\n\n```\nprint(2 + 3 * 4)\n```\n\n它输出 14，因为先算乘法。",
+  "task": "输出 `a` 乘以 `b` 再加 3。要使用变量，不要直接写结果。",
+  "hint": "在注释下面写 `print(a * b + 3)`。",
+  "needs": [
+   "使用变量，例如 a * b。"
+  ],
+  "avoid": [
+   "不要直接打出答案 38。让 Python 来算。"
+  ]
+ },
+ "strings": {
+  "title": "处理文字",
+  "body": "字符串有方法：用点号调用的小工具。\n\n```\nword = \"cat\"\nprint(word.upper())\nprint(len(word))\n```\n\n`.upper()` 转成大写。`len()` 统计字符个数。",
+  "task": "先把 `word` 用大写字母输出，再输出它有几个字母。共两行。",
+  "hint": "第一行用 `word.upper()`，第二行用 `len(word)`。",
+  "needs": [
+   "请使用 .upper()。",
+   "请使用 len()。"
+  ],
+  "avoidRaw": [
+   "请从代码里输出值，不要手打答案。",
+   "请从代码里输出值，不要手打答案。"
+  ]
+ },
+ "input": {
+  "title": "向用户提问",
+  "body": "`input()` 等待用户输入一行，并把它作为字符串返回。\n\n```\nname = input()\nprint(\"Hi \" + name)\n```\n\n在 Cronoff 中，检查器会替你输入。当你自己点“运行”时，请使用编辑器下方的“输入”框。",
+  "task": "用 `input()` 读取一个名字，然后输出 `Hello, NAME!`。",
+  "hint": "把 `input()` 放在 `name =` 后面。`+` 用来拼接字符串。",
+  "needs": [
+   "请使用 input()。"
+  ]
+ },
+ "if-else": {
+  "title": "做判断",
+  "body": "`if` 只在条件为真时运行代码。`elif` 再试另一个条件。前面都不符合时运行 `else`。里面的行要缩进 4 个空格。\n\n```\nif n > 10:\n    print(\"big\")\nelse:\n    print(\"small\")\n```\n\n比较运算：`==` 等于，`!=` 不等于，`<` `>` `<=` `>=`。",
+  "task": "读取一个数字。输出 `positive`、`negative` 或 `zero`。",
+  "hint": "你需要 `if`、`elif` 和 `else`。和 0 比较。",
+  "needs": [
+   "请使用 if。"
+  ]
+ },
+ "for-loop": {
+  "title": "用 for 重复",
+  "body": "`for` 循环会重复执行代码。`range(1, 4)` 给出 1、2、3（不包括结束数字）。\n\n```\nfor i in range(1, 4):\n    print(i)\n```\n\n变量 `i` 依次取每个值。",
+  "task": "用 `for` 循环输出数字 1 到 5，每行一个。",
+  "hint": "`range(1, 6)` 在 6 之前停止。",
+  "needs": [
+   "请使用 for 循环。",
+   "请使用 range()。"
+  ],
+  "avoidRaw": [
+   "请从代码里输出值，不要手打答案。"
+  ]
+ },
+ "accumulate": {
+  "title": "累加",
+  "body": "循环可以逐步得出结果。让总和从 0 开始，每次往上加：\n\n```\ntotal = 0\nfor i in range(1, 4):\n    total = total + i\n```\n\n循环结束后，`total` 是 6。",
+  "task": "读取 `n`。输出 1 + 2 + ... + n 的和。",
+  "hint": "用 `range(1, n + 1)` 循环，每次把 `i` 加到 `total` 上。",
+  "needs": [
+   "请使用循环。"
+  ]
+ },
+ "while-loop": {
+  "title": "用 while 重复",
+  "body": "只要条件为真，`while` 就一直重复。要在循环里改变点什么，否则它永远不会结束。\n\n```\nn = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\n```",
+  "task": "读取 `n`。从 `n` 倒数到 1，每行一个数字，然后输出 `Liftoff!`。",
+  "hint": "当 `n > 0` 时，输出 `n`，再减 1。`Liftoff!` 要在循环之后输出，不要放在循环里。",
+  "needs": [
+   "请使用 while 循环。"
+  ]
+ },
+ "lists": {
+  "title": "列表",
+  "body": "列表按顺序保存多个值。从 0 开始计数。`-1` 是最后一个。\n\n```\nitems = [\"a\", \"b\"]\nitems.append(\"c\")\nprint(items[0], len(items))\n```",
+  "task": "把 `\"cherry\"` 添加到 `fruits`。然后输出水果的数量，再输出最后一个。",
+  "hint": "先 `fruits.append(\"cherry\")`，再用 `len(fruits)` 和 `fruits[-1]`。",
+  "needs": [
+   "请使用 .append()。"
+  ],
+  "avoidRaw": [
+   "请从代码里输出值，不要手打答案。",
+   "请从代码里输出值，不要手打答案。"
+  ]
+ },
+ "list-max": {
+  "title": "遍历列表",
+  "body": "`for item in my_list:` 会访问每个值。用变量记住目前最好的那个。\n\n```\nbest = nums[0]\nfor x in nums:\n    if x > best:\n        best = x\n```",
+  "task": "从一行读取多个数字。输出最大的一个。要用循环，不要用 `max()`。",
+  "hint": "从 `best = nums[0]` 开始。看到更大的就更新它。",
+  "needs": [
+   "请使用 for 循环。"
+  ],
+  "avoid": [
+   "不要使用 max()。"
+  ]
+ },
+ "functions": {
+  "title": "函数",
+  "body": "函数是有名字的代码块。`def` 用来定义函数。`return` 把值返回。\n\n```\ndef double(x):\n    return x * 2\n\nprint(double(4))\n```",
+  "task": "补全 `square`，让它返回 `x` 乘以自身。",
+  "hint": "把 `pass` 换成 `return x * x`。",
+  "needs": [
+   "请使用 return。"
+  ]
+ },
+ "parameters": {
+  "title": "多个参数",
+  "body": "函数可以接收多个输入，叫做参数。用逗号分隔。\n\n```\ndef add(a, b):\n    return a + b\n```",
+  "task": "补全 `area`，让它返回长方形的面积（宽乘高）。",
+  "hint": "`return width * height`",
+  "needs": [
+   "请使用 return。"
+  ]
+ },
+ "dicts": {
+  "title": "字典",
+  "body": "字典保存成对的数据：键和它的值。通过键来查值。\n\n```\nages = {\"Ann\": 31}\nprint(ages[\"Ann\"])\nprint(ages.get(\"Zed\", \"?\"))\n```\n\n当键不存在时，`.get(key, other)` 返回 `other`，而不会报错。",
+  "task": "读取一个名字。从 `ages` 中输出这个人的年龄；如果没有这个名字，输出 `unknown`。",
+  "hint": "`ages.get(name, \"unknown\")` 一行就能完成。"
+ },
+ "split-join": {
+  "title": "拆分与拼接",
+  "body": "`.split()` 把字符串切成单词列表。`\"-\".join(words)` 用 `-` 把列表里的单词重新连起来。\n\n```\nwords = \"a b c\".split()\nprint(\"-\".join(words))\n```",
+  "task": "读取一个句子。先输出单词个数，再输出用 `-` 连接的单词。",
+  "hint": "两行：`len(words)` 和 `\"-\".join(words)`。",
+  "needs": [
+   "请使用 .split()。",
+   "请使用 .join()。"
+  ]
+ },
+ "try-except": {
+  "title": "处理错误",
+  "body": "有些操作可能失败，例如 `int(\"abc\")`。`try` 运行代码，`except` 捕获错误，让程序继续运行。\n\n```\ntry:\n    n = int(text)\nexcept ValueError:\n    print(\"oops\")\n```",
+  "task": "读取一行。如果是整数就输出 `number`，否则输出 `not a number`。",
+  "hint": "尝试 `int(text)`。如果它引发 `ValueError`，就输出 `not a number`。",
+  "needs": [
+   "请使用 try。",
+   "请使用 except。"
+  ]
+ },
+ "comprehension": {
+  "title": "列表推导式",
+  "body": "列表推导式用一行就能生成列表。\n\n```\ndoubles = [x * 2 for x in range(1, 4)]\nprint(doubles)\n```\n\n它输出 `[2, 4, 6]`。",
+  "task": "读取 `n`。用列表推导式输出 1 到 n 的平方组成的列表。",
+  "hint": "`[i * i for i in range(1, n + 1)]`",
+  "needs": [
+   "请使用列表推导式：[ ... for ... in ... ]。"
+  ]
+ },
+ "classes": {
+  "title": "类",
+  "body": "类是创建对象的蓝图。创建对象时会运行 `__init__`。`self` 就是对象本身。\n\n```\nclass Cat:\n    def __init__(self, name):\n        self.name = name\n\n    def hi(self):\n        print(self.name)\n```",
+  "task": "补全 `speak`，让它用狗的名字输出 `NAME says woof!`。",
+  "hint": "把 `pass` 换成 `print(self.name, \"says woof!\")`。",
+  "needs": [
+   "请使用 self.name。"
+  ]
+ },
+ "sets": {
+  "title": "集合",
+  "body": "`set` 中每个值只保留一次。\n\n```\nlen(set([1, 1, 2]))  # 2\n```",
+  "task": "读取一行单词，输出其中有多少个不同的单词。",
+  "needs": [
+   "请使用本课教的内容。"
+  ]
+ },
+ "sorting": {
+  "title": "排序",
+  "body": "`sorted(x)` 返回一个排好序的新列表。`print(*x)` 用空格分隔输出各项。",
+  "task": "把数字从小到大输出，用空格分隔。",
+  "needs": [
+   "请使用本课教的内容。"
+  ]
+ },
+ "counting": {
+  "title": "计数",
+  "body": "字典可以用来计数：`counts[c] = counts.get(c, 0) + 1`。",
+  "task": "输出出现次数最多的字母（只有一个）。",
+  "needs": [
+   "请使用本课教的内容。"
+  ]
+ },
+ "recursion": {
+  "title": "递归",
+  "body": "函数可以调用自己。它需要一个停止的情况。",
+  "task": "编写 `fact(n)`，让它调用自己并返回 1·2·…·n。",
+  "needs": [
+   "请使用本课教的内容。",
+   "请使用本课教的内容。"
+  ]
+ },
+ "stack": {
+  "title": "栈",
+  "body": "栈是后进先出：`append` 放入，`pop` 取出。它有助于匹配括号。",
+  "task": "如果圆括号是配对平衡的，输出 `yes`，否则输出 `no`。",
+  "needs": [
+   "请使用本课教的内容。"
+  ]
+ },
+ "primes": {
+  "title": "质数",
+  "body": "质数除了 1 和它本身没有别的约数。`%` 给出余数。",
+  "task": "输出从 2 到 n 的所有质数，用空格分隔。",
+  "needs": [
+   "请使用本课教的内容。"
+  ]
+ }
+}

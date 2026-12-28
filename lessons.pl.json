@@ -1,0 +1,229 @@
+{
+ "hello": {
+  "title": "Przywitaj się",
+  "body": "Program to lista poleceń. Komputer wykonuje je od góry do dołu.\n\n`print()` wyświetla tekst na ekranie. Tekst umieszcza się w cudzysłowie:\n\n```\nprint(\"Hi there\")\n```\n\nTekst w cudzysłowie to napis (string).",
+  "task": "Zmień program tak, aby wypisał dokładnie `Hello, Cronoff!`",
+  "hint": "Zmienić trzeba tylko słowa w cudzysłowie. Zachowaj wielkie litery i znaki interpunkcyjne."
+ },
+ "variables": {
+  "title": "Zmienne",
+  "body": "Zmienna to nazwa, która przechowuje wartość. Tworzy się ją za pomocą `=`:\n\n```\ncolor = \"blue\"\nlevel = 3\n```\n\nDo `print()` można przekazać kilka rzeczy oddzielonych przecinkami. Wstawia między nimi spację.",
+  "task": "Program powinien wypisać `Ada is 36`. Popraw wartość `age`.",
+  "hint": "Zmień `0` po `age =` na `36`. Nie zmieniaj wiersza z print.",
+  "needs": [
+   "Ustaw age na 36.",
+   "Wypisz zmienne, a nie wpisane zdanie."
+  ]
+ },
+ "math": {
+  "title": "Obliczenia",
+  "body": "Python umie liczyć. Znaki to `+` dodawanie, `-` odejmowanie, `*` mnożenie i `/` dzielenie. Nawiasy działają jak w szkole.\n\n```\nprint(2 + 3 * 4)\n```\n\nTo wypisze 14, bo mnożenie jest pierwsze.",
+  "task": "Wypisz `a` razy `b`, plus 3. Użyj zmiennych, a nie gotowej liczby.",
+  "hint": "Napisz `print(a * b + 3)` pod komentarzem.",
+  "needs": [
+   "Użyj zmiennych, np. a * b."
+  ],
+  "avoid": [
+   "Nie wpisuj odpowiedzi 38. Niech Python ją obliczy."
+  ]
+ },
+ "strings": {
+  "title": "Praca z tekstem",
+  "body": "Napisy mają metody: małe narzędzia wywoływane po kropce.\n\n```\nword = \"cat\"\nprint(word.upper())\nprint(len(word))\n```\n\n`.upper()` zamienia na wielkie litery. `len()` liczy znaki.",
+  "task": "Wypisz `word` wielkimi literami, a potem liczbę jego liter. Dwa wiersze.",
+  "hint": "Użyj `word.upper()` w pierwszym wierszu i `len(word)` w drugim.",
+  "needs": [
+   "Użyj .upper().",
+   "Użyj len()."
+  ],
+  "avoidRaw": [
+   "Wypisz wartości z kodu, a nie wpisane odpowiedzi.",
+   "Wypisz wartości z kodu, a nie wpisane odpowiedzi."
+  ]
+ },
+ "input": {
+  "title": "Pytanie użytkownika",
+  "body": "`input()` czeka, aż ktoś wpisze wiersz, i zwraca go jako napis.\n\n```\nname = input()\nprint(\"Hi \" + name)\n```\n\nW Cronoff sprawdzarka wpisuje wiersze za ciebie. Gdy sam naciskasz Uruchom, użyj pola Wejście pod edytorem.",
+  "task": "Wczytaj imię przez `input()` i wypisz `Hello, NAME!`.",
+  "hint": "Wstaw `input()` po `name =`. Znak `+` łączy napisy.",
+  "needs": [
+   "Użyj input()."
+  ]
+ },
+ "if-else": {
+  "title": "Podejmowanie decyzji",
+  "body": "`if` wykonuje kod tylko wtedy, gdy coś jest prawdą. `elif` sprawdza kolejny warunek. `else` działa, gdy nic nie pasowało. Wiersze w środku są wcięte o 4 spacje.\n\n```\nif n > 10:\n    print(\"big\")\nelse:\n    print(\"small\")\n```\n\nPorównania: `==` równe, `!=` różne, `<` `>` `<=` `>=`.",
+  "task": "Wczytaj liczbę. Wypisz `positive`, `negative` albo `zero`.",
+  "hint": "Potrzebujesz `if`, `elif` i `else`. Porównaj z 0.",
+  "needs": [
+   "Użyj if."
+  ]
+ },
+ "for-loop": {
+  "title": "Powtarzanie z for",
+  "body": "Pętla `for` powtarza kod. `range(1, 4)` daje 1, 2, 3 (liczba końcowa się nie liczy).\n\n```\nfor i in range(1, 4):\n    print(i)\n```\n\nZmienna `i` przyjmuje kolejno każdą wartość.",
+  "task": "Użyj pętli `for`, aby wypisać liczby od 1 do 5, po jednej w wierszu.",
+  "hint": "`range(1, 6)` zatrzymuje się przed 6.",
+  "needs": [
+   "Użyj pętli for.",
+   "Użyj range()."
+  ],
+  "avoidRaw": [
+   "Wypisz wartości z kodu, a nie wpisane odpowiedzi."
+  ]
+ },
+ "accumulate": {
+  "title": "Sumowanie",
+  "body": "Pętla może budować wynik. Zacznij od sumy 0 i dodawaj do niej za każdym razem:\n\n```\ntotal = 0\nfor i in range(1, 4):\n    total = total + i\n```\n\nPo pętli `total` wynosi 6.",
+  "task": "Wczytaj `n`. Wypisz sumę 1 + 2 + ... + n.",
+  "hint": "Użyj pętli z `range(1, n + 1)` i za każdym razem dodawaj `i` do `total`.",
+  "needs": [
+   "Użyj pętli."
+  ]
+ },
+ "while-loop": {
+  "title": "Powtarzanie z while",
+  "body": "`while` powtarza, dopóki warunek jest prawdziwy. Zmieniaj coś w pętli, inaczej nigdy się nie skończy.\n\n```\nn = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\n```",
+  "task": "Wczytaj `n`. Odliczaj od `n` do 1, po jednej liczbie w wierszu, a potem wypisz `Liftoff!`.",
+  "hint": "Wypisuj `n` i odejmuj 1, dopóki `n > 0`. `Liftoff!` wypisz po pętli, nie w niej.",
+  "needs": [
+   "Użyj pętli while."
+  ]
+ },
+ "lists": {
+  "title": "Listy",
+  "body": "Lista przechowuje wiele wartości po kolei. Liczy się od 0. `-1` to ostatnia.\n\n```\nitems = [\"a\", \"b\"]\nitems.append(\"c\")\nprint(items[0], len(items))\n```",
+  "task": "Dodaj `\"cherry\"` do `fruits`. Potem wypisz, ile jest owoców, i wypisz ostatni.",
+  "hint": "`fruits.append(\"cherry\")`, potem `len(fruits)` i `fruits[-1]`.",
+  "needs": [
+   "Użyj .append()."
+  ],
+  "avoidRaw": [
+   "Wypisz wartości z kodu, a nie wpisane odpowiedzi.",
+   "Wypisz wartości z kodu, a nie wpisane odpowiedzi."
+  ]
+ },
+ "list-max": {
+  "title": "Przechodzenie po liście",
+  "body": "`for item in my_list:` odwiedza każdą wartość. Zapamiętuj w zmiennej najlepszą dotąd.\n\n```\nbest = nums[0]\nfor x in nums:\n    if x > best:\n        best = x\n```",
+  "task": "Wczytaj liczby z jednego wiersza. Wypisz największą. Zrób to pętlą, nie przez `max()`.",
+  "hint": "Zacznij od `best = nums[0]`. Aktualizuj, gdy zobaczysz coś większego.",
+  "needs": [
+   "Użyj pętli for."
+  ],
+  "avoid": [
+   "Nie używaj max()."
+  ]
+ },
+ "functions": {
+  "title": "Funkcje",
+  "body": "Funkcja to nazwany blok kodu. `def` ją tworzy. `return` zwraca wartość.\n\n```\ndef double(x):\n    return x * 2\n\nprint(double(4))\n```",
+  "task": "Dokończ `square`, aby zwracała `x` pomnożone przez siebie.",
+  "hint": "Zamień `pass` na `return x * x`.",
+  "needs": [
+   "Użyj return."
+  ]
+ },
+ "parameters": {
+  "title": "Więcej niż jeden parametr",
+  "body": "Funkcja może przyjmować kilka danych wejściowych, zwanych parametrami. Oddziel je przecinkami.\n\n```\ndef add(a, b):\n    return a + b\n```",
+  "task": "Dokończ `area`, aby zwracała pole prostokąta (szerokość razy wysokość).",
+  "hint": "`return width * height`",
+  "needs": [
+   "Użyj return."
+  ]
+ },
+ "dicts": {
+  "title": "Słowniki",
+  "body": "Słownik przechowuje pary: klucz i jego wartość. Wartość znajdujesz po kluczu.\n\n```\nages = {\"Ann\": 31}\nprint(ages[\"Ann\"])\nprint(ages.get(\"Zed\", \"?\"))\n```\n\n`.get(key, other)` zwraca `other`, gdy klucza brakuje, zamiast błędu.",
+  "task": "Wczytaj imię. Wypisz wiek tej osoby z `ages` albo `unknown`, jeśli imienia tam nie ma.",
+  "hint": "`ages.get(name, \"unknown\")` robi to w jednym wierszu."
+ },
+ "split-join": {
+  "title": "Dzielenie i łączenie",
+  "body": "`.split()` tnie napis na listę słów. `\"-\".join(words)` skleja listę z powrotem z `-` między słowami.\n\n```\nwords = \"a b c\".split()\nprint(\"-\".join(words))\n```",
+  "task": "Wczytaj zdanie. Wypisz, ile ma słów, a potem słowa połączone znakiem `-`.",
+  "hint": "Dwa wiersze: `len(words)` i `\"-\".join(words)`.",
+  "needs": [
+   "Użyj .split().",
+   "Użyj .join()."
+  ]
+ },
+ "try-except": {
+  "title": "Obsługa błędów",
+  "body": "Niektóre rzeczy mogą się nie udać, np. `int(\"abc\")`. `try` wykonuje kod, a `except` przechwytuje błąd, więc program działa dalej.\n\n```\ntry:\n    n = int(text)\nexcept ValueError:\n    print(\"oops\")\n```",
+  "task": "Wczytaj wiersz. Wypisz `number`, jeśli to liczba całkowita, w przeciwnym razie `not a number`.",
+  "hint": "Spróbuj `int(text)`. Jeśli zgłosi `ValueError`, wypisz `not a number`.",
+  "needs": [
+   "Użyj try.",
+   "Użyj except."
+  ]
+ },
+ "comprehension": {
+  "title": "Wyrażenia listowe",
+  "body": "Wyrażenie listowe buduje listę w jednym wierszu.\n\n```\ndoubles = [x * 2 for x in range(1, 4)]\nprint(doubles)\n```\n\nTo wypisze `[2, 4, 6]`.",
+  "task": "Wczytaj `n`. Wypisz listę kwadratów liczb od 1 do n, używając wyrażenia listowego.",
+  "hint": "`[i * i for i in range(1, n + 1)]`",
+  "needs": [
+   "Użyj wyrażenia listowego: [ ... for ... in ... ]."
+  ]
+ },
+ "classes": {
+  "title": "Klasy",
+  "body": "Klasa to projekt obiektów. `__init__` działa, gdy tworzysz obiekt. `self` to sam obiekt.\n\n```\nclass Cat:\n    def __init__(self, name):\n        self.name = name\n\n    def hi(self):\n        print(self.name)\n```",
+  "task": "Dokończ `speak`, aby wypisywała `NAME says woof!` z imieniem psa.",
+  "hint": "Zamień `pass` na `print(self.name, \"says woof!\")`.",
+  "needs": [
+   "Użyj self.name."
+  ]
+ },
+ "sets": {
+  "title": "Zbiory",
+  "body": "`set` przechowuje każdą wartość tylko raz.\n\n```\nlen(set([1, 1, 2]))  # 2\n```",
+  "task": "Wczytaj wiersz słów i wypisz, ile jest różnych słów.",
+  "needs": [
+   "Użyj tego, czego uczy ta lekcja."
+  ]
+ },
+ "sorting": {
+  "title": "Sortowanie",
+  "body": "`sorted(x)` zwraca nową, uporządkowaną listę. `print(*x)` wypisuje elementy ze spacjami.",
+  "task": "Wypisz liczby od najmniejszej do największej, oddzielone spacjami.",
+  "needs": [
+   "Użyj tego, czego uczy ta lekcja."
+  ]
+ },
+ "counting": {
+  "title": "Liczenie",
+  "body": "Słownik potrafi liczyć: `counts[c] = counts.get(c, 0) + 1`.",
+  "task": "Wypisz literę, która występuje najczęściej (jest dokładnie jedna).",
+  "needs": [
+   "Użyj tego, czego uczy ta lekcja."
+  ]
+ },
+ "recursion": {
+  "title": "Rekurencja",
+  "body": "Funkcja może wywoływać samą siebie. Potrzebuje przypadku, który ją zatrzyma.",
+  "task": "Napisz `fact(n)` tak, aby wywoływała samą siebie i zwracała 1·2·…·n.",
+  "needs": [
+   "Użyj tego, czego uczy ta lekcja.",
+   "Użyj tego, czego uczy ta lekcja."
+  ]
+ },
+ "stack": {
+  "title": "Stosy",
+  "body": "Stos: ostatni wchodzi, pierwszy wychodzi. `append` dodaje, a `pop` usuwa. Pomaga dopasować nawiasy.",
+  "task": "Wypisz `yes`, jeśli nawiasy okrągłe są zbilansowane, w przeciwnym razie `no`.",
+  "needs": [
+   "Użyj tego, czego uczy ta lekcja."
+  ]
+ },
+ "primes": {
+  "title": "Liczby pierwsze",
+  "body": "Liczba pierwsza nie ma dzielników poza 1 i samą sobą. `%` daje resztę.",
+  "task": "Wypisz wszystkie liczby pierwsze od 2 do n, oddzielone spacjami.",
+  "needs": [
+   "Użyj tego, czego uczy ta lekcja."
+  ]
+ }
+}
