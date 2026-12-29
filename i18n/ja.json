@@ -924,5 +924,12 @@
  "ex.t.map_lookup": "マップの検索",
  "ex.t.vector_sum": "ベクターの合計",
  "ex.t.match_numbers": "数値のマッチ",
- "ex.t.list_filter": "リストの絞り込み"
+ "ex.t.list_filter": "リストの絞り込み",
+ "ex.needs_internet": "（インターネットが必要）",
+ "gh.st_on": "{name} として接続中です。",
+ "gh.st_linked": "このプロジェクトは gist にリンクされています。",
+ "gh.account": "GitHub アカウント",
+ "gh.gone_manual": "接続を解除しました。トークンはこのブラウザーから削除されました。手動で作成した場合は、GitHub でも削除してください（Settings, Developer settings, Tokens）。",
+ "gh.gone_revoked": "接続を解除しました。トークンはこのブラウザーから削除され、GitHub で無効になりました。",
+ "gh.gone_unconfirmed": "接続を解除しました。トークンはこのブラウザーから削除されましたが、GitHub は無効化を確認していません。GitHub で Cronoff を取り消してください（Settings, Applications）。"
 }

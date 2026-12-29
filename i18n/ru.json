@@ -924,5 +924,12 @@
  "ex.t.map_lookup": "Поиск в map",
  "ex.t.vector_sum": "Сумма вектора",
  "ex.t.match_numbers": "Сопоставление чисел",
- "ex.t.list_filter": "Фильтр списка"
+ "ex.t.list_filter": "Фильтр списка",
+ "ex.needs_internet": "(нужен интернет)",
+ "gh.st_on": "Подключено как {name}.",
+ "gh.st_linked": "Этот проект связан с gist.",
+ "gh.account": "Аккаунт GitHub",
+ "gh.gone_manual": "Отключено. Токен удалён из этого браузера. Если вы создали его вручную, удалите его и на GitHub (Settings, Developer settings, Tokens).",
+ "gh.gone_revoked": "Отключено. Токен удалён из этого браузера и отозван GitHub.",
+ "gh.gone_unconfirmed": "Отключено. Токен удалён из этого браузера, но GitHub не подтвердил отзыв. Отзовите доступ Cronoff на GitHub (Settings, Applications)."
 }

@@ -924,5 +924,12 @@
  "ex.t.map_lookup": "جستجو در map",
  "ex.t.vector_sum": "جمع بردار",
  "ex.t.match_numbers": "تطبیق عددها",
- "ex.t.list_filter": "فیلتر فهرست"
+ "ex.t.list_filter": "فیلتر فهرست",
+ "ex.needs_internet": "(نیاز به اینترنت)",
+ "gh.st_on": "با نام {name} متصل هستید.",
+ "gh.st_linked": "این پروژه به یک gist پیوند دارد.",
+ "gh.account": "حساب GitHub",
+ "gh.gone_manual": "اتصال قطع شد. توکن از این مرورگر حذف شد. اگر آن را دستی ساخته‌اید، در GitHub هم حذفش کنید (Settings, Developer settings, Tokens).",
+ "gh.gone_revoked": "اتصال قطع شد. توکن از این مرورگر حذف و توسط GitHub لغو شد.",
+ "gh.gone_unconfirmed": "اتصال قطع شد. توکن از این مرورگر حذف شد، اما GitHub لغو آن را تأیید نکرد. دسترسی Cronoff را در GitHub لغو کنید (Settings, Applications)."
 }

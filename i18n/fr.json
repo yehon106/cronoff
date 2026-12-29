@@ -924,5 +924,12 @@
  "ex.t.map_lookup": "Recherche dans une map",
  "ex.t.vector_sum": "Somme d'un vecteur",
  "ex.t.match_numbers": "Filtrage de nombres",
- "ex.t.list_filter": "Filtrer une liste"
+ "ex.t.list_filter": "Filtrer une liste",
+ "ex.needs_internet": "(nécessite Internet)",
+ "gh.st_on": "Connecté en tant que {name}.",
+ "gh.st_linked": "Ce projet est lié à un gist.",
+ "gh.account": "Compte GitHub",
+ "gh.gone_manual": "Déconnecté. Le jeton est supprimé de ce navigateur. Si vous l’avez créé à la main, supprimez-le aussi sur GitHub (Settings, Developer settings, Tokens).",
+ "gh.gone_revoked": "Déconnecté. Le jeton est supprimé de ce navigateur et GitHub l’a annulé.",
+ "gh.gone_unconfirmed": "Déconnecté. Le jeton est supprimé de ce navigateur, mais GitHub n’a pas confirmé son annulation. Révoquez Cronoff sur GitHub (Settings, Applications)."
 }

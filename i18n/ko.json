@@ -924,5 +924,12 @@
  "ex.t.map_lookup": "맵 조회",
  "ex.t.vector_sum": "벡터 합계",
  "ex.t.match_numbers": "숫자 매칭",
- "ex.t.list_filter": "리스트 필터"
+ "ex.t.list_filter": "리스트 필터",
+ "ex.needs_internet": "(인터넷 필요)",
+ "gh.st_on": "{name} 계정으로 연결됨.",
+ "gh.st_linked": "이 프로젝트는 gist에 연결되어 있습니다.",
+ "gh.account": "GitHub 계정",
+ "gh.gone_manual": "연결을 해제했습니다. 이 브라우저에서 토큰을 삭제했습니다. 직접 만든 토큰이라면 GitHub에서도 삭제하세요(Settings, Developer settings, Tokens).",
+ "gh.gone_revoked": "연결을 해제했습니다. 이 브라우저에서 토큰을 삭제했고 GitHub가 취소했습니다.",
+ "gh.gone_unconfirmed": "연결을 해제했습니다. 이 브라우저에서 토큰을 삭제했지만 GitHub가 취소를 확인하지 않았습니다. GitHub에서 Cronoff를 해지하세요(Settings, Applications)."
 }

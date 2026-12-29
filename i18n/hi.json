@@ -924,5 +924,12 @@
  "ex.t.map_lookup": "मैप में खोज",
  "ex.t.vector_sum": "वेक्टर का योग",
  "ex.t.match_numbers": "संख्या मिलान",
- "ex.t.list_filter": "सूची फ़िल्टर"
+ "ex.t.list_filter": "सूची फ़िल्टर",
+ "ex.needs_internet": "(इंटरनेट चाहिए)",
+ "gh.st_on": "{name} के रूप में जुड़े हैं।",
+ "gh.st_linked": "यह प्रोजेक्ट एक gist से जुड़ा है।",
+ "gh.account": "GitHub खाता",
+ "gh.gone_manual": "डिस्कनेक्ट हो गया। टोकन इस ब्राउज़र से हटा दिया गया। अगर आपने इसे खुद बनाया था, तो GitHub पर भी हटाएँ (Settings, Developer settings, Tokens)।",
+ "gh.gone_revoked": "डिस्कनेक्ट हो गया। टोकन इस ब्राउज़र से हटा दिया गया और GitHub ने उसे रद्द कर दिया।",
+ "gh.gone_unconfirmed": "डिस्कनेक्ट हो गया। टोकन इस ब्राउज़र से हटा दिया गया, पर GitHub ने रद्द होने की पुष्टि नहीं की। GitHub पर Cronoff की पहुँच हटाएँ (Settings, Applications)।"
 }
