@@ -142,6 +142,8 @@ function emit(text, err) {
 
 // ---- Graphics window: drawing commands are batched and sent to the page's canvas. ----
 let gi32 = null, gkeys = null, gq = [], gW = 640, gH = 480, gPoly = 0;
+let gBeat = 0;
+function gfxBeat() { const t = Date.now(); if (t - gBeat > 500) { gBeat = t; post({ type: "gfx", cmds: [], beat: true }); } }
 function snd(cmd) { post({ type: "snd", cmd }); }
 function gfxPush(c) { gq.push(c); if (gq.length > 4000) gfxFlush(); }
 function gfxFlush() { if (gq.length) { post({ type: "gfx", cmds: gq }); gq = []; } }
@@ -183,7 +185,16 @@ const gfxApi = {
   keycode(n) { return !!(gkeys && Atomics.load(gkeys, n & 255)); },
   mouse_buttons() { return gi32 ? Atomics.load(gi32, 2) : 0; },
   flip() { gfxFlush(); },
-  sleep(sec) { gfxFlush(); Atomics.wait(gi32, 3, 0, Math.max(0, (sec || 0) * 1000)); },
+  sleep(sec) {   // in pieces, telling the page that this graphics program is still alive
+    gfxFlush();
+    let ms = Math.max(0, (sec || 0) * 1000);
+    do {
+      gfxBeat();
+      const step = Math.min(1000, ms);
+      Atomics.wait(gi32, 3, 0, step);
+      ms -= step;
+    } while (ms > 0);
+  },
   key(name) {
     const n = String(name).toLowerCase();
     const k = GKEYS[n] !== undefined ? GKEYS[n] : n.toUpperCase().charCodeAt(0);
@@ -542,16 +553,71 @@ const LANG = {
     // remembers the clean state; called before every run so one program cannot break the next
     this._reset = pyodide.runPython([
       "def _make():",
-      "    import sys, os, builtins",
+      "    import sys, os, builtins, types, importlib",
       "    std = (sys.stdin, sys.stdout, sys.stderr)",
       "    names = dict(builtins.__dict__)",
       "    env, cwd, argv, depth = dict(os.environ), os.getcwd(), list(sys.argv), sys.getrecursionlimit()",
+      "    funcs = (types.FunctionType, types.BuiltinFunctionType, types.MethodType, type, types.ModuleType)",
+      "    plain = (int, float, complex, str, bytes, bool, tuple)",
+      "    members = (types.FunctionType, staticmethod, classmethod, property)",
+      "    skip = ('sys', '__main__', 'builtins', 'js', 'micropip', 'pyodide', 'pyodide_js')",
+      "    gone = object()",
+      "    saved = []",
+      "    def remember(imports):",
+      "        # import what the program uses first, so its own changes to those modules can be undone",
+      "        for n in imports:",
+      "            if n not in ('this', 'antigravity'):",
+      "                try:",
+      "                    importlib.import_module(n)",
+      "                except BaseException:",
+      "                    pass",
+      "        table = dict(sys.modules)",
+      "        mods, classes = [], []",
+      "        for name, m in table.items():",
+      "            d = getattr(m, '__dict__', None)",
+      "            if name.startswith('_') or name.split('.')[0] in skip or not isinstance(d, dict):",
+      "                continue",
+      "            old = dict(d)",
+      "            mods.append((d, old))",
+      "            for k, v in old.items():",
+      "                if not k.startswith('_') and isinstance(v, type) and v.__module__ == name:",
+      "                    classes.append((v, dict(v.__dict__)))",
+      "        saved[:] = [(table, mods, classes, list(sys.path))]",
+      "    def restore():",
+      "        if not saved:",
+      "            return",
+      "        table, mods, classes, path = saved.pop()",
+      "        for n, m in table.items():",
+      "            if sys.modules.get(n) is not m:",
+      "                sys.modules[n] = m",
+      "        for d, old in mods:",
+      "            for k, v in old.items():",
+      "                if k.startswith('_'):",
+      "                    continue",
+      "                now = d.get(k, gone)",
+      "                if now is not v and (isinstance(v, funcs) or (isinstance(v, plain) and (now is gone or isinstance(now, plain)))):",
+      "                    d[k] = v",
+      "        for cls, old in classes:",
+      "            now = cls.__dict__",
+      "            try:",
+      "                for k, v in old.items():",
+      "                    if isinstance(v, members) and now.get(k) is not v:",
+      "                        setattr(cls, k, v)",
+      "                for k in list(now):",
+      "                    if k not in old and not k.startswith('_') and isinstance(now[k], members):",
+      "                        delattr(cls, k)",
+      "            except BaseException:",
+      "                pass",
+      "        sys.path[:] = path",
       "    def reset():",
-      "        sys.stdin, sys.stdout, sys.stderr = std",
-      "        for k in list(builtins.__dict__):",
+      "        # builtins first, with methods only: a program may have replaced any name the rest of this needs",
+      "        d = builtins.__dict__",
+      "        d.update(names)",
+      "        for k in [*d]:",
       "            if k not in names:",
-      "                del builtins.__dict__[k]",
-      "        builtins.__dict__.update(names)",
+      "                del d[k]",
+      "        restore()",
+      "        sys.stdin, sys.stdout, sys.stderr = std",
       "        os.environ.clear()",
       "        os.environ.update(env)",
       "        os.chdir(cwd)",
@@ -559,6 +625,7 @@ const LANG = {
       "        sys.setrecursionlimit(depth)",
       "        if 'random' in sys.modules:",
       "            sys.modules['random'].seed()",
+      "    reset.remember = remember",
       "    return reset",
       "_make()",
     ].join("\n"), { globals: pyodide.globals.get("dict")() });
@@ -649,6 +716,7 @@ const LANG = {
       const need = found.filter((n) => !["pygame", "turtle", "gfx"].includes(n) && !own.has(n));
       if (need.length) await pyodide.loadPackagesFromImports(need.map((n) => "import " + n).join("\n"));
       code = await pyodide.globals.get("_cronoff_prep")(code);
+      this._reset.remember(found.filter((n) => !own.has(n)));   // undone before the next run
       post({ type: "clock", on: true });
       if (DBGRUN) {      // Phase 11: the same program, run under the step debugger
         if (!self.__dbgPy) { pyodide.globals.set("_cronoff_dbg_src", DBG_PY); pyodide.runPython("exec(compile(_cronoff_dbg_src, '<cronoff-debug>', 'exec'))"); self.__dbgPy = true; }
@@ -1654,7 +1722,14 @@ end
 `);
 
 add("id", "w-ruby", String.raw`
-let rmod, nextVM = null;
+let rmod, nextVM = null, spareT = 0;
+
+// The next run's interpreter is made only after a few idle seconds (not at all on low-memory devices).
+function makeSpare() {
+  clearTimeout(spareT);
+  if ((navigator.deviceMemory || 8) <= 2) return;
+  spareT = setTimeout(() => { if (!nextVM) { nextVM = makeVM(); nextVM.catch(() => {}); } }, 3000);
+}
 
 async function makeVM() {
   const { DefaultRubyVM } = self["ruby-wasm-wasi"];
@@ -1682,7 +1757,8 @@ const LANG = {
     return "Ruby " + vm.eval("RUBY_VERSION").toString();
   },
   async run(code) {
-    const ready = nextVM;      // a fresh interpreter for every run, prepared ahead of time
+    clearTimeout(spareT);
+    const ready = nextVM;      // a fresh interpreter for every run
     nextVM = null;
     let vm = null;
     try { vm = ready && await ready; } catch (e) {}
@@ -1693,8 +1769,7 @@ const LANG = {
       const msg = String((e && e.message) || e);
       if (!/\(SystemExit\)/.test(msg)) throw e;
     } finally {
-      nextVM = makeVM();
-      nextVM.catch(() => {});
+      makeSpare();
     }
   },
 };
@@ -1741,9 +1816,49 @@ function returnZero(src) {
   return src;
 }
 
+// End of input: cin fails (so while (cin >> x) ends), getchar() and scanf() return EOF. JSCPP itself does not do this.
+let hitEof = false;
+function inputEnd() { hitEof = true; return Object.assign(new Error("No more input: the program read past the end of the Input box."), { cronoffEof: true }); }
+function patchInput() {
+  const io = JSCPP.includes.iostream, sio = JSCPP.includes.cstdio, loadIo = io.load, loadStd = sio.load;
+  const wrapAll = (entry, wrap) => {
+    if (!entry) return;
+    if (entry.default) entry.default = wrap(entry.default);
+    for (const k in entry.functions || {}) if (entry.functions[k]) entry.functions[k] = wrap(entry.functions[k]);
+  };
+  io.load = (rt) => {
+    loadIo(rt);
+    const type = { type: "class", name: "istream" }, h = rt.types["[istream]"].handlers;
+    const int = (n) => rt.val(rt.intTypeLiteral, n), bool = (b) => rt.val(rt.boolTypeLiteral, b ? 1 : 0);
+    const onEof = (fallback) => (fn) => function (r, s, ...a) {
+      try { return fn.call(this, r, s, ...a); }
+      catch (e) { if (!e.cronoffEof) throw e; s.v.eofbit = s.v.failbit = true; return fallback(s, a); }
+    };
+    wrapAll(h["o(>>)"], onEof((s, [x]) => {   // C++11: a number that could not be read becomes 0
+      if (x && x.t.type === "primitive" && rt.isNumericType(x.t) && !/char/.test(x.t.name)) x.v = 0;
+      return s;
+    }));
+    wrapAll(h.getline, onEof((s, [b]) => { b.v.target[b.v.position] = rt.val(rt.charTypeLiteral, 0); return s; }));
+    wrapAll(h.get, onEof((s, a) => (a.length ? s : int(-1))));
+    const add = (name, ret, fn) => { if (!h[name]) rt.regFunc(fn, type, name, [], ret); };   // JSCPP has o(bool) itself
+    add("o(!)", rt.boolTypeLiteral, (r, s) => bool(s.v.failbit));
+    add("eof", rt.boolTypeLiteral, (r, s) => bool(s.v.eofbit && s.v.failbit));
+    add("fail", rt.boolTypeLiteral, (r, s) => bool(s.v.failbit));
+    add("good", rt.boolTypeLiteral, (r, s) => bool(!s.v.failbit));
+  };
+  sio.load = (rt) => {
+    loadStd(rt);
+    const g = rt.types.global.handlers, end = () => rt.val(rt.intTypeLiteral, -1);
+    wrapAll(g.getchar, (fn) => function (...a) { hitEof = false; const v = fn.apply(this, a); return hitEof ? end() : v; });   // JSCPP swallows the error and returns 0
+    wrapAll(g.scanf, (fn) => function (...a) { try { return fn.apply(this, a); } catch (e) { if (!e.cronoffEof) throw e; return end(); } });
+    if (!rt.scope[0].variables.EOF) rt.defVar("EOF", rt.intTypeLiteral, end());
+  };
+}
+
 const LANG = {
   async init() {
     importScripts(BASE + "jscpp.js");
+    patchInput();
     return "C/C++ (JSCPP)";
   },
   async run(code) {
@@ -1751,7 +1866,7 @@ const LANG = {
     // JSCPP does not know "std::", so it is removed (strings and comments are left as they are).
     const src = code.replace(/("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\/\/.*|\/\*[\s\S]*?\*\/)|\bstd\s*::\s*/g, (m, keep) => keep || "");
     try { JSCPP.run(returnZero(src), "", {
-      stdio: { drain: () => { const s = readLine(); if (s === null) throw new Error("No more input: the program read past the end of the Input box."); return s + "\n"; }, write: (s) => emit(s) },
+      stdio: { drain: () => { const s = readLine(); if (s === null) throw inputEnd(); return s + "\n"; }, write: (s) => emit(s) },
       includes: { "gfx.h": gfxInclude, gfx: gfxInclude },
       unsigned_overflow: "warn",
     }); } catch (e) {

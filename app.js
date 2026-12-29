@@ -1990,7 +1990,7 @@
       return;
     }   // Phase 6: files the Python program wrote
     if (m.type === "inputmore") { if (run && run.pending) giveChunk(run, slot); return; }
-    if (m.type === "clock") { if (run) run.loading = !m.on; return; }   // downloads do not count against the time limit
+    if (m.type === "clock") { if (run) { run.loading = !m.on; if (window.CronoffSettle) window.CronoffSettle(); } return; }   // downloads do not count against the time limit
     if (m.type === "ready") {
       slot.recycling = false;
       slot.state = "ready"; slot.label = m.version; slot.src = m.src || ""; slot.tries = 0; clearTimeout(slot.retryT);
@@ -2015,7 +2015,9 @@
       }
       pump();
     } else if (m.type === "gfx" || m.type === "gfxshow" || m.type === "snd") {
+      if (m.beat) { if (run && gfxOwner === id) run.ran = 0; return; }   // only a run that has drawn already
       if (!run || !gfxAllowed(run, id)) return;
+      run.ran = 0;   // a game or animation that keeps drawing runs until Stop; a silent busy loop does not
       if (m.type === "gfx") gfxApply(m.cmds, slot.safe);
       else if (m.type === "gfxshow") gfxShow();
       else sndApply(m.cmd, slot.safe);
@@ -2036,6 +2038,7 @@
       if (!run) return;
       if (run.stdinLines) { feedStdin(run, slot, id); return; }
       run.input = true;
+      if (window.CronoffSettle) window.CronoffSettle();
       if (id === tid()) { syncInput(); inputEl.focus(); }
       markTabs();
     } else if (m.type === "done") {
@@ -2127,6 +2130,7 @@
     }
     sndInit();
     run.t0 = Date.now();
+    if (window.CronoffSettle) window.CronoffSettle();
     s.lastTab = id; s.idle = 0;
     if (s.gkeys) s.gkeys.fill(0);
     if (canvas) s.worker.postMessage({ type: "run", tabId: id, code: run.code, project: run.project, fs: run.fs || null, stdinFixed: !!run.stdinLines, dbg: run.dbg || undefined, pkgs: k === "py" ? pyPkgs.slice() : [], canvas }, [canvas]);
@@ -2138,11 +2142,12 @@
     if (!run || !run.input) return;
     const r = run.slot;
     if (!r) return;
-    if (!r.i32) { write(inputEl.value + "\n", "info", id); run.input = false; r.worker.postMessage({ type: "dbgin", line: inputEl.value }); hideInput(); return; }   // debugger fallback mode
+    if (!r.i32) { write(inputEl.value + "\n", "info", id); run.input = false; r.worker.postMessage({ type: "dbgin", line: inputEl.value }); hideInput(); if (window.CronoffSettle) window.CronoffSettle(); return; }   // debugger fallback mode
     write(inputEl.value + "\n", "info", id);
     run.input = false;
     giveLine(run, r, inputEl.value);
     hideInput();
+    if (window.CronoffSettle) window.CronoffSettle();
   }
 
   /* ---------- graphics window: programs draw here, keys and mouse go back to them ---------- */
@@ -2357,9 +2362,11 @@
     if (canvasFree()) { gfxReset(false); sndReset(); gfxOwner = null; }
     syncInput(); updateUI(); markTabs();
     write((serverLocal ? t("run.running_local", "Running {name} on this computer...", { name: L.name }) : t("run.running_server", "Running {name} on the code server...", { name: L.name })) + "\n", "info", id);
-    const limit = serverLocal ? 150 : 45;   // seconds (a local build may take 90)
+    // The Run time limit setting applies; never below the time a build needs, and Off means no page-side cutoff.
+    const set = window.CronoffLimit ? window.CronoffLimit() : 60;
+    const limit = set ? Math.max(set, serverLocal ? 150 : 45) : 0;   // seconds (a local build may take 90)
     let late = false;
-    const timer = setTimeout(() => { late = true; ctl.abort(); }, limit * 1000);
+    const timer = limit ? setTimeout(() => { late = true; ctl.abort(); }, limit * 1000) : 0;
     try {
       const access = accessCode();
       const r = await fetch(serverBase() + "/api/run", {
@@ -6329,22 +6336,28 @@ box-shadow|Shadow
       return { kind: "find", items };
     };
     const LKEY = "cronoff-time-limit";
-    const limitNow = () => { try { const v = localStorage.getItem(LKEY); return v === null ? 60 : Number(v) || 0; } catch { return 60; } };   // on by default
+    // A missing or broken saved value means the default (60 s), never Off.
+    const limitNow = () => { try { const v = localStorage.getItem(LKEY), n = v === null || !v.trim() ? NaN : Number(v); return n >= 0 && n < Infinity ? n : 60; } catch { return 60; } };
+    window.CronoffLimit = limitNow;
     const limitLevel = () => ({ kind: "limit", items: [0, 10, 30, 60, 300].map((n) => ({ label: n ? n + " seconds" : "Off", current: limitNow() === n, run: () => { try { localStorage.setItem(LKEY, String(n)); } catch {} } })) });
-    let lastTick = 0, clock = 0;
-    const tickRuns = () => {   // only time the program really runs: not queueing, loading, downloads or waiting for input
+    let clock = 0;
+    // Only time the program really runs: not queueing, loading, downloads or waiting for input.
+    // JavaScript draws straight on the canvas, so the page cannot see its frames: it is exempt while the window is open.
+    const counts = (id, r) => !(r.cap || r.dbg || r.ctl || !r.t0 || r.input || r.loading || ((r.key === "js" || r.key === "ts") && gfxOwner === id && gfxWrap.style.display === "block"));
+    const tickRuns = () => {   // real elapsed time, so a background tab (slow timers) does not stretch the limit
       if (!Object.keys(runs).length) { clearInterval(clock); clock = 0; return; }
-      const now = performance.now(), dt = Math.min(2000, now - lastTick), max = limitNow();
-      lastTick = now;
+      const now = performance.now(), max = limitNow();
       for (const id in runs) {
         const r = runs[id];
-        if (!max || r.cap || r.dbg || r.ctl || !r.t0 || r.input || r.loading) continue;
-        if (gfxOwner === id && gfxWrap.style.display === "block") continue;   // games and drawings run until Stop
-        r.ran = (r.ran || 0) + dt;
-        if (r.ran > max * 1000) { write(window.t("run.time_limit", "[Stopped: time limit of {n} s exceeded]", { n: max }) + "\n", "info", id); stopRun(id, true); updateUI(); markTabs(); }
+        if (r.counting) r.ran = (r.ran || 0) + (now - r.seen);
+        r.seen = now;
+        r.counting = counts(id, r);
+        if (max && r.counting && r.ran > max * 1000) { write(window.t("run.time_limit", "[Stopped: time limit of {n} s exceeded]", { n: max }) + "\n", "info", id); stopRun(id, true); updateUI(); markTabs(); }
       }
     };
-    window.CronoffClock = () => { if (!clock && Object.keys(runs).length) { lastTick = performance.now(); clock = setInterval(tickRuns, 250); } };
+    window.CronoffClock = () => { if (!clock && Object.keys(runs).length) { clock = setInterval(tickRuns, 250); tickRuns(); } };
+    window.CronoffSettle = () => { window.CronoffClock(); if (clock) tickRuns(); };   // call after a run starts or stops waiting
+    document.addEventListener("visibilitychange", window.CronoffSettle);
     window.CronoffClock();
     outEl.addEventListener("click", () => {
       const sel = getSelection();
