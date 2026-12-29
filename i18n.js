@@ -1,7 +1,7 @@
 /* Cronoff Phase 5: interface languages (made by yehon106)
    - t(key, english, vars): the English text is written at the call site, so the page works even if no language file loads.
    - Static HTML is translated with data-i18n="key" (text), data-i18n-html="key" (text with tags) and data-i18n-title / -placeholder / -aria-label / -alt="key".
-   - One JSON file per language in /i18n/ (en.json is the source for translators and for tests/i18n-check.mjs). Missing keys fall back to English.
+   - One JSON file per language in i18n/ next to this script (en.json is the source for translators and for tests/i18n-check.mjs). Missing keys fall back to English.
    - The choice is saved in localStorage "cronoff-lang" ("auto" or no value = the browser language). The last language file is also kept in localStorage "cronoff-lang-cache", so the next start (even offline) has the texts at once and no file has to be read before the page starts.
    - Hebrew, Arabic and Persian switch the page to right-to-left; code, editor and output stay left-to-right (see the Phase 5 CSS in index.html). */
 (function () {
@@ -15,6 +15,12 @@
   var KEY = "cronoff-lang";
   var ALIAS = { iw: "he", in: "id" };   // old codes. Unsupported languages are skipped, so the next preference of the browser is used
   var dict = null, enDict = null, cur = "en", choice = "auto", loadId = 0, listeners = [];
+
+  // language files sit next to this script, so a copy of the site in a sub-folder finds them
+  var BASE = (document.currentScript && document.currentScript.src) || location.origin + "/";
+  function langUrl(c) { return new URL("i18n/" + c + ".json", BASE).href; }
+  // /?lang=xx counts for this browser tab only; only the Settings picker saves a language for good
+  var LINK_KEY = "cronoff-lang-link";
 
   function known(code) { for (var i = 0; i < LANGS.length; i++) if (LANGS[i][0] === code) return LANGS[i]; return null; }
   function fromTag(tag) {
@@ -79,10 +85,22 @@
     var list, i;
     if (root.nodeType === 1) one(root);
     if (!root.querySelectorAll) return;
-    list = root.querySelectorAll("[data-i18n],[data-i18n-html]");
-    for (i = 0; i < list.length; i++) one(list[i]);
     list = root.querySelectorAll("*");
-    for (i = 0; i < list.length; i++) if (list[i].hasAttributes() && hasI18nAttr(list[i])) doAttrs(list[i]);
+    for (i = 0; i < list.length; i++) if (list[i].hasAttributes()) one(list[i]);
+  }
+  // Nodes added later: each subtree is walked once, and program output and editor text (never translated) are skipped.
+  function applyAdded(muts) {
+    var added = new Set();
+    for (var i = 0; i < muts.length; i++) for (var j = 0; j < muts[i].addedNodes.length; j++) {
+      var n = muts[i].addedNodes[j];
+      if (n.nodeType !== 1 || !n.isConnected || (!n.firstElementChild && !n.hasAttributes())) continue;
+      if (n.closest("#out, .cm-content")) continue;
+      added.add(n);
+    }
+    added.forEach(function (n) {
+      for (var p = n.parentElement; p; p = p.parentElement) if (added.has(p)) return;   // its ancestor covers it
+      apply(n);
+    });
   }
   function hasI18nAttr(el) { var a = el.attributes; for (var i = 0; i < a.length; i++) if (a[i].name.indexOf("data-i18n-") === 0 && a[i].name !== "data-i18n-html") return true; return false; }
   function one(el) {
@@ -121,7 +139,7 @@
   function load(code) {
     var id = ++loadId;
     if (code === "en") { dict = null; return Promise.resolve(); }
-    function get(c) { return fetch("/i18n/" + c + ".json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }); }
+    function get(c) { return fetch(langUrl(c), { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }); }
     var wantEn = enDict ? Promise.resolve(enDict) : get("en").catch(function () { return null; });   // en.json tells us which texts the program has already changed
     return Promise.all([get(code), wantEn]).then(function (r) {
       if (id !== loadId) return;
@@ -142,18 +160,21 @@
     c = c === "auto" || known(c) ? c : "auto";
     choice = c;
     try { if (c === "auto") localStorage.removeItem(KEY); else localStorage.setItem(KEY, c); } catch (e) {}
+    try { sessionStorage.removeItem(LINK_KEY); } catch (e) {}
+    try {   // the picker wins over the link, also after a reload
+      var u = new URL(location.href);
+      if (u.searchParams.has("lang")) { u.searchParams.delete("lang"); history.replaceState(null, "", u); }
+    } catch (e) {}
     var code = resolve(c);
     // A full reload redraws every text (shortcuts, themes, panels). While a program, a live session or a folder is open, translate in place.
     if (code === cur || (api.canReload && !api.canReload())) return use(code);
-    var file = code === "en" ? Promise.resolve(null) : fetch("/i18n/" + code + ".json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+    var file = code === "en" ? Promise.resolve(null) : fetch(langUrl(code), { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
     return file.then(function (d) {
       if (choice !== c) return;
       if (d) writeCache(code, d);
       try {
         var panel = document.getElementById("setPanel");
         if (panel && !panel.hidden) sessionStorage.setItem("cronoff-lang-reopen", "1");
-        var u = new URL(location.href);
-        if (u.searchParams.has("lang")) { u.searchParams.delete("lang"); history.replaceState(null, "", u); }
       } catch (e) {}
       setTimeout(function () { location.reload(); }, 0);
     }).catch(function () { return use(code); });
@@ -186,11 +207,13 @@
 
   // Start: use the copy saved in localStorage, so every t() call that runs while the page starts already has its text (no waiting for a file, also offline).
   choice = saved();
-  // The language pages (about-xx.html) link to /?lang=xx. It only counts while no language was chosen here.
-  try {
-    var asked = new URLSearchParams(location.search).get("lang");
-    if (choice === "auto" && known(asked)) { choice = asked; localStorage.setItem(KEY, asked); }
-  } catch (e) {}
+  // The language pages (about-xx.html) link to /?lang=xx. It only counts while no language was chosen here, and is not saved for good.
+  if (choice === "auto") {
+    var asked = null;
+    try { asked = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+    if (known(asked)) { choice = asked; try { sessionStorage.setItem(LINK_KEY, asked); } catch (e) {} }
+    else try { var kept = sessionStorage.getItem(LINK_KEY); if (known(kept)) choice = kept; } catch (e) {}
+  }
   cur = resolve(choice); api.lang = cur; setDir(cur); dict = cur === "en" ? null : readCache(cur); hadCache = !!dict;
   api.ready = Promise.resolve();
   // Then get the current file (the service worker also keeps it for offline use). First time in a language: reload once, so texts made at startup are translated too.
@@ -224,7 +247,7 @@
     if (window.MutationObserver && document.body) {
       new MutationObserver(function (muts) {
         if (!dict) return;                                           // English: nothing to translate
-        for (var i = 0; i < muts.length; i++) for (var j = 0; j < muts[i].addedNodes.length; j++) { var n = muts[i].addedNodes[j]; if (n.nodeType === 1) apply(n); }
+        applyAdded(muts);
       }).observe(document.body, { childList: true, subtree: true });
     }
   };
