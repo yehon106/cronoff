@@ -924,5 +924,12 @@
  "ex.t.map_lookup": "חיפוש ב-map",
  "ex.t.vector_sum": "סכום וקטור",
  "ex.t.match_numbers": "התאמת מספרים",
- "ex.t.list_filter": "סינון רשימה"
+ "ex.t.list_filter": "סינון רשימה",
+ "ex.needs_internet": "(דורש אינטרנט)",
+ "gh.st_on": "מחובר בתור {name}.",
+ "gh.st_linked": "הפרויקט הזה מקושר ל-gist.",
+ "gh.account": "חשבון GitHub",
+ "gh.gone_manual": "נותקת. האסימון נמחק מהדפדפן הזה. אם יצרת אותו ידנית, מחק אותו גם ב-GitHub (Settings, Developer settings, Tokens).",
+ "gh.gone_revoked": "נותקת. האסימון נמחק מהדפדפן הזה ו-GitHub ביטל אותו.",
+ "gh.gone_unconfirmed": "נותקת. האסימון נמחק מהדפדפן הזה, אבל GitHub לא אישר שהוא בוטל. בטל את Cronoff ב-GitHub (Settings, Applications)."
 }

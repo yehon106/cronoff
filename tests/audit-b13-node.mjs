@@ -60,4 +60,18 @@ assert.deepEqual(toasts, [fr["backup.none"]]);
 // B13c-1: every example title has a translation key in the gallery
 const app = fs.readFileSync("app.js", "utf8"), ex = JSON.parse(fs.readFileSync("examples.json", "utf8"));
 for (const title of Object.values(ex).flat().map((e) => e.title)) if (title !== "FizzBuzz") assert.ok(app.includes(`${JSON.stringify(title)}: () => window.t("ex.t.`), "no translation key for example: " + title);
+// B13c-2a: GitHub Settings status, disconnect message and the examples label follow the language
+const els = {}, el = () => ({ textContent: "", hidden: false, addEventListener(type, fn) { this.click = fn; } });
+for (const id of ["ghStatus", "ghConnect", "ghDisconnect"]) els[id] = el();
+let dictNow = fr, repaint; const said = [];
+const gh = { CronoffHost: { toast: (m) => said.push(m) }, t: (key, en) => dictNow[key] || en, CronoffI18n: { onChange: (fn) => { repaint = fn; } } };
+vm.runInNewContext(fs.readFileSync("github.js", "utf8"), { window: gh, document: { getElementById: (id) => els[id] || null }, localStorage: store(), URL, URLSearchParams, location: { search: "" } });
+await new Promise((ok) => setTimeout(ok, 20));
+assert.equal(els.ghStatus.textContent, fr["ui.not_connected_you_can_still_load"]);
+await els.ghDisconnect.click();
+assert.deepEqual(said, [fr["gh.gone_manual"]]);
+dictNow = JSON.parse(fs.readFileSync("i18n/de.json", "utf8"));
+repaint();
+assert.equal(els.ghStatus.textContent, dictNow["ui.not_connected_you_can_still_load"], "repainted on language change");
+assert.ok(app.includes('window.t("ex.needs_internet", "(needs internet)")'));
 console.log("ok audit-b13");

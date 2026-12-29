@@ -924,5 +924,12 @@
  "ex.t.map_lookup": "Opzoeken in map",
  "ex.t.vector_sum": "Vectorsom",
  "ex.t.match_numbers": "Getallen matchen",
- "ex.t.list_filter": "Lijst filteren"
+ "ex.t.list_filter": "Lijst filteren",
+ "ex.needs_internet": "(internet nodig)",
+ "gh.st_on": "Verbonden als {name}.",
+ "gh.st_linked": "Dit project is gekoppeld aan een gist.",
+ "gh.account": "GitHub-account",
+ "gh.gone_manual": "Verbinding verbroken. Het token is uit deze browser verwijderd. Heb je het zelf gemaakt, verwijder het dan ook op GitHub (Settings, Developer settings, Tokens).",
+ "gh.gone_revoked": "Verbinding verbroken. Het token is uit deze browser verwijderd en door GitHub ingetrokken.",
+ "gh.gone_unconfirmed": "Verbinding verbroken. Het token is uit deze browser verwijderd, maar GitHub heeft de intrekking niet bevestigd. Trek Cronoff in op GitHub (Settings, Applications)."
 }

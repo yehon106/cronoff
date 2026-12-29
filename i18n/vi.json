@@ -924,5 +924,12 @@
  "ex.t.map_lookup": "Tra cứu map",
  "ex.t.vector_sum": "Tổng vector",
  "ex.t.match_numbers": "So khớp số",
- "ex.t.list_filter": "Lọc danh sách"
+ "ex.t.list_filter": "Lọc danh sách",
+ "ex.needs_internet": "(cần internet)",
+ "gh.st_on": "Đã kết nối với tên {name}.",
+ "gh.st_linked": "Dự án này được liên kết với một gist.",
+ "gh.account": "Tài khoản GitHub",
+ "gh.gone_manual": "Đã ngắt kết nối. Token đã bị xóa khỏi trình duyệt này. Nếu bạn tự tạo nó, hãy xóa cả trên GitHub (Settings, Developer settings, Tokens).",
+ "gh.gone_revoked": "Đã ngắt kết nối. Token đã bị xóa khỏi trình duyệt này và GitHub đã hủy nó.",
+ "gh.gone_unconfirmed": "Đã ngắt kết nối. Token đã bị xóa khỏi trình duyệt này, nhưng GitHub chưa xác nhận đã hủy. Hãy thu hồi Cronoff trên GitHub (Settings, Applications)."
 }

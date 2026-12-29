@@ -924,5 +924,12 @@
  "ex.t.map_lookup": "بحث في map",
  "ex.t.vector_sum": "مجموع المتجه",
  "ex.t.match_numbers": "مطابقة الأعداد",
- "ex.t.list_filter": "تصفية قائمة"
+ "ex.t.list_filter": "تصفية قائمة",
+ "ex.needs_internet": "(يحتاج إلى الإنترنت)",
+ "gh.st_on": "متصل باسم {name}.",
+ "gh.st_linked": "هذا المشروع مرتبط بـ gist.",
+ "gh.account": "حساب GitHub",
+ "gh.gone_manual": "تم قطع الاتصال وحُذف الرمز من هذا المتصفح. إن كنت قد أنشأته يدويًا فاحذفه من GitHub أيضًا (Settings, Developer settings, Tokens).",
+ "gh.gone_revoked": "تم قطع الاتصال. حُذف الرمز من هذا المتصفح وألغاه GitHub.",
+ "gh.gone_unconfirmed": "تم قطع الاتصال وحُذف الرمز من هذا المتصفح، لكن GitHub لم يؤكد إلغاءه. ألغِ وصول Cronoff على GitHub (Settings, Applications)."
 }

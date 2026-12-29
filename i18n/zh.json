@@ -924,5 +924,12 @@
  "ex.t.map_lookup": "映射查找",
  "ex.t.vector_sum": "向量求和",
  "ex.t.match_numbers": "数字匹配",
- "ex.t.list_filter": "列表筛选"
+ "ex.t.list_filter": "列表筛选",
+ "ex.needs_internet": "（需要联网）",
+ "gh.st_on": "已以 {name} 身份连接。",
+ "gh.st_linked": "此项目已关联到一个 gist。",
+ "gh.account": "GitHub 账户",
+ "gh.gone_manual": "已断开连接。令牌已从此浏览器删除。如果是你手动创建的，请在 GitHub 上一并删除（Settings, Developer settings, Tokens）。",
+ "gh.gone_revoked": "已断开连接。令牌已从此浏览器删除，GitHub 已将其作废。",
+ "gh.gone_unconfirmed": "已断开连接。令牌已从此浏览器删除，但 GitHub 未确认已作废。请在 GitHub 上撤销 Cronoff（Settings, Applications）。"
 }

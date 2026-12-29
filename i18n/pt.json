@@ -924,5 +924,12 @@
  "ex.t.map_lookup": "Busca em map",
  "ex.t.vector_sum": "Soma de vetor",
  "ex.t.match_numbers": "Correspondência de números",
- "ex.t.list_filter": "Filtrar lista"
+ "ex.t.list_filter": "Filtrar lista",
+ "ex.needs_internet": "(precisa de internet)",
+ "gh.st_on": "Conectado como {name}.",
+ "gh.st_linked": "Este projeto está ligado a um gist.",
+ "gh.account": "Conta do GitHub",
+ "gh.gone_manual": "Desconectado. O token foi apagado deste navegador. Se o criou manualmente, apague-o também no GitHub (Settings, Developer settings, Tokens).",
+ "gh.gone_revoked": "Desconectado. O token foi apagado deste navegador e o GitHub cancelou-o.",
+ "gh.gone_unconfirmed": "Desconectado. O token foi apagado deste navegador, mas o GitHub não confirmou o cancelamento. Revogue o Cronoff no GitHub (Settings, Applications)."
 }

@@ -924,5 +924,12 @@
  "ex.t.map_lookup": "Wyszukiwanie w mapie",
  "ex.t.vector_sum": "Suma wektora",
  "ex.t.match_numbers": "Dopasowanie liczb",
- "ex.t.list_filter": "Filtrowanie listy"
+ "ex.t.list_filter": "Filtrowanie listy",
+ "ex.needs_internet": "(wymaga internetu)",
+ "gh.st_on": "Połączono jako {name}.",
+ "gh.st_linked": "Ten projekt jest powiązany z gistem.",
+ "gh.account": "Konto GitHub",
+ "gh.gone_manual": "Rozłączono. Token usunięto z tej przeglądarki. Jeśli utworzono go ręcznie, usuń go też na GitHubie (Settings, Developer settings, Tokens).",
+ "gh.gone_revoked": "Rozłączono. Token usunięto z tej przeglądarki, a GitHub go unieważnił.",
+ "gh.gone_unconfirmed": "Rozłączono. Token usunięto z tej przeglądarki, ale GitHub nie potwierdził unieważnienia. Cofnij dostęp Cronoff na GitHubie (Settings, Applications)."
 }

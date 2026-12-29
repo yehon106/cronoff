@@ -924,5 +924,12 @@
  "ex.t.map_lookup": "Map araması",
  "ex.t.vector_sum": "Vektör toplamı",
  "ex.t.match_numbers": "Sayı eşleştirme",
- "ex.t.list_filter": "Listeyi filtrele"
+ "ex.t.list_filter": "Listeyi filtrele",
+ "ex.needs_internet": "(internet gerekir)",
+ "gh.st_on": "{name} olarak bağlandı.",
+ "gh.st_linked": "Bu proje bir gist’e bağlı.",
+ "gh.account": "GitHub hesabı",
+ "gh.gone_manual": "Bağlantı kesildi. Belirteç bu tarayıcıdan silindi. Elle oluşturduysanız GitHub’dan da silin (Settings, Developer settings, Tokens).",
+ "gh.gone_revoked": "Bağlantı kesildi. Belirteç bu tarayıcıdan silindi ve GitHub onu iptal etti.",
+ "gh.gone_unconfirmed": "Bağlantı kesildi. Belirteç bu tarayıcıdan silindi ama GitHub iptali onaylamadı. GitHub’da Cronoff erişimini kaldırın (Settings, Applications)."
 }

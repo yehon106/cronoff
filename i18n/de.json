@@ -924,5 +924,12 @@
  "ex.t.map_lookup": "Map-Suche",
  "ex.t.vector_sum": "Vektorsumme",
  "ex.t.match_numbers": "Zahlen abgleichen",
- "ex.t.list_filter": "Liste filtern"
+ "ex.t.list_filter": "Liste filtern",
+ "ex.needs_internet": "(braucht Internet)",
+ "gh.st_on": "Verbunden als {name}.",
+ "gh.st_linked": "Dieses Projekt ist mit einem Gist verknüpft.",
+ "gh.account": "GitHub-Konto",
+ "gh.gone_manual": "Getrennt. Das Token wurde aus diesem Browser gelöscht. Wenn du es selbst erstellt hast, lösche es auch auf GitHub (Settings, Developer settings, Tokens).",
+ "gh.gone_revoked": "Getrennt. Das Token wurde aus diesem Browser gelöscht und von GitHub ungültig gemacht.",
+ "gh.gone_unconfirmed": "Getrennt. Das Token wurde aus diesem Browser gelöscht, aber GitHub hat den Widerruf nicht bestätigt. Widerrufe Cronoff auf GitHub (Settings, Applications)."
 }

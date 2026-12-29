@@ -924,5 +924,12 @@
  "ex.t.map_lookup": "Pencarian map",
  "ex.t.vector_sum": "Jumlah vektor",
  "ex.t.match_numbers": "Cocokkan angka",
- "ex.t.list_filter": "Saring daftar"
+ "ex.t.list_filter": "Saring daftar",
+ "ex.needs_internet": "(perlu internet)",
+ "gh.st_on": "Terhubung sebagai {name}.",
+ "gh.st_linked": "Proyek ini tertaut ke sebuah gist.",
+ "gh.account": "Akun GitHub",
+ "gh.gone_manual": "Terputus. Token dihapus dari browser ini. Jika Anda membuatnya sendiri, hapus juga di GitHub (Settings, Developer settings, Tokens).",
+ "gh.gone_revoked": "Terputus. Token dihapus dari browser ini dan GitHub membatalkannya.",
+ "gh.gone_unconfirmed": "Terputus. Token dihapus dari browser ini, tetapi GitHub tidak mengonfirmasi pembatalannya. Cabut akses Cronoff di GitHub (Settings, Applications)."
 }
