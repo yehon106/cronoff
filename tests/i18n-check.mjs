@@ -112,6 +112,7 @@ const SAME_SOME = {
   "ui.debug": "it id", "ui.format": "id", "ui.tests": "fr de nl", "ui.hint": "nl", "ui.layout": "de pt", "ui.preset": "id", "ui.font": "id", "ui.fork": "it id vi",
   "ui.input_stdin": "it", "ui.variables": "es fr", "ui.output": "it", "ui.input": "it", "ui.panels": "de", "ui.versions": "fr", "ui.conflict": "nl", "ui.password": "it",
   "panel.editor": "es de it pt nl id", "panel.terminal": "es fr de pt nl pl tr id vi", "panel.output": "it", "panel.debug": "it id", "theme.system": "de", "coach.input": "it",
+  "ex.t.fibonacci": "es fr de it pt nl id", "ex.t.factorial": "es",
   "group.Editor": "es de it pt nl id", "group.Tabs": "de", "group.General": "es", "group.Debug": "it id", "cmd.debug": "it id", "group.Layout": "de pt", "group.Output": "it", "group.File": "it id",
 };
 const mayMatch = (code, k) => SAME_ALL.has(k) || (SAME_SOME[k] || "").split(" ").includes(code);

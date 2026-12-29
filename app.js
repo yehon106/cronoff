@@ -6367,6 +6367,50 @@ box-shadow|Shadow
     });
 
     /* ----- examples gallery (examples.json) ----- */
+    // Audit B13c: titles are translated for display and search; file names stay English. FizzBuzz is a name.
+    const EX_TITLES = {
+      "Greet by name": () => window.t("ex.t.greet_by_name", "Greet by name"),
+      "Word count": () => window.t("ex.t.word_count", "Word count"),
+      "Array tools": () => window.t("ex.t.array_tools", "Array tools"),
+      "Async countdown": () => window.t("ex.t.async_countdown", "Async countdown"),
+      "Stack class": () => window.t("ex.t.stack_class", "Stack class"),
+      "Typed shapes": () => window.t("ex.t.typed_shapes", "Typed shapes"),
+      "Generic function": () => window.t("ex.t.generic_function", "Generic function"),
+      "Union types": () => window.t("ex.t.union_types", "Union types"),
+      "Click counter": () => window.t("ex.t.click_counter", "Click counter"),
+      "To-do list": () => window.t("ex.t.to_do_list", "To-do list"),
+      "Canvas circles": () => window.t("ex.t.canvas_circles", "Canvas circles"),
+      "Card": () => window.t("ex.t.card", "Card"),
+      "Flex centering": () => window.t("ex.t.flex_centering", "Flex centering"),
+      "Pulse animation": () => window.t("ex.t.pulse_animation", "Pulse animation"),
+      "Filter and sort": () => window.t("ex.t.filter_and_sort", "Filter and sort"),
+      "Group totals": () => window.t("ex.t.group_totals", "Group totals"),
+      "Join tables": () => window.t("ex.t.join_tables", "Join tables"),
+      "Greet": () => window.t("ex.t.greet", "Greet"),
+      "Table sum": () => window.t("ex.t.table_sum", "Table sum"),
+      "Fibonacci": () => window.t("ex.t.fibonacci", "Fibonacci"),
+      "Squares": () => window.t("ex.t.squares", "Squares"),
+      "Letter frequency": () => window.t("ex.t.letter_frequency", "Letter frequency"),
+      "Sum two numbers": () => window.t("ex.t.sum_two_numbers", "Sum two numbers"),
+      "Times table": () => window.t("ex.t.times_table", "Times table"),
+      "Array maximum": () => window.t("ex.t.array_maximum", "Array maximum"),
+      "Factorial": () => window.t("ex.t.factorial", "Factorial"),
+      "Map a list": () => window.t("ex.t.map_a_list", "Map a list"),
+      "Count down": () => window.t("ex.t.count_down", "Count down"),
+      "Family tree": () => window.t("ex.t.family_tree", "Family tree"),
+      "List length": () => window.t("ex.t.list_length", "List length"),
+      "Colors": () => window.t("ex.t.colors", "Colors"),
+      "Hello": () => window.t("ex.t.hello", "Hello"),
+      "Sum input": () => window.t("ex.t.sum_input", "Sum input"),
+      "List loop": () => window.t("ex.t.list_loop", "List loop"),
+      "LINQ squares": () => window.t("ex.t.linq_squares", "LINQ squares"),
+      "Slice sum": () => window.t("ex.t.slice_sum", "Slice sum"),
+      "Map lookup": () => window.t("ex.t.map_lookup", "Map lookup"),
+      "Vector sum": () => window.t("ex.t.vector_sum", "Vector sum"),
+      "Match numbers": () => window.t("ex.t.match_numbers", "Match numbers"),
+      "List filter": () => window.t("ex.t.list_filter", "List filter"),
+    };
+    const exName = (ex) => Object.prototype.hasOwnProperty.call(EX_TITLES, ex.title) ? EX_TITLES[ex.title]() : ex.title;
     let examples = null;
     function drawExamples() {
       const q = $("exSearch").value.trim().toLowerCase(), only = $("exLang").value, list = $("exList");
@@ -6374,10 +6418,10 @@ box-shadow|Shadow
       for (const k in LANGS) {
         if ((only && k !== only) || !usable(k)) continue;
         for (const ex of (examples && examples[k]) || []) {
-          if (q && !(ex.title + " " + LANGS[k].name + " " + ex.code).toLowerCase().includes(q)) continue;
+          if (q && !(exName(ex) + " " + ex.title + " " + LANGS[k].name + " " + ex.code).toLowerCase().includes(q)) continue;
           const b = document.createElement("button"), t = document.createElement("span"), l = document.createElement("small");
           b.type = "button";
-          t.textContent = ex.title;
+          t.textContent = exName(ex);
           l.textContent = LANGS[k].name + (LANGS[k].remote ? " (needs internet)" : "");
           b.append(t, l);
           b.onclick = () => openExample(k, ex);
