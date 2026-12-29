@@ -12,6 +12,8 @@ const file = (l) => (l === "en" ? "about.html" : "about-" + l + ".html");
 const plain = (s) => s.replace(/<[^>]+>/g, "");
 const attr = (s) => plain(s).replace(/&(?!\w+;|#)/g, "&amp;").replace(/"/g, "&quot;");
 
+const need = (d, n, lang) => { if (!d[n]) throw new Error("i18n/about-" + lang + ".json has no text for data-a " + n); return d[n]; };
+
 // canonical + hreflang, kept between two markers so it can be rewritten
 function links(lang) {
   return ["<!-- lang-links -->", '<link rel="canonical" href="' + SITE + file(lang) + '">',
@@ -37,7 +39,7 @@ export function makeLangPages() {
     h = h.replace(/(<meta (?:name|property)="(?:og:)?description" content=")[^"]*(">)/g, (m, a, b) => a + attr(d[5]) + b);
     h = h.replace(/(<meta property="og:title" content=")[^"]*(">)/, (m, a, b) => a + attr(d[0]) + b);
     // translated text in place of every element that has a data-a number
-    h = h.replace(/<(\w+)([^<>]*?) data-a="(\d+)"([^<>]*)>[\s\S]*?<\/\1>/g, (m, tag, a, n, b) => "<" + tag + a + b + ">" + (d[n] || "") + "</" + tag + ">");
+    h = h.replace(/<(\w+)([^<>]*?) data-a="(\d+)"([^<>]*)>[\s\S]*?<\/\1>/g, (m, tag, a, n, b) => "<" + tag + a + b + ">" + need(d, n, lang) + "</" + tag + ">");
     h = h.replace(/(<meta property="og:url" content=")[^"]*(">)/, (m, a, b) => a + SITE + file(lang) + b);
     h = h.split('href="/"').join('href="/?lang=' + lang + '"');
     // the FAQ data for search engines, from the same translated questions and answers
