@@ -858,5 +858,8 @@
  "ui.tip_py_smart": "Gebruikt Jedi in de Python-uitvoerder voor suggesties die je code kennen, hulp bij de signatuur tijdens het typen van ( en documentatie bij aanwijzen. Wordt geladen als je voor het eerst Python bewerkt, nooit bij het opstarten. Opgeslagen voor offline gebruik in een eigen cache, die wordt gewist als je dit uitzet.",
  "ui.tip_autocorrect": "Als je een woord afmaakt dat zeker een typfout is (pritn, retrun, teh, recieve), wordt het voor je verbeterd. Backspace direct daarna zet terug wat je typte. Je eigen namen worden nooit aangepast.",
  "ui.tip_server_url": "Optioneel. Laat leeg om de codeserver van deze site te gebruiken. Wil je vanaf deze pagina de server op je eigen computer gebruiken, typ dan het adres, bijvoorbeeld http://localhost:3000 (zie de handleiding voor de lokale server).",
- "lang.big_download": "{name} moet eenmalig ongeveer {mb} MB downloaden."
+ "lang.big_download": "{name} moet eenmalig ongeveer {mb} MB downloaden.",
+ "sync.consent_text": "Deze tabbladen komen uit een deellink of een livesessie: {names}. Ook in je account opslaan?",
+ "sync.consent_title": "Gedeelde tabbladen opslaan?",
+ "sync.consent_ok": "Opslaan in account"
 }

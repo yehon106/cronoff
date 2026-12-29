@@ -858,5 +858,8 @@
  "ui.tip_py_smart": "Kodunuzu tanıyan öneriler, ( yazarken imza yardımı ve üzerine gelince belge göstermek için Python çalıştırıcısında Jedi kullanır. Başlangıçta değil, ilk kez Python düzenlediğinizde yüklenir. Çevrimdışı kullanım için kendi önbelleğine kaydedilir; bunu kapattığınızda silinir.",
  "ui.tip_autocorrect": "Kesin olarak yazım hatası olan bir sözcüğü (pritn, retrun, teh, recieve) bitirdiğinizde otomatik düzeltilir. Hemen ardından Backspace yazdığınızı geri getirir. Kendi adlarınıza asla dokunulmaz.",
  "ui.tip_server_url": "İsteğe bağlı. Bu sitenin kod sunucusunu kullanmak için boş bırakın. Bu sayfadan kendi bilgisayarınızdaki sunucuyu kullanmak için adresini yazın, örneğin http://localhost:3000 (yerel sunucu kılavuzuna bakın).",
- "lang.big_download": "{name} için bir defalık yaklaşık {mb} MB indirme gerekiyor."
+ "lang.big_download": "{name} için bir defalık yaklaşık {mb} MB indirme gerekiyor.",
+ "sync.consent_text": "Bu sekmeler bir paylaşım bağlantısından veya canlı oturumdan geldi: {names}. Hesabınıza da kaydedilsin mi?",
+ "sync.consent_title": "Paylaşılan sekmeler kaydedilsin mi?",
+ "sync.consent_ok": "Kaydet"
 }

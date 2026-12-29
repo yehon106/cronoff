@@ -858,5 +858,8 @@
  "ui.tip_py_smart": "Utilise Jedi dans l’exécuteur Python pour des suggestions qui connaissent votre code, l’aide sur la signature quand vous tapez ( et la documentation au survol. Chargé à la première modification de code Python, jamais au démarrage. Enregistré pour le hors ligne dans son propre cache, supprimé si vous désactivez cette option.",
  "ui.tip_autocorrect": "Quand vous terminez un mot qui est à coup sûr une faute de frappe (pritn, retrun, teh, recieve), il est corrigé pour vous. Retour arrière juste après rétablit ce que vous aviez tapé. Vos propres noms ne sont jamais modifiés.",
  "ui.tip_server_url": "Facultatif. Laissez vide pour utiliser le serveur de code de ce site. Pour utiliser depuis cette page le serveur de votre ordinateur, saisissez son adresse, par exemple http://localhost:3000 (voir le guide du serveur local).",
- "lang.big_download": "{name} nécessite un téléchargement unique d'environ {mb} Mo."
+ "lang.big_download": "{name} nécessite un téléchargement unique d'environ {mb} Mo.",
+ "sync.consent_text": "Ces onglets viennent d’un lien de partage ou d’une session en direct : {names}. Les enregistrer aussi dans votre compte ?",
+ "sync.consent_title": "Enregistrer les onglets partagés ?",
+ "sync.consent_ok": "Les enregistrer"
 }

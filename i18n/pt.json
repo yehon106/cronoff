@@ -858,5 +858,8 @@
  "ui.tip_py_smart": "Usa o Jedi no executor de Python para sugestões que conhecem o seu código, ajuda de assinatura ao digitar ( e documentação ao passar o mouse. Carregado na primeira vez que você edita Python, nunca na inicialização. Salvo para uso offline em um cache próprio, apagado quando você desliga a opção.",
  "ui.tip_autocorrect": "Quando você termina uma palavra que é com certeza um erro de digitação (pritn, retrun, teh, recieve), ela é corrigida para você. Backspace logo depois restaura o que você digitou. Seus próprios nomes nunca são alterados.",
  "ui.tip_server_url": "Opcional. Deixe vazio para usar o servidor de código deste site. Para usar a partir desta página o servidor do seu computador, digite o endereço, por exemplo http://localhost:3000 (veja o guia do servidor local).",
- "lang.big_download": "{name} precisa de um download único de cerca de {mb} MB."
+ "lang.big_download": "{name} precisa de um download único de cerca de {mb} MB.",
+ "sync.consent_text": "Estas abas vieram de um link compartilhado ou de uma sessão ao vivo: {names}. Salvá-las também na sua conta?",
+ "sync.consent_title": "Salvar abas compartilhadas?",
+ "sync.consent_ok": "Salvar abas"
 }
