@@ -49,4 +49,12 @@ assert.match(found, /about-de\.json: "5" is missing/);
 assert.match(found, /lessons\.fr\.json "hello": "task"/);
 assert.match(found, /examples\.json "py" #1/);
 fs.rmSync(dir, { recursive: true });
+// B13b: backup and live messages come from the language files
+for (const f of ["backup.js", "collab.js"]) assert.doesNotMatch(fs.readFileSync(f, "utf8"), /[\u0590-\u05ff]/, f + " has built-in texts in one language");
+const fr = JSON.parse(fs.readFileSync("i18n/fr.json", "utf8"));
+const toasts = [];
+const win = { CronoffLiveHost: { all: true, backupTabs: () => [], toast: (m) => toasts.push(m) }, t: (key, en) => fr[key] || en };
+vm.runInNewContext(fs.readFileSync("backup.js", "utf8"), { window: win });
+win.CronoffBackup.save();
+assert.deepEqual(toasts, [fr["backup.none"]]);
 console.log("ok audit-b13");

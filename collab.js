@@ -644,17 +644,30 @@
   }
 
   /* ---------- the bar above the tabs and the dialog ---------- */
+  // each text is asked for when it is shown, so a language change applies at once
   const NOTES = {
-    en: { wait: "Wait: the shared text has not arrived yet.", synced: "Synced", syncing: "Syncing, typing is locked", relay: "Custom connection server: ",
-      ro: "View only: only the host can change this code.", roTag: "View only", roBox: "Guests can only view", endLbl: "End the session after", never: "No limit", hour: "1 hour", hours4: "4 hours", hours8: "8 hours",
-      left: "Minutes left: ", endAll: "Close for everyone", closed: "The host closed the live session. The code stays in this tab.", expired: "The live session reached its time limit. The code stays in this tab.",
-      back: "Rejoin your live session", ended: "You closed the live session for everyone.", forget: "Forget it", gone: "That session cannot be rejoined. Start a new one." },
-    he: { wait: "רגע: הטקסט המשותף עוד לא הגיע.", synced: "מסונכרן", syncing: "מסנכרן, ההקלדה נעולה", relay: "שרת חיבור מותאם אישית: ",
-      ro: "צפייה בלבד: רק המארח יכול לשנות את הקוד.", roTag: "צפייה בלבד", roBox: "אורחים יכולים רק לצפות", endLbl: "לסיים את השיתוף אחרי", never: "ללא הגבלה", hour: "שעה", hours4: "4 שעות", hours8: "8 שעות",
-      left: "דקות שנותרו: ", endAll: "סגירה לכולם", closed: "המארח סגר את השיתוף. הקוד נשאר בלשונית הזו.", expired: "זמן השיתוף הסתיים. הקוד נשאר בלשונית הזו.",
-      back: "חזרה לשיתוף שלך", ended: "סגרת את השיתוף לכולם.", forget: "לשכוח", gone: "אי אפשר לחזור לשיתוף הזה. פתחו חדש." },
+    wait: () => window.t("collab.wait", "Wait: the shared text has not arrived yet."),
+    synced: () => window.t("collab.synced", "Synced"),
+    syncing: () => window.t("collab.syncing", "Syncing, typing is locked"),
+    relay: () => window.t("collab.relay", "Custom connection server: "),
+    ro: () => window.t("collab.ro", "View only: only the host can change this code."),
+    roTag: () => window.t("collab.ro_tag", "View only"),
+    roBox: () => window.t("collab.ro_box", "Guests can only view"),
+    endLbl: () => window.t("collab.end_label", "End the session after"),
+    never: () => window.t("collab.never", "No limit"),
+    hour: () => window.t("collab.hour", "1 hour"),
+    hours4: () => window.t("collab.hours4", "4 hours"),
+    hours8: () => window.t("collab.hours8", "8 hours"),
+    left: () => window.t("collab.minutes_left", "Minutes left: "),
+    endAll: () => window.t("collab.end_all", "Close for everyone"),
+    closed: () => window.t("collab.closed", "The host closed the live session. The code stays in this tab."),
+    expired: () => window.t("collab.expired", "The live session reached its time limit. The code stays in this tab."),
+    back: () => window.t("collab.rejoin", "Rejoin your live session"),
+    ended: () => window.t("collab.ended", "You closed the live session for everyone."),
+    forget: () => window.t("collab.forget", "Forget it"),
+    gone: () => window.t("collab.gone", "That session cannot be rejoined. Start a new one."),
   };
-  const note = (k) => NOTES[window.CronoffI18n && window.CronoffI18n.lang === "he" ? "he" : "en"][k];
+  const note = (k) => NOTES[k]();
   function extras() {
     const out = [], ov = signalOverride();
     if (!S.synced) out.push(note("syncing")); else if (remoteCount() > 0) out.push(note("synced"));
