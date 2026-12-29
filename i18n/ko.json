@@ -858,5 +858,8 @@
  "ui.tip_py_smart": "Python 실행기 안의 Jedi를 사용해 코드를 이해하는 제안, ( 입력 중 시그니처 도움말, 마우스를 올리면 문서를 보여 줍니다. 시작할 때가 아니라 Python을 처음 편집할 때 불러옵니다. 오프라인용으로 별도 캐시에 저장하며, 이 옵션을 끄면 삭제됩니다.",
  "ui.tip_autocorrect": "확실한 오타(pritn, retrun, teh, recieve)인 단어를 다 입력하면 자동으로 고쳐 줍니다. 바로 Backspace를 누르면 입력한 그대로 되돌립니다. 직접 지은 이름은 바꾸지 않습니다.",
  "ui.tip_server_url": "선택 사항입니다. 이 사이트의 코드 서버를 쓰려면 비워 두세요. 이 페이지에서 내 컴퓨터의 서버를 쓰려면 주소를 입력하세요. 예: http://localhost:3000 (로컬 서버 안내 참고).",
- "lang.big_download": "{name}은(는) 처음 한 번 약 {mb} MB를 다운로드해야 합니다."
+ "lang.big_download": "{name}은(는) 처음 한 번 약 {mb} MB를 다운로드해야 합니다.",
+ "sync.consent_text": "이 탭들은 공유 링크나 라이브 세션에서 가져왔습니다: {names}. 계정에도 저장할까요?",
+ "sync.consent_title": "공유 탭을 저장할까요?",
+ "sync.consent_ok": "저장하기"
 }

@@ -858,5 +858,8 @@
  "ui.tip_py_smart": "Usa Jedi dentro del ejecutor de Python para ofrecer sugerencias que conocen tu código, ayuda de firma al escribir ( y documentación al pasar el cursor. Se carga la primera vez que editas Python, nunca al iniciar. Se guarda para usarlo sin conexión en su propia caché, que se borra al desactivar esta opción.",
  "ui.tip_autocorrect": "Cuando terminas una palabra que es una errata segura (pritn, retrun, teh, recieve), se corrige sola. Retroceso justo después recupera lo que escribiste. Tus propios nombres nunca se tocan.",
  "ui.tip_server_url": "Opcional. Déjalo vacío para usar el servidor de código de este sitio. Para usar desde esta página el servidor de tu ordenador, escribe su dirección, por ejemplo http://localhost:3000 (consulta la guía del servidor local).",
- "lang.big_download": "{name} necesita una descarga única de unos {mb} MB."
+ "lang.big_download": "{name} necesita una descarga única de unos {mb} MB.",
+ "sync.consent_text": "Estas pestañas vienen de un enlace compartido o de una sesión en vivo: {names}. ¿Guardarlas también en tu cuenta?",
+ "sync.consent_title": "¿Guardar pestañas compartidas?",
+ "sync.consent_ok": "Guardarlas"
 }

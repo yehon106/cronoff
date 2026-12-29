@@ -858,5 +858,8 @@
  "ui.tip_py_smart": "Nutzt Jedi im Python-Ausführer für Vorschläge, die deinen Code kennen, Signaturhilfe beim Tippen von ( und Dokumentation beim Überfahren. Wird erst beim ersten Bearbeiten von Python geladen, nie beim Start. Für die Offline-Nutzung in einem eigenen Cache gespeichert, der beim Ausschalten gelöscht wird.",
  "ui.tip_autocorrect": "Wenn du ein Wort beendest, das sicher ein Tippfehler ist (pritn, retrun, teh, recieve), wird es für dich korrigiert. Die Rücktaste direkt danach stellt deine Eingabe wieder her. Deine eigenen Namen werden nie verändert.",
  "ui.tip_server_url": "Optional. Leer lassen, um den Code-Server dieser Seite zu nutzen. Um von hier aus den Server auf deinem eigenen Computer zu nutzen, gib seine Adresse ein, z. B. http://localhost:3000 (siehe die Anleitung zum lokalen Server).",
- "lang.big_download": "{name} muss einmalig etwa {mb} MB herunterladen."
+ "lang.big_download": "{name} muss einmalig etwa {mb} MB herunterladen.",
+ "sync.consent_text": "Diese Tabs stammen aus einem Freigabelink oder einer Live-Sitzung: {names}. Auch in deinem Konto speichern?",
+ "sync.consent_title": "Geteilte Tabs speichern?",
+ "sync.consent_ok": "Speichern"
 }

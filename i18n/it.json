@@ -858,5 +858,8 @@
  "ui.tip_py_smart": "Usa Jedi nell’esecutore Python per suggerimenti che conoscono il tuo codice, aiuto sulla firma mentre scrivi ( e documentazione al passaggio del mouse. Viene caricato la prima volta che modifichi Python, mai all’avvio. Salvato per l’uso offline in una cache propria, eliminata quando disattivi l’opzione.",
  "ui.tip_autocorrect": "Quando finisci una parola che è sicuramente un refuso (pritn, retrun, teh, recieve), viene corretta per te. Backspace subito dopo ripristina ciò che avevi scritto. I tuoi nomi non vengono mai toccati.",
  "ui.tip_server_url": "Facoltativo. Lascia vuoto per usare il server di codice di questo sito. Per usare da questa pagina il server sul tuo computer, digita il suo indirizzo, per esempio http://localhost:3000 (vedi la guida del server locale).",
- "lang.big_download": "{name} richiede un download una tantum di circa {mb} MB."
+ "lang.big_download": "{name} richiede un download una tantum di circa {mb} MB.",
+ "sync.consent_text": "Queste schede provengono da un link condiviso o da una sessione dal vivo: {names}. Salvarle anche nel tuo account?",
+ "sync.consent_title": "Salvare le schede condivise?",
+ "sync.consent_ok": "Salvale"
 }

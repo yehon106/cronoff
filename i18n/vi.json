@@ -858,5 +858,8 @@
  "ui.tip_py_smart": "Dùng Jedi bên trong trình chạy Python để gợi ý hiểu mã của bạn, trợ giúp chữ ký khi gõ ( và tài liệu khi rê chuột. Được tải lần đầu bạn sửa mã Python, không bao giờ khi khởi động. Lưu để dùng ngoại tuyến trong bộ nhớ đệm riêng, bị xóa khi bạn tắt tùy chọn này.",
  "ui.tip_autocorrect": "Khi bạn gõ xong một từ chắc chắn sai chính tả (pritn, retrun, teh, recieve), nó được sửa cho bạn. Nhấn Backspace ngay sau đó để lấy lại chữ đã gõ. Tên do bạn đặt không bao giờ bị sửa.",
  "ui.tip_server_url": "Không bắt buộc. Để trống để dùng máy chủ mã của trang này. Để dùng máy chủ trên máy tính của bạn từ trang này, hãy nhập địa chỉ, ví dụ http://localhost:3000 (xem hướng dẫn máy chủ cục bộ).",
- "lang.big_download": "{name} cần tải xuống một lần khoảng {mb} MB."
+ "lang.big_download": "{name} cần tải xuống một lần khoảng {mb} MB.",
+ "sync.consent_text": "Các thẻ này đến từ liên kết chia sẻ hoặc phiên trực tiếp: {names}. Lưu cả chúng vào tài khoản của bạn?",
+ "sync.consent_title": "Lưu các thẻ được chia sẻ?",
+ "sync.consent_ok": "Lưu các thẻ"
 }

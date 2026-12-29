@@ -858,5 +858,8 @@
  "ui.tip_py_smart": "Memakai Jedi di dalam penjalan Python untuk saran yang mengenal kode Anda, bantuan tanda tangan fungsi saat mengetik ( dan dokumentasi saat diarahkan. Dimuat saat pertama kali Anda mengedit Python, tidak pernah saat mulai. Disimpan untuk luring di cache tersendiri, yang dihapus saat opsi ini dimatikan.",
  "ui.tip_autocorrect": "Saat Anda selesai mengetik kata yang pasti salah ketik (pritn, retrun, teh, recieve), kata itu diperbaiki otomatis. Backspace tepat setelahnya mengembalikan ketikan Anda. Nama buatan Anda tidak pernah diubah.",
  "ui.tip_server_url": "Opsional. Kosongkan untuk memakai server kode situs ini. Untuk memakai server di komputer Anda dari halaman ini, ketik alamatnya, misalnya http://localhost:3000 (lihat panduan server lokal).",
- "lang.big_download": "{name} perlu mengunduh sekitar {mb} MB satu kali."
+ "lang.big_download": "{name} perlu mengunduh sekitar {mb} MB satu kali.",
+ "sync.consent_text": "Tab ini berasal dari tautan berbagi atau sesi langsung: {names}. Simpan juga ke akun Anda?",
+ "sync.consent_title": "Simpan tab bersama?",
+ "sync.consent_ok": "Simpan tab"
 }

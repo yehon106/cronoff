@@ -858,5 +858,8 @@
  "ui.tip_py_smart": "在 Python 运行器中使用 Jedi，提供理解你代码的建议、输入 ( 时的签名帮助和悬停文档。首次编辑 Python 时才加载，启动时从不加载。保存在单独的缓存中供离线使用，关闭此选项时删除。",
  "ui.tip_autocorrect": "当你输完一个确定是拼写错误的词（pritn、retrun、teh、recieve）时，会自动改正。紧接着按退格键可恢复原来的输入。你自己起的名称绝不会被改动。",
  "ui.tip_server_url": "可选。留空则使用本站的代码服务器。若要在本页面使用你自己电脑上的服务器，请输入其地址，例如 http://localhost:3000（参见本地服务器指南）。",
- "lang.big_download": "{name} 需要一次性下载约 {mb} MB。"
+ "lang.big_download": "{name} 需要一次性下载约 {mb} MB。",
+ "sync.consent_text": "这些标签页来自分享链接或实时会话：{names}。也要保存到你的账户吗？",
+ "sync.consent_title": "保存共享的标签页？",
+ "sync.consent_ok": "保存"
 }
