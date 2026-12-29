@@ -695,10 +695,13 @@
     return o;
   }
   let files = [{ id: newFileId(), name: "main.py", code: DEFAULT_CODE, stdin: "" }], active = 0;
+  // B10: caps on what is read back. LOAD_TABS is above MAX_TABS because a two-window clash can add a tab past the limit.
+  const LOAD_TABS = 24, MAX_CODE = 2 * 1024 * 1024, MAX_STDIN = 400000;
+  const overCap = (f) => !!f && (String(f.name || "").length > 60 || String(f.code || "").length > MAX_CODE || String(f.stdin || "").length > MAX_STDIN);
   // One saved record -> one tab, or null when the record is damaged.
   function readTab(f) {
     if (!f || typeof f !== "object" || typeof f.name !== "string" || typeof f.code !== "string") return null;
-        const o = { id: typeof f.id === "string" && /^f[a-z0-9]{6,40}$/.test(f.id) ? f.id : newFileId(), name: f.name || "main.py", code: f.code, stdin: typeof f.stdin === "string" ? f.stdin : "" };
+        const o = { id: typeof f.id === "string" && /^f[a-z0-9]{6,40}$/.test(f.id) ? f.id : newFileId(), name: fitName(f.name || "main.py"), code: f.code.slice(0, MAX_CODE), stdin: typeof f.stdin === "string" ? f.stdin.slice(0, MAX_STDIN) : "" };
         if (Array.isArray(f.bps)) { const b = f.bps.filter((x) => x && Number.isInteger(x.line) && x.line > 0).slice(0, 200).map((x) => ({ line: x.line, cond: typeof x.cond === "string" ? x.cond.slice(0, 300) : "" })); if (b.length) o.bps = b; }   // Phase 11: breakpoints
         { const tt = cleanTests(f.tests); if (tt) o.tests = tt; }   // Phase 3: test cases saved per tab
         if (typeof f.ch === "string" && /^[a-z0-9-]{1,40}$/.test(f.ch)) o.ch = f.ch;   // Phase 3/4: this tab is a challenge or a lesson
@@ -707,28 +710,30 @@
         if (f.chk === true) o.chk = true;   // 7d-4: shared code not yet run or dismissed (survives a reload)
         if (f.un === true || (typeof f.sid === "string" && /^[0-9a-f]{8}:\d{1,2}$/.test(f.sid))) o.un = true;   // 7d-4b: from a share link, runs in safe mode
         if (f.lv === true) { o.lv = true; o.un = true; }   // live session text: other people wrote it, so it runs in safe mode until trusted
+        if (f.ns === true || o.un) o.ns = true;   // B11: came from a share link or live session: no cloud copy without consent (stays after Trust)
         if (typeof f.cid === "string" && /^[A-Za-z0-9_-]{4,40}$/.test(f.cid)) o.cid = f.cid;   // Phase 8: the tab's id in the cloud and in the history
         if (typeof f.sid === "string" && /^[0-9a-f]{8}:\d{1,2}$/.test(f.sid)) o.sid = f.sid;
         if (f.src === "folder" || f.src === "file") { o.src = f.src; o.eol = f.eol === "\r\n" ? "\r\n" : "\n"; o.saved = typeof f.base === "string" ? f.base : o.code; if (f.src === "folder" && typeof f.path === "string") o.path = f.path; else if (f.src === "folder") o.src = undefined; }   // Phase 6: a tab opened from a folder or with Open files
+        if (f.code.length > MAX_CODE) { delete o.src; delete o.path; delete o.saved; delete o.eol; }   // cut text must never be written back to the disk file
     return o;
   }
   function parseStore(raw) {
     try {
       const s = JSON.parse(raw);
       if (!s || !Array.isArray(s.files)) return null;
-      const all = s.files.map(readTab), list = all.filter(Boolean), ids = new Set();
+      const kept = s.files.slice(0, LOAD_TABS), all = kept.map(readTab), list = all.filter(Boolean), ids = new Set();
       for (const f of list) { if (ids.has(f.id)) f.id = newFileId(); ids.add(f.id); }
-      return { list, bad: all.length - list.length, active: s.active | 0 };
+      return { list, bad: s.files.length - list.length + kept.filter(overCap).length, active: s.active | 0 };
     } catch { return null; }
   }
-  let lastRaw = null, damaged = false;
+  let lastRaw = null, damaged = false, holdSave = false, saveFailed = false;
   const seen = new Map();   // tab id -> [name, code, stdin] as storage held it the last time this window read or wrote it
   const note = (list) => { seen.clear(); for (const f of list) seen.set(f.id, [f.name, f.code, f.stdin || ""]); };
   const isSeen = (f) => { const a = seen.get(f.id); return !!a && a[0] === f.name && a[1] === f.code && a[2] === (f.stdin || ""); };
   try {
     const raw = lastRaw = localStorage.getItem(FKEY);
     const s = raw ? parseStore(raw) : null;
-    if (raw && (!s || s.bad)) { damaged = true; try { localStorage.setItem(FKEY + "-damaged", raw); } catch {} }
+    if (raw && (!s || s.bad)) { damaged = true; try { localStorage.setItem(FKEY + "-damaged", raw); } catch { holdSave = true; } }   // no room for the copy: do not overwrite the original
     if (s && s.list.length) {
       files = s.list;
       active = Math.min(Math.max(0, s.active), files.length - 1);
@@ -793,12 +798,15 @@
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushSave(); });
   function saveFiles() {   // Phase 8: autosave follows every change
     clearTimeout(saveT); saveT = 0; savedAt = performance.now();
+    const failedBefore = saveFailed;
     try {
+      if (holdSave) throw new Error("the old data could not be copied: not overwritten");
       syncStore();
       const next = JSON.stringify({ files: files.map((f) => (f.src ? Object.assign({}, f, { saved: undefined, mtime: undefined, base: f.saved !== f.code ? f.saved : undefined }) : f)), active });
       localStorage.setItem(FKEY, next);
-      lastRaw = next; note(files); saveWarn("");
-    } catch (e) { console.warn("save failed", e); saveWarn("failed"); }
+      lastRaw = next; note(files); saveWarn(""); saveFailed = false;
+    } catch (e) { console.warn("save failed", e); saveFailed = true; saveWarn("failed"); }
+    if (saveFailed !== failedBefore && window.CronoffSync) window.CronoffSync.refresh();
     if (window.CronoffSync) window.CronoffSync.changed();
   }
   window.addEventListener("storage", (e) => { if (e.key === FKEY) syncStore(); });
@@ -1724,9 +1732,14 @@
   let serverLocal = false;   // is it the local server on this computer? (then it works offline too)
   const serverBase = () => String(settings.serverUrl || "").replace(/\/+$/, "");   // "" = this site
   // 7d-4b: the access code goes only to the server it was typed for.
+  // B10: the code is kept for this browser session only. A code saved by an older version is moved, then erased.
+  try {
+    const old = localStorage.getItem("cronoff-access");
+    if (old !== null) { localStorage.removeItem("cronoff-access"); sessionStorage.setItem("cronoff-access", old); }
+  } catch {}
   function accessCode() {
     try {
-      const code = localStorage.getItem("cronoff-access") || "";
+      const code = sessionStorage.getItem("cronoff-access") || "";
       if (!code) return "";
       let to = localStorage.getItem("cronoff-access-for");
       if (to === null) { to = serverBase(); localStorage.setItem("cronoff-access-for", to); }
@@ -2360,7 +2373,7 @@
       clearOut(id);
       if (r.status === 401) {
         const c = await uiPrompt(t("run.access_needs", "This code server needs an access code."), t("run.access_code", "Access code"), t("run.access_code", "Access code"));
-        if (c) { localStorage.setItem("cronoff-access", c); localStorage.setItem("cronoff-access-for", serverBase()); write(t("run.saved_press_run", "Saved. Press Run again.") + "\n", "info", id); }
+        if (c) { sessionStorage.setItem("cronoff-access", c); localStorage.setItem("cronoff-access-for", serverBase()); write(t("run.saved_press_run", "Saved. Press Run again.") + "\n", "info", id); }
         else write(t("run.access_needed", "Access code needed.") + "\n", "err", id);
       } else if (!r.ok) {
         write((j.message || t("run.server_failed", "The code server could not run this ({status}).", { status: r.status })) + "\n", "err", id);
@@ -4459,7 +4472,7 @@ box-shadow|Shadow
   $("acctLogout").addEventListener("click", async () => { await api("/api/auth", "POST", { action: "logout" }).catch(() => {}); me = null; say(""); acctView(); if (window.CronoffSync) window.CronoffSync.userChanged(); });
   $("acctSave").addEventListener("click", async () => {     // Phase 8: the same sync that runs by itself
     say(window.t("sync.saving", "Saving..."), true);
-    const r = await window.CronoffSync.syncNow({});
+    const r = await window.CronoffSync.syncNow({ consent: true });
     say(r.ok ? t("acct.saved_tabs", "Saved tabs: {n}.", { n: files.length }) : r.msg || t("acct.save_failed", "Could not save."), !!r.ok);
   });
   $("acctLoad").addEventListener("click", async () => {
@@ -4484,7 +4497,7 @@ box-shadow|Shadow
   // sent through /api/files (each tab has a stable id "cid" and a revision "rev"; a stale save is answered with a conflict, never overwritten).
   // Versions (snapshots) are kept per tab: every 5 minutes of editing, every successful Run, and on "Save version".
   window.CronoffSync = (() => {
-    const AUTO_MS = 1500, CLOUD_MS = 6000, SNAP_MS = 300000, MAX_VER = 50, HOUR = 3600000, DAY = 86400000;
+    const AUTO_MS = 1500, CLOUD_MS = 6000, SNAP_MS = 300000, MAX_VER = 50, MAX_VBYTES = 500000, MAX_VTOTAL = 3000000, HOUR = 3600000, DAY = 86400000;
     const stat = $("saveStat");
     const S = Object.create(null);      // cid -> { cid, name, code, stdin, t, rev, base, cf }   rev/base = what the cloud had when we last synced; cf = open conflict { cloud }
     const V = Object.create(null);      // cid -> versions, oldest first: { id, cid, t, kind, label, name, code, s }   s = already in the cloud
@@ -4499,15 +4512,24 @@ box-shadow|Shadow
       try {
         const r = indexedDB.open("cronoff-sync", 1);
         r.onupgradeneeded = () => { const d = r.result; d.createObjectStore("files", { keyPath: "cid" }); d.createObjectStore("versions", { keyPath: "id" }).createIndex("cid", "cid"); d.createObjectStore("meta", { keyPath: "k" }); };
-        r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); r.onblocked = () => ok(null);
-      } catch { ok(null); }
+        const no = () => { dbBad.add("open"); ok(null); };
+        r.onsuccess = () => ok(r.result); r.onerror = no; r.onblocked = no;
+      } catch { dbBad.add("open"); ok(null); }
     });
-    const idb = (name, mode, fn) => new Promise((ok) => {
+    const dbBad = new Set();   // B11: writes IndexedDB did not take; while there is one, the chip does not say "Saved"
+    function dbMark(tag, bad) {
+      const had = dbBad.size;
+      if (bad) dbBad.add(tag); else dbBad.delete(tag);
+      if (!had !== !dbBad.size && ready) setState();
+    }
+    const idb = (name, mode, fn, key) => new Promise((ok) => {
+      const tag = name + ":" + (key || mode);
+      const fail = () => { dbMark(tag, true); ok(undefined); };
       if (!db) return ok(undefined);
-      try { const t = db.transaction(name, mode); const rq = fn(t.objectStore(name)); t.oncomplete = () => ok(rq ? rq.result : undefined); t.onerror = t.onabort = () => ok(undefined); } catch { ok(undefined); }
+      try { const t = db.transaction(name, mode); const rq = fn(t.objectStore(name)); t.oncomplete = () => { dbMark(tag, false); ok(rq ? rq.result : undefined); }; t.onerror = t.onabort = fail; } catch { fail(); }
     });
-    const put = (n, o) => idb(n, "readwrite", (s) => s.put(JSON.parse(JSON.stringify(o))));
-    const del = (n, k) => idb(n, "readwrite", (s) => s.delete(k));
+    const put = (n, o) => idb(n, "readwrite", (s) => s.put(JSON.parse(JSON.stringify(o))), o.cid && n === "files" ? o.cid : o.id || o.k);
+    const del = (n, k) => idb(n, "readwrite", (s) => s.delete(k), k);
     const saveMeta = () => put("meta", meta);
 
     /* ----- small helpers ----- */
@@ -4537,7 +4559,7 @@ box-shadow|Shadow
       if (!user) return false;
       if (Object.keys(meta.pend).length) return true;
       for (const f of files) {
-        if (f.ro || f.un || !f.cid) continue;
+        if (f.ro || f.un || f.ns || !f.cid) continue;
         const st = S[f.cid];
         if (st && st.cf) continue;
         if (!pristine(f) && (!st || !st.base || !same(cur(f), st.base))) return true;
@@ -4551,12 +4573,13 @@ box-shadow|Shadow
       const nc = conflictCids().length;
       let s = "saved";
       if (nc) s = "conflict";
+      else if (saveFailed || dbBad.size) s = "error";
       else if (timer || busy) s = "saving";
       else if (hasCloudWork() && (offlineFlag || !navigator.onLine)) s = "offline";
       stat.hidden = false;
-      stat.className = "saveStat " + s;
-      stat.textContent = s === "saving" ? t("sync.saving", "Saving...") : s === "offline" ? t("sync.offline", "Offline, will sync") : s === "conflict" ? t("ui.conflict", "Conflict") + (nc > 1 ? " (" + nc + ")" : "") : t("ui.saved", "Saved");
-      stat.title = s === "conflict" ? t("sync.title_conflict", "A tab changed on another device while it had unsynced edits here. Click to choose.")
+      stat.className = "saveStat " + (s === "error" ? "conflict error" : s);
+      stat.textContent = s === "error" ? t("acct.save_failed", "Could not save.") : s === "saving" ? t("sync.saving", "Saving...") : s === "offline" ? t("sync.offline", "Offline, will sync") : s === "conflict" ? t("ui.conflict", "Conflict") + (nc > 1 ? " (" + nc + ")" : "") : t("ui.saved", "Saved");
+      stat.title = s === "error" ? t("backup.failed", "Could not save: browser storage is full or blocked. Download your code now.") : s === "conflict" ? t("sync.title_conflict", "A tab changed on another device while it had unsynced edits here. Click to choose.")
         : s === "offline" ? (lastErr ? lastErr + " " : "") + t("sync.title_offline", "Saved on this device. It will sync when the connection returns. Click for version history.")
         : !user ? (accountsOn() ? t("sync.title_local_signin", "Saved on this device. Cloud sync needs sign-in. Click for version history.") : t("sync.title_local", "Saved on this device. Click for version history."))
         : lastSync ? t("sync.title_synced", "Saved and synced at {time}. Click for version history.", { time: pad(new Date(lastSync).getHours()) + ":" + pad(new Date(lastSync).getMinutes()) }) : t("sync.title_saved", "Saved. Click for version history.");
@@ -4571,7 +4594,7 @@ box-shadow|Shadow
       const v = { id: vid(), cid, t: Date.now(), kind, label: label || "", name, code, s: false };
       if (last && v.t <= last.t) v.t = last.t + 1;
       list.push(v); put("versions", v);
-      thin(cid); scheduleCloud();
+      thin(cid); capTotal(); scheduleCloud();
       return v;
     }
     // Keep everything for a day, then one per hour; named versions are never thinned by age; never more than MAX_VER.
@@ -4590,11 +4613,29 @@ box-shadow|Shadow
         let i = keep.findIndex((v) => v.kind !== "manual" && !v.label); if (i < 0) i = 0;
         drop.add(keep[i].id); keep.splice(i, 1);
       }
+      let size = sizeOf(keep);   // B11: a byte cap too (the same numbers as api/files.js)
+      while (size > MAX_VBYTES && keep.length > 1) {
+        const i = oldest(keep);
+        size -= sizeOf([keep[i]]); drop.add(keep[i].id); keep.splice(i, 1);
+      }
       if (!drop.size) return;
       V[cid] = keep;
       const d = meta.vdel[cid] || (meta.vdel[cid] = []);
       for (const id of drop) { del("versions", id); d.push(id); }
       saveMeta();
+    }
+    const sizeOf = (l) => l.reduce((n, v) => n + v.code.length + (v.label || "").length + 80, 0);
+    const oldest = (l) => Math.max(0, l.findIndex((v) => v.kind !== "manual" && !v.label));
+    function capTotal() {   // all tabs together: the biggest history loses its oldest snapshot first
+      let total = Object.keys(V).reduce((n, c) => n + sizeOf(V[c]), 0), gone = false;
+      while (total > MAX_VTOTAL) {
+        let big = "", most = 0;
+        for (const c of Object.keys(V)) { const n = V[c].length > 1 ? sizeOf(V[c]) : 0; if (n > most) { most = n; big = c; } }
+        if (!big) break;
+        const [v] = V[big].splice(oldest(V[big]), 1);
+        total -= sizeOf([v]); del("versions", v.id); (meta.vdel[big] || (meta.vdel[big] = [])).push(v.id); gone = true;
+      }
+      if (gone) saveMeta();
     }
     function dropVersion(cid, id) {
       V[cid] = (V[cid] || []).filter((v) => v.id !== id);
@@ -4703,7 +4744,9 @@ box-shadow|Shadow
         if (meta.pend[c.cid]) continue;                    // closed on this device: the delete is on its way
         let f = byCid.get(c.cid);
         if (!f) {
-          const m = mine.find((u) => !claimed.has(u) && !cloudSet.has(u.cid) && !(S[u.cid] && S[u.cid].rev) && u.name === c.name);
+          // B11: the same name is not enough: the text must match too, or the local tab must be empty
+          const m = mine.find((u) => !claimed.has(u) && !u.un && !u.ns && !cloudSet.has(u.cid) && !(S[u.cid] && S[u.cid].rev) && u.name === c.name &&
+            ((u.code === "" && !u.stdin) || (u.code === c.code && (u.stdin || "") === (c.stdin || ""))));
           if (m) { relink(m, c.cid); byCid.set(c.cid, m); f = m; claimed.add(m); redraw = true; }
         }
         const cc = { name: c.name, code: c.code, stdin: c.stdin || "" };
@@ -4729,7 +4772,7 @@ box-shadow|Shadow
     async function push() {
       const sendFiles = [], sent = {};
       for (const f of files) {
-        if (f.ro || f.un || !f.cid) continue;
+        if (f.ro || f.un || f.ns || !f.cid) continue;
         const st = S[f.cid];
         if (st && st.cf) continue;
         if (pristine(f) || (st && st.base && same(cur(f), st.base))) continue;
@@ -4754,7 +4797,7 @@ box-shadow|Shadow
     const vstrip = (v) => ({ id: v.id, t: v.t, kind: v.kind, label: v.label, name: v.name, code: v.code });
     async function pushVersions(cid) {
       const st = S[cid];
-      if (!st || !st.rev || files.some((f) => f.cid === cid && f.un)) return true;
+      if (!st || !st.rev || files.some((f) => f.cid === cid && (f.un || f.ns))) return true;
       let un = (V[cid] || []).filter((v) => !v.s), dl = meta.vdel[cid] || [];
       if (!un.length && !dl.length) return true;
       while (un.length || dl.length) {
@@ -4785,7 +4828,7 @@ box-shadow|Shadow
         list.push(o); put("versions", o);
       }
       dropRemoteDeleted(cid, r.j.del);
-      thin(cid);
+      thin(cid); capTotal();
       return true;
     }
     async function cycle() {
@@ -4799,10 +4842,19 @@ box-shadow|Shadow
       for (const cid of Object.keys(S)) { if (!fileByCid(cid)) continue; if (!(await pushVersions(cid))) return false; }
       return true;
     }
+    // B11: tabs from a share link or live session go to the account only after a yes. Asked on Save / Sync Now, never by auto sync.
+    async function askShared() {
+      const list = files.filter((f) => f.ns && !f.ro && !f.un);
+      if (!list.length) return;
+      const yes = await uiConfirm(t("sync.consent_text", "These tabs came from a share link or a live session: {names}. Save them to your account too?", { names: list.map((f) => f.name).join(", ") }),
+        t("sync.consent_title", "Save shared tabs?"), t("sync.consent_ok", "Save them"), false);
+      if (yes) { for (const f of list) delete f.ns; saveFiles(); }
+    }
     async function syncNow(o) {
       o = o || {};
       if (!ready) return { ok: false, msg: t("sync.not_ready", "Not ready yet.") };
       if (!user) { if (o.manual) toast(accountsOn() ? t("sync.needs_signin", "Cloud sync needs sign-in.") : t("sync.not_setup", "Cloud sync is not set up on this site.")); return { ok: false, msg: t("sync.log_in_first", "Log in first.") }; }
+      if (o.manual || o.consent) await askShared();
       if (busy) { again = true; return { ok: false, msg: t("sync.already", "Already syncing.") }; }
       flush(); clearTimeout(cloudTimer); cloudTimer = 0;
       if (!navigator.onLine) { offlineFlag = true; lastErr = ""; setState(); if (o.manual) toast(window.t("sync.offline_toast", "Offline: it will sync when the connection returns.")); return { ok: false, msg: "Offline." }; }
@@ -4894,6 +4946,7 @@ box-shadow|Shadow
         adopt(st, cc, c);
         renderTabs(); saveFiles();
       } else if (how === "mine") {
+        delete f.ns; saveFiles();   // "Keep mine" says yes to the cloud copy
         addVersion(cid, cc.name, cc.code, "cloud", "Cloud copy (replaced by mine)", false);
         adopt(st, cc, c);
       } else {
@@ -5030,6 +5083,8 @@ box-shadow|Shadow
         for (const v of vs || []) (V[v.cid] || (V[v.cid] = [])).push(v);
         for (const cid of Object.keys(V)) V[cid].sort((a, b) => a.t - b.t);
         if (ms && ms.pend && ms.vdel) meta = ms;
+        for (const cid of Object.keys(V)) thin(cid);
+        capTotal();
       }
       let assigned = false;
       for (const f of files) {
@@ -5049,7 +5104,7 @@ box-shadow|Shadow
     return {
       changed, flush, snapshotRun, saveVersion, openHistory, openConflicts, syncNow, userChanged, afterReplace,
       status: () => stat.textContent,
-      debug: { S, V, thin, addVersion, get meta() { return meta; }, files: () => files },
+      refresh: setState,
     };
   })();
 
@@ -7551,11 +7606,11 @@ box-shadow|Shadow
         if (at < 0) {
           if (files.length >= MAX_TABS) { missing++; return; }
           const l = typeof x.l === "string" && LANGS[x.l] ? x.l : null;
-          const o = { id: newFileId(), name: uniqueName(tabName(x.n, l), -1), code: x.c, stdin: x.i || "", sid: sid + ":" + i, chk: true, un: true };
+          const o = { id: newFileId(), name: uniqueName(tabName(x.n, l), -1), code: x.c, stdin: x.i || "", sid: sid + ":" + i, chk: true, un: true, ns: true };
           if (data.m === "r") o.ro = true;
           at = files.push(o) - 1;
           fresh++;
-        } else { files[at].chk = true; files[at].un = true; }
+        } else { files[at].chk = true; files[at].un = true; files[at].ns = true; }
         if (shown < 0 || i === want) shown = at;
       });
       if (shown < 0) problem = { kind: "err", text: openFailed(t("share.tabs_full", "{n} tabs are already open. Close one, then open the link again.", { n: MAX_TABS })) };
@@ -7785,10 +7840,11 @@ box-shadow|Shadow
       if (f.ch) o.ch = f.ch;
       if (f.ls) o.ls = f.ls;
       if (f.un) o.un = true;
+      if (f.ns) o.ns = true;
       return o;
     }),
     openTabs: (list) => {
-      const add = list.map((x) => readTab({ name: x.name, code: x.code, stdin: x.stdin, tests: x.tests, bps: x.bps, ch: x.ch, ls: x.ls, un: x.un === true })).filter(Boolean);
+      const add = list.map((x) => readTab({ name: x.name, code: x.code, stdin: x.stdin, tests: x.tests, bps: x.bps, ch: x.ch, ls: x.ls, un: x.un === true, ns: x.ns === true })).filter(Boolean);
       if (!add.length) return false;
       if (files.length + add.length > MAX_TABS) { window.CronoffShare.toast(t("live.err_tabs", "There is no room for a new tab. Close a tab and try again.")); return false; }
       for (const o of add) files.push(Object.assign(o, { id: newFileId(), name: uniqueName(cleanName(o.name, "main.py") || "main.py", -1) }));
@@ -7800,7 +7856,7 @@ box-shadow|Shadow
     editors: () => eds.map((ed, n) => ({ ed, id: shown[n] })),
     newTab: (name, code) => {
       if (files.length >= MAX_TABS) return null;
-      const f = { id: newFileId(), name: uniqueName(cleanName(name, "x.py") || "live.py", -1), code: code || "", stdin: "", un: true, lv: true, chk: true };
+      const f = { id: newFileId(), name: uniqueName(cleanName(name, "x.py") || "live.py", -1), code: code || "", stdin: "", un: true, lv: true, chk: true, ns: true };
       files.push(f);
       switchTo(files.length - 1);
       safeNote(f.id);
@@ -7809,7 +7865,7 @@ box-shadow|Shadow
     guard: (id) => {                               // someone else changed this tab: safe mode from now on
       const f = files.find((x) => x.id === id);
       if (!f || (f.un && f.lv)) return;
-      f.un = true; f.lv = true; f.chk = true;
+      f.un = true; f.lv = true; f.chk = true; f.ns = true;
       saveFiles(); updateUI(); safeNote(id);
     },
     setCode: (id, text) => {                      // the tab's saved text follows what the shared text says

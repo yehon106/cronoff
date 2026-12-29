@@ -33,7 +33,7 @@
     return d.tabs.map(function (x) {
       if (!x || typeof x.name !== "string" || typeof x.code !== "string") throw new Error("tab");
       var o = { name: x.name.slice(0, 80), code: x.code };   // the editor checks the rest (CronoffLiveHost.openTabs)
-      ["stdin", "tests", "bps", "ch", "ls", "un"].forEach(function (k) { if (x[k] !== undefined) o[k] = x[k]; });
+      ["stdin", "tests", "bps", "ch", "ls", "un", "ns"].forEach(function (k) { if (x[k] !== undefined) o[k] = x[k]; });
       return o;
     });
   }
