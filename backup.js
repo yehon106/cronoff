@@ -4,15 +4,15 @@
   var H = window.CronoffLiveHost;
   if (!H || !H.all) return;
   var STR = {
-    en: { none: "There is nothing to back up.", bad: "This is not a Cronoff backup file, or it is damaged.", ask: "Restore {n} tabs? Your current tabs are kept." },
-    he: { none: "אין מה לגבות.", bad: "זה לא קובץ גיבוי של Cronoff, או שהוא פגום.", ask: "לשחזר {n} לשוניות? הלשוניות הנוכחיות יישארו." }
+    none: function () { return window.t("backup.none", "There is nothing to back up."); },
+    bad: function () { return window.t("backup.bad", "This is not a Cronoff backup file, or it is damaged."); },
+    ask: function (n) { return window.t("backup.ask", "Restore {n} tabs? Your current tabs are kept.", { n: n }); }
   };
-  function t(k, n) { var l = window.CronoffI18n && window.CronoffI18n.lang === "he" ? "he" : "en"; return STR[l][k].replace("{n}", n); }
   var MAX_FILE = 5 * 1024 * 1024;
 
   function save() {
     var tabs = H.backupTabs();
-    if (!tabs.length) { H.toast(t("none")); return; }
+    if (!tabs.length) { H.toast(STR.none()); return; }
     var text = JSON.stringify({ app: "cronoff", v: 1, saved: new Date().toISOString(), tabs: tabs }, null, 1);
     if (window.cronoffAndroid) {
       var bytes = new TextEncoder().encode(text), bin = "";
@@ -44,11 +44,11 @@
     input.addEventListener("change", function () {
       var f = input.files && input.files[0];
       if (!f) return;
-      if (f.size > MAX_FILE) { H.toast(t("bad")); return; }
+      if (f.size > MAX_FILE) { H.toast(STR.bad()); return; }
       f.text().then(function (text) {
         var tabs = parse(text);
-        if (window.confirm(t("ask", tabs.length))) H.openTabs(tabs);
-      }).catch(function () { H.toast(t("bad")); });
+        if (window.confirm(STR.ask(tabs.length))) H.openTabs(tabs);
+      }).catch(function () { H.toast(STR.bad()); });
     });
     input.click();
   }
