@@ -35,6 +35,8 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   await ready();
   await page.waitForFunction(() => document.documentElement.lang === "he");
   // a language chosen on this device wins over the link
+  assert.strictEqual(await page.evaluate(() => localStorage.getItem("cronoff-lang")), null, "a link must not save the language");
+  await page.evaluate(() => localStorage.setItem("cronoff-lang", "he"));
   await page.goto(URL + "/?lang=fr");
   await ready();
   assert.strictEqual(await page.getAttribute("html", "lang"), "he");

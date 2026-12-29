@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import vm from "node:vm";
 import { createRequire } from "node:module";
+import { checkData } from "../tools/check-data.mjs";
 import { makeLangPages } from "../tools/make-lang-pages.mjs";
 
 const errors = [];
@@ -25,6 +26,8 @@ for (const p of ["style.css", "runners.js", "layout.js", "app.js"]) {
   check(sw.includes('"/' + p + '"'), "not saved for offline use: " + p);
 }
 check(sw.includes('p + "?v=' + version + '"'), "SPLIT in sw.js has an old ?v= number");
+errors.push(...checkData("."));
+if (errors.length) { console.error(errors.join("\n")); process.exit(1); }   // bad About texts would also stop the page generator
 for (const [file, text] of makeLangPages()) check(fs.existsSync(file) && read(file) === text, file + " is out of date: run node tools/make-lang-pages.mjs");
 
 // Audit part 5

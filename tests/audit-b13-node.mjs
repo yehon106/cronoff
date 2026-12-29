@@ -1,0 +1,52 @@
+// Audit B13a and C7, no browser. Run from the repo root: node tests/audit-b13-node.mjs
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import vm from "node:vm";
+import assert from "node:assert";
+import { checkData } from "../tools/check-data.mjs";
+
+const code = fs.readFileSync("i18n.js", "utf8");
+const store = (init = {}) => { const m = new Map(Object.entries(init)); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }; };
+function boot({ href = "https://x.test/", local = {}, session = store(), script = "https://x.test/i18n.js" } = {}) {
+  const fetched = [], localStorage = store(local), u = new URL(href);
+  const document = { currentScript: { src: script }, readyState: "loading", addEventListener() {}, getElementById: () => null, documentElement: { setAttribute() {} } };
+  const window = { addEventListener() {}, dispatchEvent() {} };
+  vm.runInNewContext(code, { window, document, localStorage, sessionStorage: session, navigator: { languages: ["en-US"] }, URL, URLSearchParams, CustomEvent: class {}, setTimeout,
+    location: { href: u.href, search: u.search, origin: u.origin, reload() {} }, history: { replaceState() {} },
+    fetch: (url) => { fetched.push(String(url)); return Promise.resolve({ ok: true, json: () => Promise.resolve({}) }); } });
+  return { api: window.CronoffI18n, fetched, localStorage, session };
+}
+
+// ?lang= is for this tab only
+const tab = store();
+let p = boot({ href: "https://x.test/?lang=he", session: tab });
+assert.equal(p.api.lang, "he");
+assert.equal(p.localStorage.getItem("cronoff-lang"), null, "a link must not save the language");
+assert.equal(boot({ session: tab }).api.lang, "he", "kept in the same tab");
+assert.equal(boot().api.lang, "en", "a new tab starts with the browser language");
+assert.equal(boot({ href: "https://x.test/?lang=fr", local: { "cronoff-lang": "de" } }).api.lang, "de", "a saved choice wins");
+await boot({ session: tab }).api.setLang("auto");
+assert.equal(tab.getItem("cronoff-lang-link"), null, "the picker drops the link language");
+
+// sub-folder copy
+p = boot({ script: "https://x.test/sub/i18n.js" });
+await p.api.setLang("de");
+assert.ok(p.fetched.includes("https://x.test/sub/i18n/de.json"), p.fetched.join());
+
+// data checks catch a deleted About text and a broken lesson
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "b13-"));
+fs.mkdirSync(path.join(dir, "i18n"));
+for (const f of fs.readdirSync(".").filter((f) => /\.json$/.test(f) || f === "about.html")) fs.copyFileSync(f, path.join(dir, f));
+for (const f of fs.readdirSync("i18n")) fs.copyFileSync(path.join("i18n", f), path.join(dir, "i18n", f));
+assert.deepEqual(checkData(dir), []);
+const edit = (f, fn) => { const q = path.join(dir, f), d = JSON.parse(fs.readFileSync(q, "utf8")); fn(d); fs.writeFileSync(q, JSON.stringify(d)); };
+edit("i18n/about-de.json", (d) => delete d["5"]);
+edit("lessons.fr.json", (d) => delete d.hello.task);
+edit("examples.json", (d) => { d.py[0].code = ""; });
+const found = checkData(dir).join("\n");
+assert.match(found, /about-de\.json: "5" is missing/);
+assert.match(found, /lessons\.fr\.json "hello": "task"/);
+assert.match(found, /examples\.json "py" #1/);
+fs.rmSync(dir, { recursive: true });
+console.log("ok audit-b13");

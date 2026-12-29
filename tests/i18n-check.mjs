@@ -1,7 +1,7 @@
 // Phase 5: checks the interface language files. Run from the repo root:
 //   node tests/i18n-check.mjs            fails if any language is missing a key (or has an extra one), if a {placeholder} or an HTML tag differs, or if en.json does not match the page
 //   node tests/i18n-check.mjs --write    rewrites i18n/en.json from the page (do this after you change an English text), then checks
-// The English text lives next to the code: t("key", "English text", vars) in app.js and layout.js and data-i18n="key" in the HTML. en.json is built from them.
+// The English text lives next to the code: t("key", "English text", vars) in the root scripts and data-i18n="key" in the HTML. en.json is built from them.
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -9,7 +9,7 @@ const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const acorn = require(path.join(root, "vendor", "acorn", "acorn.js"));
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-const app = fs.readFileSync(path.join(root, "app.js"), "utf8"), layout = fs.readFileSync(path.join(root, "layout.js"), "utf8");
+const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
 const engine = fs.readFileSync(path.join(root, "i18n.js"), "utf8");
 const write = process.argv.includes("--write");
 const errors = [];
@@ -44,8 +44,11 @@ for (const m of body.matchAll(/<(\w+)((?:\s[^<>]*)?)>/g)) {
 // 2) program code: t("key", "English", vars) and window.t(...)
 const walk = (node, fn) => { if (!node || typeof node.type !== "string") return; fn(node); for (const k of Object.keys(node)) { const v = node[k]; if (Array.isArray(v)) v.forEach((x) => x && typeof x.type === "string" && walk(x, fn)); else if (v && typeof v.type === "string") walk(v, fn); } };
 const dynamic = [];
-for (const code of [layout, app]) {
-  const ast = acorn.parse(code, { ecmaVersion: 2022 });
+// every script in the root, so a t() call in a new or forgotten file cannot slip past
+const scripts = fs.readdirSync(root).filter((f) => f.endsWith(".js") && f !== "i18n.js" && f !== "make-android-app.js")   // (the last one is a Node build tool, not part of the page)
+  .sort().map((f) => [f, fs.readFileSync(path.join(root, f), "utf8")]);
+for (const [file, code] of scripts) {
+  const ast = acorn.parse(code, { ecmaVersion: 2022, allowHashBang: true });
   walk(ast, (n) => {
     if (n.type !== "CallExpression") return;
     const c = n.callee, isT = (c.type === "Identifier" && c.name === "t") || (c.type === "MemberExpression" && c.object.name === "window" && c.property.name === "t" && !c.computed);
@@ -53,10 +56,10 @@ for (const code of [layout, app]) {
     const key = n.arguments[0].value, en = n.arguments[1];
     if (!/^[a-z][a-z0-9]*(\.[A-Za-z0-9_]+)+$/.test(key)) return;
     if (!en || en.type !== "Literal" || typeof en.value !== "string") { fail(`t("${key}") needs the English text as a plain string (second argument)`); return; }
-    dynamic.push([key, en.value]);
+    dynamic.push([key, en.value, file]);
   });
 }
-for (const [k, v] of dynamic) add(k, v, "app code");
+for (const [k, v, file] of dynamic) add(k, v, file);
 
 // 3) command palette: keys are built from the command id (cmd.<id>, cmd.<id>.label, group.<group>)
 const cmdBlock = app.slice(app.indexOf("const CMDS = ["), app.indexOf("const CD = () => window.CronoffDebug;"));
@@ -71,8 +74,8 @@ for (const m of cmdBlock.matchAll(/\{ id: "(\w+)", label: "([^"]*)", title: (?:"
 const HARD_LIMIT = 0;
 const SINKS = new Set(["uiAlert", "uiConfirm", "uiDialog", "askName", "say", "write", "alert", "confirm", "warnText"]);
 const hard = [];
-for (const [file, code] of [["app.js", app], ["github.js", fs.readFileSync(path.join(root, "github.js"), "utf8")]]) {
-  walk(acorn.parse(code, { ecmaVersion: 2022 }), (n) => {
+for (const [file, code] of scripts) {
+  walk(acorn.parse(code, { ecmaVersion: 2022, allowHashBang: true }), (n) => {
     if (n.type !== "CallExpression" || !SINKS.has(n.callee.name)) return;
     const scan = (x) => {
       if (!x || (x.type === "CallExpression" && /^t$/.test(x.callee.name || (x.callee.property || {}).name))) return;
