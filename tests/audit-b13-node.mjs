@@ -57,4 +57,7 @@ const win = { CronoffLiveHost: { all: true, backupTabs: () => [], toast: (m) => 
 vm.runInNewContext(fs.readFileSync("backup.js", "utf8"), { window: win });
 win.CronoffBackup.save();
 assert.deepEqual(toasts, [fr["backup.none"]]);
+// B13c-1: every example title has a translation key in the gallery
+const app = fs.readFileSync("app.js", "utf8"), ex = JSON.parse(fs.readFileSync("examples.json", "utf8"));
+for (const title of Object.values(ex).flat().map((e) => e.title)) if (title !== "FizzBuzz") assert.ok(app.includes(`${JSON.stringify(title)}: () => window.t("ex.t.`), "no translation key for example: " + title);
 console.log("ok audit-b13");
