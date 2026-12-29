@@ -17,6 +17,7 @@ jobs:
       - run: node tests/i18n-check.mjs
       - run: node tests/api-audit3.mjs
       - run: node tests/audit-b12-node.mjs
+      - run: node tests/audit-b13-node.mjs
       - run: npm install --no-save playwright@1.63.0 aedes ws
       - run: npx playwright install --with-deps chromium
       - run: |
