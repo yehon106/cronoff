@@ -83,9 +83,9 @@
       return !!(r.ok && j && j.revoked);
     } catch { return false; }
   }
-  const goneText = (d) => !d.old || d.old.via !== "oauth" ? "Disconnected. The token is deleted from this browser. If you made it by hand, also delete it on GitHub (Settings, Developer settings, Tokens)."
-    : d.revoked ? "Disconnected. The token is deleted from this browser and GitHub cancelled it."
-    : "Disconnected. The token is deleted from this browser, but GitHub did not confirm that it was cancelled. Revoke Cronoff on GitHub (Settings, Applications).";
+  const goneText = (d) => !d.old || d.old.via !== "oauth" ? window.t("gh.gone_manual", "Disconnected. The token is deleted from this browser. If you made it by hand, also delete it on GitHub (Settings, Developer settings, Tokens).")
+    : d.revoked ? window.t("gh.gone_revoked", "Disconnected. The token is deleted from this browser and GitHub cancelled it.")
+    : window.t("gh.gone_unconfirmed", "Disconnected. The token is deleted from this browser, but GitHub did not confirm that it was cancelled. Revoke Cronoff on GitHub (Settings, Applications).");
   async function disconnect() {
     const old = auth;
     auth = null; memoryOnly = false;
@@ -691,9 +691,9 @@
   function paintSettings() {
     const st = $("ghStatus"); if (!st) return;
     const lk = link();
-    st.textContent = auth ? "Connected as " + auth.login + (lk.gist ? ". This project is linked to a gist." : ".") : "Not connected. You can still load a gist.";
+    st.textContent = auth ? window.t("gh.st_on", "Connected as {name}.", { name: auth.login }) + (lk.gist ? " " + window.t("gh.st_linked", "This project is linked to a gist.") : "") : window.t("ui.not_connected_you_can_still_load", "Not connected. You can still load a gist.");
     const c = $("ghConnect"), d = $("ghDisconnect");
-    if (c) c.textContent = auth ? "GitHub account" : "Connect GitHub";
+    if (c) c.textContent = auth ? window.t("gh.account", "GitHub account") : window.t("ui.connect_github", "Connect GitHub");
     if (d) d.hidden = !auth;
     if (dlg && dlg.open && S.view === "connect") paintConnect();
   }
@@ -711,5 +711,6 @@
     _t: { parseRepo, parseGistId, blobSha, cleanDir, okBranch, b64, errFrom, GhError },
   };
   bindSettings();
+  if (window.CronoffI18n) window.CronoffI18n.onChange(paintSettings);
   loadAuth().then(() => fromRedirect());
 })();

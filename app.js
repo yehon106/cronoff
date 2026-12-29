@@ -6422,7 +6422,7 @@ box-shadow|Shadow
           const b = document.createElement("button"), t = document.createElement("span"), l = document.createElement("small");
           b.type = "button";
           t.textContent = exName(ex);
-          l.textContent = LANGS[k].name + (LANGS[k].remote ? " (needs internet)" : "");
+          l.textContent = LANGS[k].name + (LANGS[k].remote ? " " + window.t("ex.needs_internet", "(needs internet)") : "");
           b.append(t, l);
           b.onclick = () => openExample(k, ex);
           list.append(b);
