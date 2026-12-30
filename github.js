@@ -224,12 +224,12 @@
     '  <div id="ghConnected" hidden><p class="ghWarn" id="ghBroad" role="note" hidden><b data-i18n="gh.warn">Warning:</b> <span data-i18n="gh.broad_warn">this connection can read and change ALL your private repositories. If you do not need that, Disconnect and connect again without it.</span></p><div class="row"><button id="ghDisc" type="button" data-i18n="ui.disconnect">Disconnect</button></div></div>',
     '</div>',
     '<div class="ghView" data-view="gist">',
-    '  <div id="ghGScopeRow"><label class="ghLbl" id="ghGScopeLbl">What to push</label><div class="row seg" role="group" aria-labelledby="ghGScopeLbl"><button id="ghGOne" type="button" aria-pressed="true">This tab</button><button id="ghGAll" type="button" aria-pressed="false">All tabs</button></div></div>',
-    '  <div id="ghGLinked" hidden><div class="ghLinked"><span id="ghGLinkedTxt"></span><button id="ghGUnlink" type="button">Unlink</button></div>',
-    '    <label class="ghLbl" id="ghGModeLbl">Where</label><div class="row seg" role="group" aria-labelledby="ghGModeLbl"><button id="ghGUpd" type="button" aria-pressed="true">Update linked gist</button><button id="ghGNew" type="button" aria-pressed="false">New gist</button></div></div>',
-    '  <div id="ghGVisRow"><label class="ghLbl" id="ghGVisLbl">Who can see the new gist</label><div class="row seg" role="group" aria-labelledby="ghGVisLbl"><button id="ghGSecret" type="button" aria-pressed="true">Secret</button><button id="ghGPublic" type="button" aria-pressed="false">Public</button></div>',
+    '  <div id="ghGScopeRow"><label class="ghLbl" id="ghGScopeLbl" data-i18n="gh.what">What to push</label><div class="row seg" role="group" aria-labelledby="ghGScopeLbl"><button id="ghGOne" type="button" aria-pressed="true" data-i18n="gh.one">This tab</button><button id="ghGAll" type="button" aria-pressed="false" data-i18n="gh.all">All tabs</button></div></div>',
+    '  <div id="ghGLinked" hidden><div class="ghLinked"><span id="ghGLinkedTxt"></span><button id="ghGUnlink" type="button" data-i18n="gh.unlink">Unlink</button></div>',
+    '    <label class="ghLbl" id="ghGModeLbl" data-i18n="gh.where">Where</label><div class="row seg" role="group" aria-labelledby="ghGModeLbl"><button id="ghGUpd" type="button" aria-pressed="true" data-i18n="gh.upd">Update linked gist</button><button id="ghGNew" type="button" aria-pressed="false" data-i18n="gh.newg">New gist</button></div></div>',
+    '  <div id="ghGVisRow"><label class="ghLbl" id="ghGVisLbl" data-i18n="gh.who">Who can see the new gist</label><div class="row seg" role="group" aria-labelledby="ghGVisLbl"><button id="ghGSecret" type="button" aria-pressed="true" data-i18n="gh.secret">Secret</button><button id="ghGPublic" type="button" aria-pressed="false" data-i18n="gh.public">Public</button></div>',
     '  <p class="ghHint" id="ghGVisHint"></p></div>',
-    '  <label class="ghLbl" for="ghGDesc">Description (optional)</label><input id="ghGDesc" type="text" maxlength="256" autocomplete="off" spellcheck="false">',
+    '  <label class="ghLbl" for="ghGDesc" data-i18n="gh.desc">Description (optional)</label><input id="ghGDesc" type="text" maxlength="256" autocomplete="off" spellcheck="false">',
     '  <p class="ghHint" id="ghGHint"></p>',
     '  <div class="row"><button id="ghGGo" type="button" class="primary">Push to Gist</button></div>',
     '</div>',
@@ -238,24 +238,28 @@
     '  <label class="ghLbl" for="ghRBranch">Branch</label><input id="ghRBranch" type="text" list="ghBranchList" autocomplete="off" autocapitalize="off" spellcheck="false"><datalist id="ghBranchList"></datalist>',
     '  <p class="ghHint" id="ghRBranchHint"></p>',
     '  <label class="ghLbl" for="ghRDir">Folder in the repository (optional)</label><input id="ghRDir" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="for example src/examples">',
-    '  <div id="ghRScopeRow"><label class="ghLbl" id="ghRScopeLbl">What to push</label><div class="row seg" role="group" aria-labelledby="ghRScopeLbl"><button id="ghROne" type="button" aria-pressed="true">This tab</button><button id="ghRAll" type="button" aria-pressed="false">All tabs</button></div></div>',
+    '  <div id="ghRScopeRow"><label class="ghLbl" id="ghRScopeLbl" data-i18n="gh.what">What to push</label><div class="row seg" role="group" aria-labelledby="ghRScopeLbl"><button id="ghROne" type="button" aria-pressed="true" data-i18n="gh.one">This tab</button><button id="ghRAll" type="button" aria-pressed="false" data-i18n="gh.all">All tabs</button></div></div>',
     '  <label class="ghLbl" for="ghRMsg">Commit message</label><input id="ghRMsg" type="text" maxlength="300" autocomplete="off" spellcheck="true">',
     '  <label class="ghChk" id="ghRPrRow"><input id="ghRPr" type="checkbox" disabled><span>Create a pull request into the default branch (needs a branch other than the default)</span></label>',
     '  <label class="ghChk" id="ghRRepRow" hidden><input id="ghRRep" type="checkbox"><span id="ghRRepTxt">Replace the files that changed on GitHub</span></label>',
     '  <p class="ghHint">Each file becomes its own commit (GitHub\u2019s file API). Nothing is ever force-pushed.</p>',
-    '  <div class="row"><button id="ghRGo" type="button" class="primary">Push to repository</button></div>',
+    '  <div class="row"><button id="ghRGo" type="button" class="primary" data-i18n="gh.t_repo">Push to repository</button></div>',
     '</div>',
     '<div class="ghView" data-view="load">',
-    '  <label class="ghLbl" for="ghLUrl">Gist URL or ID</label><input id="ghLUrl" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://gist.github.com/name/0123abcd...">',
-    '  <p class="ghHint">Works without connecting. Secret gists open if you have the link. The files open as new tabs.</p>',
-    '  <div class="row"><button id="ghLGo" type="button" class="primary">Open as tabs</button></div>',
+    '  <label class="ghLbl" for="ghLUrl" data-i18n="gh.url">Gist URL or ID</label><input id="ghLUrl" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://gist.github.com/name/0123abcd...">',
+    '  <p class="ghHint" data-i18n="gh.lhint">Works without connecting. Secret gists open if you have the link. The files open as new tabs.</p>',
+    '  <div class="row"><button id="ghLGo" type="button" class="primary" data-i18n="gh.lgo">Open as tabs</button></div>',
     '</div>',
     '<div id="ghProg" class="ghProg" role="status" aria-live="polite"></div>',
     '<div id="ghErr" class="ghBox err" role="alert" hidden></div>',
     '<div id="ghOk" class="ghBox" role="status" hidden></div>',
     '<div class="row"><button id="ghClose" type="button" data-i18n="ui.close">Close</button></div>',
   ].join("\n");
-  const TITLES = { connect: "Connect GitHub", gist: "Push to Gist", repo: "Push to repository", load: "Load from Gist" };
+  const TITLES = {
+    gist: () => window.t("ui.push_to_gist", "Push to Gist"),
+    repo: () => window.t("gh.t_repo", "Push to repository"),
+    load: () => window.t("gh.t_load", "Load from Gist"),
+  };
 
   function build() {
     if (dlg) return;
@@ -303,7 +307,7 @@
     if ((view === "gist" || view === "repo") && !auth) { S.pending = view; view = "connect"; }
     S.view = view;
     for (const v of dlg.querySelectorAll(".ghView")) v.hidden = v.dataset.view !== view;
-    $("ghTitle").textContent = view === "connect" ? window.t("ui.connect_github", "Connect GitHub") : TITLES[view] || "GitHub";
+    $("ghTitle").textContent = view === "connect" ? window.t("ui.connect_github", "Connect GitHub") : TITLES[view] ? TITLES[view]() : "GitHub";
     if (view === "connect") { paintConnect(); if (S.pending) showNote(window.t("gh.first", "Connect GitHub first. The push opens right after.")); checkOauth(); }
     if (view === "gist") openGist();
     if (view === "repo") openRepo();
