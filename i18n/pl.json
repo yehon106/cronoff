@@ -943,5 +943,12 @@
  "gh.checking": "Sprawdzanie...",
  "gh.toast_on": "Połączono z GitHub jako {name}",
  "gh.failed": "Logowanie przez GitHub nie zostało dokończone. Spróbuj ponownie lub wklej token.",
- "gh.off": "Logowanie przez GitHub nie jest skonfigurowane na tej stronie. Wklej token."
+ "gh.off": "Logowanie przez GitHub nie jest skonfigurowane na tej stronie. Wklej token.",
+ "gh.warn": "Ostrzeżenie:",
+ "gh.l_error": "Błąd:",
+ "gh.l_done": "Gotowe:",
+ "gh.l_note": "Uwaga:",
+ "gh.priv_warn": "GitHub nie ma węższej opcji dla tego logowania. Daje odczyt i zapis we WSZYSTKICH prywatnych repozytoriach, a klucz zostaje w tej przeglądarce. Aby dopuścić tylko jedno, wklej poniżej token szczegółowy.",
+ "gh.tok_warn": "token jest zapisany jawnym tekstem tylko w tej przeglądarce (IndexedDB) i każdy, kto używa tego profilu, może go odczytać. Nie używaj na wspólnym komputerze. Nadaj tylko zakresy gist i public_repo oraz krótką ważność. Zakres repo otwiera WSZYSTKIE prywatne repozytoria: dla prywatnego użyj tokenu szczegółowego ograniczonego do niego (Contents i Pull requests: odczyt i zapis; Gists: odczyt i zapis). Rozłączenie usuwa go z przeglądarki; po pracy usuń go też na GitHubie.",
+ "gh.broad_warn": "to połączenie może czytać i zmieniać WSZYSTKIE prywatne repozytoria. Jeśli to zbędne, rozłącz i połącz ponownie bez tego uprawnienia."
 }

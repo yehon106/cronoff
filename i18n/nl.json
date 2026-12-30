@@ -943,5 +943,12 @@
  "gh.checking": "Controleren...",
  "gh.toast_on": "Verbonden met GitHub als {name}",
  "gh.failed": "Inloggen met GitHub is niet voltooid. Probeer opnieuw of plak een token.",
- "gh.off": "Inloggen met GitHub is niet ingesteld op deze site. Plak in plaats daarvan een token."
+ "gh.off": "Inloggen met GitHub is niet ingesteld op deze site. Plak in plaats daarvan een token.",
+ "gh.warn": "Waarschuwing:",
+ "gh.l_error": "Fout:",
+ "gh.l_done": "Klaar:",
+ "gh.l_note": "Let op:",
+ "gh.priv_warn": "GitHub heeft geen beperktere optie voor deze aanmelding. Ze geeft lees- en schrijftoegang tot AL je privérepository’s en de sleutel blijft in deze browser. Wil je er maar één toestaan, plak dan hieronder een verfijnd token.",
+ "gh.tok_warn": "het token wordt als platte tekst alleen in deze browser bewaard (IndexedDB) en iedereen met dit browserprofiel kan het lezen. Niet op een gedeelde computer gebruiken. Geef alleen de scopes gist en public_repo en een korte looptijd. De scope repo opent AL je privérepository’s: gebruik voor een privérepository een verfijnd token alleen daarvoor (Contents en Pull requests: lezen en schrijven; Gists: lezen en schrijven). Verbinding verbreken wist het uit de browser; verwijder het daarna ook op GitHub.",
+ "gh.broad_warn": "deze verbinding kan AL je privérepository’s lezen en wijzigen. Niet nodig? Verbreek de verbinding en verbind opnieuw zonder dit recht."
 }

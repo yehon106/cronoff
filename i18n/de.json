@@ -943,5 +943,12 @@
  "gh.checking": "Wird geprüft...",
  "gh.toast_on": "Mit GitHub verbunden als {name}",
  "gh.failed": "Die GitHub-Anmeldung wurde nicht abgeschlossen. Erneut versuchen oder ein Token einfügen.",
- "gh.off": "Die GitHub-Anmeldung ist auf dieser Seite nicht eingerichtet. Stattdessen ein Token einfügen."
+ "gh.off": "Die GitHub-Anmeldung ist auf dieser Seite nicht eingerichtet. Stattdessen ein Token einfügen.",
+ "gh.warn": "Warnung:",
+ "gh.l_error": "Fehler:",
+ "gh.l_done": "Fertig:",
+ "gh.l_note": "Hinweis:",
+ "gh.priv_warn": "GitHub bietet für diese Anmeldung keine engere Option. Sie erlaubt Lesen und Schreiben in ALLEN privaten Repositorys, und der Schlüssel bleibt in diesem Browser. Für nur ein Repository füge unten ein fein abgestuftes Token ein.",
+ "gh.tok_warn": "das Token wird als Klartext nur in diesem Browser gespeichert (IndexedDB), und jeder mit Zugriff auf dieses Profil kann es lesen. Nicht auf geteilten Computern nutzen. Gib nur die Scopes gist und public_repo und eine kurze Laufzeit. Der Scope repo öffnet ALLE privaten Repositorys: für ein privates nimm ein darauf beschränktes fein abgestuftes Token (Contents und Pull requests: Lesen und Schreiben; Gists: Lesen und Schreiben). Trennen löscht es aus dem Browser; lösche es danach auch auf GitHub.",
+ "gh.broad_warn": "diese Verbindung kann ALLE privaten Repositorys lesen und ändern. Wenn das unnötig ist, trennen und ohne diese Berechtigung neu verbinden."
 }

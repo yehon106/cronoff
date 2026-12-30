@@ -943,5 +943,12 @@
  "gh.checking": "Comprobando...",
  "gh.toast_on": "Conectado a GitHub como {name}",
  "gh.failed": "El inicio de sesión con GitHub no terminó. Inténtalo de nuevo o pega un token.",
- "gh.off": "El inicio de sesión con GitHub no está configurado en este sitio. Pega un token."
+ "gh.off": "El inicio de sesión con GitHub no está configurado en este sitio. Pega un token.",
+ "gh.warn": "Advertencia:",
+ "gh.l_error": "Error:",
+ "gh.l_done": "Hecho:",
+ "gh.l_note": "Nota:",
+ "gh.priv_warn": "GitHub no ofrece una opción más limitada para este inicio de sesión. Da lectura y escritura en TODOS tus repositorios privados y la clave se guarda en este navegador. Para permitir solo uno, pega abajo un token detallado.",
+ "gh.tok_warn": "el token se guarda como texto sin cifrar solo en este navegador (IndexedDB) y quien use este perfil puede leerlo. No lo uses en un equipo compartido. Dale solo los permisos gist y public_repo y una caducidad corta. El permiso repo abre TODOS tus repositorios privados: para uno privado usa un token detallado limitado a él (Contents y Pull requests: lectura y escritura; Gists: lectura y escritura). Desconectar lo borra del navegador; bórralo también en GitHub al terminar.",
+ "gh.broad_warn": "esta conexión puede leer y cambiar TODOS tus repositorios privados. Si no lo necesitas, desconecta y vuelve a conectar sin ese permiso."
 }

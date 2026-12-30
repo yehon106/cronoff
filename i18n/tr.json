@@ -943,5 +943,12 @@
  "gh.checking": "Denetleniyor...",
  "gh.toast_on": "GitHub’a {name} olarak bağlanıldı",
  "gh.failed": "GitHub ile giriş tamamlanmadı. Yeniden deneyin veya belirteç yapıştırın.",
- "gh.off": "GitHub ile giriş bu sitede ayarlanmamış. Bunun yerine belirteç yapıştırın."
+ "gh.off": "GitHub ile giriş bu sitede ayarlanmamış. Bunun yerine belirteç yapıştırın.",
+ "gh.warn": "Uyarı:",
+ "gh.l_error": "Hata:",
+ "gh.l_done": "Tamam:",
+ "gh.l_note": "Not:",
+ "gh.priv_warn": "GitHub bu giriş için daha dar bir seçenek sunmuyor. TÜM özel depolarınıza okuma ve yazma izni verir ve anahtar bu tarayıcıda tutulur. Yalnızca bir depo için aşağıya ayrıntılı bir belirteç yapıştırın.",
+ "gh.tok_warn": "belirteç yalnızca bu tarayıcıda (IndexedDB) düz metin olarak saklanır ve bu profili kullanan herkes okuyabilir. Ortak bilgisayarda kullanmayın. Yalnızca gist ve public_repo kapsamlarını ve kısa bir süre verin. repo kapsamı TÜM özel depoları açar: özel bir depo için yalnızca ona sınırlı ayrıntılı belirteç kullanın (Contents ve Pull requests: okuma ve yazma; Gists: okuma ve yazma). Bağlantıyı kesmek onu tarayıcıdan siler; işiniz bitince GitHub’dan da silin.",
+ "gh.broad_warn": "bu bağlantı TÜM özel depolarınızı okuyup değiştirebilir. Gerekmiyorsa bağlantıyı kesin ve bu izin olmadan yeniden bağlanın."
 }
