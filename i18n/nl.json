@@ -931,5 +931,17 @@
  "gh.account": "GitHub-account",
  "gh.gone_manual": "Verbinding verbroken. Het token is uit deze browser verwijderd. Heb je het zelf gemaakt, verwijder het dan ook op GitHub (Settings, Developer settings, Tokens).",
  "gh.gone_revoked": "Verbinding verbroken. Het token is uit deze browser verwijderd en door GitHub ingetrokken.",
- "gh.gone_unconfirmed": "Verbinding verbroken. Het token is uit deze browser verwijderd, maar GitHub heeft de intrekking niet bevestigd. Trek Cronoff in op GitHub (Settings, Applications)."
+ "gh.gone_unconfirmed": "Verbinding verbroken. Het token is uit deze browser verwijderd, maar GitHub heeft de intrekking niet bevestigd. Trek Cronoff in op GitHub (Settings, Applications).",
+ "gh.priv": "Ook privérepository’s toestaan",
+ "gh.signin": "Inloggen met GitHub",
+ "gh.paste": "Of plak een persoonlijk toegangstoken (rechten: gist, public_repo)",
+ "gh.newtok": "Token maken op GitHub",
+ "gh.finetok": "Fijnmazig token",
+ "gh.newtab": "(opent in een nieuw tabblad)",
+ "gh.tokbtn": "Verbinden met token",
+ "gh.first": "Verbind eerst GitHub. Daarna opent de push meteen.",
+ "gh.checking": "Controleren...",
+ "gh.toast_on": "Verbonden met GitHub als {name}",
+ "gh.failed": "Inloggen met GitHub is niet voltooid. Probeer opnieuw of plak een token.",
+ "gh.off": "Inloggen met GitHub is niet ingesteld op deze site. Plak in plaats daarvan een token."
 }

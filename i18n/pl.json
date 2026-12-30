@@ -931,5 +931,17 @@
  "gh.account": "Konto GitHub",
  "gh.gone_manual": "Rozłączono. Token usunięto z tej przeglądarki. Jeśli utworzono go ręcznie, usuń go też na GitHubie (Settings, Developer settings, Tokens).",
  "gh.gone_revoked": "Rozłączono. Token usunięto z tej przeglądarki, a GitHub go unieważnił.",
- "gh.gone_unconfirmed": "Rozłączono. Token usunięto z tej przeglądarki, ale GitHub nie potwierdził unieważnienia. Cofnij dostęp Cronoff na GitHubie (Settings, Applications)."
+ "gh.gone_unconfirmed": "Rozłączono. Token usunięto z tej przeglądarki, ale GitHub nie potwierdził unieważnienia. Cofnij dostęp Cronoff na GitHubie (Settings, Applications).",
+ "gh.priv": "Zezwól także na prywatne repozytoria",
+ "gh.signin": "Zaloguj się przez GitHub",
+ "gh.paste": "Lub wklej osobisty token dostępu (zakresy: gist, public_repo)",
+ "gh.newtok": "Utwórz token na GitHubie",
+ "gh.finetok": "Token o szczegółowych uprawnieniach",
+ "gh.newtab": "(otwiera się w nowej karcie)",
+ "gh.tokbtn": "Połącz tokenem",
+ "gh.first": "Najpierw połącz GitHub. Wysyłanie otworzy się zaraz potem.",
+ "gh.checking": "Sprawdzanie...",
+ "gh.toast_on": "Połączono z GitHub jako {name}",
+ "gh.failed": "Logowanie przez GitHub nie zostało dokończone. Spróbuj ponownie lub wklej token.",
+ "gh.off": "Logowanie przez GitHub nie jest skonfigurowane na tej stronie. Wklej token."
 }

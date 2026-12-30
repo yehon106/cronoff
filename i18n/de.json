@@ -931,5 +931,17 @@
  "gh.account": "GitHub-Konto",
  "gh.gone_manual": "Getrennt. Das Token wurde aus diesem Browser gelöscht. Wenn du es selbst erstellt hast, lösche es auch auf GitHub (Settings, Developer settings, Tokens).",
  "gh.gone_revoked": "Getrennt. Das Token wurde aus diesem Browser gelöscht und von GitHub ungültig gemacht.",
- "gh.gone_unconfirmed": "Getrennt. Das Token wurde aus diesem Browser gelöscht, aber GitHub hat den Widerruf nicht bestätigt. Widerrufe Cronoff auf GitHub (Settings, Applications)."
+ "gh.gone_unconfirmed": "Getrennt. Das Token wurde aus diesem Browser gelöscht, aber GitHub hat den Widerruf nicht bestätigt. Widerrufe Cronoff auf GitHub (Settings, Applications).",
+ "gh.priv": "Auch private Repositorys erlauben",
+ "gh.signin": "Mit GitHub anmelden",
+ "gh.paste": "Oder ein persönliches Zugriffstoken einfügen (Berechtigungen: gist, public_repo)",
+ "gh.newtok": "Token auf GitHub erstellen",
+ "gh.finetok": "Feingranulares Token",
+ "gh.newtab": "(öffnet in einem neuen Tab)",
+ "gh.tokbtn": "Mit Token verbinden",
+ "gh.first": "Zuerst GitHub verbinden. Danach öffnet sich sofort der Push.",
+ "gh.checking": "Wird geprüft...",
+ "gh.toast_on": "Mit GitHub verbunden als {name}",
+ "gh.failed": "Die GitHub-Anmeldung wurde nicht abgeschlossen. Erneut versuchen oder ein Token einfügen.",
+ "gh.off": "Die GitHub-Anmeldung ist auf dieser Seite nicht eingerichtet. Stattdessen ein Token einfügen."
 }

@@ -931,5 +931,17 @@
  "gh.account": "GitHub खाता",
  "gh.gone_manual": "डिस्कनेक्ट हो गया। टोकन इस ब्राउज़र से हटा दिया गया। अगर आपने इसे खुद बनाया था, तो GitHub पर भी हटाएँ (Settings, Developer settings, Tokens)।",
  "gh.gone_revoked": "डिस्कनेक्ट हो गया। टोकन इस ब्राउज़र से हटा दिया गया और GitHub ने उसे रद्द कर दिया।",
- "gh.gone_unconfirmed": "डिस्कनेक्ट हो गया। टोकन इस ब्राउज़र से हटा दिया गया, पर GitHub ने रद्द होने की पुष्टि नहीं की। GitHub पर Cronoff की पहुँच हटाएँ (Settings, Applications)।"
+ "gh.gone_unconfirmed": "डिस्कनेक्ट हो गया। टोकन इस ब्राउज़र से हटा दिया गया, पर GitHub ने रद्द होने की पुष्टि नहीं की। GitHub पर Cronoff की पहुँच हटाएँ (Settings, Applications)।",
+ "gh.priv": "निजी रिपॉज़िटरी की भी अनुमति दें",
+ "gh.signin": "GitHub से साइन इन करें",
+ "gh.paste": "या निजी एक्सेस टोकन चिपकाएँ (स्कोप: gist, public_repo)",
+ "gh.newtok": "GitHub पर टोकन बनाएँ",
+ "gh.finetok": "सीमित अनुमति वाला टोकन",
+ "gh.newtab": "(नए टैब में खुलता है)",
+ "gh.tokbtn": "टोकन से जोड़ें",
+ "gh.first": "पहले GitHub जोड़ें। उसके तुरंत बाद पुश खुलेगा।",
+ "gh.checking": "जाँच हो रही है...",
+ "gh.toast_on": "GitHub से {name} के रूप में जुड़ गए",
+ "gh.failed": "GitHub साइन इन पूरा नहीं हुआ। फिर कोशिश करें या टोकन चिपकाएँ।",
+ "gh.off": "इस साइट पर GitHub साइन इन सेट नहीं है। इसकी जगह टोकन चिपकाएँ।"
 }

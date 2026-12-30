@@ -931,5 +931,17 @@
  "gh.account": "حساب GitHub",
  "gh.gone_manual": "اتصال قطع شد. توکن از این مرورگر حذف شد. اگر آن را دستی ساخته‌اید، در GitHub هم حذفش کنید (Settings, Developer settings, Tokens).",
  "gh.gone_revoked": "اتصال قطع شد. توکن از این مرورگر حذف و توسط GitHub لغو شد.",
- "gh.gone_unconfirmed": "اتصال قطع شد. توکن از این مرورگر حذف شد، اما GitHub لغو آن را تأیید نکرد. دسترسی Cronoff را در GitHub لغو کنید (Settings, Applications)."
+ "gh.gone_unconfirmed": "اتصال قطع شد. توکن از این مرورگر حذف شد، اما GitHub لغو آن را تأیید نکرد. دسترسی Cronoff را در GitHub لغو کنید (Settings, Applications).",
+ "gh.priv": "مخزن‌های خصوصی هم مجاز باشند",
+ "gh.signin": "ورود با GitHub",
+ "gh.paste": "یا توکن دسترسی شخصی را جای‌گذاری کنید (دسترسی‌ها: gist, public_repo)",
+ "gh.newtok": "ساخت توکن در GitHub",
+ "gh.finetok": "توکن با دسترسی دقیق",
+ "gh.newtab": "(در زبانهٔ جدید باز می‌شود)",
+ "gh.tokbtn": "اتصال با توکن",
+ "gh.first": "ابتدا به GitHub وصل شوید. ارسال بلافاصله باز می‌شود.",
+ "gh.checking": "در حال بررسی...",
+ "gh.toast_on": "به GitHub با نام {name} وصل شدید",
+ "gh.failed": "ورود با GitHub کامل نشد. دوباره تلاش کنید یا توکن جای‌گذاری کنید.",
+ "gh.off": "ورود با GitHub در این سایت تنظیم نشده است. به‌جای آن توکن جای‌گذاری کنید."
 }

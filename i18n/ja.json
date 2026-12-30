@@ -931,5 +931,17 @@
  "gh.account": "GitHub アカウント",
  "gh.gone_manual": "接続を解除しました。トークンはこのブラウザーから削除されました。手動で作成した場合は、GitHub でも削除してください（Settings, Developer settings, Tokens）。",
  "gh.gone_revoked": "接続を解除しました。トークンはこのブラウザーから削除され、GitHub で無効になりました。",
- "gh.gone_unconfirmed": "接続を解除しました。トークンはこのブラウザーから削除されましたが、GitHub は無効化を確認していません。GitHub で Cronoff を取り消してください（Settings, Applications）。"
+ "gh.gone_unconfirmed": "接続を解除しました。トークンはこのブラウザーから削除されましたが、GitHub は無効化を確認していません。GitHub で Cronoff を取り消してください（Settings, Applications）。",
+ "gh.priv": "プライベートリポジトリも許可する",
+ "gh.signin": "GitHub でサインイン",
+ "gh.paste": "または個人用アクセストークンを貼り付け（スコープ：gist、public_repo）",
+ "gh.newtok": "GitHub でトークンを作成",
+ "gh.finetok": "詳細権限トークン",
+ "gh.newtab": "（新しいタブで開きます）",
+ "gh.tokbtn": "トークンで接続",
+ "gh.first": "先に GitHub を接続してください。直後にプッシュ画面が開きます。",
+ "gh.checking": "確認中…",
+ "gh.toast_on": "{name} として GitHub に接続しました",
+ "gh.failed": "GitHub のサインインが完了しませんでした。再試行するか、トークンを貼り付けてください。",
+ "gh.off": "このサイトでは GitHub サインインが未設定です。代わりにトークンを貼り付けてください。"
 }

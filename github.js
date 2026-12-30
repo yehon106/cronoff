@@ -208,15 +208,15 @@
     '<h2 id="ghTitle">GitHub</h2>',
     '<div class="ghView" data-view="connect">',
     '  <p id="ghConnState"></p>',
-    '  <div id="ghOauthBox"><label class="ghChk"><input id="ghPriv" type="checkbox"><span>Also allow private repositories</span></label><p class="ghHint">Without the box, Cronoff can write your gists and public repositories only.</p><p class="ghWarn" id="ghPrivWarn" role="note" hidden><b>Warning:</b> GitHub has no narrower option for this sign-in. It gives read and write access to ALL your private repositories, and the key is kept in this browser. To allow just one repository, paste a fine-grained token below instead.</p><div class="row"><button id="ghOauthBtn" type="button" class="primary">Sign in with GitHub</button></div><p id="ghOauthHint" class="ghHint"></p></div>',
+    '  <div id="ghOauthBox"><label class="ghChk"><input id="ghPriv" type="checkbox"><span data-i18n="gh.priv">Also allow private repositories</span></label><p class="ghHint">Without the box, Cronoff can write your gists and public repositories only.</p><p class="ghWarn" id="ghPrivWarn" role="note" hidden><b>Warning:</b> GitHub has no narrower option for this sign-in. It gives read and write access to ALL your private repositories, and the key is kept in this browser. To allow just one repository, paste a fine-grained token below instead.</p><div class="row"><button id="ghOauthBtn" type="button" class="primary" data-i18n="gh.signin">Sign in with GitHub</button></div><p id="ghOauthHint" class="ghHint"></p></div>',
     '  <div id="ghTokBox">',
-    '    <label class="ghLbl" for="ghTok">Or paste a personal access token (scopes: gist, public_repo)</label>',
+    '    <label class="ghLbl" for="ghTok" data-i18n="gh.paste">Or paste a personal access token (scopes: gist, public_repo)</label>',
     '    <input id="ghTok" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ghp_... or github_pat_..." data-lpignore="true" data-1p-ignore="true">',
     '    <p class="ghWarn" role="note"><b>Warning:</b> the token is saved as plain text in this browser only (IndexedDB), and anyone who can use this browser profile can read it. Do not use this on a shared computer. Give it only the gist and public_repo scopes and a short expiry. The repo scope opens ALL your private repositories: for a private one, use a fine-grained token limited to that repository (Contents and Pull requests: read and write; Gists: read and write). Disconnect deletes it from this browser; also delete it on GitHub when you are done.</p>',
-    '    <p class="ghHint"><a href="https://github.com/settings/tokens/new?scopes=gist,public_repo&amp;description=Cronoff" target="_blank" rel="noopener noreferrer">Create a token on GitHub</a> or a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">fine-grained token</a> (opens in a new tab)</p>',
-    '    <div class="row"><button id="ghTokBtn" type="button">Connect with token</button></div>',
+    '    <p class="ghHint"><a href="https://github.com/settings/tokens/new?scopes=gist,public_repo&amp;description=Cronoff" target="_blank" rel="noopener noreferrer" data-i18n="gh.newtok">Create a token on GitHub</a> \u00b7 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" data-i18n="gh.finetok">Fine-grained token</a> <span data-i18n="gh.newtab">(opens in a new tab)</span></p>',
+    '    <div class="row"><button id="ghTokBtn" type="button" data-i18n="gh.tokbtn">Connect with token</button></div>',
     '  </div>',
-    '  <div id="ghConnected" hidden><p class="ghWarn" id="ghBroad" role="note" hidden><b>Warning:</b> this connection can read and change ALL your private repositories. If you do not need that, Disconnect and connect again without it.</p><div class="row"><button id="ghDisc" type="button">Disconnect</button></div></div>',
+    '  <div id="ghConnected" hidden><p class="ghWarn" id="ghBroad" role="note" hidden><b>Warning:</b> this connection can read and change ALL your private repositories. If you do not need that, Disconnect and connect again without it.</p><div class="row"><button id="ghDisc" type="button" data-i18n="ui.disconnect">Disconnect</button></div></div>',
     '</div>',
     '<div class="ghView" data-view="gist">',
     '  <div id="ghGScopeRow"><label class="ghLbl" id="ghGScopeLbl">What to push</label><div class="row seg" role="group" aria-labelledby="ghGScopeLbl"><button id="ghGOne" type="button" aria-pressed="true">This tab</button><button id="ghGAll" type="button" aria-pressed="false">All tabs</button></div></div>',
@@ -248,7 +248,7 @@
     '<div id="ghProg" class="ghProg" role="status" aria-live="polite"></div>',
     '<div id="ghErr" class="ghBox err" role="alert" hidden></div>',
     '<div id="ghOk" class="ghBox" role="status" hidden></div>',
-    '<div class="row"><button id="ghClose" type="button">Close</button></div>',
+    '<div class="row"><button id="ghClose" type="button" data-i18n="ui.close">Close</button></div>',
   ].join("\n");
   const TITLES = { connect: "Connect GitHub", gist: "Push to Gist", repo: "Push to repository", load: "Load from Gist" };
 
@@ -298,8 +298,8 @@
     if ((view === "gist" || view === "repo") && !auth) { S.pending = view; view = "connect"; }
     S.view = view;
     for (const v of dlg.querySelectorAll(".ghView")) v.hidden = v.dataset.view !== view;
-    $("ghTitle").textContent = TITLES[view] || "GitHub";
-    if (view === "connect") { paintConnect(); if (S.pending) showNote("Connect GitHub first. The push opens right after."); checkOauth(); }
+    $("ghTitle").textContent = view === "connect" ? window.t("ui.connect_github", "Connect GitHub") : TITLES[view] || "GitHub";
+    if (view === "connect") { paintConnect(); if (S.pending) showNote(window.t("gh.first", "Connect GitHub first. The push opens right after.")); checkOauth(); }
     if (view === "gist") openGist();
     if (view === "repo") openRepo();
     if (view === "load") { $("ghLUrl").value = ""; }
@@ -314,7 +314,7 @@
     const hint = $("ghOauthHint"), btn = $("ghOauthBtn");
     if (!/^https?:$/.test(location.protocol)) { oauthReady = false; hint.textContent = "Sign in with GitHub works on the website (cronoff.vercel.app). In this app, paste a token below."; btn.disabled = true; return; }
     if (navigator.onLine === false) { oauthReady = "offline"; hint.textContent = OFFLINE; btn.disabled = true; return; }
-    hint.textContent = "Checking..."; btn.disabled = true;
+    hint.textContent = window.t("gh.checking", "Checking..."); btn.disabled = true;
     try {
       const r = await fetch("/api/github", { cache: "no-store", credentials: "same-origin" });
       const j = await r.json();
@@ -334,7 +334,7 @@
   }
   function afterConnect(a) {
     const note = Array.isArray(a.scopes) && !hasScope("gist") && !hasScope("repo") ? " This token has neither the gist nor a repository scope, so pushing will not work. Make a new token with gist and public_repo." : "";
-    H.toast("Connected to GitHub as " + a.login);
+    H.toast(window.t("gh.toast_on", "Connected to GitHub as {name}", { name: a.login }));
     paintConnect();
     if (S.pending) { const v = S.pending; open(v); if (note) showErr(note.trim()); return; }
     showOk(["Connected as " + a.login + "." + note]);
@@ -367,8 +367,8 @@
     let p; try { p = new URLSearchParams(location.search).get("github"); } catch { return; }
     if (!p) return;
     try { const u = new URL(location.href); u.searchParams.delete("github"); history.replaceState(null, "", u.pathname + (u.search || "") + u.hash); } catch {}
-    if (p === "failed") { H.toast("GitHub sign in did not finish. Try again, or paste a token."); return; }
-    if (p === "off") { H.toast("Sign in with GitHub is not set up on this site. Paste a token instead."); return; }
+    if (p === "failed") { H.toast(window.t("gh.failed", "GitHub sign in did not finish. Try again, or paste a token.")); return; }
+    if (p === "off") { H.toast(window.t("gh.off", "Sign in with GitHub is not set up on this site. Paste a token instead.")); return; }
     if (p !== "ready") return;
     build(); open("connect");
     await guarded(async () => { const a = await claimOauth(); afterConnect(a); });

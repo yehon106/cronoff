@@ -931,5 +931,17 @@
  "gh.account": "Account GitHub",
  "gh.gone_manual": "Disconnesso. Il token è stato eliminato da questo browser. Se l’hai creato a mano, eliminalo anche su GitHub (Settings, Developer settings, Tokens).",
  "gh.gone_revoked": "Disconnesso. Il token è stato eliminato da questo browser e GitHub lo ha annullato.",
- "gh.gone_unconfirmed": "Disconnesso. Il token è stato eliminato da questo browser, ma GitHub non ha confermato l’annullamento. Revoca Cronoff su GitHub (Settings, Applications)."
+ "gh.gone_unconfirmed": "Disconnesso. Il token è stato eliminato da questo browser, ma GitHub non ha confermato l’annullamento. Revoca Cronoff su GitHub (Settings, Applications).",
+ "gh.priv": "Consenti anche i repository privati",
+ "gh.signin": "Accedi con GitHub",
+ "gh.paste": "Oppure incolla un token di accesso personale (ambiti: gist, public_repo)",
+ "gh.newtok": "Crea un token su GitHub",
+ "gh.finetok": "Token con permessi dettagliati",
+ "gh.newtab": "(si apre in una nuova scheda)",
+ "gh.tokbtn": "Connetti con token",
+ "gh.first": "Prima collega GitHub. L’invio si apre subito dopo.",
+ "gh.checking": "Controllo in corso...",
+ "gh.toast_on": "Connesso a GitHub come {name}",
+ "gh.failed": "L’accesso con GitHub non è terminato. Riprova o incolla un token.",
+ "gh.off": "L’accesso con GitHub non è configurato su questo sito. Incolla un token."
 }

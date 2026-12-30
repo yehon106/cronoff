@@ -931,5 +931,17 @@
  "gh.account": "חשבון GitHub",
  "gh.gone_manual": "נותקת. האסימון נמחק מהדפדפן הזה. אם יצרת אותו ידנית, מחק אותו גם ב-GitHub (Settings, Developer settings, Tokens).",
  "gh.gone_revoked": "נותקת. האסימון נמחק מהדפדפן הזה ו-GitHub ביטל אותו.",
- "gh.gone_unconfirmed": "נותקת. האסימון נמחק מהדפדפן הזה, אבל GitHub לא אישר שהוא בוטל. בטל את Cronoff ב-GitHub (Settings, Applications)."
+ "gh.gone_unconfirmed": "נותקת. האסימון נמחק מהדפדפן הזה, אבל GitHub לא אישר שהוא בוטל. בטל את Cronoff ב-GitHub (Settings, Applications).",
+ "gh.priv": "לאפשר גם מאגרים פרטיים",
+ "gh.signin": "כניסה עם GitHub",
+ "gh.paste": "או הדביקו אסימון גישה אישי (הרשאות: gist, public_repo)",
+ "gh.newtok": "יצירת אסימון ב-GitHub",
+ "gh.finetok": "אסימון בהרשאות מפורטות",
+ "gh.newtab": "(נפתח בלשונית חדשה)",
+ "gh.tokbtn": "התחברות עם אסימון",
+ "gh.first": "קודם התחברו ל-GitHub. הדחיפה תיפתח מיד אחר כך.",
+ "gh.checking": "בודק...",
+ "gh.toast_on": "מחובר ל-GitHub בתור {name}",
+ "gh.failed": "הכניסה עם GitHub לא הושלמה. נסו שוב, או הדביקו אסימון.",
+ "gh.off": "כניסה עם GitHub לא הוגדרה באתר הזה. הדביקו אסימון במקום."
 }

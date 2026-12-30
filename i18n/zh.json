@@ -931,5 +931,17 @@
  "gh.account": "GitHub 账户",
  "gh.gone_manual": "已断开连接。令牌已从此浏览器删除。如果是你手动创建的，请在 GitHub 上一并删除（Settings, Developer settings, Tokens）。",
  "gh.gone_revoked": "已断开连接。令牌已从此浏览器删除，GitHub 已将其作废。",
- "gh.gone_unconfirmed": "已断开连接。令牌已从此浏览器删除，但 GitHub 未确认已作废。请在 GitHub 上撤销 Cronoff（Settings, Applications）。"
+ "gh.gone_unconfirmed": "已断开连接。令牌已从此浏览器删除，但 GitHub 未确认已作废。请在 GitHub 上撤销 Cronoff（Settings, Applications）。",
+ "gh.priv": "同时允许私有仓库",
+ "gh.signin": "使用 GitHub 登录",
+ "gh.paste": "或粘贴个人访问令牌（权限范围：gist、public_repo）",
+ "gh.newtok": "在 GitHub 上创建令牌",
+ "gh.finetok": "细粒度令牌",
+ "gh.newtab": "（在新标签页中打开）",
+ "gh.tokbtn": "使用令牌连接",
+ "gh.first": "请先连接 GitHub，随后会立即打开推送。",
+ "gh.checking": "正在检查…",
+ "gh.toast_on": "已以 {name} 的身份连接 GitHub",
+ "gh.failed": "GitHub 登录未完成。请重试或粘贴令牌。",
+ "gh.off": "本站未设置 GitHub 登录。请改为粘贴令牌。"
 }

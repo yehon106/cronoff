@@ -931,5 +931,17 @@
  "gh.account": "Conta do GitHub",
  "gh.gone_manual": "Desconectado. O token foi apagado deste navegador. Se o criou manualmente, apague-o também no GitHub (Settings, Developer settings, Tokens).",
  "gh.gone_revoked": "Desconectado. O token foi apagado deste navegador e o GitHub cancelou-o.",
- "gh.gone_unconfirmed": "Desconectado. O token foi apagado deste navegador, mas o GitHub não confirmou o cancelamento. Revogue o Cronoff no GitHub (Settings, Applications)."
+ "gh.gone_unconfirmed": "Desconectado. O token foi apagado deste navegador, mas o GitHub não confirmou o cancelamento. Revogue o Cronoff no GitHub (Settings, Applications).",
+ "gh.priv": "Permitir também repositórios privados",
+ "gh.signin": "Entrar com o GitHub",
+ "gh.paste": "Ou cole um token de acesso pessoal (escopos: gist, public_repo)",
+ "gh.newtok": "Criar um token no GitHub",
+ "gh.finetok": "Token detalhado",
+ "gh.newtab": "(abre em uma nova aba)",
+ "gh.tokbtn": "Conectar com token",
+ "gh.first": "Conecte o GitHub primeiro. O envio abre logo depois.",
+ "gh.checking": "Verificando...",
+ "gh.toast_on": "Conectado ao GitHub como {name}",
+ "gh.failed": "O login com o GitHub não foi concluído. Tente de novo ou cole um token.",
+ "gh.off": "O login com o GitHub não está configurado neste site. Cole um token."
 }
