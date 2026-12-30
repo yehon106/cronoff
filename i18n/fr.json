@@ -986,5 +986,21 @@
  "gh.e_other": "GitHub a répondu avec l’erreur {status}.",
  "gh.e_other_d": "GitHub a répondu avec l’erreur {status} : {text}",
  "gh.e_unknown": "Un problème est survenu. Réessayez.",
- "gh.e_toobig": "La réponse de GitHub est trop volumineuse pour être ouverte."
+ "gh.e_toobig": "La réponse de GitHub est trop volumineuse pour être ouverte.",
+ "gh.what": "Quoi envoyer",
+ "gh.one": "Cet onglet",
+ "gh.all": "Tous les onglets",
+ "gh.unlink": "Dissocier",
+ "gh.where": "Où",
+ "gh.upd": "Mettre à jour le gist lié",
+ "gh.newg": "Nouveau gist",
+ "gh.who": "Qui peut voir le nouveau gist",
+ "gh.secret": "Secret",
+ "gh.public": "Public",
+ "gh.desc": "Description (facultative)",
+ "gh.url": "URL ou ID du gist",
+ "gh.lhint": "Fonctionne sans connexion au compte. Les gists secrets s’ouvrent si vous avez le lien. Les fichiers s’ouvrent dans de nouveaux onglets.",
+ "gh.lgo": "Ouvrir en onglets",
+ "gh.t_load": "Charger depuis Gist",
+ "gh.t_repo": "Envoyer vers le dépôt"
 }

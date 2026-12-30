@@ -986,5 +986,21 @@
  "gh.e_other": "GitHub {status} hatasıyla yanıt verdi.",
  "gh.e_other_d": "GitHub {status} hatasıyla yanıt verdi: {text}",
  "gh.e_unknown": "Bir şeyler ters gitti. Yeniden deneyin.",
- "gh.e_toobig": "GitHub’dan gelen yanıt açılamayacak kadar büyük."
+ "gh.e_toobig": "GitHub’dan gelen yanıt açılamayacak kadar büyük.",
+ "gh.what": "Ne gönderilecek",
+ "gh.one": "Bu sekme",
+ "gh.all": "Tüm sekmeler",
+ "gh.unlink": "Bağlantıyı kaldır",
+ "gh.where": "Nereye",
+ "gh.upd": "Bağlı gist’i güncelle",
+ "gh.newg": "Yeni gist",
+ "gh.who": "Yeni gist’i kimler görebilir",
+ "gh.secret": "Gizli",
+ "gh.public": "Herkese açık",
+ "gh.desc": "Açıklama (isteğe bağlı)",
+ "gh.url": "Gist adresi veya kimliği",
+ "gh.lhint": "Bağlanmadan çalışır. Gizli gist’ler bağlantınız varsa açılır. Dosyalar yeni sekmelerde açılır.",
+ "gh.lgo": "Sekme olarak aç",
+ "gh.t_load": "Gist’ten yükle",
+ "gh.t_repo": "Depoya gönder"
 }

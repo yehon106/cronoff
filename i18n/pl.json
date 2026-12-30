@@ -986,5 +986,21 @@
  "gh.e_other": "GitHub odpowiedział błędem {status}.",
  "gh.e_other_d": "GitHub odpowiedział błędem {status}: {text}",
  "gh.e_unknown": "Coś poszło nie tak. Spróbuj ponownie.",
- "gh.e_toobig": "Odpowiedź z GitHub jest zbyt duża, aby ją otworzyć."
+ "gh.e_toobig": "Odpowiedź z GitHub jest zbyt duża, aby ją otworzyć.",
+ "gh.what": "Co wysłać",
+ "gh.one": "Ta karta",
+ "gh.all": "Wszystkie karty",
+ "gh.unlink": "Odłącz",
+ "gh.where": "Gdzie",
+ "gh.upd": "Zaktualizuj powiązany gist",
+ "gh.newg": "Nowy gist",
+ "gh.who": "Kto zobaczy nowy gist",
+ "gh.secret": "Tajny",
+ "gh.public": "Publiczny",
+ "gh.desc": "Opis (opcjonalnie)",
+ "gh.url": "Adres URL lub ID gista",
+ "gh.lhint": "Działa bez łączenia konta. Tajne gisty otworzą się, jeśli masz link. Pliki otwierają się w nowych kartach.",
+ "gh.lgo": "Otwórz w kartach",
+ "gh.t_load": "Wczytaj z Gist",
+ "gh.t_repo": "Wyślij do repozytorium"
 }

@@ -986,5 +986,21 @@
  "gh.e_other": "O GitHub respondeu com o erro {status}.",
  "gh.e_other_d": "O GitHub respondeu com o erro {status}: {text}",
  "gh.e_unknown": "Algo deu errado. Tente novamente.",
- "gh.e_toobig": "A resposta do GitHub é grande demais para abrir."
+ "gh.e_toobig": "A resposta do GitHub é grande demais para abrir.",
+ "gh.what": "O que enviar",
+ "gh.one": "Este separador",
+ "gh.all": "Todos os separadores",
+ "gh.unlink": "Desassociar",
+ "gh.where": "Onde",
+ "gh.upd": "Atualizar o gist associado",
+ "gh.newg": "Novo gist",
+ "gh.who": "Quem pode ver o novo gist",
+ "gh.secret": "Secreto",
+ "gh.public": "Público",
+ "gh.desc": "Descrição (opcional)",
+ "gh.url": "URL ou ID do gist",
+ "gh.lhint": "Funciona sem ligar a conta. Os gists secretos abrem se tiver a ligação. Os ficheiros abrem em novos separadores.",
+ "gh.lgo": "Abrir em separadores",
+ "gh.t_load": "Carregar do Gist",
+ "gh.t_repo": "Enviar para o repositório"
 }

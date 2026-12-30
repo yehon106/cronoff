@@ -986,5 +986,21 @@
  "gh.e_other": "GitHub antwoordde met fout {status}.",
  "gh.e_other_d": "GitHub antwoordde met fout {status}: {text}",
  "gh.e_unknown": "Er ging iets mis. Probeer het opnieuw.",
- "gh.e_toobig": "Het antwoord van GitHub is te groot om te openen."
+ "gh.e_toobig": "Het antwoord van GitHub is te groot om te openen.",
+ "gh.what": "Wat pushen",
+ "gh.one": "Dit tabblad",
+ "gh.all": "Alle tabbladen",
+ "gh.unlink": "Ontkoppelen",
+ "gh.where": "Waarheen",
+ "gh.upd": "Gekoppelde gist bijwerken",
+ "gh.newg": "Nieuwe gist",
+ "gh.who": "Wie de nieuwe gist kan zien",
+ "gh.secret": "Geheim",
+ "gh.public": "Openbaar",
+ "gh.desc": "Beschrijving (optioneel)",
+ "gh.url": "Gist-URL of -ID",
+ "gh.lhint": "Werkt zonder verbinden. Geheime gists openen als je de link hebt. De bestanden openen als nieuwe tabbladen.",
+ "gh.lgo": "Als tabbladen openen",
+ "gh.t_load": "Laden uit Gist",
+ "gh.t_repo": "Naar repository pushen"
 }

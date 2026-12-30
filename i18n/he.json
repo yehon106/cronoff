@@ -986,5 +986,21 @@
  "gh.e_other": "GitHub החזיר שגיאה {status}.",
  "gh.e_other_d": "GitHub החזיר שגיאה {status}: {text}",
  "gh.e_unknown": "משהו השתבש. נסו שוב.",
- "gh.e_toobig": "התשובה מ-GitHub גדולה מדי לפתיחה."
+ "gh.e_toobig": "התשובה מ-GitHub גדולה מדי לפתיחה.",
+ "gh.what": "מה לדחוף",
+ "gh.one": "הלשונית הזו",
+ "gh.all": "כל הלשוניות",
+ "gh.unlink": "ביטול קישור",
+ "gh.where": "לאן",
+ "gh.upd": "עדכון ה-Gist המקושר",
+ "gh.newg": "Gist חדש",
+ "gh.who": "מי יכול לראות את ה-Gist החדש",
+ "gh.secret": "סודי",
+ "gh.public": "ציבורי",
+ "gh.desc": "תיאור (לא חובה)",
+ "gh.url": "כתובת או מזהה של Gist",
+ "gh.lhint": "עובד בלי חיבור. Gist סודי נפתח אם יש לכם את הקישור. הקבצים נפתחים כלשוניות חדשות.",
+ "gh.lgo": "פתיחה כלשוניות",
+ "gh.t_load": "טעינה מ-Gist",
+ "gh.t_repo": "דחיפה למאגר"
 }

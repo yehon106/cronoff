@@ -986,5 +986,21 @@
  "gh.e_other": "GitHub がエラー {status} を返しました。",
  "gh.e_other_d": "GitHub がエラー {status} を返しました: {text}",
  "gh.e_unknown": "問題が発生しました。もう一度お試しください。",
- "gh.e_toobig": "GitHub の応答が大きすぎて開けません。"
+ "gh.e_toobig": "GitHub の応答が大きすぎて開けません。",
+ "gh.what": "プッシュする内容",
+ "gh.one": "このタブ",
+ "gh.all": "すべてのタブ",
+ "gh.unlink": "リンク解除",
+ "gh.where": "プッシュ先",
+ "gh.upd": "リンク済みの Gist を更新",
+ "gh.newg": "新しい Gist",
+ "gh.who": "新しい Gist を閲覧できる人",
+ "gh.secret": "シークレット",
+ "gh.public": "公開",
+ "gh.desc": "説明（任意）",
+ "gh.url": "Gist の URL または ID",
+ "gh.lhint": "接続しなくても使えます。シークレット Gist はリンクがあれば開けます。ファイルは新しいタブで開きます。",
+ "gh.lgo": "タブとして開く",
+ "gh.t_load": "Gist から読み込む",
+ "gh.t_repo": "リポジトリにプッシュ"
 }

@@ -986,5 +986,21 @@
  "gh.e_other": "GitHub가 오류 {status}(으)로 응답했습니다.",
  "gh.e_other_d": "GitHub가 오류 {status}(으)로 응답했습니다: {text}",
  "gh.e_unknown": "문제가 발생했습니다. 다시 시도하세요.",
- "gh.e_toobig": "GitHub의 응답이 너무 커서 열 수 없습니다."
+ "gh.e_toobig": "GitHub의 응답이 너무 커서 열 수 없습니다.",
+ "gh.what": "푸시할 항목",
+ "gh.one": "이 탭",
+ "gh.all": "모든 탭",
+ "gh.unlink": "연결 해제",
+ "gh.where": "대상",
+ "gh.upd": "연결된 Gist 업데이트",
+ "gh.newg": "새 Gist",
+ "gh.who": "새 Gist를 볼 수 있는 사람",
+ "gh.secret": "비밀",
+ "gh.public": "공개",
+ "gh.desc": "설명(선택)",
+ "gh.url": "Gist URL 또는 ID",
+ "gh.lhint": "연결하지 않아도 됩니다. 비밀 Gist는 링크가 있으면 열립니다. 파일은 새 탭으로 열립니다.",
+ "gh.lgo": "탭으로 열기",
+ "gh.t_load": "Gist에서 불러오기",
+ "gh.t_repo": "저장소에 푸시"
 }

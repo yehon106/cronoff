@@ -986,5 +986,21 @@
  "gh.e_other": "GitHub menjawab dengan kesalahan {status}.",
  "gh.e_other_d": "GitHub menjawab dengan kesalahan {status}: {text}",
  "gh.e_unknown": "Terjadi kesalahan. Coba lagi.",
- "gh.e_toobig": "Jawaban dari GitHub terlalu besar untuk dibuka."
+ "gh.e_toobig": "Jawaban dari GitHub terlalu besar untuk dibuka.",
+ "gh.what": "Yang akan di-push",
+ "gh.one": "Tab ini",
+ "gh.all": "Semua tab",
+ "gh.unlink": "Lepas tautan",
+ "gh.where": "Ke mana",
+ "gh.upd": "Perbarui gist tertaut",
+ "gh.newg": "Gist baru",
+ "gh.who": "Siapa yang bisa melihat gist baru",
+ "gh.secret": "Rahasia",
+ "gh.public": "Publik",
+ "gh.desc": "Deskripsi (opsional)",
+ "gh.url": "URL atau ID gist",
+ "gh.lhint": "Bisa tanpa menghubungkan akun. Gist rahasia terbuka jika Anda punya tautannya. Berkas dibuka di tab baru.",
+ "gh.lgo": "Buka sebagai tab",
+ "gh.t_load": "Muat dari Gist",
+ "gh.t_repo": "Push ke repositori"
 }
