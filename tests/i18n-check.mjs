@@ -41,6 +41,9 @@ for (const m of body.matchAll(/<(\w+)((?:\s[^<>]*)?)>/g)) {
   }
 }
 
+// 1b) dialogs that a script builds from HTML strings
+for (const m of fs.readFileSync(path.join(root, "github.js"), "utf8").matchAll(/\sdata-i18n="([^"]+)"[^<>]*>([^<]+)</g)) add(m[1], unescapeHtml(m[2]).trim(), "github.js");
+
 // 2) program code: t("key", "English", vars) and window.t(...)
 const walk = (node, fn) => { if (!node || typeof node.type !== "string") return; fn(node); for (const k of Object.keys(node)) { const v = node[k]; if (Array.isArray(v)) v.forEach((x) => x && typeof x.type === "string" && walk(x, fn)); else if (v && typeof v.type === "string") walk(v, fn); } };
 const dynamic = [];

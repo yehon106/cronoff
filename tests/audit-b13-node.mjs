@@ -74,4 +74,8 @@ dictNow = JSON.parse(fs.readFileSync("i18n/de.json", "utf8"));
 repaint();
 assert.equal(els.ghStatus.textContent, dictNow["ui.not_connected_you_can_still_load"], "repainted on language change");
 assert.ok(app.includes('window.t("ex.needs_internet", "(needs internet)")'));
+// B13c-2b-1: the Connect dialog labels and toasts have translation keys
+const ghSrc = fs.readFileSync("github.js", "utf8");
+for (const k of ["gh.priv", "gh.signin", "gh.paste", "gh.newtok", "gh.finetok", "gh.newtab", "gh.tokbtn", "ui.disconnect", "ui.close"]) assert.ok(ghSrc.includes(`data-i18n="${k}"`), "Connect dialog: " + k);
+for (const k of ["gh.first", "gh.checking", "gh.toast_on", "gh.failed", "gh.off"]) assert.ok(ghSrc.includes(`window.t("${k}"`), "Connect dialog: " + k);
 console.log("ok audit-b13");
