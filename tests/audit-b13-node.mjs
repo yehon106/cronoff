@@ -81,4 +81,7 @@ for (const k of ["gh.first", "gh.checking", "gh.toast_on", "gh.failed", "gh.off"
 // B13c-2b-2a: warnings and message labels have translation keys
 for (const k of ["gh.warn", "gh.priv_warn", "gh.tok_warn", "gh.broad_warn"]) assert.ok(ghSrc.includes(`data-i18n="${k}"`), "warning: " + k);
 for (const k of ["gh.l_error", "gh.l_done", "gh.l_note"]) assert.ok(ghSrc.includes(`window.t("${k}"`), "label: " + k);
+// B13c-2b-2b-1: sign-in hints, offline and not-connected texts have translation keys
+assert.ok(ghSrc.includes(`data-i18n="gh.priv_hint"`));
+for (const k of ["gh.hint_app", "gh.hint_oauth", "gh.hint_unset", "gh.offline", "gh.not_conn"]) assert.ok(ghSrc.includes(`window.t("${k}"`), "hint: " + k);
 console.log("ok audit-b13");
