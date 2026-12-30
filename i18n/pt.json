@@ -950,5 +950,11 @@
  "gh.l_note": "Nota:",
  "gh.priv_warn": "O GitHub não tem opção mais restrita para este login. Ele dá leitura e escrita em TODOS os seus repositórios privados, e a chave fica neste navegador. Para liberar só um, cole abaixo um token refinado.",
  "gh.tok_warn": "o token é salvo como texto puro apenas neste navegador (IndexedDB), e quem usar este perfil pode lê-lo. Não use em computador compartilhado. Dê só os escopos gist e public_repo e validade curta. O escopo repo abre TODOS os repositórios privados: para um privado, use um token refinado limitado a ele (Contents e Pull requests: leitura e escrita; Gists: leitura e escrita). Desconectar o apaga do navegador; apague também no GitHub ao terminar.",
- "gh.broad_warn": "esta conexão pode ler e alterar TODOS os seus repositórios privados. Se não precisar, desconecte e conecte de novo sem isso."
+ "gh.broad_warn": "esta conexão pode ler e alterar TODOS os seus repositórios privados. Se não precisar, desconecte e conecte de novo sem isso.",
+ "gh.priv_hint": "Sem a caixa, o Cronoff só pode escrever nos seus gists e repositórios públicos.",
+ "gh.hint_app": "Entrar com o GitHub funciona no site (cronoff.vercel.app). Neste app, cole um token abaixo.",
+ "gh.hint_oauth": "Abre o GitHub e depois traz você de volta. O segredo fica no servidor.",
+ "gh.hint_unset": "Entrar com o GitHub não está configurado neste site (o dono precisa adicionar antes o app do GitHub). Cole um token abaixo.",
+ "gh.offline": "É preciso internet. Nada foi enviado nem guardado para depois: conecte-se e tente de novo.",
+ "gh.not_conn": "Não conectado. Conectar permite que o Cronoff envie seu código ao seu GitHub."
 }

@@ -950,5 +950,11 @@
  "gh.l_note": "Hinweis:",
  "gh.priv_warn": "GitHub bietet für diese Anmeldung keine engere Option. Sie erlaubt Lesen und Schreiben in ALLEN privaten Repositorys, und der Schlüssel bleibt in diesem Browser. Für nur ein Repository füge unten ein fein abgestuftes Token ein.",
  "gh.tok_warn": "das Token wird als Klartext nur in diesem Browser gespeichert (IndexedDB), und jeder mit Zugriff auf dieses Profil kann es lesen. Nicht auf geteilten Computern nutzen. Gib nur die Scopes gist und public_repo und eine kurze Laufzeit. Der Scope repo öffnet ALLE privaten Repositorys: für ein privates nimm ein darauf beschränktes fein abgestuftes Token (Contents und Pull requests: Lesen und Schreiben; Gists: Lesen und Schreiben). Trennen löscht es aus dem Browser; lösche es danach auch auf GitHub.",
- "gh.broad_warn": "diese Verbindung kann ALLE privaten Repositorys lesen und ändern. Wenn das unnötig ist, trennen und ohne diese Berechtigung neu verbinden."
+ "gh.broad_warn": "diese Verbindung kann ALLE privaten Repositorys lesen und ändern. Wenn das unnötig ist, trennen und ohne diese Berechtigung neu verbinden.",
+ "gh.priv_hint": "Ohne das Häkchen kann Cronoff nur in deine Gists und öffentlichen Repositorys schreiben.",
+ "gh.hint_app": "Die Anmeldung mit GitHub funktioniert auf der Website (cronoff.vercel.app). Füge in dieser App unten ein Token ein.",
+ "gh.hint_oauth": "Öffnet GitHub und bringt dich dann hierher zurück. Das Geheimnis bleibt auf dem Server.",
+ "gh.hint_unset": "Die Anmeldung mit GitHub ist auf dieser Seite nicht eingerichtet (der Betreiber muss zuerst die GitHub-App hinzufügen). Füge unten ein Token ein.",
+ "gh.offline": "Internet erforderlich. Nichts wurde gesendet oder vorgemerkt: Geh online und versuche es erneut.",
+ "gh.not_conn": "Nicht verbunden. Nach dem Verbinden kann Cronoff deinen Code zu deinem GitHub übertragen."
 }

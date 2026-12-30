@@ -950,5 +950,11 @@
  "gh.l_note": "提示：",
  "gh.priv_warn": "GitHub 对此登录方式没有更窄的选项。它会授予对你所有私有仓库的读写权限，密钥保存在此浏览器中。若只想开放一个仓库，请在下方粘贴细粒度令牌。",
  "gh.tok_warn": "令牌仅以明文保存在此浏览器中（IndexedDB），能使用此浏览器配置的人都能读取。请勿在公用电脑上使用。只授予 gist 和 public_repo 权限并设置较短有效期。repo 权限会开放所有私有仓库：私有仓库请使用仅限该仓库的细粒度令牌（Contents 和 Pull requests：读写；Gists：读写）。断开连接会从浏览器删除令牌；用完后也请在 GitHub 上删除。",
- "gh.broad_warn": "此连接可以读取和修改你的所有私有仓库。如不需要，请断开后不带该权限重新连接。"
+ "gh.broad_warn": "此连接可以读取和修改你的所有私有仓库。如不需要，请断开后不带该权限重新连接。",
+ "gh.priv_hint": "如果不勾选，Cronoff 只能写入你的 gist 和公开仓库。",
+ "gh.hint_app": "GitHub 登录仅在网站 (cronoff.vercel.app) 上可用。在此应用中，请在下方粘贴令牌。",
+ "gh.hint_oauth": "打开 GitHub，然后返回此处。密钥保存在服务器上。",
+ "gh.hint_unset": "此网站尚未设置 GitHub 登录（需要网站所有者先添加 GitHub 应用）。请在下方粘贴令牌。",
+ "gh.offline": "需要联网。未发送任何内容，也不会留待以后发送：请联网后重试。",
+ "gh.not_conn": "未连接。连接后 Cronoff 可将代码推送到你的 GitHub。"
 }

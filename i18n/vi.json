@@ -950,5 +950,11 @@
  "gh.l_note": "Lưu ý:",
  "gh.priv_warn": "GitHub không có tùy chọn hẹp hơn cho kiểu đăng nhập này. Nó cho đọc và ghi TẤT CẢ kho riêng tư của bạn, và khóa được giữ trong trình duyệt này. Nếu chỉ cho một kho, hãy dán token chi tiết bên dưới.",
  "gh.tok_warn": "token được lưu dạng văn bản thuần chỉ trong trình duyệt này (IndexedDB), ai dùng hồ sơ này đều đọc được. Đừng dùng trên máy chung. Chỉ cấp phạm vi gist và public_repo với hạn ngắn. Phạm vi repo mở TẤT CẢ kho riêng tư: với kho riêng, dùng token chi tiết giới hạn cho kho đó (Contents và Pull requests: đọc và ghi; Gists: đọc và ghi). Ngắt kết nối sẽ xóa khỏi trình duyệt; xong việc hãy xóa cả trên GitHub.",
- "gh.broad_warn": "kết nối này có thể đọc và sửa TẤT CẢ kho riêng tư của bạn. Nếu không cần, hãy ngắt rồi kết nối lại mà không cấp quyền đó."
+ "gh.broad_warn": "kết nối này có thể đọc và sửa TẤT CẢ kho riêng tư của bạn. Nếu không cần, hãy ngắt rồi kết nối lại mà không cấp quyền đó.",
+ "gh.priv_hint": "Nếu không đánh dấu, Cronoff chỉ ghi được vào gist và kho công khai của bạn.",
+ "gh.hint_app": "Đăng nhập bằng GitHub hoạt động trên trang web (cronoff.vercel.app). Trong ứng dụng này, hãy dán token bên dưới.",
+ "gh.hint_oauth": "Mở GitHub rồi đưa bạn trở lại đây. Khóa bí mật nằm trên máy chủ.",
+ "gh.hint_unset": "Trang này chưa thiết lập đăng nhập bằng GitHub (chủ trang phải thêm ứng dụng GitHub trước). Hãy dán token bên dưới.",
+ "gh.offline": "Cần internet. Chưa gửi gì và không lưu lại để gửi sau: hãy kết nối mạng rồi thử lại.",
+ "gh.not_conn": "Chưa kết nối. Kết nối để Cronoff đẩy mã lên GitHub của bạn."
 }
