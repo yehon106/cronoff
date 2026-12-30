@@ -931,5 +931,17 @@
  "gh.account": "GitHub 계정",
  "gh.gone_manual": "연결을 해제했습니다. 이 브라우저에서 토큰을 삭제했습니다. 직접 만든 토큰이라면 GitHub에서도 삭제하세요(Settings, Developer settings, Tokens).",
  "gh.gone_revoked": "연결을 해제했습니다. 이 브라우저에서 토큰을 삭제했고 GitHub가 취소했습니다.",
- "gh.gone_unconfirmed": "연결을 해제했습니다. 이 브라우저에서 토큰을 삭제했지만 GitHub가 취소를 확인하지 않았습니다. GitHub에서 Cronoff를 해지하세요(Settings, Applications)."
+ "gh.gone_unconfirmed": "연결을 해제했습니다. 이 브라우저에서 토큰을 삭제했지만 GitHub가 취소를 확인하지 않았습니다. GitHub에서 Cronoff를 해지하세요(Settings, Applications).",
+ "gh.priv": "비공개 저장소도 허용",
+ "gh.signin": "GitHub로 로그인",
+ "gh.paste": "또는 개인 액세스 토큰 붙여넣기 (범위: gist, public_repo)",
+ "gh.newtok": "GitHub에서 토큰 만들기",
+ "gh.finetok": "세분화된 토큰",
+ "gh.newtab": "(새 탭에서 열림)",
+ "gh.tokbtn": "토큰으로 연결",
+ "gh.first": "먼저 GitHub를 연결하세요. 바로 이어서 푸시 창이 열립니다.",
+ "gh.checking": "확인 중...",
+ "gh.toast_on": "{name}(으)로 GitHub에 연결됨",
+ "gh.failed": "GitHub 로그인이 완료되지 않았습니다. 다시 시도하거나 토큰을 붙여넣으세요.",
+ "gh.off": "이 사이트에는 GitHub 로그인이 설정되지 않았습니다. 대신 토큰을 붙여넣으세요."
 }

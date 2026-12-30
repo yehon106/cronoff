@@ -931,5 +931,17 @@
  "gh.account": "GitHub hesabı",
  "gh.gone_manual": "Bağlantı kesildi. Belirteç bu tarayıcıdan silindi. Elle oluşturduysanız GitHub’dan da silin (Settings, Developer settings, Tokens).",
  "gh.gone_revoked": "Bağlantı kesildi. Belirteç bu tarayıcıdan silindi ve GitHub onu iptal etti.",
- "gh.gone_unconfirmed": "Bağlantı kesildi. Belirteç bu tarayıcıdan silindi ama GitHub iptali onaylamadı. GitHub’da Cronoff erişimini kaldırın (Settings, Applications)."
+ "gh.gone_unconfirmed": "Bağlantı kesildi. Belirteç bu tarayıcıdan silindi ama GitHub iptali onaylamadı. GitHub’da Cronoff erişimini kaldırın (Settings, Applications).",
+ "gh.priv": "Özel depolara da izin ver",
+ "gh.signin": "GitHub ile giriş yap",
+ "gh.paste": "Veya kişisel erişim belirteci yapıştırın (kapsamlar: gist, public_repo)",
+ "gh.newtok": "GitHub’da belirteç oluştur",
+ "gh.finetok": "Ayrıntılı izinli belirteç",
+ "gh.newtab": "(yeni sekmede açılır)",
+ "gh.tokbtn": "Belirteçle bağlan",
+ "gh.first": "Önce GitHub’ı bağlayın. Gönderme hemen ardından açılır.",
+ "gh.checking": "Denetleniyor...",
+ "gh.toast_on": "GitHub’a {name} olarak bağlanıldı",
+ "gh.failed": "GitHub ile giriş tamamlanmadı. Yeniden deneyin veya belirteç yapıştırın.",
+ "gh.off": "GitHub ile giriş bu sitede ayarlanmamış. Bunun yerine belirteç yapıştırın."
 }

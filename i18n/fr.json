@@ -931,5 +931,17 @@
  "gh.account": "Compte GitHub",
  "gh.gone_manual": "Déconnecté. Le jeton est supprimé de ce navigateur. Si vous l’avez créé à la main, supprimez-le aussi sur GitHub (Settings, Developer settings, Tokens).",
  "gh.gone_revoked": "Déconnecté. Le jeton est supprimé de ce navigateur et GitHub l’a annulé.",
- "gh.gone_unconfirmed": "Déconnecté. Le jeton est supprimé de ce navigateur, mais GitHub n’a pas confirmé son annulation. Révoquez Cronoff sur GitHub (Settings, Applications)."
+ "gh.gone_unconfirmed": "Déconnecté. Le jeton est supprimé de ce navigateur, mais GitHub n’a pas confirmé son annulation. Révoquez Cronoff sur GitHub (Settings, Applications).",
+ "gh.priv": "Autoriser aussi les dépôts privés",
+ "gh.signin": "Se connecter avec GitHub",
+ "gh.paste": "Ou collez un jeton d’accès personnel (portées : gist, public_repo)",
+ "gh.newtok": "Créer un jeton sur GitHub",
+ "gh.finetok": "Jeton à permissions précises",
+ "gh.newtab": "(s’ouvre dans un nouvel onglet)",
+ "gh.tokbtn": "Se connecter avec un jeton",
+ "gh.first": "Connectez d’abord GitHub. L’envoi s’ouvre juste après.",
+ "gh.checking": "Vérification...",
+ "gh.toast_on": "Connecté à GitHub en tant que {name}",
+ "gh.failed": "La connexion avec GitHub n’a pas abouti. Réessayez ou collez un jeton.",
+ "gh.off": "La connexion avec GitHub n’est pas configurée sur ce site. Collez plutôt un jeton."
 }

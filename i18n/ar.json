@@ -931,5 +931,17 @@
  "gh.account": "حساب GitHub",
  "gh.gone_manual": "تم قطع الاتصال وحُذف الرمز من هذا المتصفح. إن كنت قد أنشأته يدويًا فاحذفه من GitHub أيضًا (Settings, Developer settings, Tokens).",
  "gh.gone_revoked": "تم قطع الاتصال. حُذف الرمز من هذا المتصفح وألغاه GitHub.",
- "gh.gone_unconfirmed": "تم قطع الاتصال وحُذف الرمز من هذا المتصفح، لكن GitHub لم يؤكد إلغاءه. ألغِ وصول Cronoff على GitHub (Settings, Applications)."
+ "gh.gone_unconfirmed": "تم قطع الاتصال وحُذف الرمز من هذا المتصفح، لكن GitHub لم يؤكد إلغاءه. ألغِ وصول Cronoff على GitHub (Settings, Applications).",
+ "gh.priv": "السماح أيضًا بالمستودعات الخاصة",
+ "gh.signin": "تسجيل الدخول عبر GitHub",
+ "gh.paste": "أو الصق رمز وصول شخصي (الصلاحيات: gist, public_repo)",
+ "gh.newtok": "إنشاء رمز على GitHub",
+ "gh.finetok": "رمز بصلاحيات دقيقة",
+ "gh.newtab": "(يفتح في علامة تبويب جديدة)",
+ "gh.tokbtn": "الاتصال بالرمز",
+ "gh.first": "اتصل بـ GitHub أولًا. سيُفتح الرفع بعدها مباشرة.",
+ "gh.checking": "جارٍ التحقق...",
+ "gh.toast_on": "تم الاتصال بـ GitHub باسم {name}",
+ "gh.failed": "لم يكتمل تسجيل الدخول عبر GitHub. حاول مرة أخرى أو الصق رمزًا.",
+ "gh.off": "تسجيل الدخول عبر GitHub غير مُعدّ على هذا الموقع. الصق رمزًا بدلًا من ذلك."
 }

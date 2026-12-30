@@ -931,5 +931,17 @@
  "gh.account": "Аккаунт GitHub",
  "gh.gone_manual": "Отключено. Токен удалён из этого браузера. Если вы создали его вручную, удалите его и на GitHub (Settings, Developer settings, Tokens).",
  "gh.gone_revoked": "Отключено. Токен удалён из этого браузера и отозван GitHub.",
- "gh.gone_unconfirmed": "Отключено. Токен удалён из этого браузера, но GitHub не подтвердил отзыв. Отзовите доступ Cronoff на GitHub (Settings, Applications)."
+ "gh.gone_unconfirmed": "Отключено. Токен удалён из этого браузера, но GitHub не подтвердил отзыв. Отзовите доступ Cronoff на GitHub (Settings, Applications).",
+ "gh.priv": "Разрешить и приватные репозитории",
+ "gh.signin": "Войти через GitHub",
+ "gh.paste": "Или вставьте личный токен доступа (права: gist, public_repo)",
+ "gh.newtok": "Создать токен на GitHub",
+ "gh.finetok": "Токен с точными правами",
+ "gh.newtab": "(откроется в новой вкладке)",
+ "gh.tokbtn": "Подключить по токену",
+ "gh.first": "Сначала подключите GitHub. Отправка откроется сразу после.",
+ "gh.checking": "Проверка...",
+ "gh.toast_on": "Подключено к GitHub как {name}",
+ "gh.failed": "Вход через GitHub не завершён. Повторите или вставьте токен.",
+ "gh.off": "Вход через GitHub не настроен на этом сайте. Вставьте токен."
 }

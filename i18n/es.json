@@ -931,5 +931,17 @@
  "gh.account": "Cuenta de GitHub",
  "gh.gone_manual": "Desconectado. El token se borró de este navegador. Si lo creaste a mano, bórralo también en GitHub (Settings, Developer settings, Tokens).",
  "gh.gone_revoked": "Desconectado. El token se borró de este navegador y GitHub lo canceló.",
- "gh.gone_unconfirmed": "Desconectado. El token se borró de este navegador, pero GitHub no confirmó su cancelación. Revoca Cronoff en GitHub (Settings, Applications)."
+ "gh.gone_unconfirmed": "Desconectado. El token se borró de este navegador, pero GitHub no confirmó su cancelación. Revoca Cronoff en GitHub (Settings, Applications).",
+ "gh.priv": "Permitir también repositorios privados",
+ "gh.signin": "Iniciar sesión con GitHub",
+ "gh.paste": "O pega un token de acceso personal (permisos: gist, public_repo)",
+ "gh.newtok": "Crear un token en GitHub",
+ "gh.finetok": "Token detallado",
+ "gh.newtab": "(se abre en una pestaña nueva)",
+ "gh.tokbtn": "Conectar con token",
+ "gh.first": "Primero conecta GitHub. El envío se abre justo después.",
+ "gh.checking": "Comprobando...",
+ "gh.toast_on": "Conectado a GitHub como {name}",
+ "gh.failed": "El inicio de sesión con GitHub no terminó. Inténtalo de nuevo o pega un token.",
+ "gh.off": "El inicio de sesión con GitHub no está configurado en este sitio. Pega un token."
 }

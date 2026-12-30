@@ -931,5 +931,17 @@
  "gh.account": "Tài khoản GitHub",
  "gh.gone_manual": "Đã ngắt kết nối. Token đã bị xóa khỏi trình duyệt này. Nếu bạn tự tạo nó, hãy xóa cả trên GitHub (Settings, Developer settings, Tokens).",
  "gh.gone_revoked": "Đã ngắt kết nối. Token đã bị xóa khỏi trình duyệt này và GitHub đã hủy nó.",
- "gh.gone_unconfirmed": "Đã ngắt kết nối. Token đã bị xóa khỏi trình duyệt này, nhưng GitHub chưa xác nhận đã hủy. Hãy thu hồi Cronoff trên GitHub (Settings, Applications)."
+ "gh.gone_unconfirmed": "Đã ngắt kết nối. Token đã bị xóa khỏi trình duyệt này, nhưng GitHub chưa xác nhận đã hủy. Hãy thu hồi Cronoff trên GitHub (Settings, Applications).",
+ "gh.priv": "Cho phép cả kho riêng tư",
+ "gh.signin": "Đăng nhập bằng GitHub",
+ "gh.paste": "Hoặc dán token truy cập cá nhân (quyền: gist, public_repo)",
+ "gh.newtok": "Tạo token trên GitHub",
+ "gh.finetok": "Token phân quyền chi tiết",
+ "gh.newtab": "(mở trong tab mới)",
+ "gh.tokbtn": "Kết nối bằng token",
+ "gh.first": "Hãy kết nối GitHub trước. Phần đẩy mã sẽ mở ngay sau đó.",
+ "gh.checking": "Đang kiểm tra...",
+ "gh.toast_on": "Đã kết nối GitHub với tên {name}",
+ "gh.failed": "Chưa đăng nhập xong bằng GitHub. Hãy thử lại hoặc dán token.",
+ "gh.off": "Trang này chưa thiết lập đăng nhập bằng GitHub. Hãy dán token."
 }

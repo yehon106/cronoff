@@ -931,5 +931,17 @@
  "gh.account": "Akun GitHub",
  "gh.gone_manual": "Terputus. Token dihapus dari browser ini. Jika Anda membuatnya sendiri, hapus juga di GitHub (Settings, Developer settings, Tokens).",
  "gh.gone_revoked": "Terputus. Token dihapus dari browser ini dan GitHub membatalkannya.",
- "gh.gone_unconfirmed": "Terputus. Token dihapus dari browser ini, tetapi GitHub tidak mengonfirmasi pembatalannya. Cabut akses Cronoff di GitHub (Settings, Applications)."
+ "gh.gone_unconfirmed": "Terputus. Token dihapus dari browser ini, tetapi GitHub tidak mengonfirmasi pembatalannya. Cabut akses Cronoff di GitHub (Settings, Applications).",
+ "gh.priv": "Izinkan juga repositori privat",
+ "gh.signin": "Masuk dengan GitHub",
+ "gh.paste": "Atau tempel token akses pribadi (cakupan: gist, public_repo)",
+ "gh.newtok": "Buat token di GitHub",
+ "gh.finetok": "Token berizin rinci",
+ "gh.newtab": "(terbuka di tab baru)",
+ "gh.tokbtn": "Hubungkan dengan token",
+ "gh.first": "Hubungkan GitHub dulu. Push akan terbuka setelahnya.",
+ "gh.checking": "Memeriksa...",
+ "gh.toast_on": "Terhubung ke GitHub sebagai {name}",
+ "gh.failed": "Masuk dengan GitHub tidak selesai. Coba lagi atau tempel token.",
+ "gh.off": "Masuk dengan GitHub belum diatur di situs ini. Tempel token saja."
 }
