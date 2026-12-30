@@ -943,5 +943,12 @@
  "gh.checking": "Controllo in corso...",
  "gh.toast_on": "Connesso a GitHub come {name}",
  "gh.failed": "L’accesso con GitHub non è terminato. Riprova o incolla un token.",
- "gh.off": "L’accesso con GitHub non è configurato su questo sito. Incolla un token."
+ "gh.off": "L’accesso con GitHub non è configurato su questo sito. Incolla un token.",
+ "gh.warn": "Attenzione:",
+ "gh.l_error": "Errore:",
+ "gh.l_done": "Fatto:",
+ "gh.l_note": "Nota:",
+ "gh.priv_warn": "GitHub non ha un’opzione più ristretta per questo accesso. Dà lettura e scrittura su TUTTI i repository privati e la chiave resta in questo browser. Per un solo repository, incolla sotto un token dettagliato.",
+ "gh.tok_warn": "il token è salvato in chiaro solo in questo browser (IndexedDB) e chi usa questo profilo può leggerlo. Non usarlo su computer condivisi. Concedi solo gli ambiti gist e public_repo e una scadenza breve. L’ambito repo apre TUTTI i repository privati: per uno privato usa un token dettagliato limitato a quello (Contents e Pull requests: lettura e scrittura; Gists: lettura e scrittura). Disconnetti lo elimina dal browser; alla fine eliminalo anche su GitHub.",
+ "gh.broad_warn": "questa connessione può leggere e modificare TUTTI i repository privati. Se non serve, disconnetti e riconnetti senza questo permesso."
 }

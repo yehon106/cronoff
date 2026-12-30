@@ -943,5 +943,12 @@
  "gh.checking": "Verificando...",
  "gh.toast_on": "Conectado ao GitHub como {name}",
  "gh.failed": "O login com o GitHub não foi concluído. Tente de novo ou cole um token.",
- "gh.off": "O login com o GitHub não está configurado neste site. Cole um token."
+ "gh.off": "O login com o GitHub não está configurado neste site. Cole um token.",
+ "gh.warn": "Aviso:",
+ "gh.l_error": "Erro:",
+ "gh.l_done": "Concluído:",
+ "gh.l_note": "Nota:",
+ "gh.priv_warn": "O GitHub não tem opção mais restrita para este login. Ele dá leitura e escrita em TODOS os seus repositórios privados, e a chave fica neste navegador. Para liberar só um, cole abaixo um token refinado.",
+ "gh.tok_warn": "o token é salvo como texto puro apenas neste navegador (IndexedDB), e quem usar este perfil pode lê-lo. Não use em computador compartilhado. Dê só os escopos gist e public_repo e validade curta. O escopo repo abre TODOS os repositórios privados: para um privado, use um token refinado limitado a ele (Contents e Pull requests: leitura e escrita; Gists: leitura e escrita). Desconectar o apaga do navegador; apague também no GitHub ao terminar.",
+ "gh.broad_warn": "esta conexão pode ler e alterar TODOS os seus repositórios privados. Se não precisar, desconecte e conecte de novo sem isso."
 }

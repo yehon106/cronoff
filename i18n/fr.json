@@ -943,5 +943,12 @@
  "gh.checking": "Vérification...",
  "gh.toast_on": "Connecté à GitHub en tant que {name}",
  "gh.failed": "La connexion avec GitHub n’a pas abouti. Réessayez ou collez un jeton.",
- "gh.off": "La connexion avec GitHub n’est pas configurée sur ce site. Collez plutôt un jeton."
+ "gh.off": "La connexion avec GitHub n’est pas configurée sur ce site. Collez plutôt un jeton.",
+ "gh.warn": "Attention :",
+ "gh.l_error": "Erreur :",
+ "gh.l_done": "Terminé :",
+ "gh.l_note": "Remarque :",
+ "gh.priv_warn": "GitHub n’offre pas d’option plus restreinte pour cette connexion. Elle donne lecture et écriture sur TOUS vos dépôts privés, et la clé reste dans ce navigateur. Pour un seul dépôt, collez plutôt un jeton à accès précis ci-dessous.",
+ "gh.tok_warn": "le jeton est enregistré en clair dans ce navigateur uniquement (IndexedDB) et toute personne utilisant ce profil peut le lire. N’utilisez pas un ordinateur partagé. Donnez-lui seulement les portées gist et public_repo et une expiration courte. La portée repo ouvre TOUS vos dépôts privés : pour un dépôt privé, utilisez un jeton précis limité à lui (Contents et Pull requests : lecture et écriture ; Gists : lecture et écriture). Déconnecter le supprime du navigateur ; supprimez-le aussi sur GitHub à la fin.",
+ "gh.broad_warn": "cette connexion peut lire et modifier TOUS vos dépôts privés. Si c’est inutile, déconnectez puis reconnectez sans cet accès."
 }

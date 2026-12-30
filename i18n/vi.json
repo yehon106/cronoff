@@ -943,5 +943,12 @@
  "gh.checking": "Đang kiểm tra...",
  "gh.toast_on": "Đã kết nối GitHub với tên {name}",
  "gh.failed": "Chưa đăng nhập xong bằng GitHub. Hãy thử lại hoặc dán token.",
- "gh.off": "Trang này chưa thiết lập đăng nhập bằng GitHub. Hãy dán token."
+ "gh.off": "Trang này chưa thiết lập đăng nhập bằng GitHub. Hãy dán token.",
+ "gh.warn": "Cảnh báo:",
+ "gh.l_error": "Lỗi:",
+ "gh.l_done": "Xong:",
+ "gh.l_note": "Lưu ý:",
+ "gh.priv_warn": "GitHub không có tùy chọn hẹp hơn cho kiểu đăng nhập này. Nó cho đọc và ghi TẤT CẢ kho riêng tư của bạn, và khóa được giữ trong trình duyệt này. Nếu chỉ cho một kho, hãy dán token chi tiết bên dưới.",
+ "gh.tok_warn": "token được lưu dạng văn bản thuần chỉ trong trình duyệt này (IndexedDB), ai dùng hồ sơ này đều đọc được. Đừng dùng trên máy chung. Chỉ cấp phạm vi gist và public_repo với hạn ngắn. Phạm vi repo mở TẤT CẢ kho riêng tư: với kho riêng, dùng token chi tiết giới hạn cho kho đó (Contents và Pull requests: đọc và ghi; Gists: đọc và ghi). Ngắt kết nối sẽ xóa khỏi trình duyệt; xong việc hãy xóa cả trên GitHub.",
+ "gh.broad_warn": "kết nối này có thể đọc và sửa TẤT CẢ kho riêng tư của bạn. Nếu không cần, hãy ngắt rồi kết nối lại mà không cấp quyền đó."
 }

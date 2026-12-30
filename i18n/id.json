@@ -943,5 +943,12 @@
  "gh.checking": "Memeriksa...",
  "gh.toast_on": "Terhubung ke GitHub sebagai {name}",
  "gh.failed": "Masuk dengan GitHub tidak selesai. Coba lagi atau tempel token.",
- "gh.off": "Masuk dengan GitHub belum diatur di situs ini. Tempel token saja."
+ "gh.off": "Masuk dengan GitHub belum diatur di situs ini. Tempel token saja.",
+ "gh.warn": "Peringatan:",
+ "gh.l_error": "Kesalahan:",
+ "gh.l_done": "Selesai:",
+ "gh.l_note": "Catatan:",
+ "gh.priv_warn": "GitHub tidak punya opsi lebih sempit untuk masuk ini. Ia memberi akses baca-tulis ke SEMUA repositori pribadi Anda, dan kuncinya disimpan di browser ini. Untuk satu repositori saja, tempel token terperinci di bawah.",
+ "gh.tok_warn": "token disimpan sebagai teks biasa hanya di browser ini (IndexedDB), dan siapa pun yang memakai profil ini bisa membacanya. Jangan dipakai di komputer bersama. Beri hanya cakupan gist dan public_repo serta masa berlaku singkat. Cakupan repo membuka SEMUA repositori pribadi: untuk yang pribadi, pakai token terperinci khusus repositori itu (Contents dan Pull requests: baca dan tulis; Gists: baca dan tulis). Putuskan menghapusnya dari browser; hapus juga di GitHub setelah selesai.",
+ "gh.broad_warn": "koneksi ini dapat membaca dan mengubah SEMUA repositori pribadi Anda. Jika tidak perlu, putuskan lalu hubungkan lagi tanpa izin itu."
 }

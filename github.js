@@ -208,15 +208,15 @@
     '<h2 id="ghTitle">GitHub</h2>',
     '<div class="ghView" data-view="connect">',
     '  <p id="ghConnState"></p>',
-    '  <div id="ghOauthBox"><label class="ghChk"><input id="ghPriv" type="checkbox"><span data-i18n="gh.priv">Also allow private repositories</span></label><p class="ghHint">Without the box, Cronoff can write your gists and public repositories only.</p><p class="ghWarn" id="ghPrivWarn" role="note" hidden><b>Warning:</b> GitHub has no narrower option for this sign-in. It gives read and write access to ALL your private repositories, and the key is kept in this browser. To allow just one repository, paste a fine-grained token below instead.</p><div class="row"><button id="ghOauthBtn" type="button" class="primary" data-i18n="gh.signin">Sign in with GitHub</button></div><p id="ghOauthHint" class="ghHint"></p></div>',
+    '  <div id="ghOauthBox"><label class="ghChk"><input id="ghPriv" type="checkbox"><span data-i18n="gh.priv">Also allow private repositories</span></label><p class="ghHint">Without the box, Cronoff can write your gists and public repositories only.</p><p class="ghWarn" id="ghPrivWarn" role="note" hidden><b data-i18n="gh.warn">Warning:</b> <span data-i18n="gh.priv_warn">GitHub has no narrower option for this sign-in. It gives read and write access to ALL your private repositories, and the key is kept in this browser. To allow just one repository, paste a fine-grained token below instead.</span></p><div class="row"><button id="ghOauthBtn" type="button" class="primary" data-i18n="gh.signin">Sign in with GitHub</button></div><p id="ghOauthHint" class="ghHint"></p></div>',
     '  <div id="ghTokBox">',
     '    <label class="ghLbl" for="ghTok" data-i18n="gh.paste">Or paste a personal access token (scopes: gist, public_repo)</label>',
     '    <input id="ghTok" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ghp_... or github_pat_..." data-lpignore="true" data-1p-ignore="true">',
-    '    <p class="ghWarn" role="note"><b>Warning:</b> the token is saved as plain text in this browser only (IndexedDB), and anyone who can use this browser profile can read it. Do not use this on a shared computer. Give it only the gist and public_repo scopes and a short expiry. The repo scope opens ALL your private repositories: for a private one, use a fine-grained token limited to that repository (Contents and Pull requests: read and write; Gists: read and write). Disconnect deletes it from this browser; also delete it on GitHub when you are done.</p>',
+    '    <p class="ghWarn" role="note"><b data-i18n="gh.warn">Warning:</b> <span data-i18n="gh.tok_warn">the token is saved as plain text in this browser only (IndexedDB), and anyone who can use this browser profile can read it. Do not use this on a shared computer. Give it only the gist and public_repo scopes and a short expiry. The repo scope opens ALL your private repositories: for a private one, use a fine-grained token limited to that repository (Contents and Pull requests: read and write; Gists: read and write). Disconnect deletes it from this browser; also delete it on GitHub when you are done.</span></p>',
     '    <p class="ghHint"><a href="https://github.com/settings/tokens/new?scopes=gist,public_repo&amp;description=Cronoff" target="_blank" rel="noopener noreferrer" data-i18n="gh.newtok">Create a token on GitHub</a> \u00b7 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" data-i18n="gh.finetok">Fine-grained token</a> <span data-i18n="gh.newtab">(opens in a new tab)</span></p>',
     '    <div class="row"><button id="ghTokBtn" type="button" data-i18n="gh.tokbtn">Connect with token</button></div>',
     '  </div>',
-    '  <div id="ghConnected" hidden><p class="ghWarn" id="ghBroad" role="note" hidden><b>Warning:</b> this connection can read and change ALL your private repositories. If you do not need that, Disconnect and connect again without it.</p><div class="row"><button id="ghDisc" type="button" data-i18n="ui.disconnect">Disconnect</button></div></div>',
+    '  <div id="ghConnected" hidden><p class="ghWarn" id="ghBroad" role="note" hidden><b data-i18n="gh.warn">Warning:</b> <span data-i18n="gh.broad_warn">this connection can read and change ALL your private repositories. If you do not need that, Disconnect and connect again without it.</span></p><div class="row"><button id="ghDisc" type="button" data-i18n="ui.disconnect">Disconnect</button></div></div>',
     '</div>',
     '<div class="ghView" data-view="gist">',
     '  <div id="ghGScopeRow"><label class="ghLbl" id="ghGScopeLbl">What to push</label><div class="row seg" role="group" aria-labelledby="ghGScopeLbl"><button id="ghGOne" type="button" aria-pressed="true">This tab</button><button id="ghGAll" type="button" aria-pressed="false">All tabs</button></div></div>',
@@ -266,16 +266,16 @@
   }
   const press = (id, on) => $(id).setAttribute("aria-pressed", on ? "true" : "false");
   function clearMsg() { $("ghErr").hidden = true; $("ghOk").hidden = true; $("ghErr").textContent = ""; $("ghOk").textContent = ""; $("ghProg").textContent = ""; }
-  function showErr(text) { const b = $("ghErr"); b.textContent = ""; const l = document.createElement("b"); l.textContent = "Error:"; b.append(l, document.createTextNode(" " + scrub(text))); b.hidden = false; }
+  function showErr(text) { const b = $("ghErr"); b.textContent = ""; const l = document.createElement("b"); l.textContent = window.t("gh.l_error", "Error:"); b.append(l, document.createTextNode(" " + scrub(text))); b.hidden = false; }
   function showOk(parts) {                         // parts: strings and { href, text }
-    const b = $("ghOk"); b.textContent = ""; const l = document.createElement("b"); l.textContent = "Done:"; b.appendChild(l);
+    const b = $("ghOk"); b.textContent = ""; const l = document.createElement("b"); l.textContent = window.t("gh.l_done", "Done:"); b.appendChild(l);
     for (const p of parts) {
       if (typeof p === "string") b.appendChild(document.createTextNode(" " + p));
       else { b.appendChild(document.createTextNode(" ")); const a = document.createElement("a"); a.href = p.href; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = p.text; b.appendChild(a); }
     }
     b.hidden = false;
   }
-  function showNote(text) { const b = $("ghOk"); b.textContent = ""; const l = document.createElement("b"); l.textContent = "Note:"; b.append(l, document.createTextNode(" " + text)); b.hidden = false; }
+  function showNote(text) { const b = $("ghOk"); b.textContent = ""; const l = document.createElement("b"); l.textContent = window.t("gh.l_note", "Note:"); b.append(l, document.createTextNode(" " + text)); b.hidden = false; }
   const prog = (t) => { $("ghProg").textContent = t; };
   function setBusy(on) {
     S.busy = on;
