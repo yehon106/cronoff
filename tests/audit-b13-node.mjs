@@ -78,4 +78,7 @@ assert.ok(app.includes('window.t("ex.needs_internet", "(needs internet)")'));
 const ghSrc = fs.readFileSync("github.js", "utf8");
 for (const k of ["gh.priv", "gh.signin", "gh.paste", "gh.newtok", "gh.finetok", "gh.newtab", "gh.tokbtn", "ui.disconnect", "ui.close"]) assert.ok(ghSrc.includes(`data-i18n="${k}"`), "Connect dialog: " + k);
 for (const k of ["gh.first", "gh.checking", "gh.toast_on", "gh.failed", "gh.off"]) assert.ok(ghSrc.includes(`window.t("${k}"`), "Connect dialog: " + k);
+// B13c-2b-2a: warnings and message labels have translation keys
+for (const k of ["gh.warn", "gh.priv_warn", "gh.tok_warn", "gh.broad_warn"]) assert.ok(ghSrc.includes(`data-i18n="${k}"`), "warning: " + k);
+for (const k of ["gh.l_error", "gh.l_done", "gh.l_note"]) assert.ok(ghSrc.includes(`window.t("${k}"`), "label: " + k);
 console.log("ok audit-b13");
