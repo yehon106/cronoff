@@ -950,5 +950,11 @@
  "gh.l_note": "Not:",
  "gh.priv_warn": "GitHub bu giriş için daha dar bir seçenek sunmuyor. TÜM özel depolarınıza okuma ve yazma izni verir ve anahtar bu tarayıcıda tutulur. Yalnızca bir depo için aşağıya ayrıntılı bir belirteç yapıştırın.",
  "gh.tok_warn": "belirteç yalnızca bu tarayıcıda (IndexedDB) düz metin olarak saklanır ve bu profili kullanan herkes okuyabilir. Ortak bilgisayarda kullanmayın. Yalnızca gist ve public_repo kapsamlarını ve kısa bir süre verin. repo kapsamı TÜM özel depoları açar: özel bir depo için yalnızca ona sınırlı ayrıntılı belirteç kullanın (Contents ve Pull requests: okuma ve yazma; Gists: okuma ve yazma). Bağlantıyı kesmek onu tarayıcıdan siler; işiniz bitince GitHub’dan da silin.",
- "gh.broad_warn": "bu bağlantı TÜM özel depolarınızı okuyup değiştirebilir. Gerekmiyorsa bağlantıyı kesin ve bu izin olmadan yeniden bağlanın."
+ "gh.broad_warn": "bu bağlantı TÜM özel depolarınızı okuyup değiştirebilir. Gerekmiyorsa bağlantıyı kesin ve bu izin olmadan yeniden bağlanın.",
+ "gh.priv_hint": "Kutu işaretlenmezse Cronoff yalnızca gist’lerinize ve herkese açık depolarınıza yazabilir.",
+ "gh.hint_app": "GitHub ile giriş web sitesinde (cronoff.vercel.app) çalışır. Bu uygulamada aşağıya bir token yapıştırın.",
+ "gh.hint_oauth": "GitHub’ı açar, sonra sizi buraya getirir. Gizli anahtar sunucuda kalır.",
+ "gh.hint_unset": "GitHub ile giriş bu sitede kurulu değil (site sahibinin önce GitHub uygulamasını eklemesi gerekir). Aşağıya bir token yapıştırın.",
+ "gh.offline": "İnternet gerekli. Hiçbir şey gönderilmedi veya sonraya saklanmadı: çevrimiçi olup tekrar deneyin.",
+ "gh.not_conn": "Bağlı değil. Bağlanınca Cronoff kodunuzu GitHub’ınıza gönderebilir."
 }

@@ -19,7 +19,7 @@
   class GhError extends Error {
     constructor(kind, message, raw) { super(message); this.kind = kind; this.raw = raw || ""; }
   }
-  const OFFLINE = "Needs internet. Nothing was sent, and nothing is saved for later: get online and try again.";
+  const offline = () => window.t("gh.offline", "Needs internet. Nothing was sent, and nothing is saved for later: get online and try again.");
   const clock = (sec) => { try { return new Date(sec * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); } catch { return "later"; } };
   const scrub = (s) => { s = String(s == null ? "" : s); if (auth && auth.token) s = s.split(auth.token).join("***"); return s.replace(/\b(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\b/g, "***"); };
   function scopeMessage(need) {
@@ -115,7 +115,7 @@
   // opts: { token, anon, need }  need = "gist" | "repo": what a 403/404 should be blamed on when the token lacks it
   async function gh(method, path, body, opts) {
     opts = opts || {};
-    if (navigator.onLine === false) throw new GhError("offline", OFFLINE);
+    if (navigator.onLine === false) throw new GhError("offline", offline());
     const headers = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
     const tok = opts.anon ? "" : opts.token || (auth && auth.token) || "";
     if (tok) headers.Authorization = "Bearer " + tok;
@@ -123,10 +123,10 @@
     let r;
     try {
       r = await fetch(API + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), cache: "no-store", credentials: "omit", signal: timeLimit() });
-    } catch { throw new GhError("network", OFFLINE); }
+    } catch { throw new GhError("network", offline()); }
     let j = null;
     try { const t = await readText(r, MAX_ANSWER); j = t ? JSON.parse(t) : null; }
-    catch (e) { if (r.ok && method === "GET") throw e instanceof GhError ? e : new GhError("network", OFFLINE); }
+    catch (e) { if (r.ok && method === "GET") throw e instanceof GhError ? e : new GhError("network", offline()); }
     if (!r.ok) throw errFrom(r, j, opts.need);
     return { status: r.status, json: j, headers: r.headers };
   }
@@ -208,7 +208,7 @@
     '<h2 id="ghTitle">GitHub</h2>',
     '<div class="ghView" data-view="connect">',
     '  <p id="ghConnState"></p>',
-    '  <div id="ghOauthBox"><label class="ghChk"><input id="ghPriv" type="checkbox"><span data-i18n="gh.priv">Also allow private repositories</span></label><p class="ghHint">Without the box, Cronoff can write your gists and public repositories only.</p><p class="ghWarn" id="ghPrivWarn" role="note" hidden><b data-i18n="gh.warn">Warning:</b> <span data-i18n="gh.priv_warn">GitHub has no narrower option for this sign-in. It gives read and write access to ALL your private repositories, and the key is kept in this browser. To allow just one repository, paste a fine-grained token below instead.</span></p><div class="row"><button id="ghOauthBtn" type="button" class="primary" data-i18n="gh.signin">Sign in with GitHub</button></div><p id="ghOauthHint" class="ghHint"></p></div>',
+    '  <div id="ghOauthBox"><label class="ghChk"><input id="ghPriv" type="checkbox"><span data-i18n="gh.priv">Also allow private repositories</span></label><p class="ghHint" data-i18n="gh.priv_hint">Without the box, Cronoff can write your gists and public repositories only.</p><p class="ghWarn" id="ghPrivWarn" role="note" hidden><b data-i18n="gh.warn">Warning:</b> <span data-i18n="gh.priv_warn">GitHub has no narrower option for this sign-in. It gives read and write access to ALL your private repositories, and the key is kept in this browser. To allow just one repository, paste a fine-grained token below instead.</span></p><div class="row"><button id="ghOauthBtn" type="button" class="primary" data-i18n="gh.signin">Sign in with GitHub</button></div><p id="ghOauthHint" class="ghHint"></p></div>',
     '  <div id="ghTokBox">',
     '    <label class="ghLbl" for="ghTok" data-i18n="gh.paste">Or paste a personal access token (scopes: gist, public_repo)</label>',
     '    <input id="ghTok" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ghp_... or github_pat_..." data-lpignore="true" data-1p-ignore="true">',
@@ -312,8 +312,8 @@
   let oauthReady = null;                           // null = not asked yet, true / false = the server said, "offline" = could not ask
   async function checkOauth() {
     const hint = $("ghOauthHint"), btn = $("ghOauthBtn");
-    if (!/^https?:$/.test(location.protocol)) { oauthReady = false; hint.textContent = "Sign in with GitHub works on the website (cronoff.vercel.app). In this app, paste a token below."; btn.disabled = true; return; }
-    if (navigator.onLine === false) { oauthReady = "offline"; hint.textContent = OFFLINE; btn.disabled = true; return; }
+    if (!/^https?:$/.test(location.protocol)) { oauthReady = false; hint.textContent = window.t("gh.hint_app", "Sign in with GitHub works on the website (cronoff.vercel.app). In this app, paste a token below."); btn.disabled = true; return; }
+    if (navigator.onLine === false) { oauthReady = "offline"; hint.textContent = offline(); btn.disabled = true; return; }
     hint.textContent = window.t("gh.checking", "Checking..."); btn.disabled = true;
     try {
       const r = await fetch("/api/github", { cache: "no-store", credentials: "same-origin" });
@@ -322,12 +322,12 @@
     } catch { oauthReady = "offline"; }
     if (S.view !== "connect" || !dlg.open) return;
     btn.disabled = oauthReady !== true || !!auth;
-    hint.textContent = oauthReady === true ? "Opens GitHub, then brings you back here. The secret stays on the server." : oauthReady === "offline" ? OFFLINE : "Sign in with GitHub is not set up on this site (the site owner has to add the GitHub app first). Paste a token below instead.";
+    hint.textContent = oauthReady === true ? window.t("gh.hint_oauth", "Opens GitHub, then brings you back here. The secret stays on the server.") : oauthReady === "offline" ? offline() : window.t("gh.hint_unset", "Sign in with GitHub is not set up on this site (the site owner has to add the GitHub app first). Paste a token below instead.");
   }
   function paintConnect() {
     if (!dlg) return;
     const on = !!auth;
-    $("ghConnState").textContent = on ? "Connected as " + auth.login + (auth.scopes ? " (scopes: " + (auth.scopes.join(", ") || "none") + ")" : "") + "." + (memoryOnly ? " This browser would not save the token, so it is forgotten when you close the page." : "") : "Not connected. Connecting lets Cronoff push your code to your GitHub.";
+    $("ghConnState").textContent = on ? "Connected as " + auth.login + (auth.scopes ? " (scopes: " + (auth.scopes.join(", ") || "none") + ")" : "") + "." + (memoryOnly ? " This browser would not save the token, so it is forgotten when you close the page." : "") : window.t("gh.not_conn", "Not connected. Connecting lets Cronoff push your code to your GitHub.");
     $("ghOauthBox").hidden = on; $("ghTokBox").hidden = on; $("ghConnected").hidden = !on;
     $("ghBroad").hidden = !broad();
     if (!on) $("ghOauthBtn").disabled = oauthReady !== true;
@@ -355,7 +355,7 @@
   }
   async function claimOauth() {
     const r = await fetch("/api/github", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "x-cronoff": "1" }, body: JSON.stringify({ action: "claim" }) }).catch(() => null);
-    if (!r) throw new GhError("network", OFFLINE);
+    if (!r) throw new GhError("network", offline());
     const j = await r.json().catch(() => ({}));
     if (!r.ok || typeof j.token !== "string") throw new GhError("auth", (j && j.error) || "The sign in did not finish. Press Sign in with GitHub again.");
     const a = await verify(j.token, "oauth");
@@ -657,7 +657,7 @@
   /* ---------- wiring ---------- */
   function wire() {
     $("ghOauthBtn").addEventListener("click", () => {
-      if (navigator.onLine === false) { clearMsg(); showErr(OFFLINE); return; }
+      if (navigator.onLine === false) { clearMsg(); showErr(offline()); return; }
       try { H.save(); } catch {}
       location.href = "/api/github?start=1" + ($("ghPriv").checked ? "&private=1" : "");
     });

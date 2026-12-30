@@ -950,5 +950,11 @@
  "gh.l_note": "Nota:",
  "gh.priv_warn": "GitHub non ha un’opzione più ristretta per questo accesso. Dà lettura e scrittura su TUTTI i repository privati e la chiave resta in questo browser. Per un solo repository, incolla sotto un token dettagliato.",
  "gh.tok_warn": "il token è salvato in chiaro solo in questo browser (IndexedDB) e chi usa questo profilo può leggerlo. Non usarlo su computer condivisi. Concedi solo gli ambiti gist e public_repo e una scadenza breve. L’ambito repo apre TUTTI i repository privati: per uno privato usa un token dettagliato limitato a quello (Contents e Pull requests: lettura e scrittura; Gists: lettura e scrittura). Disconnetti lo elimina dal browser; alla fine eliminalo anche su GitHub.",
- "gh.broad_warn": "questa connessione può leggere e modificare TUTTI i repository privati. Se non serve, disconnetti e riconnetti senza questo permesso."
+ "gh.broad_warn": "questa connessione può leggere e modificare TUTTI i repository privati. Se non serve, disconnetti e riconnetti senza questo permesso.",
+ "gh.priv_hint": "Senza la casella, Cronoff può scrivere solo nei tuoi gist e repository pubblici.",
+ "gh.hint_app": "L’accesso con GitHub funziona sul sito (cronoff.vercel.app). In questa app, incolla un token qui sotto.",
+ "gh.hint_oauth": "Apre GitHub e poi ti riporta qui. Il segreto resta sul server.",
+ "gh.hint_unset": "L’accesso con GitHub non è configurato su questo sito (il proprietario deve prima aggiungere l’app GitHub). Incolla un token qui sotto.",
+ "gh.offline": "Serve internet. Nulla è stato inviato né salvato per dopo: connettiti e riprova.",
+ "gh.not_conn": "Non connesso. La connessione permette a Cronoff di inviare il tuo codice al tuo GitHub."
 }

@@ -950,5 +950,11 @@
  "gh.l_note": "Uwaga:",
  "gh.priv_warn": "GitHub nie ma węższej opcji dla tego logowania. Daje odczyt i zapis we WSZYSTKICH prywatnych repozytoriach, a klucz zostaje w tej przeglądarce. Aby dopuścić tylko jedno, wklej poniżej token szczegółowy.",
  "gh.tok_warn": "token jest zapisany jawnym tekstem tylko w tej przeglądarce (IndexedDB) i każdy, kto używa tego profilu, może go odczytać. Nie używaj na wspólnym komputerze. Nadaj tylko zakresy gist i public_repo oraz krótką ważność. Zakres repo otwiera WSZYSTKIE prywatne repozytoria: dla prywatnego użyj tokenu szczegółowego ograniczonego do niego (Contents i Pull requests: odczyt i zapis; Gists: odczyt i zapis). Rozłączenie usuwa go z przeglądarki; po pracy usuń go też na GitHubie.",
- "gh.broad_warn": "to połączenie może czytać i zmieniać WSZYSTKIE prywatne repozytoria. Jeśli to zbędne, rozłącz i połącz ponownie bez tego uprawnienia."
+ "gh.broad_warn": "to połączenie może czytać i zmieniać WSZYSTKIE prywatne repozytoria. Jeśli to zbędne, rozłącz i połącz ponownie bez tego uprawnienia.",
+ "gh.priv_hint": "Bez zaznaczenia Cronoff może zapisywać tylko w Twoich gistach i publicznych repozytoriach.",
+ "gh.hint_app": "Logowanie przez GitHub działa na stronie (cronoff.vercel.app). W tej aplikacji wklej token poniżej.",
+ "gh.hint_oauth": "Otwiera GitHub, a potem wraca tutaj. Sekret zostaje na serwerze.",
+ "gh.hint_unset": "Logowanie przez GitHub nie jest skonfigurowane na tej stronie (właściciel musi najpierw dodać aplikację GitHub). Wklej token poniżej.",
+ "gh.offline": "Wymagany internet. Nic nie wysłano ani nie odłożono na później: połącz się i spróbuj ponownie.",
+ "gh.not_conn": "Brak połączenia. Po połączeniu Cronoff może wysyłać Twój kod na Twój GitHub."
 }
