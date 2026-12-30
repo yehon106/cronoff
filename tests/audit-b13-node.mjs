@@ -93,4 +93,11 @@ const errFrom = gh.CronoffGitHub._t.errFrom;
 assert.equal(errFrom(answer(401), null).message, fr["gh.e_auth"]);
 assert.equal(errFrom(answer(500), null).message, fr["gh.e_server"].replace("{status}", "500"));
 assert.equal(errFrom(answer(422), { message: "x" }).message, fr["gh.e_invalid_d"].replace("{text}", "x"));
+// B13c-3a: Gist push/load labels and dialog titles exist in every language
+const k3a = "what one all unlink where upd newg who secret public desc url lhint lgo t_load t_repo".split(" ").map((k) => "gh." + k);
+for (const k of k3a) assert.ok(ghSrc.includes(`data-i18n="${k}"`) || ghSrc.includes(`window.t("${k}"`), "Gist dialog: " + k);
+for (const f of fs.readdirSync("i18n").filter((f) => /^[a-z]{2}\.json$/.test(f) && f !== "en.json")) {
+  const d = JSON.parse(fs.readFileSync("i18n/" + f, "utf8"));
+  for (const k of k3a) assert.ok(d[k], f + " is missing " + k);
+}
 console.log("ok audit-b13");

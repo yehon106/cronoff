@@ -986,5 +986,21 @@
  "gh.e_other": "GitHub 返回错误 {status}。",
  "gh.e_other_d": "GitHub 返回错误 {status}：{text}",
  "gh.e_unknown": "出了点问题。请重试。",
- "gh.e_toobig": "GitHub 返回的内容太大，无法打开。"
+ "gh.e_toobig": "GitHub 返回的内容太大，无法打开。",
+ "gh.what": "推送内容",
+ "gh.one": "当前标签页",
+ "gh.all": "所有标签页",
+ "gh.unlink": "取消关联",
+ "gh.where": "推送到",
+ "gh.upd": "更新已关联的 Gist",
+ "gh.newg": "新建 Gist",
+ "gh.who": "谁可以看到新的 Gist",
+ "gh.secret": "私密",
+ "gh.public": "公开",
+ "gh.desc": "描述（可选）",
+ "gh.url": "Gist 网址或 ID",
+ "gh.lhint": "无需连接账号。有链接即可打开私密 Gist。文件会在新标签页中打开。",
+ "gh.lgo": "在标签页中打开",
+ "gh.t_load": "从 Gist 加载",
+ "gh.t_repo": "推送到仓库"
 }

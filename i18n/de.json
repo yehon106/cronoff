@@ -986,5 +986,21 @@
  "gh.e_other": "GitHub hat mit Fehler {status} geantwortet.",
  "gh.e_other_d": "GitHub hat mit Fehler {status} geantwortet: {text}",
  "gh.e_unknown": "Etwas ist schiefgelaufen. Versuche es erneut.",
- "gh.e_toobig": "Die Antwort von GitHub ist zu groß zum Öffnen."
+ "gh.e_toobig": "Die Antwort von GitHub ist zu groß zum Öffnen.",
+ "gh.what": "Was hochladen",
+ "gh.one": "Dieser Tab",
+ "gh.all": "Alle Tabs",
+ "gh.unlink": "Verknüpfung lösen",
+ "gh.where": "Wohin",
+ "gh.upd": "Verknüpften Gist aktualisieren",
+ "gh.newg": "Neuer Gist",
+ "gh.who": "Wer den neuen Gist sehen kann",
+ "gh.secret": "Geheim",
+ "gh.public": "Öffentlich",
+ "gh.desc": "Beschreibung (optional)",
+ "gh.url": "Gist-URL oder -ID",
+ "gh.lhint": "Funktioniert ohne Verbinden. Geheime Gists öffnen sich, wenn du den Link hast. Die Dateien öffnen sich als neue Tabs.",
+ "gh.lgo": "Als Tabs öffnen",
+ "gh.t_load": "Aus Gist laden",
+ "gh.t_repo": "Ins Repository pushen"
 }

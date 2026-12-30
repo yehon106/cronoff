@@ -986,5 +986,21 @@
  "cmd.saveVersion": "Save Version",
  "cmd.history": "Open History",
  "cmd.syncNow": "Sync Now",
- "cmd.files": "Toggle Files sidebar"
+ "cmd.files": "Toggle Files sidebar",
+ "gh.what": "What to push",
+ "gh.one": "This tab",
+ "gh.all": "All tabs",
+ "gh.unlink": "Unlink",
+ "gh.where": "Where",
+ "gh.upd": "Update linked gist",
+ "gh.newg": "New gist",
+ "gh.who": "Who can see the new gist",
+ "gh.secret": "Secret",
+ "gh.public": "Public",
+ "gh.desc": "Description (optional)",
+ "gh.url": "Gist URL or ID",
+ "gh.lhint": "Works without connecting. Secret gists open if you have the link. The files open as new tabs.",
+ "gh.lgo": "Open as tabs",
+ "gh.t_load": "Load from Gist",
+ "gh.t_repo": "Push to repository"
 }

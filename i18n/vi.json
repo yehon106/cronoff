@@ -986,5 +986,21 @@
  "gh.e_other": "GitHub trả về lỗi {status}.",
  "gh.e_other_d": "GitHub trả về lỗi {status}: {text}",
  "gh.e_unknown": "Đã xảy ra lỗi. Hãy thử lại.",
- "gh.e_toobig": "Phản hồi từ GitHub quá lớn, không mở được."
+ "gh.e_toobig": "Phản hồi từ GitHub quá lớn, không mở được.",
+ "gh.what": "Đẩy nội dung nào",
+ "gh.one": "Tab này",
+ "gh.all": "Tất cả tab",
+ "gh.unlink": "Bỏ liên kết",
+ "gh.where": "Đẩy đến đâu",
+ "gh.upd": "Cập nhật gist đã liên kết",
+ "gh.newg": "Gist mới",
+ "gh.who": "Ai xem được gist mới",
+ "gh.secret": "Bí mật",
+ "gh.public": "Công khai",
+ "gh.desc": "Mô tả (không bắt buộc)",
+ "gh.url": "URL hoặc ID của gist",
+ "gh.lhint": "Không cần kết nối. Gist bí mật mở được nếu bạn có liên kết. Các tệp mở trong tab mới.",
+ "gh.lgo": "Mở thành tab",
+ "gh.t_load": "Tải từ Gist",
+ "gh.t_repo": "Đẩy lên kho mã"
 }
