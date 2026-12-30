@@ -84,4 +84,13 @@ for (const k of ["gh.l_error", "gh.l_done", "gh.l_note"]) assert.ok(ghSrc.includ
 // B13c-2b-2b-1: sign-in hints, offline and not-connected texts have translation keys
 assert.ok(ghSrc.includes(`data-i18n="gh.priv_hint"`));
 for (const k of ["gh.hint_app", "gh.hint_oauth", "gh.hint_unset", "gh.offline", "gh.not_conn"]) assert.ok(ghSrc.includes(`window.t("${k}"`), "hint: " + k);
+// B13c-2b-2b-2: the connected line, connect errors and API errors follow the language
+for (const k of ["conn_as", "conn_scopes", "none", "no_save", "no_scope", "c_shape", "c_who_token", "c_unfinished", "c_expired", "c_who_signin", "e_scope_gist", "e_scope_repo", "e_auth", "e_rate_at", "e_rate_wait", "e_rate_connect", "e_sso", "e_refused", "e_says", "e_notfound_auth", "e_notfound_anon", "e_public_only", "e_conflict", "e_invalid", "e_invalid_d", "e_server", "e_other", "e_other_d", "e_unknown", "e_toobig"]) assert.ok(ghSrc.includes(`window.t("gh.${k}"`), "message: " + k);
+dictNow = fr;
+gh.t = (key, en, vars) => (dictNow[key] || en).replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars ? String(vars[k]) : m));
+const answer = (status) => ({ status, headers: { get: () => null } });
+const errFrom = gh.CronoffGitHub._t.errFrom;
+assert.equal(errFrom(answer(401), null).message, fr["gh.e_auth"]);
+assert.equal(errFrom(answer(500), null).message, fr["gh.e_server"].replace("{status}", "500"));
+assert.equal(errFrom(answer(422), { message: "x" }).message, fr["gh.e_invalid_d"].replace("{text}", "x"));
 console.log("ok audit-b13");

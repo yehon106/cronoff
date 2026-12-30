@@ -20,33 +20,38 @@
     constructor(kind, message, raw) { super(message); this.kind = kind; this.raw = raw || ""; }
   }
   const offline = () => window.t("gh.offline", "Needs internet. Nothing was sent, and nothing is saved for later: get online and try again.");
-  const clock = (sec) => { try { return new Date(sec * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); } catch { return "later"; } };
+  const clock = (sec) => { try { return new Date(sec * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
   const scrub = (s) => { s = String(s == null ? "" : s); if (auth && auth.token) s = s.split(auth.token).join("***"); return s.replace(/\b(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\b/g, "***"); };
   function scopeMessage(need) {
     return need === "gist"
-      ? "This token cannot write gists: it is missing the \u201Cgist\u201D permission. Make a new token with the gist scope, then connect again."
-      : "This token cannot write to repositories: it is missing the \u201Crepo\u201D permission. Make a new token with the public_repo scope (or repo for private repositories), then connect again.";
+      ? window.t("gh.e_scope_gist", "This token cannot write gists: it is missing the \u201Cgist\u201D permission. Make a new token with the gist scope, then connect again.")
+      : window.t("gh.e_scope_repo", "This token cannot write to repositories: it is missing the \u201Crepo\u201D permission. Make a new token with the public_repo scope (or repo for private repositories), then connect again.");
   }
   function errFrom(r, j, need) {
     const status = r.status, msg = j && j.message ? String(j.message) : "";
     const parts = [msg].concat(j && Array.isArray(j.errors) ? j.errors.map((x) => (x && (x.message || x.code)) || "") : []).filter(Boolean);
     const raw = scrub(parts.join(" ")).slice(0, 300);
     const left = r.headers.get("x-ratelimit-remaining"), reset = +r.headers.get("x-ratelimit-reset") || 0, retry = +r.headers.get("retry-after") || 0;
-    if (status === 401) return new GhError("auth", "GitHub did not accept the token (it may be wrong, expired or deleted). Connect again with a new one.", raw);
+    if (status === 401) return new GhError("auth", window.t("gh.e_auth", "GitHub did not accept the token (it may be wrong, expired or deleted). Connect again with a new one."), raw);
     if ((status === 403 || status === 429) && (left === "0" || retry || /rate limit|abuse|secondary/i.test(msg))) {
       const when = retry ? clock(Date.now() / 1000 + retry) : reset ? clock(reset) : "";
-      return new GhError("rate", "GitHub\u2019s rate limit is used up. " + (when ? "Try again at " + when + "." : "Wait a few minutes and try again.") + (auth ? "" : " Connecting GitHub gives a much higher limit."), raw);
+      const first = when ? window.t("gh.e_rate_at", "GitHub\u2019s rate limit is used up. Try again at {time}.", { time: when }) : window.t("gh.e_rate_wait", "GitHub\u2019s rate limit is used up. Wait a few minutes and try again.");
+      return new GhError("rate", first + (auth ? "" : " " + window.t("gh.e_rate_connect", "Connecting GitHub gives a much higher limit.")), raw);
     }
-    if (status === 403 && r.headers.get("x-github-sso")) return new GhError("scope", "This organization wants the token authorized for single sign-on. On GitHub: Settings, Developer settings, Tokens, then Configure SSO.", raw);
+    if (status === 403 && r.headers.get("x-github-sso")) return new GhError("scope", window.t("gh.e_sso", "This organization wants the token authorized for single sign-on. On GitHub: Settings, Developer settings, Tokens, then Configure SSO."), raw);
     if ((status === 403 || status === 404) && need && auth && Array.isArray(auth.scopes) && !hasScope(need)) return new GhError("scope", scopeMessage(need), raw);
-    if (status === 403) return new GhError("scope", "GitHub refused this. The token may lack the permission (gist for Gists, repo for repositories), or the repository does not allow it (protected branch, archived, or needs approval)." + (raw ? " GitHub says: " + raw : ""), raw);
-    if (status === 404) return new GhError("notfound", "GitHub could not find that" + (auth ? ", or this token cannot see it." : ". If it is private, connect GitHub first.") + (need === "repo" && publicOnly() ? " This connection covers public repositories only. For a private one: Disconnect, tick \u201CAlso allow private repositories\u201D, then sign in again." : ""), raw);
-    if (status === 409) return new GhError("conflict", "Conflict: the files changed on GitHub while pushing. Nothing was overwritten.", raw);
-    if (status === 422) return new GhError("invalid", "GitHub did not accept this" + (raw ? ": " + raw : "."), raw);
-    if (status >= 500) return new GhError("server", "GitHub has a problem right now (error " + status + "). Try again in a minute.", raw);
-    return new GhError("other", "GitHub answered with error " + status + (raw ? ": " + raw : "."), raw);
+    if (status === 403) return new GhError("scope", window.t("gh.e_refused", "GitHub refused this. The token may lack the permission (gist for Gists, repo for repositories), or the repository does not allow it (protected branch, archived, or needs approval).") + (raw ? " " + window.t("gh.e_says", "GitHub says: {text}", { text: raw }) : ""), raw);
+    if (status === 404) {
+      const first = auth ? window.t("gh.e_notfound_auth", "GitHub could not find that, or this token cannot see it.") : window.t("gh.e_notfound_anon", "GitHub could not find that. If it is private, connect GitHub first.");
+      const more = need === "repo" && publicOnly() ? " " + window.t("gh.e_public_only", "This connection covers public repositories only. For a private one: \u201C{disconnect}\u201D, tick \u201C{priv}\u201D, then sign in again.", { disconnect: window.t("ui.disconnect", "Disconnect"), priv: window.t("gh.priv", "Also allow private repositories") }) : "";
+      return new GhError("notfound", first + more, raw);
+    }
+    if (status === 409) return new GhError("conflict", window.t("gh.e_conflict", "Conflict: the files changed on GitHub while pushing. Nothing was overwritten."), raw);
+    if (status === 422) return new GhError("invalid", raw ? window.t("gh.e_invalid_d", "GitHub did not accept this: {text}", { text: raw }) : window.t("gh.e_invalid", "GitHub did not accept this."), raw);
+    if (status >= 500) return new GhError("server", window.t("gh.e_server", "GitHub has a problem right now (error {status}). Try again in a minute.", { status }), raw);
+    return new GhError("other", raw ? window.t("gh.e_other_d", "GitHub answered with error {status}: {text}", { status, text: raw }) : window.t("gh.e_other", "GitHub answered with error {status}.", { status }), raw);
   }
-  const explain = (e) => (e instanceof GhError ? e.message : "Something went wrong. Try again.");
+  const explain = (e) => (e instanceof GhError ? e.message : window.t("gh.e_unknown", "Something went wrong. Try again."));
 
   /* ---------- the token (IndexedDB only) ---------- */
   let auth = null;                               // { token, login, via: "oauth" | "token", scopes: [..] | null }
@@ -98,7 +103,7 @@
   /* ---------- reading answers: a time limit and a size limit ---------- */
   const timeLimit = () => window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined;
   async function readText(r, max) {               // stops the download as soon as it passes max bytes
-    const tooBig = () => new GhError("invalid", "The answer from GitHub is too big to open.");
+    const tooBig = () => new GhError("invalid", window.t("gh.e_toobig", "The answer from GitHub is too big to open."));
     if (!r.body || !r.body.getReader) { const t = await r.text(); if (t.length > max) throw tooBig(); return t; }
     const rd = r.body.getReader(), dec = new TextDecoder();
     let n = 0, out = "";
@@ -324,20 +329,25 @@
     btn.disabled = oauthReady !== true || !!auth;
     hint.textContent = oauthReady === true ? window.t("gh.hint_oauth", "Opens GitHub, then brings you back here. The secret stays on the server.") : oauthReady === "offline" ? offline() : window.t("gh.hint_unset", "Sign in with GitHub is not set up on this site (the site owner has to add the GitHub app first). Paste a token below instead.");
   }
+  const connectedAs = (name) => window.t("gh.conn_as", "Connected as {name}.", { name });
+  function connState() {
+    const first = auth.scopes ? window.t("gh.conn_scopes", "Connected as {name} (scopes: {scopes}).", { name: auth.login, scopes: auth.scopes.join(", ") || window.t("gh.none", "none") }) : connectedAs(auth.login);
+    return first + (memoryOnly ? " " + window.t("gh.no_save", "This browser would not save the token, so it is forgotten when you close the page.") : "");
+  }
   function paintConnect() {
     if (!dlg) return;
     const on = !!auth;
-    $("ghConnState").textContent = on ? "Connected as " + auth.login + (auth.scopes ? " (scopes: " + (auth.scopes.join(", ") || "none") + ")" : "") + "." + (memoryOnly ? " This browser would not save the token, so it is forgotten when you close the page." : "") : window.t("gh.not_conn", "Not connected. Connecting lets Cronoff push your code to your GitHub.");
+    $("ghConnState").textContent = on ? connState() : window.t("gh.not_conn", "Not connected. Connecting lets Cronoff push your code to your GitHub.");
     $("ghOauthBox").hidden = on; $("ghTokBox").hidden = on; $("ghConnected").hidden = !on;
     $("ghBroad").hidden = !broad();
     if (!on) $("ghOauthBtn").disabled = oauthReady !== true;
   }
   function afterConnect(a) {
-    const note = Array.isArray(a.scopes) && !hasScope("gist") && !hasScope("repo") ? " This token has neither the gist nor a repository scope, so pushing will not work. Make a new token with gist and public_repo." : "";
+    const note = Array.isArray(a.scopes) && !hasScope("gist") && !hasScope("repo") ? window.t("gh.no_scope", "This token has neither the gist nor a repository scope, so pushing will not work. Make a new token with gist and public_repo.") : "";
     H.toast(window.t("gh.toast_on", "Connected to GitHub as {name}", { name: a.login }));
     paintConnect();
-    if (S.pending) { const v = S.pending; open(v); if (note) showErr(note.trim()); return; }
-    showOk(["Connected as " + a.login + "." + note]);
+    if (S.pending) { const v = S.pending; open(v); if (note) showErr(note); return; }
+    showOk([connectedAs(a.login) + (note ? " " + note : "")]);
   }
   async function verify(token, via) {
     const r = await gh("GET", "/user", undefined, { token });
@@ -346,9 +356,9 @@
   }
   async function connectToken() {
     const box = $("ghTok"), tok = box.value.trim();
-    if (!/^[A-Za-z0-9_\-]{20,255}$/.test(tok)) throw new GhError("invalid", "That does not look like a GitHub token. Copy the whole token from GitHub (it starts with ghp_ or github_pat_), with no spaces.");
+    if (!/^[A-Za-z0-9_\-]{20,255}$/.test(tok)) throw new GhError("invalid", window.t("gh.c_shape", "That does not look like a GitHub token. Copy the whole token from GitHub (it starts with ghp_ or github_pat_), with no spaces."));
     const a = await verify(tok, "token");
-    if (!a.login) throw new GhError("invalid", "GitHub did not say who this token belongs to. Try a different token.");
+    if (!a.login) throw new GhError("invalid", window.t("gh.c_who_token", "GitHub did not say who this token belongs to. Try a different token."));
     box.value = "";                                // the field never holds it longer than needed
     await keep(a);
     afterConnect(a);
@@ -357,9 +367,12 @@
     const r = await fetch("/api/github", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "x-cronoff": "1" }, body: JSON.stringify({ action: "claim" }) }).catch(() => null);
     if (!r) throw new GhError("network", offline());
     const j = await r.json().catch(() => ({}));
-    if (!r.ok || typeof j.token !== "string") throw new GhError("auth", (j && j.error) || "The sign in did not finish. Press Sign in with GitHub again.");
+    // the server answers in English only, so its status picks our own translated text
+    if (!r.ok || typeof j.token !== "string") throw new GhError("auth", r.status === 404 ? window.t("gh.c_expired", "The sign in expired. Press Sign in with GitHub again.")
+      : r.status === 503 ? window.t("gh.off", "Sign in with GitHub is not set up on this site. Paste a token instead.")
+      : window.t("gh.c_unfinished", "The sign in did not finish. Press Sign in with GitHub again."));
     const a = await verify(j.token, "oauth");
-    if (!a.login) throw new GhError("invalid", "GitHub did not say who signed in. Try again.");
+    if (!a.login) throw new GhError("invalid", window.t("gh.c_who_signin", "GitHub did not say who signed in. Try again."));
     await keep(a);
     return a;
   }
