@@ -114,4 +114,11 @@ for (const f of fs.readdirSync("i18n").filter((f) => /^[a-z]{2}\.json$/.test(f) 
   const d = JSON.parse(fs.readFileSync("i18n/" + f, "utf8"));
   for (const k of k3c) assert.ok(d[k], f + " is missing " + k);
 }
+// B13c-3d: repository errors, progress, success messages and pull request texts are translated in every language
+const k3d = "e_name e_long e_same e_repo e_dir checking e_access e_branch e_nocommits checking_file e_notfile e_diverged list_more creating_branch e_readdef pushing e_conflict e_earlier e_partial done done_new nothing unchanged open_commit open_pr creating_pr pr_failed pr_nothing pr_title pr_body".split(" ").map((k) => "gh.p_" + k);
+for (const k of k3d) assert.ok(ghSrc.includes(`window.t("${k}"`), "Push text: " + k);
+for (const f of fs.readdirSync("i18n").filter((f) => /^[a-z]{2}\.json$/.test(f) && f !== "en.json")) {
+  const d = JSON.parse(fs.readFileSync("i18n/" + f, "utf8"));
+  for (const k of k3d) assert.ok(d[k], f + " is missing " + k);
+}
 console.log("ok audit-b13");
