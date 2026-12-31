@@ -1,5 +1,5 @@
 /* Cronoff (made by yehon106) service worker: offline support + COOP/COEP headers (needed for SharedArrayBuffer) */
-const APP_CACHE = "cronoff-app-v79";  // v79: audit B13c-3d (repository errors, progress and success messages, pull request title and body).   // v78: audit B13c-3c (repository dialog labels, placeholders and hints).   // v77: audit B13c-3b (Gist hints, buttons, progress and errors).   // v76: audit B13c-3a (Gist dialog labels and GitHub dialog titles).   // v75: audit B13c-2b-2b-2 (GitHub connected line, connect and API errors).   // v74: audit B13c-2b-2b-1 (GitHub sign-in hints, offline and not-connected texts).   // v73: audit B13c-2b-2a (GitHub warnings and message labels).   // v72: audit B13c-2b-1 (GitHub Connect dialog labels and toasts).   // v71: audit B13c-2a (GitHub Settings texts and needs-internet label).   // v70: audit B13c-1 (example titles in all languages).   // v69: audit B13a and C7 (language links, sub-folder paths, data checks).   // v68: audit B12 (run time limit, state between runs, Ruby spare VM, C++ end of input).   // v67: audit B10 (load caps, save failures shown, access code per session) and B11 (shared tabs sync only with consent, version byte cap, safer relink).   // v66: audit part 6 (B7 npm preload in safe mode, B8 gist and GitHub fixes).   // v65: audit part 5 (lesson starter, C++ return, tab limit, share link, 404, download sizes).   // v64: audit part 4b-2b (lessons in the other 15 interface languages).   // v63: audit part 4b-2 (settings tooltips translated; Arabic, Persian and Spanish lessons).   // v62: audit part 4b-1 (right-to-left order, full redraw on language change).   // v61: audit part 4 (dead server languages marked, Input box end-of-input, backup keeps and restores everything).   // v60: audit part 2 (worker messages checked, one egress rule for shared code, live host proof).   // v59: live session tabs run in safe mode until trusted.   // v58: phone header: More button shows every button; Run, Debug, Stop stay on one row.   // v57: autocomplete no longer crashes on names with regex characters (CRONOFF-1).   // v56: index.html split into style.css, runners.js, layout.js and app.js (Part 7i batch 3).   // v55: Live close and time limit, view-only guests, host rejoin (Part 7i batch 2).   // v54: backup file, Live sync state and typing lock (Part 7i batch 1).   // v53: streak, daily challenge, score, learning path, friends (Part 7h).   // v52: Hebrew lessons and challenges, lesson checks, meta and icons (Part 7g).   // v51: header, touch targets, contrast, tabs, Escape, typing-stop switch, settings checks (Part 7f).   // v50: less work while typing, printing and idle (Part 7e batch 3).   // v49: offline, update and ready-for-offline indicators (Part 7e batch 2).   // v48: small install, the rest downloads after the page asks; network timeout; vendor cache named by version (Part 7e batch 1).   // v47: safe mode for shared code (Part 7d batch 4b).   // v46: share links (Part 7d batch 4a).   // v45: tabs (Part 7d batch 3).   // v44: runtimes (Part 7d batch 2).   // v43: run, output and input fixes (Part 7d batch 1).   // v42: debugger, formatter, shortcut and history messages translated.   // v41: folder notes, run output and status bar lines translated.   // v40: more file dialogs and folder terminal notes translated.   // v39: file dialogs and sidebar mode text translated.   // v38: folder permission, sidebar mode and tab messages translated.   // v37: more folder messages translated.   // v36: folder new/delete dialogs translated.   // v35: About page in all 19 non-English languages.   // v34: translated About page (/i18n/about-*.json).   // v33: more translated buttons.   // v32: languages and right-to-left.   // v31: live fixes; /collab-lib.js is no longer precached (saved only once Live is used).   // v30: fixes (lessons, saving, output cap, live size cap, HTML preview).   // v29: live pair coding (/collab.js and /collab-lib.js, fetched network-first like github.js and saved for offline use; the 670 KB library is only loaded when a live session starts).   // v28: interface languages (/i18n.js and /i18n/*.json, 20 languages; they are small, fetched network-first like index.html, and saved for offline use).   // v27: tests, challenges and lessons (/challenges.json, /challenges.en.json, /lessons.json, /lessons.en.json; translations will be added as challenges.LANG.json and lessons.LANG.json).   // v26: Format button + search and replace (vendor/prettier, sqlformatter, ruff; the 11 MB ruff wasm is saved when Python is first formatted).   // v25: examples gallery (/examples.json).   // v24: templates, search all tabs, time limit, run time, clickable lines.   // v23 (Phase 12): split-pane layout engine is inline in index.html (no new files). // v21 (regression pass): VENDOR_CORE precache fixed (full URLs).    // v20 (Phase 11): step debugger, acorn added. v19 (Phase 10): smart completion. Its code is inline in index.html; the two engines are NOT in any precache list (every user would pay for them): Jedi (/vendor/jedi/, about 5 MB, loaded only when "Python smart completion" is on) is saved in its own cache JEDI_CACHE, the TypeScript service (/vendor/typescript/, about 4 MB) in TS_CACHE, both the first time they are used. v18 (Phase 9): GitHub (Gist + repository push) lives in the new /github.js, listed in OPTIONAL below and fetched network-first; its dialog and the Settings section are inline in index.html. v17 (Phase 8): autosave, sync and history are inline in index.html; the only changed vendor file is /vendor/codemirror/cm.js (now with the merge view for the History panel), listed in OPTIONAL below and fetched network-first. v16 (Phase 7): share links (dialog, codec, viewer) are inline in index.html
+const APP_CACHE = "cronoff-app-v80";  // v80: audit A10 and A11 (empty responses, previous app cache kept, integrity and size caps).   // v79: audit B13c-3d (repository errors, progress and success messages, pull request title and body).   // v78: audit B13c-3c (repository dialog labels, placeholders and hints).   // v77: audit B13c-3b (Gist hints, buttons, progress and errors).   // v76: audit B13c-3a (Gist dialog labels and GitHub dialog titles).   // v75: audit B13c-2b-2b-2 (GitHub connected line, connect and API errors).   // v74: audit B13c-2b-2b-1 (GitHub sign-in hints, offline and not-connected texts).   // v73: audit B13c-2b-2a (GitHub warnings and message labels).   // v72: audit B13c-2b-1 (GitHub Connect dialog labels and toasts).   // v71: audit B13c-2a (GitHub Settings texts and needs-internet label).   // v70: audit B13c-1 (example titles in all languages).   // v69: audit B13a and C7 (language links, sub-folder paths, data checks).   // v68: audit B12 (run time limit, state between runs, Ruby spare VM, C++ end of input).   // v67: audit B10 (load caps, save failures shown, access code per session) and B11 (shared tabs sync only with consent, version byte cap, safer relink).   // v66: audit part 6 (B7 npm preload in safe mode, B8 gist and GitHub fixes).   // v65: audit part 5 (lesson starter, C++ return, tab limit, share link, 404, download sizes).   // v64: audit part 4b-2b (lessons in the other 15 interface languages).   // v63: audit part 4b-2 (settings tooltips translated; Arabic, Persian and Spanish lessons).   // v62: audit part 4b-1 (right-to-left order, full redraw on language change).   // v61: audit part 4 (dead server languages marked, Input box end-of-input, backup keeps and restores everything).   // v60: audit part 2 (worker messages checked, one egress rule for shared code, live host proof).   // v59: live session tabs run in safe mode until trusted.   // v58: phone header: More button shows every button; Run, Debug, Stop stay on one row.   // v57: autocomplete no longer crashes on names with regex characters (CRONOFF-1).   // v56: index.html split into style.css, runners.js, layout.js and app.js (Part 7i batch 3).   // v55: Live close and time limit, view-only guests, host rejoin (Part 7i batch 2).   // v54: backup file, Live sync state and typing lock (Part 7i batch 1).   // v53: streak, daily challenge, score, learning path, friends (Part 7h).   // v52: Hebrew lessons and challenges, lesson checks, meta and icons (Part 7g).   // v51: header, touch targets, contrast, tabs, Escape, typing-stop switch, settings checks (Part 7f).   // v50: less work while typing, printing and idle (Part 7e batch 3).   // v49: offline, update and ready-for-offline indicators (Part 7e batch 2).   // v48: small install, the rest downloads after the page asks; network timeout; vendor cache named by version (Part 7e batch 1).   // v47: safe mode for shared code (Part 7d batch 4b).   // v46: share links (Part 7d batch 4a).   // v45: tabs (Part 7d batch 3).   // v44: runtimes (Part 7d batch 2).   // v43: run, output and input fixes (Part 7d batch 1).   // v42: debugger, formatter, shortcut and history messages translated.   // v41: folder notes, run output and status bar lines translated.   // v40: more file dialogs and folder terminal notes translated.   // v39: file dialogs and sidebar mode text translated.   // v38: folder permission, sidebar mode and tab messages translated.   // v37: more folder messages translated.   // v36: folder new/delete dialogs translated.   // v35: About page in all 19 non-English languages.   // v34: translated About page (/i18n/about-*.json).   // v33: more translated buttons.   // v32: languages and right-to-left.   // v31: live fixes; /collab-lib.js is no longer precached (saved only once Live is used).   // v30: fixes (lessons, saving, output cap, live size cap, HTML preview).   // v29: live pair coding (/collab.js and /collab-lib.js, fetched network-first like github.js and saved for offline use; the 670 KB library is only loaded when a live session starts).   // v28: interface languages (/i18n.js and /i18n/*.json, 20 languages; they are small, fetched network-first like index.html, and saved for offline use).   // v27: tests, challenges and lessons (/challenges.json, /challenges.en.json, /lessons.json, /lessons.en.json; translations will be added as challenges.LANG.json and lessons.LANG.json).   // v26: Format button + search and replace (vendor/prettier, sqlformatter, ruff; the 11 MB ruff wasm is saved when Python is first formatted).   // v25: examples gallery (/examples.json).   // v24: templates, search all tabs, time limit, run time, clickable lines.   // v23 (Phase 12): split-pane layout engine is inline in index.html (no new files). // v21 (regression pass): VENDOR_CORE precache fixed (full URLs).    // v20 (Phase 11): step debugger, acorn added. v19 (Phase 10): smart completion. Its code is inline in index.html; the two engines are NOT in any precache list (every user would pay for them): Jedi (/vendor/jedi/, about 5 MB, loaded only when "Python smart completion" is on) is saved in its own cache JEDI_CACHE, the TypeScript service (/vendor/typescript/, about 4 MB) in TS_CACHE, both the first time they are used. v18 (Phase 9): GitHub (Gist + repository push) lives in the new /github.js, listed in OPTIONAL below and fetched network-first; its dialog and the Settings section are inline in index.html. v17 (Phase 8): autosave, sync and history are inline in index.html; the only changed vendor file is /vendor/codemirror/cm.js (now with the merge view for the History panel), listed in OPTIONAL below and fetched network-first. v16 (Phase 7): share links (dialog, codec, viewer) are inline in index.html
 const PYO_VERSION = "0.26.4";   // pinned: same as PYODIDE in local-server/get-vendor.js and PYODIDE_VERSION in index.html
 // New cache names on purpose: they drop any broken Pyodide copy an older worker may have saved.
 const PYO_CACHE = "cronoff-pyodide-" + PYO_VERSION + "-v4";
@@ -55,6 +55,28 @@ const CORE = [
 // /vendor/codemirror/cm.js is the editor (Phase 1); since Phase 5 it also holds the Vim and Emacs keymaps, and since Phase 8 the side-by-side merge view of the History panel (one file, nothing else to precache). /api/ (tabs and versions) is never cached: offline, changes wait in IndexedDB and are sent when the connection returns. It is our own committed file, so it is fetched network-first like index.html (see the fetch handler) and kept here for offline use.
 const OPTIONAL = ["/vendor/codemirror/cm.js", "/github.js", "/progress.js", "/backup.js", "/collab.js", "/manifest.json", "/jscpp.js", "/ts.js", "/scheme.js", "/prolog.js", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png", "/about.html", "/python-runner.html", "/examples.json", "/challenges.json", "/challenges.en.json", "/challenges.he.json", "/lessons.he.json", "/lessons.ar.json", "/lessons.fa.json", "/lessons.es.json", "/lessons.fr.json", "/lessons.de.json", "/lessons.it.json", "/lessons.pt.json", "/lessons.nl.json", "/lessons.pl.json", "/lessons.ru.json", "/lessons.uk.json", "/lessons.tr.json", "/lessons.hi.json", "/lessons.id.json", "/lessons.vi.json", "/lessons.zh.json", "/lessons.ja.json", "/lessons.ko.json", "/apple-touch-icon.png", "/lessons.json", "/lessons.en.json", "/i18n.js", "/i18n/en.json", "/i18n/he.json", "/i18n/ar.json", "/i18n/fa.json", "/i18n/es.json", "/i18n/fr.json", "/i18n/de.json", "/i18n/it.json", "/i18n/pt.json", "/i18n/nl.json", "/i18n/pl.json", "/i18n/ru.json", "/i18n/uk.json", "/i18n/tr.json", "/i18n/hi.json", "/i18n/id.json", "/i18n/vi.json", "/i18n/zh.json", "/i18n/ja.json", "/i18n/ko.json", "/i18n/about-he.json", "/i18n/about-ar.json", "/i18n/about-es.json", "/i18n/about-fa.json", "/i18n/about-fr.json", "/i18n/about-de.json", "/i18n/about-it.json", "/i18n/about-pt.json", "/i18n/about-nl.json", "/i18n/about-pl.json", "/i18n/about-ru.json", "/i18n/about-uk.json", "/i18n/about-tr.json", "/i18n/about-hi.json", "/i18n/about-id.json", "/i18n/about-vi.json", "/i18n/about-zh.json", "/i18n/about-ja.json", "/i18n/about-ko.json"];
 
+// CDN fallback files of one fixed version: the browser refuses a download that does not match (npm package files; wheel hashes from pyodide-lock.json).
+const SRI = {
+  [CDN_ORIGIN + "/npm/sql.js@1.14.2/dist/sql-wasm.js"]: "sha384-7Zym2PlgXfg8ap8cqJUwlZrLl+VEwt0NVbzYfhH28IWLnSpAgQOnSCY2+EXo5MtM",
+  [CDN_ORIGIN + "/npm/sql.js@1.14.2/dist/sql-wasm.wasm"]: "sha384-x0YkuPkDHnKTZcB1JO4eb6j5+eU36aka+jBA6tOKTFaTz98b9V7fPT0QgZ9qyQW2",
+  [CDN_ORIGIN + "/npm/wasmoon@1.16.0/dist/index.js"]: "sha384-5L/cu3YcvA5cVntTMFaEw24CrZg2ka3UYPm+hXLjp3jKXUSROddLvOhoBky9PtwG",
+  [CDN_ORIGIN + "/npm/wasmoon@1.16.0/dist/glue.wasm"]: "sha384-txHgNrBRsW+tcBOWQ42NC3sHL0NyMefsw2VSSB2jZUnQ02jMHmPAxS0cPzDbEjQ/",
+  [CDN_ORIGIN + "/npm/@ruby/3.4-wasm-wasi@2.8.1/dist/browser.umd.js"]: "sha384-LBf+VE14CMkeDIrg4tNKy8PQyxeRelJ1kSZdrd7Tbl/5BoytQNjEZxXOTofU4lJh",
+  [CDN_ORIGIN + "/npm/@ruby/3.4-wasm-wasi@2.8.1/dist/ruby+stdlib.wasm"]: "sha384-vaY+jdhDu8/WtV8oCFHPTwXhG+Ubk+OyplnuYKe8KoyULO8bydngNzZGH2eEcxGP",
+  [PYO_BASE + "micropip-0.6.0-py3-none-any.whl"]: "sha256-2XwMAXSN28UqGZRMameIxqiWntExWMBrxjxusCd5zZg=",
+  [PYO_BASE + "packaging-23.2-py3-none-any.whl"]: "sha256-PDD+ZomjVSDyBA9JY+ro299qqo4yZnShO8o/EVFMZ0o=",
+};
+const cors = (url) => (SRI[url] ? { mode: "cors", credentials: "omit", integrity: SRI[url] } : { mode: "cors", credentials: "omit" });
+// Saved packages are capped: past this many files the ones saved longest ago are dropped.
+const CAPS = { [ESM_CACHE]: 800, [PKG_CACHE]: 200 };
+const trimming = {};
+function trim(name, cache) {
+  if (!trimming[name]) trimming[name] = cache.keys()
+    .then((keys) => Promise.all(keys.slice(0, Math.max(0, keys.length - CAPS[name])).map((k) => cache.delete(k))))
+    .finally(() => { delete trimming[name]; });
+  return trimming[name];
+}
+
 // Only save a response that is really the file: 200, not a web page (SPA/404 page), right type for .wasm, whole body.
 function good(res, url) {
   if (!res || res.status !== 200 || res.type === "opaque") return false;
@@ -65,7 +87,7 @@ function good(res, url) {
 }
 // Re-wrap a response with the headers that keep the page cross-origin isolated.
 function isolate(res) {
-  if (!res || res.status === 0) return res; // opaque / opaqueredirect: cannot be rewrapped
+  if (!res || res.status < 200) return res; // opaque / opaqueredirect: cannot be rewrapped
   const h = new Headers(res.headers);
   h.delete("content-encoding");
   h.delete("content-length");
@@ -74,12 +96,13 @@ function isolate(res) {
   h.set("Cross-Origin-Resource-Policy", "cross-origin");
   const ct = (h.get("content-type") || "").toLowerCase();
   if (res.url && /\.wasm(\?|$)/.test(res.url) && ct.indexOf("wasm") < 0) h.set("Content-Type", "application/wasm");
-  return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+  const empty = res.status === 204 || res.status === 205 || res.status === 304;   // these may not have a body
+  return new Response(empty ? null : res.body, { status: res.status, statusText: res.statusText, headers: h });
 }
 
 // The parts of index.html. The ?v= number is the APP_CACHE number and must change with it in index.html too (tests/static.mjs checks),
 // so a new index.html is never run with an older saved part.
-const SPLIT = ["/style.css", "/runners.js", "/layout.js", "/app.js"].map((p) => p + "?v=79");
+const SPLIT = ["/style.css", "/runners.js", "/layout.js", "/app.js"].map((p) => p + "?v=80");
 
 // Install saves only what is needed to open the editor. Everything else is downloaded by warm(), after the page is up.
 const SHELL = ["/", ...SPLIT, "/safe-worker.js", "/vendor/codemirror/cm.js", "/i18n.js", "/i18n/en.json", "/github.js", "/manifest.json", "/icon-192.png", "/examples.json"];
@@ -88,7 +111,7 @@ const SHELL = ["/", ...SPLIT, "/safe-worker.js", "/vendor/codemirror/cm.js", "/i
 async function save(cache, url, init) {
   try {
     if (await cache.match(url)) return true;
-    const r = await fetch(url, init);
+    const r = await fetch(url, SRI[url] ? { ...init, integrity: SRI[url] } : init);
     if (!good(r, url)) return false;
     await cache.put(url, r);
     return true;
@@ -161,8 +184,12 @@ self.addEventListener("message", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     (async () => {
-      for (const k of await caches.keys()) {
-        if (k.startsWith("cronoff-") && k !== APP_CACHE && k !== PYO_CACHE && k !== LIB_CACHE && k !== VENDOR_CACHE && k !== ESM_CACHE && k !== PKG_CACHE && k !== JEDI_CACHE && k !== TS_CACHE) await caches.delete(k);
+      // The app cache of the version before this one stays, so a tab still open on it keeps its own files.
+      const ver = (k) => Number((/^cronoff-app-v(\d+)$/.exec(k) || [])[1] || 0);
+      const names = await caches.keys();
+      const previous = names.filter((k) => ver(k) && ver(k) < ver(APP_CACHE)).sort((a, b) => ver(b) - ver(a))[0];
+      for (const k of names) {
+        if (k.startsWith("cronoff-") && k !== previous && k !== APP_CACHE && k !== PYO_CACHE && k !== LIB_CACHE && k !== VENDOR_CACHE && k !== ESM_CACHE && k !== PKG_CACHE && k !== JEDI_CACHE && k !== TS_CACHE) await caches.delete(k);
       }
       await self.clients.claim();
     })()
@@ -180,7 +207,8 @@ async function networkFirst(e) {
   const cache = await caches.open(APP_CACHE);
   const hit =
     (await cache.match(req, { ignoreSearch: !new URL(req.url).searchParams.has("v") })) ||
-    (req.mode === "navigate" ? await cache.match("/") : undefined);
+    (req.mode === "navigate" ? await cache.match("/") : undefined) ||
+    (new URL(req.url).searchParams.has("v") ? await caches.match(req) : undefined);   // an older tab asking for its own part
   const net = fetch(req).then((res) => {
     if (res.ok) keep(e, cache, req, res);
     return res;
@@ -206,7 +234,7 @@ async function cdnCacheFirst(cacheName, e) {
   const hit = await cache.match(req.url);
   if (hit && good(hit, req.url)) return isolate(hit);
   if (hit) await cache.delete(req.url);
-  const res = await fetch(req.url, { mode: "cors", credentials: "omit" });
+  const res = await fetch(req.url, cors(req.url));
   if (good(res, req.url)) keep(e, cache, req.url, res);
   return isolate(res);
 }
@@ -220,7 +248,11 @@ async function fetchSaved(cacheName, e, immutable, key) {
   if (hit && immutable && good(hit, req.url)) return isolate(hit);
   try {
     const res = await fetch(req.url, { mode: "cors", credentials: "omit", signal: hit && AbortSignal.timeout ? AbortSignal.timeout(NET_TIMEOUT) : undefined });
-    if (good(res, req.url)) { keep(e, cache, key, res); return isolate(res); }
+    if (good(res, req.url)) {
+      keep(e, cache, key, res);
+      if (CAPS[cacheName]) e.waitUntil(trim(cacheName, cache).catch(() => {}));
+      return isolate(res);
+    }
     if (hit && good(hit, req.url)) return isolate(hit);   // the server answered with an error page: keep using the saved copy
     return isolate(res);
   } catch (err) {

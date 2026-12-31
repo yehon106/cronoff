@@ -15,9 +15,7 @@ const OAUTH_COOKIE = "cronoff_oauth";
 
 function redirectUri(req) {
   if (process.env.GOOGLE_REDIRECT_URI) return process.env.GOOGLE_REDIRECT_URI;
-  const host = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim();
-  const proto = String(req.headers["x-forwarded-proto"] || (L.isLocal(req) ? "http" : "https")).split(",")[0].trim();
-  return proto + "://" + host + "/api/google";
+  return L.publicBase(req) + "/api/google";
 }
 
 module.exports = async (req, res) => {
@@ -47,7 +45,7 @@ module.exports = async (req, res) => {
     if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return back("failed");
 
     const r = await fetch(TOKEN_URL(), {
-      method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, signal: AbortSignal.timeout(10000),
       body: new URLSearchParams({ code, client_id: clientId, client_secret: process.env.GOOGLE_CLIENT_SECRET, redirect_uri: redirectUri(req), grant_type: "authorization_code" }).toString(),
     });
     const j = await r.json().catch(() => null);
