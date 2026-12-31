@@ -410,32 +410,32 @@
     const lk = link().gist, one = S.scope === "one", update = !!lk && S.gistMode === "update";
     press("ghGOne", one); press("ghGAll", !one);
     $("ghGLinked").hidden = !lk;
-    if (lk) { $("ghGLinkedTxt").textContent = "Linked gist: " + lk.id.slice(0, 8) + "... (" + (lk.public ? "public" : "secret") + ")"; press("ghGUpd", update); press("ghGNew", !update); }
+    if (lk) { $("ghGLinkedTxt").textContent = window.t("gh.g_linked", "Linked gist: {id}... ({vis})", { id: lk.id.slice(0, 8), vis: lk.public ? window.t("gh.public", "Public") : window.t("gh.secret", "Secret") }); press("ghGUpd", update); press("ghGNew", !update); }
     $("ghGVisRow").hidden = update;
     press("ghGSecret", !S.pub); press("ghGPublic", S.pub);
-    $("ghGVisHint").textContent = S.pub ? "Public: it shows up in your public profile and in search." : "Secret: not listed anywhere, but anyone who has the link can open it.";
-    $("ghGHint").textContent = update ? "Updates the files you picked. Other files already in the gist are left alone." : "Makes a new " + (S.pub ? "public" : "secret") + " gist. Empty tabs are skipped (GitHub does not allow empty gist files).";
-    $("ghGDesc").placeholder = one ? "Cronoff: " + (H.tabs("one")[0] || { name: "code" }).name : "Cronoff: " + H.tabCount() + " files";
-    $("ghGGo").textContent = update ? "Update gist" : "Create " + (S.pub ? "public" : "secret") + " gist";
+    $("ghGVisHint").textContent = S.pub ? window.t("gh.g_hint_pub", "Public: it shows up in your public profile and in search.") : window.t("gh.g_hint_sec", "Secret: not listed anywhere, but anyone who has the link can open it.");
+    $("ghGHint").textContent = update ? window.t("gh.g_upd_hint", "Updates the files you picked. Other files already in the gist are left alone.") : S.pub ? window.t("gh.g_new_pub", "Makes a new public gist. Empty tabs are skipped (GitHub does not allow empty gist files).") : window.t("gh.g_new_sec", "Makes a new secret gist. Empty tabs are skipped (GitHub does not allow empty gist files).");
+    $("ghGDesc").placeholder = one ? "Cronoff: " + (H.tabs("one")[0] || { name: "code" }).name : window.t("gh.g_nfiles", "Cronoff: {n} files", { n: H.tabCount() });
+    $("ghGGo").textContent = update ? window.t("gh.g_update", "Update gist") : S.pub ? window.t("gh.g_create_pub", "Create public gist") : window.t("gh.g_create_sec", "Create secret gist");
   }
   async function pushGist() {
     if (!hasScope("gist")) throw new GhError("scope", scopeMessage("gist"));
     const tabs = H.tabs(S.scope), full = tabs.filter((t) => t.code.trim() !== ""), skipped = tabs.length - full.length;
-    if (!full.length) throw new GhError("invalid", "GitHub does not allow empty files in a gist. Type something in the tab first.");
+    if (!full.length) throw new GhError("invalid", window.t("gh.g_e_empty", "GitHub does not allow empty files in a gist. Type something in the tab first."));
     const names = new Set();                       // a gist has no folders: two tabs with one name would become one file
     for (const t of full) {
-      if (names.has(t.name)) throw new GhError("invalid", "Two tabs are both named \u201C" + t.name + "\u201D. A gist can hold only one of them. Rename one and push again.");
+      if (names.has(t.name)) throw new GhError("invalid", window.t("gh.g_e_dupe", "Two tabs are both named “{name}”. A gist can hold only one of them. Rename one and push again.", { name: t.name }));
       names.add(t.name);
     }
     const files = {}; for (const t of full) files[t.name] = { content: t.code };
     const desc = $("ghGDesc").value.trim(), lk = link().gist, update = !!lk && S.gistMode === "update";
-    prog(update ? "Updating the gist..." : "Creating the gist...");
+    prog(update ? window.t("gh.g_updating", "Updating the gist...") : window.t("gh.g_creating", "Creating the gist..."));
     let r;
     try {
       r = update ? await gh("PATCH", "/gists/" + encodeURIComponent(lk.id), desc ? { description: desc, files } : { files }, { need: "gist" })
                  : await gh("POST", "/gists", { description: desc || $("ghGDesc").placeholder, public: S.pub, files }, { need: "gist" });
     } catch (e) {
-      if (update && e instanceof GhError && e.kind === "notfound") throw new GhError("notfound", "The linked gist was not found. It was deleted, or it belongs to another account. Press New gist to make a fresh one, or Unlink.");
+      if (update && e instanceof GhError && e.kind === "notfound") throw new GhError("notfound", window.t("gh.g_e_gone", "The linked gist was not found. It was deleted, or it belongs to another account. Press “{newg}” to make a fresh one, or “{unlink}”.", { newg: window.t("gh.newg", "New gist"), unlink: window.t("gh.unlink", "Unlink") }));
       throw e;
     }
     const g = r.json || {};
@@ -443,44 +443,45 @@
     paintSettings();
     const url = httpsUrl(g.html_url, "gist.github.com");
     const n = full.length;
-    showOk([(update ? "Updated" : "Created a " + (g.public ? "public" : "secret") + " gist with") + " " + n + " file" + (n === 1 ? "" : "s") + "." + (skipped ? " Skipped " + skipped + " empty tab" + (skipped === 1 ? "" : "s") + "." : ""), url ? { href: url, text: "Open the gist" } : ""].filter(Boolean));
+    const said = update ? window.t("gh.g_done_upd", "Gist updated. Files: {n}.", { n }) : g.public ? window.t("gh.g_done_pub", "Public gist created. Files: {n}.", { n }) : window.t("gh.g_done_sec", "Secret gist created. Files: {n}.", { n });
+    showOk([said + (skipped ? " " + window.t("gh.g_skipped", "Empty tabs skipped: {n}.", { n: skipped }) : ""), url ? { href: url, text: window.t("gh.g_open", "Open the gist") } : ""].filter(Boolean));
     paintGist();
   }
 
   /* ---------- Load from Gist ---------- */
   async function loadGist() {
     const id = parseGistId($("ghLUrl").value);
-    if (!id) throw new GhError("invalid", "That is not a gist link or ID. Paste the address of the gist (gist.github.com/...) or just its ID.");
+    if (!id) throw new GhError("invalid", window.t("gh.g_e_link", "That is not a gist link or ID. Paste the address of the gist (gist.github.com/...) or just its ID."));
     const room = H.room();
-    if (room < 1) throw new GhError("invalid", "All tabs are in use. Close a tab first, then load the gist.");
-    prog("Loading the gist...");
+    if (room < 1) throw new GhError("invalid", window.t("gh.g_e_room", "All tabs are in use. Close a tab first, then load the gist."));
+    prog(window.t("gh.g_loading", "Loading the gist..."));
     let r;
     try { r = await gh("GET", "/gists/" + encodeURIComponent(id)); }
-    catch (e) { if (e instanceof GhError && e.kind === "notfound") throw new GhError("notfound", "No gist was found with that ID. Check the link. (A secret gist only opens when the ID is exactly right.)"); throw e; }
+    catch (e) { if (e instanceof GhError && e.kind === "notfound") throw new GhError("notfound", window.t("gh.g_e_notfound", "No gist was found with that ID. Check the link. (A secret gist only opens when the ID is exactly right.)")); throw e; }
     const g = r.json || {}, list = [], notes = [];
     const entries = g.files && typeof g.files === "object" ? Object.values(g.files) : [];
-    if (!entries.length) throw new GhError("invalid", "That gist has no files.");
+    if (!entries.length) throw new GhError("invalid", window.t("gh.g_e_nofiles", "That gist has no files."));
     for (const f of entries) {
       if (!f || typeof f.filename !== "string") continue;
       let code = typeof f.content === "string" ? f.content : null;
       if (f.truncated || code === null) {
         const raw = httpsUrl(f.raw_url, "gist.githubusercontent.com");
-        if (!raw || (f.size | 0) > MAX_FILE * 2) { notes.push(f.filename + " is too big"); continue; }
+        if (!raw || (f.size | 0) > MAX_FILE * 2) { notes.push(window.t("gh.g_big", "{name} is too big", { name: f.filename })); continue; }
         try { const rr = await fetch(raw, { cache: "no-store", credentials: "omit", signal: timeLimit() }); if (!rr.ok) throw 0; code = await readText(rr, MAX_FILE * 2); }
-        catch (e) { notes.push(f.filename + (e instanceof GhError ? " is too big" : " could not be downloaded")); continue; }
+        catch (e) { notes.push(e instanceof GhError ? window.t("gh.g_big", "{name} is too big", { name: f.filename }) : window.t("gh.g_dl", "{name} could not be downloaded", { name: f.filename })); continue; }
       }
-      if (code.length > MAX_FILE) { notes.push(f.filename + " is too big"); continue; }
-      if (code.indexOf("\u0000") >= 0) { notes.push(f.filename + " is not a text file"); continue; }
+      if (code.length > MAX_FILE) { notes.push(window.t("gh.g_big", "{name} is too big", { name: f.filename })); continue; }
+      if (code.indexOf("\u0000") >= 0) { notes.push(window.t("gh.g_bin", "{name} is not a text file", { name: f.filename })); continue; }
       list.push({ name: f.filename, code });
     }
-    if (!list.length) throw new GhError("invalid", "None of the files could be opened" + (notes.length ? " (" + notes.join("; ") + ")" : "") + ".");
+    if (!list.length) throw new GhError("invalid", window.t("gh.g_e_none", "None of the files could be opened.") + (notes.length ? " (" + notes.join("; ") + ")" : ""));
     const shown = list.slice(0, room);
-    if (shown.length < list.length) notes.push((list.length - shown.length) + " more did not fit in the " + (H.tabCount() + room) + " tabs");
+    if (shown.length < list.length) notes.push(window.t("gh.g_nofit", "More files did not fit in the {max} tabs: {n}", { max: H.tabCount() + room, n: list.length - shown.length }));
     H.openTabs(shown);
     if (auth && g.owner && g.owner.login === auth.login && typeof g.id === "string") setLink({ gist: { id: g.id, public: !!g.public } });   // your own gist: Push to Gist updates it
     paintSettings();
     dlg.close();
-    H.toast("Opened " + shown.length + " file" + (shown.length === 1 ? "" : "s") + " from the gist" + (notes.length ? ". " + notes.join(". ") + "." : ""));
+    H.toast(window.t("gh.g_opened", "Files opened from the gist: {n}.", { n: shown.length }) + (notes.length ? " " + notes.join("; ") : ""));
   }
 
   /* ---------- Push to repository ---------- */
@@ -712,7 +713,7 @@
     const c = $("ghConnect"), d = $("ghDisconnect");
     if (c) c.textContent = auth ? window.t("gh.account", "GitHub account") : window.t("ui.connect_github", "Connect GitHub");
     if (d) d.hidden = !auth;
-    if (dlg && dlg.open && S.view === "connect") paintConnect();
+    if (dlg && dlg.open) { if (S.view === "connect") paintConnect(); else if (S.view === "gist") paintGist(); if (TITLES[S.view]) $("ghTitle").textContent = TITLES[S.view](); }
   }
   function bindSettings() {
     const on = (id, fn) => { const el = $(id); if (el) el.addEventListener("click", fn); };
