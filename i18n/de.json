@@ -1033,5 +1033,21 @@
  "gh.g_bin": "{name} ist keine Textdatei",
  "gh.g_e_none": "Keine der Dateien konnte geöffnet werden.",
  "gh.g_nofit": "Weitere Dateien passten nicht in die {max} Tabs: {n}",
- "gh.g_opened": "Aus dem Gist geöffnete Dateien: {n}."
+ "gh.g_opened": "Aus dem Gist geöffnete Dateien: {n}.",
+ "gh.r_repo": "Repository (Besitzer/Name)",
+ "gh.r_repo_ph": "deinname/dein-repo",
+ "gh.r_branch": "Branch",
+ "gh.r_dir": "Ordner im Repository (optional)",
+ "gh.r_dir_ph": "zum Beispiel src/examples",
+ "gh.r_msg": "Commit-Nachricht",
+ "gh.r_msg_one": "{name} aus Cronoff aktualisieren",
+ "gh.r_msg_all": "Dateien aus Cronoff aktualisieren",
+ "gh.r_pr": "Pull Request in den Standard-Branch erstellen (braucht einen anderen Branch als den Standard)",
+ "gh.r_rep": "Auf GitHub geänderte Dateien ersetzen",
+ "gh.r_rep_list": "Auf GitHub ersetzen: {files}",
+ "gh.r_rep_more": "Auf GitHub ersetzen: {files} und {n} weitere",
+ "gh.r_files_hint": "Jede Datei wird ein eigener Commit (Datei-API von GitHub). Es wird nie ein Force-Push ausgeführt.",
+ "gh.r_def": "Das ist der Standard-Branch.",
+ "gh.r_new": "Neuer Branch: wird von {branch} erstellt.",
+ "gh.r_notdef": "Nicht der Standard-Branch ({branch})."
 }

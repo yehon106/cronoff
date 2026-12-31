@@ -1033,5 +1033,21 @@
  "gh.g_bin": "{name} 不是文本文件",
  "gh.g_e_none": "没有任何文件可以打开。",
  "gh.g_nofit": "{max} 个标签页放不下的其余文件：{n}",
- "gh.g_opened": "从 gist 打开的文件数：{n}。"
+ "gh.g_opened": "从 gist 打开的文件数：{n}。",
+ "gh.r_repo": "仓库（所有者/名称）",
+ "gh.r_repo_ph": "你的用户名/你的仓库",
+ "gh.r_branch": "分支",
+ "gh.r_dir": "仓库中的文件夹（可选）",
+ "gh.r_dir_ph": "例如 src/examples",
+ "gh.r_msg": "提交信息",
+ "gh.r_msg_one": "通过 Cronoff 更新 {name}",
+ "gh.r_msg_all": "通过 Cronoff 更新文件",
+ "gh.r_pr": "创建到默认分支的拉取请求（需要使用非默认分支）",
+ "gh.r_rep": "替换在 GitHub 上已更改的文件",
+ "gh.r_rep_list": "在 GitHub 上替换：{files}",
+ "gh.r_rep_more": "在 GitHub 上替换：{files} 等另外 {n} 个",
+ "gh.r_files_hint": "每个文件单独提交一次（GitHub 文件 API）。绝不会强制推送。",
+ "gh.r_def": "这是默认分支。",
+ "gh.r_new": "新分支：将从 {branch} 创建。",
+ "gh.r_notdef": "不是默认分支（{branch}）。"
 }

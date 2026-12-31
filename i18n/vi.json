@@ -1033,5 +1033,21 @@
  "gh.g_bin": "{name} không phải tệp văn bản",
  "gh.g_e_none": "Không mở được tệp nào.",
  "gh.g_nofit": "Số tệp không vừa trong {max} thẻ: {n}",
- "gh.g_opened": "Số tệp đã mở từ gist: {n}."
+ "gh.g_opened": "Số tệp đã mở từ gist: {n}.",
+ "gh.r_repo": "Kho mã (chủ sở hữu/tên)",
+ "gh.r_repo_ph": "ten-cua-ban/kho-cua-ban",
+ "gh.r_branch": "Nhánh",
+ "gh.r_dir": "Thư mục trong kho mã (không bắt buộc)",
+ "gh.r_dir_ph": "ví dụ src/examples",
+ "gh.r_msg": "Thông điệp commit",
+ "gh.r_msg_one": "Cập nhật {name} từ Cronoff",
+ "gh.r_msg_all": "Cập nhật các tệp từ Cronoff",
+ "gh.r_pr": "Tạo pull request vào nhánh mặc định (cần một nhánh khác nhánh mặc định)",
+ "gh.r_rep": "Thay các tệp đã thay đổi trên GitHub",
+ "gh.r_rep_list": "Thay trên GitHub: {files}",
+ "gh.r_rep_more": "Thay trên GitHub: {files} và {n} tệp khác",
+ "gh.r_files_hint": "Mỗi tệp là một commit riêng (API tệp của GitHub). Không bao giờ force-push.",
+ "gh.r_def": "Đây là nhánh mặc định.",
+ "gh.r_new": "Nhánh mới: sẽ được tạo từ {branch}.",
+ "gh.r_notdef": "Không phải nhánh mặc định ({branch})."
 }

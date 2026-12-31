@@ -1033,5 +1033,21 @@
  "gh.g_bin": "{name} はテキストファイルではありません",
  "gh.g_e_none": "開けるファイルがありませんでした。",
  "gh.g_nofit": "{max} 個のタブに入りきらなかったファイル: {n}",
- "gh.g_opened": "gist から開いたファイル数: {n}。"
+ "gh.g_opened": "gist から開いたファイル数: {n}。",
+ "gh.r_repo": "リポジトリ（所有者/名前）",
+ "gh.r_repo_ph": "ユーザー名/リポジトリ名",
+ "gh.r_branch": "ブランチ",
+ "gh.r_dir": "リポジトリ内のフォルダー（任意）",
+ "gh.r_dir_ph": "例: src/examples",
+ "gh.r_msg": "コミットメッセージ",
+ "gh.r_msg_one": "Cronoff から {name} を更新",
+ "gh.r_msg_all": "Cronoff からファイルを更新",
+ "gh.r_pr": "デフォルトブランチへのプルリクエストを作成（デフォルト以外のブランチが必要）",
+ "gh.r_rep": "GitHub で変更されたファイルを置き換える",
+ "gh.r_rep_list": "GitHub で置き換える: {files}",
+ "gh.r_rep_more": "GitHub で置き換える: {files} ほか {n} 件",
+ "gh.r_files_hint": "ファイルごとに 1 つのコミットになります（GitHub のファイル API）。強制プッシュは行いません。",
+ "gh.r_def": "これはデフォルトブランチです。",
+ "gh.r_new": "新しいブランチ: {branch} から作成されます。",
+ "gh.r_notdef": "デフォルトブランチではありません（{branch}）。"
 }

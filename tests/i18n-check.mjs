@@ -111,6 +111,7 @@ const tags = (s) => (String(s).match(/<\/?[a-z][^>]*>/gi) || []).join("");
 // Words that really are the same as English. Add a key here only after a person checked that the language uses the English word.
 const SAME_ALL = new Set(["ui.regex", "panel.stdin", "group.GitHub"]);
 const SAME_SOME = {
+  "gh.r_branch": "de it pt nl id",   // these languages say "Branch" in Git
   "gh.l_error": "es", "gh.secret": "fr", "gh.public": "fr",
   "live.btn": "de nl", "dlg.name": "de", "tests.test_n": "fr de it nl pl tr", "coach.hint_text": "nl",
   "ui.debug": "it id", "ui.format": "id", "ui.tests": "fr de nl", "ui.hint": "nl", "ui.layout": "de pt", "ui.preset": "id", "ui.font": "id", "ui.fork": "it id vi",

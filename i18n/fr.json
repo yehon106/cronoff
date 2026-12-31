@@ -1033,5 +1033,21 @@
  "gh.g_bin": "{name} n’est pas un fichier texte",
  "gh.g_e_none": "Aucun fichier n’a pu être ouvert.",
  "gh.g_nofit": "Fichiers en trop pour les {max} onglets : {n}",
- "gh.g_opened": "Fichiers ouverts depuis le gist : {n}."
+ "gh.g_opened": "Fichiers ouverts depuis le gist : {n}.",
+ "gh.r_repo": "Dépôt (propriétaire/nom)",
+ "gh.r_repo_ph": "votrenom/votre-depot",
+ "gh.r_branch": "Branche",
+ "gh.r_dir": "Dossier dans le dépôt (facultatif)",
+ "gh.r_dir_ph": "par exemple src/examples",
+ "gh.r_msg": "Message de commit",
+ "gh.r_msg_one": "Mise à jour de {name} depuis Cronoff",
+ "gh.r_msg_all": "Mise à jour de fichiers depuis Cronoff",
+ "gh.r_pr": "Créer une pull request vers la branche par défaut (nécessite une autre branche que celle par défaut)",
+ "gh.r_rep": "Remplacer les fichiers modifiés sur GitHub",
+ "gh.r_rep_list": "Remplacer sur GitHub : {files}",
+ "gh.r_rep_more": "Remplacer sur GitHub : {files} et {n} de plus",
+ "gh.r_files_hint": "Chaque fichier devient un commit distinct (API de fichiers de GitHub). Aucun push n’est jamais forcé.",
+ "gh.r_def": "C’est la branche par défaut.",
+ "gh.r_new": "Nouvelle branche : elle sera créée à partir de {branch}.",
+ "gh.r_notdef": "Ce n’est pas la branche par défaut ({branch})."
 }

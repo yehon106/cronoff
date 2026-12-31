@@ -1033,5 +1033,21 @@
  "gh.g_bin": "{name} टेक्स्ट फ़ाइल नहीं है",
  "gh.g_e_none": "कोई भी फ़ाइल नहीं खुल सकी।",
  "gh.g_nofit": "{max} टैब में न आ सकीं और फ़ाइलें: {n}",
- "gh.g_opened": "gist से खोली गई फ़ाइलें: {n}."
+ "gh.g_opened": "gist से खोली गई फ़ाइलें: {n}.",
+ "gh.r_repo": "रिपॉज़िटरी (मालिक/नाम)",
+ "gh.r_repo_ph": "आपका-नाम/आपकी-रिपो",
+ "gh.r_branch": "ब्रांच",
+ "gh.r_dir": "रिपॉज़िटरी में फ़ोल्डर (वैकल्पिक)",
+ "gh.r_dir_ph": "जैसे src/examples",
+ "gh.r_msg": "कमिट संदेश",
+ "gh.r_msg_one": "Cronoff से {name} अपडेट करें",
+ "gh.r_msg_all": "Cronoff से फ़ाइलें अपडेट करें",
+ "gh.r_pr": "डिफ़ॉल्ट ब्रांच में pull request बनाएँ (डिफ़ॉल्ट से अलग ब्रांच चाहिए)",
+ "gh.r_rep": "GitHub पर बदली हुई फ़ाइलें बदलें",
+ "gh.r_rep_list": "GitHub पर बदलें: {files}",
+ "gh.r_rep_more": "GitHub पर बदलें: {files} और {n} अन्य",
+ "gh.r_files_hint": "हर फ़ाइल का अपना अलग कमिट बनता है (GitHub की फ़ाइल API)। कभी force-push नहीं होता।",
+ "gh.r_def": "यह डिफ़ॉल्ट ब्रांच है।",
+ "gh.r_new": "नई ब्रांच: यह {branch} से बनाई जाएगी।",
+ "gh.r_notdef": "यह डिफ़ॉल्ट ब्रांच नहीं है ({branch})।"
 }

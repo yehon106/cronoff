@@ -1033,5 +1033,21 @@
  "gh.g_bin": "{name} nie jest plikiem tekstowym",
  "gh.g_e_none": "Nie udało się otworzyć żadnego pliku.",
  "gh.g_nofit": "Pliki, które nie zmieściły się w {max} kartach: {n}",
- "gh.g_opened": "Pliki otwarte z gista: {n}."
+ "gh.g_opened": "Pliki otwarte z gista: {n}.",
+ "gh.r_repo": "Repozytorium (właściciel/nazwa)",
+ "gh.r_repo_ph": "twojanazwa/twoje-repo",
+ "gh.r_branch": "Gałąź",
+ "gh.r_dir": "Folder w repozytorium (opcjonalnie)",
+ "gh.r_dir_ph": "na przykład src/examples",
+ "gh.r_msg": "Opis commita",
+ "gh.r_msg_one": "Aktualizacja {name} z Cronoff",
+ "gh.r_msg_all": "Aktualizacja plików z Cronoff",
+ "gh.r_pr": "Utwórz pull request do gałęzi domyślnej (wymaga innej gałęzi niż domyślna)",
+ "gh.r_rep": "Zastąp pliki zmienione na GitHubie",
+ "gh.r_rep_list": "Zastąp na GitHubie: {files}",
+ "gh.r_rep_more": "Zastąp na GitHubie: {files} i jeszcze {n}",
+ "gh.r_files_hint": "Każdy plik to osobny commit (API plików GitHuba). Nigdy nie jest wykonywany force-push.",
+ "gh.r_def": "To jest gałąź domyślna.",
+ "gh.r_new": "Nowa gałąź: zostanie utworzona z {branch}.",
+ "gh.r_notdef": "To nie jest gałąź domyślna ({branch})."
 }
