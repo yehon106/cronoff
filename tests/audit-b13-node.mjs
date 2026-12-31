@@ -100,4 +100,11 @@ for (const f of fs.readdirSync("i18n").filter((f) => /^[a-z]{2}\.json$/.test(f) 
   const d = JSON.parse(fs.readFileSync("i18n/" + f, "utf8"));
   for (const k of k3a) assert.ok(d[k], f + " is missing " + k);
 }
+// B13c-3b: Gist hints, buttons, progress and errors are translated in every language
+const k3b = "linked hint_pub hint_sec upd_hint new_pub new_sec nfiles update create_pub create_sec e_empty e_dupe updating creating e_gone done_upd done_pub done_sec skipped open e_link e_room loading e_notfound e_nofiles big dl bin e_none nofit opened".split(" ").map((k) => "gh.g_" + k);
+for (const k of k3b) assert.ok(ghSrc.includes(`window.t("${k}"`), "Gist text: " + k);
+for (const f of fs.readdirSync("i18n").filter((f) => /^[a-z]{2}\.json$/.test(f) && f !== "en.json")) {
+  const d = JSON.parse(fs.readFileSync("i18n/" + f, "utf8"));
+  for (const k of k3b) assert.ok(d[k], f + " is missing " + k);
+}
 console.log("ok audit-b13");
