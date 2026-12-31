@@ -560,10 +560,10 @@
     const out = [], seen = new Set();
     for (const t of tabs) {
       const rel = (t.path || t.name).replace(/\\/g, "/").replace(/^\/+/, "");
-      if (!rel.split("/").every(okSeg)) throw new GhError("invalid", "The file name \u201C" + t.name + "\u201D cannot be used as a path on GitHub. Rename the tab.");
+      if (!rel.split("/").every(okSeg)) throw new GhError("invalid", window.t("gh.p_e_name", "The file name “{name}” cannot be used as a path on GitHub. Rename the tab.", { name: t.name }));
       const path = dir ? dir + "/" + rel : rel;
-      if (path.length > 250) throw new GhError("invalid", "The path for \u201C" + t.name + "\u201D is too long for GitHub.");
-      if (seen.has(path.toLowerCase())) throw new GhError("invalid", "Two tabs would land on the same path (" + path + "). Rename one.");
+      if (path.length > 250) throw new GhError("invalid", window.t("gh.p_e_long", "The path for “{name}” is too long for GitHub.", { name: t.name }));
+      if (seen.has(path.toLowerCase())) throw new GhError("invalid", window.t("gh.p_e_same", "Two tabs would land on the same path ({path}). Rename one.", { path }));
       seen.add(path.toLowerCase()); out.push({ path, code: t.code, name: t.name });
     }
     return out;
@@ -574,33 +574,33 @@
   }
   async function pushRepo() {
     const full = parseRepo($("ghRRepo").value);
-    if (!full) throw new GhError("invalid", "Type the repository as owner/name, for example yourname/my-code.");
+    if (!full) throw new GhError("invalid", window.t("gh.p_e_repo", "Type the repository as owner/name, for example yourname/my-code."));
     if (!hasScope("repo")) throw new GhError("scope", scopeMessage("repo"));
     const branchIn = $("ghRBranch").value.trim();
     const dir = cleanDir($("ghRDir").value);
-    if (dir === null) throw new GhError("invalid", "The folder is not allowed. Use plain names separated by /, for example src/examples (no .. and no .git).");
+    if (dir === null) throw new GhError("invalid", window.t("gh.p_e_dir", "The folder is not allowed. Use plain names separated by /, for example src/examples (no .. and no .git)."));
     const tabs = H.tabs(S.repoScope), targets = targetPaths(tabs, dir);
     const msg = ($("ghRMsg").value.trim() || $("ghRMsg").placeholder).slice(0, 300);
 
-    prog("Checking the repository...");
+    prog(window.t("gh.p_checking", "Checking the repository..."));
     const repo = await gh("GET", "/repos/" + full, undefined, { need: "repo" });
     const def = repo.json.default_branch || "main";
-    if (repo.json.permissions && repo.json.permissions.push === false) throw new GhError("scope", "You do not have write access to " + full + ".");
+    if (repo.json.permissions && repo.json.permissions.push === false) throw new GhError("scope", window.t("gh.p_e_access", "You do not have write access to {repo}.", { repo: full }));
     const branch = branchIn || def;
-    if (!okBranch(branch)) throw new GhError("invalid", "That branch name is not allowed. Use letters, numbers, - _ . and / (no spaces, no ..).");
+    if (!okBranch(branch)) throw new GhError("invalid", window.t("gh.p_e_branch", "That branch name is not allowed. Use letters, numbers, - _ . and / (no spaces, no ..)."));
     const have = await refSha(full, branch), isNew = !have;
-    if (isNew && branch === def) throw new GhError("notfound", "The default branch \u201C" + def + "\u201D has no commits yet. Make a first commit on GitHub (for example add a README), then push again.");
+    if (isNew && branch === def) throw new GhError("notfound", window.t("gh.p_e_nocommits", "The default branch “{branch}” has no commits yet. Make a first commit on GitHub (for example add a README), then push again.", { branch: def }));
     const readRef = isNew ? def : branch;           // a new branch starts as a copy of the default branch, so its files are the default branch's
 
     // 1. look at every file first (read only): is it new, the same, or different?
     const known = (link().shas) || {}, plan = [], diverged = [];
     for (let k = 0; k < targets.length; k++) {
       const t = targets[k];
-      prog("Checking " + (k + 1) + " of " + targets.length + ": " + t.path);
+      prog(window.t("gh.p_checking_file", "Checking {i} of {n}: {path}", { i: k + 1, n: targets.length, path: t.path }));
       let remote = null;
       try { remote = (await gh("GET", "/repos/" + full + "/contents/" + encPath(t.path) + "?ref=" + encodeURIComponent(readRef), undefined, { need: "repo" })).json; }
       catch (e) { if (!(e instanceof GhError && e.kind === "notfound")) throw e; }
-      if (Array.isArray(remote) || (remote && remote.type && remote.type !== "file")) throw new GhError("invalid", "\u201C" + t.path + "\u201D is a folder or a link on GitHub, not a file. Pick another folder or rename the tab.");
+      if (Array.isArray(remote) || (remote && remote.type && remote.type !== "file")) throw new GhError("invalid", window.t("gh.p_e_notfile", "“{path}” is a folder or a link on GitHub, not a file. Pick another folder or rename the tab.", { path: t.path }));
       const mine = await blobSha(t.code), key = full + "@" + branch + ":" + t.path, readKey = full + "@" + readRef + ":" + t.path;
       if (remote && remote.sha) {
         if (mine && remote.sha === mine) { plan.push(Object.assign(t, { same: true, key, sha: remote.sha })); continue; }
@@ -612,15 +612,17 @@
     if (diverged.length && !replaceOk) {
       $("ghRRepRow").hidden = false;
       S.diverged = diverged; paintReplace();
-      throw new GhError("conflict", "Not pushed. " + (diverged.length === 1 ? "This file is" : "These files are") + " already on GitHub with different content, and you have not pushed " + (diverged.length === 1 ? "it" : "them") + " from here before: " + diverged.slice(0, 4).join(", ") + (diverged.length > 4 ? " and " + (diverged.length - 4) + " more" : "") + ". Nothing was overwritten. Tick the box to add your version as a new commit (the old one stays in history), then push again.");
+      const shownFiles = diverged.slice(0, 4).join(", ");
+      const files = diverged.length > 4 ? window.t("gh.p_list_more", "{files} and {n} more", { files: shownFiles, n: diverged.length - 4 }) : shownFiles;
+      throw new GhError("conflict", window.t("gh.p_e_diverged", "Not pushed. Already on GitHub with different content, and not pushed from here before: {files}. Nothing was overwritten. Tick the box to add your version as a new commit (the old one stays in history), then push again.", { files }));
     }
     const todo = plan.filter((t) => !t.same), unchanged = plan.length - todo.length;
 
     // 2. create the branch if it is new (never moves an existing branch)
     if (todo.length && isNew) {
-      prog("Creating the branch " + branch + "...");
+      prog(window.t("gh.p_creating_branch", "Creating the branch {branch}...", { branch }));
       const base = await refSha(full, def);
-      if (!base) throw new GhError("notfound", "Could not read the default branch \u201C" + def + "\u201D.");
+      if (!base) throw new GhError("notfound", window.t("gh.p_e_readdef", "Could not read the default branch “{branch}”.", { branch: def }));
       await gh("POST", "/repos/" + full + "/git/refs", { ref: "refs/heads/" + branch, sha: base }, { need: "repo" });
     }
 
@@ -629,7 +631,7 @@
     let lastCommit = "";
     for (let k = 0; k < todo.length; k++) {
       const t = todo[k];
-      prog("Pushing " + (k + 1) + " of " + todo.length + ": " + t.path);
+      prog(window.t("gh.p_pushing", "Pushing {i} of {n}: {path}", { i: k + 1, n: todo.length, path: t.path }));
       try {
         const body = { message: msg, content: b64(t.code), branch }; if (t.sha) body.sha = t.sha;
         const r = await gh("PUT", "/repos/" + full + "/contents/" + encPath(t.path), body, { need: "repo" });
@@ -639,9 +641,14 @@
       } catch (e) {
         if (e instanceof GhError && (e.kind === "conflict" || (e.kind === "invalid" && /sha/i.test(e.raw)))) {
           setLink({ shas });
-          throw new GhError("conflict", "Conflict on \u201C" + t.path + "\u201D: it changed on GitHub while pushing (someone else committed, or the branch moved). Nothing was overwritten and nothing was forced. " + (done.length ? done.length + " earlier file" + (done.length === 1 ? " was" : "s were") + " already pushed. " : "") + "Push again to compare with the new version.");
+          const earlier = done.length ? " " + window.t("gh.p_e_earlier", "Files already pushed before this: {n}.", { n: done.length }) : "";
+          throw new GhError("conflict", window.t("gh.p_e_conflict", "Conflict on “{path}”: it changed on GitHub while pushing (someone else committed, or the branch moved). Nothing was overwritten and nothing was forced. Push again to compare with the new version.", { path: t.path }) + earlier);
         }
-        if (e instanceof GhError && done.length) { setLink({ shas }); throw new GhError(e.kind, e.message + " " + done.length + " of " + todo.length + " files were pushed before this (" + done.slice(0, 3).join(", ") + (done.length > 3 ? "..." : "") + ").", e.raw); }
+        if (e instanceof GhError && done.length) {
+          setLink({ shas });
+          const files = done.slice(0, 3).join(", ") + (done.length > 3 ? "..." : "");
+          throw new GhError(e.kind, e.message + " " + window.t("gh.p_e_partial", "Files pushed before this: {n} of {total} ({files}).", { n: done.length, total: todo.length, files }), e.raw);
+        }
         throw e;
       }
     }
@@ -653,20 +660,24 @@
     // 4. optional pull request
     let prUrl = "", prNote = "";
     if ($("ghRPr").checked && branch !== def) {
-      prog("Creating the pull request...");
+      prog(window.t("gh.p_creating_pr", "Creating the pull request..."));
       try { prUrl = await makePr(full, branch, def, msg.split("\n")[0].slice(0, 120)); }
-      catch (e) { prNote = "The files are pushed, but the pull request was not created: " + explain(e); }
+      catch (e) { prNote = window.t("gh.p_pr_failed", "The files are pushed, but the pull request was not created: {error}", { error: explain(e) }); }
     }
-    const parts = [(todo.length ? "Pushed " + todo.length + " file" + (todo.length === 1 ? "" : "s") + " to " + full + " on " + branch + (isNew ? " (new branch)" : "") + "." : "Nothing to push: GitHub already has " + (plan.length === 1 ? "this file" : "these files") + ".") + (todo.length && unchanged ? " " + unchanged + " unchanged file" + (unchanged === 1 ? " was" : "s were") + " skipped." : "")];
-    const cu = httpsUrl(lastCommit, "github.com"); if (cu) parts.push({ href: cu, text: "Open the last commit" });
-    const pu = httpsUrl(prUrl, "github.com"); if (pu) parts.push({ href: pu, text: "Open the pull request" });
+    const where = { repo: full, branch, n: todo.length };
+    const said = !todo.length ? window.t("gh.p_nothing", "Nothing to push: GitHub is already up to date.")
+      : isNew ? window.t("gh.p_done_new", "Pushed to {repo} on the new branch {branch}. Files: {n}.", where)
+      : window.t("gh.p_done", "Pushed to {repo} on {branch}. Files: {n}.", where);
+    const parts = [said + (todo.length && unchanged ? " " + window.t("gh.p_unchanged", "Unchanged files skipped: {n}.", { n: unchanged }) : "")];
+    const cu = httpsUrl(lastCommit, "github.com"); if (cu) parts.push({ href: cu, text: window.t("gh.p_open_commit", "Open the last commit") });
+    const pu = httpsUrl(prUrl, "github.com"); if (pu) parts.push({ href: pu, text: window.t("gh.p_open_pr", "Open the pull request") });
     showOk(parts);
     if (prNote) { showErr(prNote); }
     paintRepoHints();
   }
   async function makePr(full, head, base, title) {
     try {
-      const r = await gh("POST", "/repos/" + full + "/pulls", { title: title || "Update from Cronoff", head, base, body: "Opened from Cronoff." }, { need: "repo" });
+      const r = await gh("POST", "/repos/" + full + "/pulls", { title: title || window.t("gh.p_pr_title", "Update from Cronoff"), head, base, body: window.t("gh.p_pr_body", "Opened from Cronoff.") }, { need: "repo" });
       return r.json && r.json.html_url || "";
     } catch (e) {
       if (e instanceof GhError && e.kind === "invalid") {
@@ -675,7 +686,7 @@
           const l = await gh("GET", "/repos/" + full + "/pulls?state=open&head=" + encodeURIComponent(owner + ":" + head), undefined, { need: "repo" });
           if (Array.isArray(l.json) && l.json[0]) return l.json[0].html_url || "";
         }
-        if (/no commits between/i.test(e.raw)) throw new GhError("invalid", "this branch has nothing that " + base + " does not already have.");
+        if (/no commits between/i.test(e.raw)) throw new GhError("invalid", window.t("gh.p_pr_nothing", "This branch has nothing that {branch} does not already have.", { branch: base }));
       }
       throw e;
     }
