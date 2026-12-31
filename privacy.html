@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy and my data - Cronoff</title>
+<link rel="canonical" href="https://cronoff.vercel.app/privacy.html">
+<style>
+  :root { color-scheme: light dark; --bg: #fff; --fg: #1b1f24; --accent: #0b6e7e; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #14171c; --fg: #e3e8ef; --accent: #19b5c8; } }
+  body { margin: 0 auto; max-width: 720px; padding: 24px; line-height: 1.55; font-family: system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+  a { color: var(--accent); }
+  button { font: inherit; padding: 10px 18px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+<h1>Privacy and my data</h1>
+<p><a href="/">Back to Cronoff</a></p>
+
+<h2>Download my data</h2>
+<p>This saves what Cronoff keeps in this browser (tabs, input, tests, settings, progress, saved versions) to one JSON file. It is made on your device and sent nowhere. The file can contain your code, so share it with care.</p>
+<p>Left out on purpose: the GitHub token, the code server access code, live session keys and settings, downloaded language files, and the files of a folder you opened (they are already on your disk).</p>
+<p><button id="export" type="button">Download my data</button> <span id="state" role="status"></span></p>
+
+<h2>What stays in your browser</h2>
+<p>Your code and settings are saved in this browser. No account is needed. Clearing the site data in your browser deletes them.</p>
+
+<h2>What leaves your browser</h2>
+<ul>
+  <li><b>Account (optional):</b> if you sign in, your tabs and their versions are stored in the site's database. A password is stored only as a salted hash. Google sign-in gives us your name and Google id, not your email. There is no self-service account deletion yet: ask on the project page below.</li>
+  <li><b>Server languages (Java, C#, Go, Rust, Kotlin):</b> your code and input are sent to the code server to run.</li>
+  <li><b>GitHub (optional):</b> gists and repository pushes go to GitHub. The token is kept in this browser.</li>
+  <li><b>Live sessions (optional):</b> code and your chosen name go to the people in the session, using public relay servers to connect.</li>
+  <li><b>Downloads:</b> language runtimes and packages may come from jsDelivr, esm.sh and PyPI, which see your IP address. Code you run can also contact other sites.</li>
+  <li><b>Hosting:</b> Vercel serves the site and keeps standard request logs.</li>
+</ul>
+
+<h2>Error reports (Sentry, EU region)</h2>
+<p>When the editor crashes, a report goes to Sentry: the error message and stack trace, browser and device type, and the page address without its query or # part. An error message can sometimes quote a piece of your code.</p>
+<p>We turn off performance tracing, session replay, console and click history and default personal data, and send at most 10 reports per page load. Sentry receives your IP address with the request.</p>
+
+<h2>Contact</h2>
+<p><a href="https://github.com/yehon106/cronoff/issues">github.com/yehon106/cronoff</a> (public: do not post private information).</p>
+</main>
+<script src="/privacy.js"></script>
+</body>
+</html>

@@ -128,6 +128,7 @@
  "ui.code_server_address": "Dirección del servidor de código",
  "ui.this_site": "(este sitio)",
  "ui.about": "Acerca de Cronoff",
+ "ui.privacy": "Privacidad y mis datos",
  "ui.hide_the_files_sidebar": "Ocultar la barra lateral de archivos",
  "ui.allow_access": "Permitir acceso",
  "ui.forget_folder": "Olvidar carpeta",

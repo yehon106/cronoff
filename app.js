@@ -1959,7 +1959,7 @@
       const u = new URL(String(url), location.href);
       if (u.protocol === "data:" || u.protocol === "blob:") return true;
       if (u.origin === location.origin) return /^\/vendor\//.test(u.pathname) && !/%(2e|2f|5c)/i.test(u.pathname);
-      return u.protocol === "https:" && !u.username && !u.password && !/^\[|^[\d.]+$|^[^.]+\.?$|\.(localhost|local|internal|lan|home|intranet|home\.arpa)\.?$/i.test(u.hostname);
+      return u.protocol === "https:" && !u.username && !u.password && !/^\[|^[\d.]+$|^[^.]+\.?$|\.(localhost|local|localdomain|internal|lan|home|intranet|home\.arpa)\.?$|(^|\.)(nip\.io|sslip\.io|xip\.io|traefik\.me|localtest\.me|lvh\.me|vcap\.me|lacolhost\.com|localhost\.direct|local\.gd)\.?$/i.test(u.hostname);
     } catch { return false; }
   }
   function onMsg(key, ev, slot) {
@@ -2315,6 +2315,14 @@
     });
     return { html, n };
   }
+  // Shared pages run one frame deeper. The outer frame's "frame-src 'none'" stops the page from navigating itself
+  // (location, links, forms, meta refresh) to another address. The outer frame only passes messages up.
+  function shieldPreview(doc, csp) {
+    return '<!doctype html>' + csp + '<style>html,body{margin:0;height:100%}iframe{display:block;border:0;width:100%;height:100%}</style>' +
+      '<iframe sandbox="allow-scripts allow-forms"></iframe><script>var f=document.querySelector("iframe");' +
+      'addEventListener("message",function(e){if(e.source===f.contentWindow)parent.postMessage(e.data,"*")});' +
+      'f.srcdoc=' + JSON.stringify(doc).replace(/</g, "\\u003c") + ';<\/script>';
+  }
   function runPreview(id) {
     const f = files.find((x) => x.id === id);
     const code = codeOfTab(f);
@@ -2326,8 +2334,9 @@
     if (f.un) safeNote(id);
     fr.title = window.t("run.preview_of", "Preview of {name}", { name: f.name });
     // Shared pages: the same egress rule as far as a CSP can say it (https only).
-    const csp = f.un ? '<meta http-equiv="Content-Security-Policy" content="default-src https: data: blob: \'unsafe-inline\' \'unsafe-eval\'; connect-src https: wss: data: blob:; form-action https:">' : "";
-    fr.srcdoc = t.html.slice(0, cut) + csp + PV_HOOK + t.html.slice(cut);
+    const csp = f.un ? '<meta http-equiv="Content-Security-Policy" content="default-src https: data: blob: \'unsafe-inline\' \'unsafe-eval\'; connect-src https: wss: data: blob:; frame-src \'none\'; object-src \'none\'; form-action https:">' : "";
+    const doc = t.html.slice(0, cut) + PV_HOOK + t.html.slice(cut);
+    fr.srcdoc = f.un ? shieldPreview(doc, csp) : doc;
     fr.dataset.inlined = String(t.n);
     if (previews[id]) previews[id].remove();
     previews[id] = fr;

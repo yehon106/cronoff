@@ -25,7 +25,7 @@ add("id", "w-safe", String.raw`
   const RUNTIME = /^\/(vendor\/|(ts|jscpp|scheme|prolog)\.js$)/, DOTS = /%(2e|2f|5c)/i;
   // One egress rule for shared code (the same as egressOk in app.js): https or wss to a public host NAME only. No IP numbers,
   // no one-word or local names. A name that is re-pointed at your network (DNS rebinding) fails there: no valid certificate.
-  const PRIVATE = /^\[|^[\d.]+$|^[^.]+\.?$|\.(localhost|local|internal|lan|home|intranet|home\.arpa)\.?$/i;
+  const PRIVATE = /^\[|^[\d.]+$|^[^.]+\.?$|\.(localhost|local|localdomain|internal|lan|home|intranet|home\.arpa)\.?$|(^|\.)(nip\.io|sslip\.io|xip\.io|traefik\.me|localtest\.me|lvh\.me|vcap\.me|lacolhost\.com|localhost\.direct|local\.gd)\.?$/i;
   const uUser = part("username"), uPass = part("password");
   const check = (s) => {
     const u = new Url(s, ORIGIN + "/"), proto = apply(uProto, u, []), href = apply(uHref, u, []);
