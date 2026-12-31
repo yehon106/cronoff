@@ -1033,5 +1033,21 @@
  "gh.g_bin": "{name} bir metin dosyası değil",
  "gh.g_e_none": "Dosyaların hiçbiri açılamadı.",
  "gh.g_nofit": "{max} sekmeye sığmayan diğer dosyalar: {n}",
- "gh.g_opened": "Gist’ten açılan dosya sayısı: {n}."
+ "gh.g_opened": "Gist’ten açılan dosya sayısı: {n}.",
+ "gh.r_repo": "Depo (sahip/ad)",
+ "gh.r_repo_ph": "kullaniciadiniz/deponuz",
+ "gh.r_branch": "Dal",
+ "gh.r_dir": "Depodaki klasör (isteğe bağlı)",
+ "gh.r_dir_ph": "örneğin src/examples",
+ "gh.r_msg": "Commit mesajı",
+ "gh.r_msg_one": "{name} dosyasını Cronoff’tan güncelle",
+ "gh.r_msg_all": "Dosyaları Cronoff’tan güncelle",
+ "gh.r_pr": "Varsayılan dala pull request oluştur (varsayılandan farklı bir dal gerekir)",
+ "gh.r_rep": "GitHub’da değişen dosyaları değiştir",
+ "gh.r_rep_list": "GitHub’da değiştir: {files}",
+ "gh.r_rep_more": "GitHub’da değiştir: {files} ve {n} tane daha",
+ "gh.r_files_hint": "Her dosya ayrı bir commit olur (GitHub dosya API’si). Asla zorla gönderme yapılmaz.",
+ "gh.r_def": "Bu varsayılan dal.",
+ "gh.r_new": "Yeni dal: {branch} dalından oluşturulacak.",
+ "gh.r_notdef": "Varsayılan dal değil ({branch})."
 }

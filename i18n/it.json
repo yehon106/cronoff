@@ -1033,5 +1033,21 @@
  "gh.g_bin": "{name} non è un file di testo",
  "gh.g_e_none": "Impossibile aprire i file.",
  "gh.g_nofit": "File che non entrano nelle {max} schede: {n}",
- "gh.g_opened": "File aperti dal gist: {n}."
+ "gh.g_opened": "File aperti dal gist: {n}.",
+ "gh.r_repo": "Repository (proprietario/nome)",
+ "gh.r_repo_ph": "tuonome/tuo-repo",
+ "gh.r_branch": "Branch",
+ "gh.r_dir": "Cartella nel repository (facoltativa)",
+ "gh.r_dir_ph": "per esempio src/examples",
+ "gh.r_msg": "Messaggio di commit",
+ "gh.r_msg_one": "Aggiorna {name} da Cronoff",
+ "gh.r_msg_all": "Aggiorna file da Cronoff",
+ "gh.r_pr": "Crea una pull request verso il branch predefinito (serve un branch diverso da quello predefinito)",
+ "gh.r_rep": "Sostituisci i file cambiati su GitHub",
+ "gh.r_rep_list": "Sostituisci su GitHub: {files}",
+ "gh.r_rep_more": "Sostituisci su GitHub: {files} e altri {n}",
+ "gh.r_files_hint": "Ogni file diventa un commit a sé (API dei file di GitHub). Non viene mai fatto un force-push.",
+ "gh.r_def": "Questo è il branch predefinito.",
+ "gh.r_new": "Nuovo branch: verrà creato da {branch}.",
+ "gh.r_notdef": "Non è il branch predefinito ({branch})."
 }

@@ -1033,5 +1033,21 @@
  "gh.g_bin": "{name} no es un archivo de texto",
  "gh.g_e_none": "No se pudo abrir ningún archivo.",
  "gh.g_nofit": "Archivos que no cupieron en las {max} pestañas: {n}",
- "gh.g_opened": "Archivos abiertos desde el gist: {n}."
+ "gh.g_opened": "Archivos abiertos desde el gist: {n}.",
+ "gh.r_repo": "Repositorio (propietario/nombre)",
+ "gh.r_repo_ph": "tunombre/tu-repo",
+ "gh.r_branch": "Rama",
+ "gh.r_dir": "Carpeta del repositorio (opcional)",
+ "gh.r_dir_ph": "por ejemplo src/examples",
+ "gh.r_msg": "Mensaje del commit",
+ "gh.r_msg_one": "Actualizar {name} desde Cronoff",
+ "gh.r_msg_all": "Actualizar archivos desde Cronoff",
+ "gh.r_pr": "Crear un pull request hacia la rama predeterminada (requiere una rama distinta de la predeterminada)",
+ "gh.r_rep": "Reemplazar los archivos que cambiaron en GitHub",
+ "gh.r_rep_list": "Reemplazar en GitHub: {files}",
+ "gh.r_rep_more": "Reemplazar en GitHub: {files} y {n} más",
+ "gh.r_files_hint": "Cada archivo se guarda en su propio commit (API de archivos de GitHub). Nunca se fuerza un push.",
+ "gh.r_def": "Esta es la rama predeterminada.",
+ "gh.r_new": "Rama nueva: se creará a partir de {branch}.",
+ "gh.r_notdef": "No es la rama predeterminada ({branch})."
 }

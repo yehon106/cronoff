@@ -189,7 +189,7 @@
   function okSeg(x) { return !!x && x !== "." && x !== ".." && x.toLowerCase() !== ".git" && !/[\x00-\x1f]/.test(x) && x.length <= 120; }
 
   /* ---------- the dialog (built the first time it is needed) ---------- */
-  const S = { view: "", scope: "one", gistMode: "update", pub: false, repoScope: "one", busy: false, pending: "", repos: null, info: {}, seq: 0 };
+  const S = { view: "", scope: "one", gistMode: "update", pub: false, repoScope: "one", busy: false, pending: "", repos: null, info: {}, diverged: [], seq: 0 };
   let dlg = null;
   const STYLE = [
     "#ghDlg{max-width:min(94vw,440px);max-height:92vh;max-height:92dvh;overflow:auto}",
@@ -234,15 +234,15 @@
     '  <div class="row"><button id="ghGGo" type="button" class="primary">Push to Gist</button></div>',
     '</div>',
     '<div class="ghView" data-view="repo">',
-    '  <label class="ghLbl" for="ghRRepo">Repository (owner/name)</label><input id="ghRRepo" type="text" list="ghRepoList" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourname/your-repo"><datalist id="ghRepoList"></datalist>',
-    '  <label class="ghLbl" for="ghRBranch">Branch</label><input id="ghRBranch" type="text" list="ghBranchList" autocomplete="off" autocapitalize="off" spellcheck="false"><datalist id="ghBranchList"></datalist>',
+    '  <label class="ghLbl" for="ghRRepo" data-i18n="gh.r_repo">Repository (owner/name)</label><input id="ghRRepo" type="text" list="ghRepoList" autocomplete="off" autocapitalize="off" spellcheck="false"><datalist id="ghRepoList"></datalist>',
+    '  <label class="ghLbl" for="ghRBranch" data-i18n="gh.r_branch">Branch</label><input id="ghRBranch" type="text" list="ghBranchList" autocomplete="off" autocapitalize="off" spellcheck="false"><datalist id="ghBranchList"></datalist>',
     '  <p class="ghHint" id="ghRBranchHint"></p>',
-    '  <label class="ghLbl" for="ghRDir">Folder in the repository (optional)</label><input id="ghRDir" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="for example src/examples">',
+    '  <label class="ghLbl" for="ghRDir" data-i18n="gh.r_dir">Folder in the repository (optional)</label><input id="ghRDir" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">',
     '  <div id="ghRScopeRow"><label class="ghLbl" id="ghRScopeLbl" data-i18n="gh.what">What to push</label><div class="row seg" role="group" aria-labelledby="ghRScopeLbl"><button id="ghROne" type="button" aria-pressed="true" data-i18n="gh.one">This tab</button><button id="ghRAll" type="button" aria-pressed="false" data-i18n="gh.all">All tabs</button></div></div>',
-    '  <label class="ghLbl" for="ghRMsg">Commit message</label><input id="ghRMsg" type="text" maxlength="300" autocomplete="off" spellcheck="true">',
-    '  <label class="ghChk" id="ghRPrRow"><input id="ghRPr" type="checkbox" disabled><span>Create a pull request into the default branch (needs a branch other than the default)</span></label>',
+    '  <label class="ghLbl" for="ghRMsg" data-i18n="gh.r_msg">Commit message</label><input id="ghRMsg" type="text" maxlength="300" autocomplete="off" spellcheck="true">',
+    '  <label class="ghChk" id="ghRPrRow"><input id="ghRPr" type="checkbox" disabled><span data-i18n="gh.r_pr">Create a pull request into the default branch (needs a branch other than the default)</span></label>',
     '  <label class="ghChk" id="ghRRepRow" hidden><input id="ghRRep" type="checkbox"><span id="ghRRepTxt">Replace the files that changed on GitHub</span></label>',
-    '  <p class="ghHint">Each file becomes its own commit (GitHub\u2019s file API). Nothing is ever force-pushed.</p>',
+    '  <p class="ghHint" data-i18n="gh.r_files_hint">Each file becomes its own commit (GitHub’s file API). Nothing is ever force-pushed.</p>',
     '  <div class="row"><button id="ghRGo" type="button" class="primary" data-i18n="gh.t_repo">Push to repository</button></div>',
     '</div>',
     '<div class="ghView" data-view="load">',
@@ -491,7 +491,7 @@
     S.repoScope = n > 1 ? S.repoScope : "one";
     $("ghRScopeRow").hidden = n < 2;
     $("ghRRepo").value = lk.full || ""; $("ghRBranch").value = lk.branch || ""; $("ghRDir").value = lk.dir || "";
-    $("ghRMsg").value = ""; $("ghRPr").checked = false; $("ghRRep").checked = false; $("ghRRepRow").hidden = true;
+    $("ghRMsg").value = ""; $("ghRPr").checked = false; $("ghRRep").checked = false; $("ghRRepRow").hidden = true; S.diverged = [];
     $("ghRepoList").textContent = ""; $("ghBranchList").textContent = "";
     paintRepoHints(); refreshRepos();
     if (lk.full) refreshBranches();
@@ -532,20 +532,29 @@
     if (!$("ghRBranch").value.trim()) $("ghRBranch").value = i.def;
     paintRepoHints();
   }
+  function paintReplace() {                        // names the files GitHub holds with other content
+    const d = S.diverged, files = d.slice(0, 4).join(", ");
+    $("ghRRepTxt").textContent = !d.length ? window.t("gh.r_rep", "Replace the files that changed on GitHub")
+      : d.length > 4 ? window.t("gh.r_rep_more", "Replace on GitHub: {files} and {n} more", { files, n: d.length - 4 })
+      : window.t("gh.r_rep_list", "Replace on GitHub: {files}", { files });
+  }
   function paintRepoHints(problem) {
     if (!dlg || !$("ghRGo")) return;
     const full = parseRepo($("ghRRepo").value), i = full ? S.info[full] : null, b = $("ghRBranch").value.trim();
     let hint = problem || "";
     let pr = false;
     if (!hint && i && i.def && b) {
-      if (b === i.def) hint = "This is the default branch.";
-      else { pr = true; hint = i.branches && !i.branches.includes(b) && !i.more ? "New branch: it will be created from " + i.def + "." : "Not the default branch (" + i.def + ")."; }
+      if (b === i.def) hint = window.t("gh.r_def", "This is the default branch.");
+      else { pr = true; hint = i.branches && !i.branches.includes(b) && !i.more ? window.t("gh.r_new", "New branch: it will be created from {branch}.", { branch: i.def }) : window.t("gh.r_notdef", "Not the default branch ({branch}).", { branch: i.def }); }
     }
     $("ghRBranchHint").textContent = hint;
     $("ghRPr").disabled = !pr;                       // the row stays put: a row that appears or vanishes moves the Push button while it is being tapped
     if (!pr) $("ghRPr").checked = false;
     press("ghROne", S.repoScope === "one"); press("ghRAll", S.repoScope === "all");
-    $("ghRMsg").placeholder = S.repoScope === "one" ? "Update " + (H.tabs("one")[0] || { name: "file" }).name + " from Cronoff" : "Update files from Cronoff";
+    $("ghRMsg").placeholder = S.repoScope === "one" ? window.t("gh.r_msg_one", "Update {name} from Cronoff", { name: (H.tabs("one")[0] || { name: "file" }).name }) : window.t("gh.r_msg_all", "Update files from Cronoff");
+    $("ghRRepo").placeholder = window.t("gh.r_repo_ph", "yourname/your-repo");
+    $("ghRDir").placeholder = window.t("gh.r_dir_ph", "for example src/examples");
+    paintReplace();
   }
   function targetPaths(tabs, dir) {
     const out = [], seen = new Set();
@@ -602,7 +611,7 @@
     const replaceOk = $("ghRRep").checked;
     if (diverged.length && !replaceOk) {
       $("ghRRepRow").hidden = false;
-      $("ghRRepTxt").textContent = "Replace on GitHub: " + diverged.slice(0, 4).join(", ") + (diverged.length > 4 ? " and " + (diverged.length - 4) + " more" : "");
+      S.diverged = diverged; paintReplace();
       throw new GhError("conflict", "Not pushed. " + (diverged.length === 1 ? "This file is" : "These files are") + " already on GitHub with different content, and you have not pushed " + (diverged.length === 1 ? "it" : "them") + " from here before: " + diverged.slice(0, 4).join(", ") + (diverged.length > 4 ? " and " + (diverged.length - 4) + " more" : "") + ". Nothing was overwritten. Tick the box to add your version as a new commit (the old one stays in history), then push again.");
     }
     const todo = plan.filter((t) => !t.same), unchanged = plan.length - todo.length;
@@ -713,7 +722,7 @@
     const c = $("ghConnect"), d = $("ghDisconnect");
     if (c) c.textContent = auth ? window.t("gh.account", "GitHub account") : window.t("ui.connect_github", "Connect GitHub");
     if (d) d.hidden = !auth;
-    if (dlg && dlg.open) { if (S.view === "connect") paintConnect(); else if (S.view === "gist") paintGist(); if (TITLES[S.view]) $("ghTitle").textContent = TITLES[S.view](); }
+    if (dlg && dlg.open) { if (S.view === "connect") paintConnect(); else if (S.view === "gist") paintGist(); else if (S.view === "repo") paintRepoHints(); if (TITLES[S.view]) $("ghTitle").textContent = TITLES[S.view](); }
   }
   function bindSettings() {
     const on = (id, fn) => { const el = $(id); if (el) el.addEventListener("click", fn); };

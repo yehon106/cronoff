@@ -107,4 +107,11 @@ for (const f of fs.readdirSync("i18n").filter((f) => /^[a-z]{2}\.json$/.test(f) 
   const d = JSON.parse(fs.readFileSync("i18n/" + f, "utf8"));
   for (const k of k3b) assert.ok(d[k], f + " is missing " + k);
 }
+// B13c-3c: repository dialog labels, placeholders and hints are translated in every language
+const k3c = "repo repo_ph branch dir dir_ph msg msg_one msg_all pr rep rep_list rep_more files_hint def new notdef".split(" ").map((k) => "gh.r_" + k);
+for (const k of k3c) assert.ok(ghSrc.includes(`window.t("${k}"`) || ghSrc.includes(`data-i18n="${k}"`), "Repo text: " + k);
+for (const f of fs.readdirSync("i18n").filter((f) => /^[a-z]{2}\.json$/.test(f) && f !== "en.json")) {
+  const d = JSON.parse(fs.readFileSync("i18n/" + f, "utf8"));
+  for (const k of k3c) assert.ok(d[k], f + " is missing " + k);
+}
 console.log("ok audit-b13");

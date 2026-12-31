@@ -1033,5 +1033,21 @@
  "gh.g_bin": "{name} bukan file teks",
  "gh.g_e_none": "Tidak ada file yang dapat dibuka.",
  "gh.g_nofit": "File lain yang tidak muat di {max} tab: {n}",
- "gh.g_opened": "File yang dibuka dari gist: {n}."
+ "gh.g_opened": "File yang dibuka dari gist: {n}.",
+ "gh.r_repo": "Repositori (pemilik/nama)",
+ "gh.r_repo_ph": "namaanda/repo-anda",
+ "gh.r_branch": "Branch",
+ "gh.r_dir": "Folder di repositori (opsional)",
+ "gh.r_dir_ph": "misalnya src/examples",
+ "gh.r_msg": "Pesan commit",
+ "gh.r_msg_one": "Perbarui {name} dari Cronoff",
+ "gh.r_msg_all": "Perbarui file dari Cronoff",
+ "gh.r_pr": "Buat pull request ke branch utama (perlu branch selain branch utama)",
+ "gh.r_rep": "Ganti file yang berubah di GitHub",
+ "gh.r_rep_list": "Ganti di GitHub: {files}",
+ "gh.r_rep_more": "Ganti di GitHub: {files} dan {n} lainnya",
+ "gh.r_files_hint": "Setiap file menjadi commit tersendiri (API file GitHub). Tidak pernah ada force-push.",
+ "gh.r_def": "Ini branch utama.",
+ "gh.r_new": "Branch baru: akan dibuat dari {branch}.",
+ "gh.r_notdef": "Bukan branch utama ({branch})."
 }

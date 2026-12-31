@@ -1033,5 +1033,21 @@
  "gh.g_bin": "{name} não é um arquivo de texto",
  "gh.g_e_none": "Nenhum arquivo pôde ser aberto.",
  "gh.g_nofit": "Arquivos que não couberam nas {max} abas: {n}",
- "gh.g_opened": "Arquivos abertos do gist: {n}."
+ "gh.g_opened": "Arquivos abertos do gist: {n}.",
+ "gh.r_repo": "Repositório (dono/nome)",
+ "gh.r_repo_ph": "seunome/seu-repo",
+ "gh.r_branch": "Branch",
+ "gh.r_dir": "Pasta no repositório (opcional)",
+ "gh.r_dir_ph": "por exemplo src/examples",
+ "gh.r_msg": "Mensagem do commit",
+ "gh.r_msg_one": "Atualizar {name} pelo Cronoff",
+ "gh.r_msg_all": "Atualizar arquivos pelo Cronoff",
+ "gh.r_pr": "Criar um pull request para o branch padrão (precisa de um branch diferente do padrão)",
+ "gh.r_rep": "Substituir os arquivos que mudaram no GitHub",
+ "gh.r_rep_list": "Substituir no GitHub: {files}",
+ "gh.r_rep_more": "Substituir no GitHub: {files} e mais {n}",
+ "gh.r_files_hint": "Cada arquivo vira um commit próprio (API de arquivos do GitHub). Nunca há push forçado.",
+ "gh.r_def": "Este é o branch padrão.",
+ "gh.r_new": "Novo branch: será criado a partir de {branch}.",
+ "gh.r_notdef": "Não é o branch padrão ({branch})."
 }

@@ -1033,5 +1033,21 @@
  "gh.g_bin": "{name} אינו קובץ טקסט",
  "gh.g_e_none": "לא ניתן היה לפתוח אף קובץ.",
  "gh.g_nofit": "קבצים נוספים שלא נכנסו ל-{max} הלשוניות: {n}",
- "gh.g_opened": "קבצים שנפתחו מה-Gist: {n}."
+ "gh.g_opened": "קבצים שנפתחו מה-Gist: {n}.",
+ "gh.r_repo": "מאגר (בעלים/שם)",
+ "gh.r_repo_ph": "השם-שלכם/המאגר-שלכם",
+ "gh.r_branch": "ענף",
+ "gh.r_dir": "תיקייה במאגר (לא חובה)",
+ "gh.r_dir_ph": "לדוגמה src/examples",
+ "gh.r_msg": "הודעת commit",
+ "gh.r_msg_one": "עדכון {name} מ-Cronoff",
+ "gh.r_msg_all": "עדכון קבצים מ-Cronoff",
+ "gh.r_pr": "יצירת pull request לענף ברירת המחדל (נדרש ענף שאינו ברירת המחדל)",
+ "gh.r_rep": "החלפת הקבצים שהשתנו ב-GitHub",
+ "gh.r_rep_list": "החלפה ב-GitHub: ‏{files}",
+ "gh.r_rep_more": "החלפה ב-GitHub: ‏{files} ועוד {n}",
+ "gh.r_files_hint": "כל קובץ נשמר ב-commit נפרד (ממשק הקבצים של GitHub). אף פעם לא מתבצעת דחיפה בכוח.",
+ "gh.r_def": "זה ענף ברירת המחדל.",
+ "gh.r_new": "ענף חדש: ייווצר מתוך {branch}.",
+ "gh.r_notdef": "זה לא ענף ברירת המחדל ({branch})."
 }

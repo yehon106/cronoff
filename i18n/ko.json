@@ -1033,5 +1033,21 @@
  "gh.g_bin": "{name}: 텍스트 파일이 아닙니다",
  "gh.g_e_none": "열 수 있는 파일이 없습니다.",
  "gh.g_nofit": "{max}개 탭에 들어가지 못한 파일: {n}",
- "gh.g_opened": "gist에서 연 파일 수: {n}."
+ "gh.g_opened": "gist에서 연 파일 수: {n}.",
+ "gh.r_repo": "저장소(소유자/이름)",
+ "gh.r_repo_ph": "사용자명/저장소명",
+ "gh.r_branch": "브랜치",
+ "gh.r_dir": "저장소 안의 폴더(선택)",
+ "gh.r_dir_ph": "예: src/examples",
+ "gh.r_msg": "커밋 메시지",
+ "gh.r_msg_one": "Cronoff에서 {name} 업데이트",
+ "gh.r_msg_all": "Cronoff에서 파일 업데이트",
+ "gh.r_pr": "기본 브랜치로 풀 리퀘스트 만들기(기본이 아닌 브랜치 필요)",
+ "gh.r_rep": "GitHub에서 변경된 파일 바꾸기",
+ "gh.r_rep_list": "GitHub에서 바꾸기: {files}",
+ "gh.r_rep_more": "GitHub에서 바꾸기: {files} 외 {n}개",
+ "gh.r_files_hint": "파일마다 별도의 커밋이 됩니다(GitHub 파일 API). 강제 푸시는 하지 않습니다.",
+ "gh.r_def": "기본 브랜치입니다.",
+ "gh.r_new": "새 브랜치: {branch}에서 만들어집니다.",
+ "gh.r_notdef": "기본 브랜치가 아닙니다({branch})."
 }

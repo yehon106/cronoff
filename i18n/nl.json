@@ -1033,5 +1033,21 @@
  "gh.g_bin": "{name} is geen tekstbestand",
  "gh.g_e_none": "Geen van de bestanden kon worden geopend.",
  "gh.g_nofit": "Bestanden die niet in de {max} tabbladen pasten: {n}",
- "gh.g_opened": "Bestanden geopend uit de gist: {n}."
+ "gh.g_opened": "Bestanden geopend uit de gist: {n}.",
+ "gh.r_repo": "Repository (eigenaar/naam)",
+ "gh.r_repo_ph": "jouwnaam/jouw-repo",
+ "gh.r_branch": "Branch",
+ "gh.r_dir": "Map in de repository (optioneel)",
+ "gh.r_dir_ph": "bijvoorbeeld src/examples",
+ "gh.r_msg": "Commitbericht",
+ "gh.r_msg_one": "{name} bijwerken vanuit Cronoff",
+ "gh.r_msg_all": "Bestanden bijwerken vanuit Cronoff",
+ "gh.r_pr": "Een pull request naar de standaardbranch maken (vereist een andere branch dan de standaard)",
+ "gh.r_rep": "De op GitHub gewijzigde bestanden vervangen",
+ "gh.r_rep_list": "Op GitHub vervangen: {files}",
+ "gh.r_rep_more": "Op GitHub vervangen: {files} en nog {n}",
+ "gh.r_files_hint": "Elk bestand wordt een eigen commit (bestands-API van GitHub). Er wordt nooit geforceerd gepusht.",
+ "gh.r_def": "Dit is de standaardbranch.",
+ "gh.r_new": "Nieuwe branch: wordt gemaakt vanaf {branch}.",
+ "gh.r_notdef": "Niet de standaardbranch ({branch})."
 }
