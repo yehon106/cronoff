@@ -4,6 +4,29 @@
 <script src="https://js-de.sentry-cdn.com/687ee38e9c1d2a79d70b34af9f91de45.min.js" crossorigin="anonymous"></script>
 <!-- Sentry DSN: https://687ee38e9c1d2a79d70b34af9f91de45@o4512646584598528.ingest.de.sentry.io/4512646607536208 -->
 <meta charset="UTF-8">
+<script>
+/* Sentry privacy and quota (docs: privacy.html). The loader calls this once its SDK is in. */
+window.sentryOnLoad = function () {
+  var sent = 0, cut = function (u) { return typeof u === "string" ? u.replace(/[?#].*$/, "") : u; };
+  Sentry.init({
+    sendDefaultPii: false, tracesSampleRate: 0, replaysSessionSampleRate: 0, replaysOnErrorSampleRate: 0,
+    beforeBreadcrumb: function (b) {
+      if (b.category === "console" || String(b.category).indexOf("ui.") === 0) return null;
+      if (b.data) ["url", "from", "to"].forEach(function (k) { if (b.data[k]) b.data[k] = cut(b.data[k]); });
+      return b;
+    },
+    beforeSend: function (e) {
+      if (++sent > 10) return null;
+      if (e.request) {
+        e.request.url = cut(e.request.url); delete e.request.query_string;
+        if (e.request.headers && e.request.headers.Referer) e.request.headers.Referer = cut(e.request.headers.Referer);
+      }
+      delete e.user;
+      return e;
+    }
+  });
+};
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Cronoff - Online/Offline Python Runner by yehon106</title>
 <meta name="description" content="Cronoff runs Python, JavaScript, TypeScript, SQL, Lua, Ruby and C/C++ right in your browser. A free online code runner that also works offline. No sign-up needed.">
@@ -38,7 +61,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=80">
+<link rel="stylesheet" href="/style.css?v=81">
 <script>
 /* Cronoff Phase 3: theme, font and contrast are applied here, in <head>, so the page never flashes the wrong colours.
    The palettes are CSS (search "Phase 3" in style.css). The choices are saved with the other editor settings (key pyro-editset2).
@@ -212,6 +235,7 @@
   <label title="Type for, if, def, class... and press Tab to get the whole pattern with places to fill in (Tab moves between them)." data-i18n-title="ui.type_for_if_def_class_and"><input type="checkbox" data-set="snippets"> <span data-i18n="ui.patterns_for_if_def">Patterns (for, if, def...)</span></label>
   <label title="Optional. Leave empty to use this site's own code server. To use the server on your own computer from this page, type its address, for example http://localhost:3000 (see the local server guide)." data-i18n-title="ui.tip_server_url"><span data-i18n="ui.code_server_address">Code server address</span> <input id="serverUrl" type="text" placeholder="(this site)" spellcheck="false" autocapitalize="off" style="width:150px" data-i18n-placeholder="ui.this_site"></label>
   <a href="/about.html" target="_blank" rel="noopener" style="font-size:12px;color:var(--accent)" data-i18n="ui.about">About Cronoff</a>
+  <a href="/privacy.html" target="_blank" rel="noopener" style="font-size:12px;color:var(--accent)" data-i18n="ui.privacy">Privacy and my data</a>
   <a href="https://discord.gg/PJXSjV5kYY" target="_blank" rel="noopener" style="font-size:12px;color:var(--accent)">Discord (English)</a>
   <div style="font-size:11px;opacity:.6">Editor build: codemirror-6</div>
 </div>
@@ -479,7 +503,7 @@
   <div class="row"><button id="pkgClose" type="button" data-i18n="ui.close">Close</button></div>
 </dialog>
 <script>CronoffI18n.start();   /* Phase 5: translate the page above before any program code runs */</script>
-<script src="/runners.js?v=80"></script>
+<script src="/runners.js?v=81"></script>
 
 
 
@@ -499,8 +523,8 @@
 
 
 <script src="/vendor/codemirror/cm.js"></script>
-<script src="/layout.js?v=80"></script>
-<script src="/app.js?v=80"></script>
+<script src="/layout.js?v=81"></script>
+<script src="/app.js?v=81"></script>
 <script src="/github.js" defer></script>
 <script src="/progress.js" defer></script>
 <script src="collab.js" defer></script>
