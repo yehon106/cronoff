@@ -282,6 +282,8 @@
  "panel.files": "Fichiers",
  "panel.aria": "Panneau {name}",
  "panel.show_hint": "Cliquez pour afficher. Faites glisser pour l'ancrer ailleurs.",
+ "panel.move_hint": "Clavier : Alt+Shift+flèches déplacent ce panneau.",
+ "panel.resize": "Redimensionner les panneaux. Les flèches redimensionnent, un double-clic réinitialise.",
  "panel.hide": "Masquer {name}",
  "layout.hint_phone": "Téléphone : choisissez Concentration (éditeur seul) ou Empilé (éditeur en haut, onglets en dessous). L'ancrage libre est pour les grands écrans.",
  "layout.hint_desktop": "Faites glisser le titre d'un panneau sur un autre panneau pour l'ancrer. Faites glisser un séparateur pour redimensionner, double-cliquez pour réinitialiser.",

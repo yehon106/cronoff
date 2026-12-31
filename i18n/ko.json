@@ -282,6 +282,8 @@
  "panel.files": "파일",
  "panel.aria": "{name} 패널",
  "panel.show_hint": "클릭하면 표시됩니다. 끌어서 다른 곳에 도킹하세요.",
+ "panel.move_hint": "키보드: Alt+Shift+화살표 키로 이 패널을 옮깁니다.",
+ "panel.resize": "패널 크기 조절. 화살표 키로 조절하고 두 번 클릭하면 초기화합니다.",
  "panel.hide": "{name} 숨기기",
  "layout.hint_phone": "휴대폰: 집중(편집기만) 또는 세로 배치(위에 편집기, 아래에 탭)를 선택하세요. 자유로운 도킹은 더 큰 화면용입니다.",
  "layout.hint_desktop": "패널의 제목을 다른 패널 위로 끌어 도킹하세요. 구분선을 끌면 크기가 조절되고, 두 번 클릭하면 초기화됩니다.",

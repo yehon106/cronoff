@@ -438,8 +438,11 @@
   #stdinClear, #copyOut, #clear, .lyActs button, .lyX { min-height: 24px; }
   .lyX { min-width: 24px; }
   @media (pointer: coarse) {
-    #stdinClear { min-height: 36px; }
-    .lyX { min-width: 40px; }
+    #stdinClear, .lyActs button, .lyActs #clear, .lyActs #copyOut, .lyTab, .lyX, .paneHead .paneX, #pkgDlg li button, .ftab .x { min-height: 44px; }
+    .lyX, .paneHead .paneX, .ftab .x { min-width: 44px; }
+    .lyHead, .paneHead { height: 45px; }
+    .lyActs button { height: auto; }
+    body.narrow .lyTitle { line-height: 44px; }
   }
 
   /* ---------- Phase 3: themes, fonts, high contrast ---------- */
@@ -478,7 +481,8 @@
   #uiOk.danger { background: var(--danger); border-color: var(--danger); color: var(--danger-ink); }
   /* focus rings for everything you can tab to (the editor draws its own caret) */
   :is(a, select, textarea, summary, input[type=range], input[type=checkbox], [tabindex]:not([tabindex="-1"])):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .ftab:focus-visible { outline-offset: -2px; }
+  .ftab .tn { display: flex; align-items: center; gap: 6px; align-self: stretch; }
+  .ftab .tn:focus-visible { outline-offset: -2px; }
 
   /* settings panel: appearance section */
   #setPanel .setSec { display: flex; flex-direction: column; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
@@ -510,7 +514,7 @@
 
   /* ---------- High contrast: shapes and underlines next to colours, thick focus rings ---------- */
   html[data-contrast="high"] *:focus-visible { outline: 3px solid var(--focus) !important; outline-offset: 2px !important; box-shadow: 0 0 0 2px var(--bg); }
-  html[data-contrast="high"] .ftab:focus-visible { outline-offset: -4px !important; box-shadow: none; }
+  html[data-contrast="high"] .ftab .tn:focus-visible { outline-offset: -4px !important; box-shadow: none; }
   html[data-contrast="high"] :is(#cm, #cm2) .cm-editor.cm-focused { outline: 3px solid var(--focus); outline-offset: -3px; }
   html[data-contrast="high"] ::placeholder, html[data-contrast="high"] :is(#cm, #cm2) .cm-placeholder { color: var(--muted); opacity: 1; }
   html[data-contrast="high"] button, html[data-contrast="high"] select, html[data-contrast="high"] input, html[data-contrast="high"] textarea { border-width: 2px; }
@@ -837,3 +841,17 @@
   html[dir="rtl"] :is(code, kbd, bdi[dir="ltr"]) { unicode-bidi: isolate; }
   html[dir="rtl"] #out { unicode-bidi: plaintext; }
   #out span[dir="rtl"] { unicode-bidi: isolate; }
+
+  /* ---------- Windows High Contrast and other forced colours ---------- */
+  @media (forced-colors: active) {
+    #resizer, #paneDiv, .lyDiv { background: CanvasText; forced-color-adjust: none; }
+    #resizer:hover, #resizer.drag, #paneDiv:hover, #paneDiv.drag, #paneDiv:focus-visible, .lyDiv:hover, .lyDiv.drag, .lyDiv:focus-visible { background: Highlight; }
+    .ftab.active, .lyTab[aria-selected="true"], #dbgTabs button[aria-selected="true"] { border-bottom: 3px solid Highlight; }
+    .ftab.other { border-bottom: 3px dashed CanvasText; }
+    #lyBar button[aria-pressed="true"], button[aria-pressed="true"], button[aria-expanded="true"], .hv[aria-selected="true"], #themeGrid [aria-checked="true"], #palList [aria-selected="true"], #ac li.sel, .fsRow[aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+    .ftab .ind.input, .ftab .ind.err, .pane.focus .paneHead .paneNum { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+    .ftab .ind.run { forced-color-adjust: none; border-color: CanvasText; border-top-color: Highlight; }
+    .lyDrop { border: 3px dashed Highlight; background: transparent; }
+    .lyGhost { border: 1px solid CanvasText; }
+    *:focus-visible { outline-color: Highlight !important; }
+  }

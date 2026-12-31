@@ -282,6 +282,8 @@
  "panel.files": "文件",
  "panel.aria": "{name}面板",
  "panel.show_hint": "点击显示。拖动可停靠到其他位置。",
+ "panel.move_hint": "键盘：Alt+Shift+方向键移动此面板。",
+ "panel.resize": "调整面板大小。方向键调整大小，双击复位。",
  "panel.hide": "隐藏{name}",
  "layout.hint_phone": "手机：请选择“专注”（仅编辑器）或“堆叠”（编辑器在上，标签页在下）。自由停靠适用于更大的屏幕。",
  "layout.hint_desktop": "将一个面板的标题拖到另一个面板上即可停靠。拖动分隔条可调整大小，双击可重置。",

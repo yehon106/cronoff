@@ -282,6 +282,8 @@
  "panel.files": "File",
  "panel.aria": "Panel {name}",
  "panel.show_hint": "Klik untuk menampilkan. Seret untuk menautkannya di tempat lain.",
+ "panel.move_hint": "Keyboard: Alt+Shift+tombol panah memindahkan panel ini.",
+ "panel.resize": "Ubah ukuran panel. Tombol panah mengubah ukuran, klik ganda mengatur ulang.",
  "panel.hide": "Sembunyikan {name}",
  "layout.hint_phone": "Ponsel: pilih Fokus (hanya editor) atau Bertumpuk (editor di atas, tab di bawah). Penautan bebas untuk layar yang lebih besar.",
  "layout.hint_desktop": "Seret judul panel ke panel lain untuk menautkannya. Seret pembatas untuk mengubah ukuran, klik dua kali untuk mengatur ulang.",

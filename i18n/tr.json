@@ -282,6 +282,8 @@
  "panel.files": "Dosyalar",
  "panel.aria": "{name} paneli",
  "panel.show_hint": "Göstermek için tıkla. Başka bir yere yerleştirmek için sürükle.",
+ "panel.move_hint": "Klavye: Alt+Shift+ok tuşları bu paneli taşır.",
+ "panel.resize": "Panelleri yeniden boyutlandır. Ok tuşları boyutlandırır, çift tıklama sıfırlar.",
  "panel.hide": "{name} panelini gizle",
  "layout.hint_phone": "Telefon: Odak (yalnızca düzenleyici) veya Üst üste (üstte düzenleyici, altta sekmeler) seç. Serbest yerleştirme daha büyük ekranlar içindir.",
  "layout.hint_desktop": "Yerleştirmek için bir panelin başlığını başka bir panelin üzerine sürükle. Yeniden boyutlandırmak için bir ayırıcıyı sürükle, sıfırlamak için çift tıkla.",

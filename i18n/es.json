@@ -282,6 +282,8 @@
  "panel.files": "Archivos",
  "panel.aria": "Panel {name}",
  "panel.show_hint": "Haz clic para mostrar. Arrastra para acoplarlo en otro sitio.",
+ "panel.move_hint": "Teclado: Alt+Shift+flechas mueven este panel.",
+ "panel.resize": "Cambiar el tamaño de los paneles. Las flechas lo cambian, el doble clic lo restablece.",
  "panel.hide": "Ocultar {name}",
  "layout.hint_phone": "Teléfono: elige Enfoque (solo el editor) o Apilado (editor arriba, pestañas abajo). El acoplamiento libre es para pantallas más grandes.",
  "layout.hint_desktop": "Arrastra el título de un panel sobre otro panel para acoplarlo. Arrastra un divisor para cambiar el tamaño, doble clic para restablecerlo.",

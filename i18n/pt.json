@@ -282,6 +282,8 @@
  "panel.files": "Arquivos",
  "panel.aria": "Painel {name}",
  "panel.show_hint": "Clique para mostrar. Arraste para encaixá-lo em outro lugar.",
+ "panel.move_hint": "Teclado: Alt+Shift+setas movem este painel.",
+ "panel.resize": "Redimensionar painéis. As setas redimensionam, o duplo clique repõe.",
  "panel.hide": "Ocultar {name}",
  "layout.hint_phone": "Celular: escolha Foco (somente o editor) ou Empilhado (editor em cima, abas embaixo). O encaixe livre é para telas maiores.",
  "layout.hint_desktop": "Arraste o título de um painel sobre outro painel para encaixá-lo. Arraste um divisor para redimensionar, clique duas vezes para redefinir.",

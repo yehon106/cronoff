@@ -830,7 +830,7 @@
   function updateDots() {   // the unsaved dot on the tabs, without redrawing them
     for (const t of tabsEl.querySelectorAll(".ftab[data-fid]")) {
       const f = files.find((x) => x.id === t.dataset.fid), has = t.querySelector(".udot");
-      if (isDirty(f) && !has) { const u = document.createElement("span"); u.className = "udot"; u.title = window.t("tab.unsaved", "Unsaved changes"); u.setAttribute("role", "img"); u.setAttribute("aria-label", u.title); const lb = t.querySelector(":scope > span:not([class])"); if (lb) lb.after(u); else t.appendChild(u); }
+      if (isDirty(f) && !has) { const u = document.createElement("span"); u.className = "udot"; u.title = window.t("tab.unsaved", "Unsaved changes"); u.setAttribute("role", "img"); u.setAttribute("aria-label", u.title); const lb = t.querySelector(".tn > span:not([class])"); if (lb) lb.after(u); else t.querySelector(".tn").appendChild(u); }
       else if (!isDirty(f) && has) has.remove();
     }
     const F = window.CronoffFS; if (F) F.refresh();
@@ -1325,6 +1325,9 @@
   const PRESET_OF = (sp, dock) => (sp === "none" && dock === "bottom" ? "single" : sp === "v" && dock === "bottom" ? "splitv" : sp === "h" && dock === "bottom" ? "splith" : sp === "none" && dock === "right" ? "right" : "custom");
   function applyLayout() {
     const narrow = isNarrow(), dock = curDock(), sp = curSplit();
+    paneDiv.setAttribute("aria-valuemin", "15"); paneDiv.setAttribute("aria-valuemax", "85");
+    paneDiv.setAttribute("aria-valuenow", String(Math.round(Math.min(0.85, Math.max(0.15, L.sf)) * 100)));
+    paneDiv.setAttribute("aria-orientation", sp === "h" ? "horizontal" : "vertical");
     document.body.classList.toggle("narrow", narrow);
     // A phone-sized window shows one pane: make sure it is the pane you are using.
     if (narrow && focus === 1) {
@@ -1444,6 +1447,7 @@
   paneDiv.addEventListener("pointercancel", endPaneDrag);
   paneDiv.addEventListener("keydown", (e) => {
     const sp = curSplit(), k = e.key;
+    if (k === "Home" || k === "End") { e.preventDefault(); setSf(k === "Home" ? 0.15 : 0.85); saveLayout(); return; }
     const d = sp === "v" ? (k === "ArrowLeft" ? -0.02 : k === "ArrowRight" ? 0.02 : 0) : (k === "ArrowUp" ? -0.02 : k === "ArrowDown" ? 0.02 : 0);
     if (!d) return;
     e.preventDefault(); setSf(L.sf + d); saveLayout();
@@ -1596,32 +1600,42 @@
       if (i < 0) continue;
       const old = el.querySelector(".ind"), state = tabState(files[i], i);
       if (old) old.remove();
-      if (state) el.prepend(indicator(state));
+      if (state) el.querySelector(".tn").prepend(indicator(state));
       const x = el.querySelector("button.x");
       if (x) x.setAttribute("aria-label", window.t("tab.close_named", "Close {name}", { name: files[i].name }));
     }
   }
   function renderTabs() {
     if (endRename) endRename();    // a redraw would remove the name box: keep what was typed first
+    const had = tabsEl.contains(document.activeElement) ? document.activeElement : null;
+    const hadFid = had && had.closest(".ftab") ? had.closest(".ftab").dataset.fid : "";
     tabsEl.textContent = "";
     files.forEach((f, i) => {
       const t = document.createElement("div");
       t.className = "ftab" + (i === active ? " active" : "") + (curSplit() !== "none" && i === pane[1 - focus] ? " other" : "");
-      t.setAttribute("role", "tab");
-      t.setAttribute("aria-selected", String(i === active));
-      t.tabIndex = 0;
+      t.setAttribute("role", "presentation");
+      // the tab itself and its close button are siblings: a button inside a tab is not reachable by screen readers
+      const tn = document.createElement("div");
+      tn.className = "tn";
+      tn.setAttribute("role", "tab");
+      tn.setAttribute("aria-selected", String(i === active));
+      tn.tabIndex = i === active ? 0 : -1;
+      if (files.length > 1) tn.setAttribute("aria-keyshortcuts", "Delete");
+      t.appendChild(tn);
       const state = tabState(f, i);
-      if (state) t.appendChild(indicator(state));
+      if (state) tn.appendChild(indicator(state));
       t.dataset.fid = f.id;
       const label = document.createElement("span");
       label.textContent = f.name;
       label.title = (f.path ? f.path + (i === active ? " " + window.t("tab.rename_file", "(click to rename the file)") : "") : i === active ? window.t("tab.rename", "Click to rename") : f.name);
-      if (window.CronoffLive && window.CronoffLive.isLive(f.id)) { const lv = document.createElement("span"); lv.className = "liveDot"; lv.title = window.t("live.tab_live", "Live tab"); lv.setAttribute("role", "img"); lv.setAttribute("aria-label", lv.title); t.appendChild(lv); }
-      t.appendChild(label);
-      if (isDirty(f)) { const u = document.createElement("span"); u.className = "udot"; u.title = window.t("tab.unsaved", "Unsaved changes"); u.setAttribute("role", "img"); u.setAttribute("aria-label", u.title); t.appendChild(u); }
+      if (window.CronoffLive && window.CronoffLive.isLive(f.id)) { const lv = document.createElement("span"); lv.className = "liveDot"; lv.title = window.t("live.tab_live", "Live tab"); lv.setAttribute("role", "img"); lv.setAttribute("aria-label", lv.title); tn.appendChild(lv); }
+      tn.appendChild(label);
+      if (isDirty(f)) { const u = document.createElement("span"); u.className = "udot"; u.title = window.t("tab.unsaved", "Unsaved changes"); u.setAttribute("role", "img"); u.setAttribute("aria-label", u.title); tn.appendChild(u); }
       if (files.length > 1) {
         const x = document.createElement("button");
         x.className = "x";
+        x.type = "button";
+        x.tabIndex = -1;   // keyboard: Delete on the tab
         x.textContent = "\u00d7";
         x.title = window.t("ui.close", "Close");
         x.setAttribute("aria-label", window.t("tab.close_named", "Close {name}", { name: f.name }));
@@ -1633,16 +1647,17 @@
         if (i === active) { if (!files[i].ro) startRename(i, label); } else switchTo(i);
       };
       t.addEventListener("click", activate);
-      t.addEventListener("keydown", (e) => {
-        if (e.target !== t) return;
+      tn.addEventListener("keydown", (e) => {
+        if (e.target !== tn) return;
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); return; }
+        if (e.key === "Delete") { e.preventDefault(); closeTab(i); return; }
         const rtl = document.documentElement.dir === "rtl" ? -1 : 1;
         let j = e.key === "ArrowRight" ? i + rtl : e.key === "ArrowLeft" ? i - rtl : e.key === "Home" ? 0 : e.key === "End" ? files.length - 1 : null;
         if (j === null || renaming) return;
         e.preventDefault();
         j = (j + files.length) % files.length;
         if (j !== active) switchTo(j);
-        const now = tabsEl.querySelector(".ftab.active");
+        const now = tabsEl.querySelector(".ftab.active .tn");
         if (now) now.focus();
       });
       tabsEl.appendChild(t);
@@ -1661,6 +1676,11 @@
     tabsEl.appendChild(plus);
     const act = tabsEl.querySelector(".ftab.active");
     if (act) act.scrollIntoView({ block: "nearest", inline: "nearest" });
+    if (had) {
+      const same = tabsEl.querySelector('.ftab[data-fid="' + CSS.escape(hadFid) + '"] .tn');
+      const to = had.id === "newTab" ? plus : same || (act && act.querySelector(".tn"));
+      if (to) to.focus({ preventScroll: true });
+    }
   }
   renderTabs();
 
@@ -4993,6 +5013,7 @@ box-shadow|Shadow
       histNote.textContent = noteText();
       const list = (V[hist.cid] || []).slice().reverse();
       if (!list.some((v) => v.id === hist.sel)) hist.sel = list.length ? list[0].id : "";
+      const hadRow = histList.contains(document.activeElement);
       histList.textContent = "";
       if (!list.length) {
         const e = document.createElement("p"); e.className = "histEmpty";
@@ -5002,6 +5023,7 @@ box-shadow|Shadow
       for (const v of list) {
         const b = document.createElement("button"); b.type = "button"; b.className = "hv"; b.dataset.id = v.id;
         b.setAttribute("role", "option"); b.setAttribute("aria-selected", String(v.id === hist.sel));
+        b.tabIndex = v.id === hist.sel ? 0 : -1;
         const a = document.createElement("span"); a.className = "hvT"; a.textContent = fmt(v.t);
         const k = document.createElement("span"); k.className = "hvK"; k.textContent = KIND[v.kind] || v.kind;
         b.appendChild(a); b.appendChild(k);
@@ -5010,6 +5032,7 @@ box-shadow|Shadow
         histList.appendChild(b);
       }
       histRestore.disabled = histDelete.disabled = !hist.sel;
+      if (hadRow) { const on = histList.querySelector('.hv[aria-selected="true"]'); if (on) on.focus({ preventScroll: true }); }
       showDiff();
     }
     function destroyDiff() { if (hist.mv) { try { hist.mv.destroy(); } catch {} hist.mv = null; } histDiff.textContent = ""; }
@@ -5049,6 +5072,7 @@ box-shadow|Shadow
       hist.cid = f.cid; hist.sel = "";
       renderHist();
       if (!histDlg.open) histDlg.showModal();
+      (histList.querySelector('.hv[aria-selected="true"]') || $("histClose")).focus({ preventScroll: true });
       const cid = f.cid;
       if (await pullVersions(cid)) { if (histDlg.open && hist.cid === cid) renderHist(); }
     }
@@ -6049,9 +6073,23 @@ box-shadow|Shadow
     function setSel(name) {
       sel = name;
       for (const s of panel.querySelectorAll("#dbgGrid > section")) s.classList.toggle("sel", s.dataset.dp === name);
-      for (const t of panel.querySelectorAll("#dbgTabs button")) t.setAttribute("aria-selected", t.dataset.dp === name ? "true" : "false");
+      for (const t of panel.querySelectorAll("#dbgTabs button")) { t.setAttribute("aria-selected", t.dataset.dp === name ? "true" : "false"); t.tabIndex = t.dataset.dp === name ? 0 : -1; }
     }
     panel.querySelector("#dbgTabs").addEventListener("click", (e) => { const b = e.target.closest("button[data-dp]"); if (b) setSel(b.dataset.dp); });
+    panel.querySelector("#dbgTabs").addEventListener("keydown", (e) => {
+      const bs = [...panel.querySelectorAll("#dbgTabs button")], i = bs.indexOf(document.activeElement);
+      const rtl = getComputedStyle(e.currentTarget).direction === "rtl" ? -1 : 1;
+      const j = e.key === "ArrowRight" ? i + rtl : e.key === "ArrowLeft" ? i - rtl : e.key === "Home" ? 0 : e.key === "End" ? bs.length - 1 : null;
+      if (i < 0 || j === null) return;
+      e.preventDefault();
+      const b = bs[(j + bs.length) % bs.length];
+      setSel(b.dataset.dp); b.focus();
+    });
+    for (const b of panel.querySelectorAll("#dbgTabs button")) {
+      const s = panel.querySelector('#dbgGrid > section[data-dp="' + b.dataset.dp + '"]');
+      b.id = "dbgt-" + b.dataset.dp; s.id = "dbgp-" + b.dataset.dp; s.setAttribute("role", "tabpanel");
+      b.setAttribute("aria-controls", s.id); b.tabIndex = b.getAttribute("aria-selected") === "true" ? 0 : -1;
+    }
     try {
       new ResizeObserver(() => { panel.dataset.wide = panel.clientWidth >= 560 && panel.clientHeight >= 230 ? "1" : "0"; }).observe(panel);
     } catch {}

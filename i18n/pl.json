@@ -282,6 +282,8 @@
  "panel.files": "Pliki",
  "panel.aria": "Panel: {name}",
  "panel.show_hint": "Kliknij, aby pokazać. Przeciągnij, aby zadokować gdzie indziej.",
+ "panel.move_hint": "Klawiatura: Alt+Shift+strzałki przenoszą ten panel.",
+ "panel.resize": "Zmień rozmiar paneli. Strzałki zmieniają rozmiar, dwuklik przywraca.",
  "panel.hide": "Ukryj: {name}",
  "layout.hint_phone": "Telefon: wybierz Skupienie (tylko edytor) lub Jeden pod drugim (edytor na górze, karty poniżej). Swobodne dokowanie jest dla większych ekranów.",
  "layout.hint_desktop": "Przeciągnij tytuł panelu na inny panel, aby go zadokować. Przeciągnij separator, aby zmienić rozmiar, kliknij go dwukrotnie, aby zresetować.",
