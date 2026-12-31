@@ -17,6 +17,7 @@ const CID = /^[A-Za-z0-9_-]{4,40}$/, VID = /^[A-Za-z0-9_-]{6,40}$/;
 const KINDS = new Set(["auto", "run", "manual", "restore", "cloud"]);
 const MAX_VERSIONS = 60, MAX_VBYTES = 500000, MAX_TOMBS = 300;
 const MAX_VTOTAL = 3000000, TRIES = 8;
+const MAX_DEL = 500, MAX_VDEL = 2000;   // ids in one "delete these" list
 
 // ---- atomic writes: "gen:<user>" counts this account's writes ----
 const CAS = "if (redis.call('GET', KEYS[1]) or '0') ~= ARGV[1] then return 0 end " +
@@ -54,8 +55,8 @@ async function tabs(req, res, user) {
   if (req.method !== "PUT") return L.send(res, 405, { error: "method" });
   if (!L.sameSiteCall(req)) return L.send(res, 403, { error: "Blocked." });
   if (await L.overLimit("rl:sync:" + user, 720, 3600)) return L.send(res, 429, { error: "Too many saves. Try again later." });
-  const b = await L.readBody(req, MAX_TOTAL + 40000);
-  if (!b || !Array.isArray(b.files) || b.files.length > MAX_FILES || (b.del !== undefined && !Array.isArray(b.del))) return L.send(res, 400, { error: "Bad request." });
+  const b = await L.readBody(req, MAX_TOTAL * 3 + 40000);
+  if (!b || !Array.isArray(b.files) || b.files.length > MAX_FILES || (b.del !== undefined && (!Array.isArray(b.del) || b.del.length > MAX_DEL))) return L.send(res, 400, { error: "Bad request." });
   for (const f of b.files) if (!f || !CID.test(f.cid || "") || typeof f.name !== "string" || typeof f.code !== "string" || f.name.length > 60) return L.send(res, 400, { error: "Bad tab." });
   for (let attempt = 0; attempt < TRIES; attempt++) {
     const gen = await readGen(user);
@@ -178,8 +179,8 @@ async function versions(req, res, user, cid) {
   if (req.method !== "PUT") return L.send(res, 405, { error: "method" });
   if (!L.sameSiteCall(req)) return L.send(res, 403, { error: "Blocked." });
   if (await L.overLimit("rl:ver:" + user, 600, 3600)) return L.send(res, 429, { error: "Too many saves. Try again later." });
-  const b = await L.readBody(req, MAX_VBYTES + 40000);
-  if (!b || (b.add !== undefined && !Array.isArray(b.add)) || (b.del !== undefined && !Array.isArray(b.del))) return L.send(res, 400, { error: "Bad request." });
+  const b = await L.readBody(req, MAX_VBYTES * 3 + 40000);
+  if (!b || (b.add !== undefined && !Array.isArray(b.add)) || (b.del !== undefined && (!Array.isArray(b.del) || b.del.length > MAX_VDEL))) return L.send(res, 400, { error: "Bad request." });
   for (let attempt = 0; attempt < TRIES; attempt++) {
     const gen = await readGen(user);
     const live = new Set((await loadDoc(user)).files.map((f) => f.cid));

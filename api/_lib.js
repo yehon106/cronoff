@@ -7,31 +7,43 @@
 //   SESSION_SECRET   a long random text; needed for log in
 "use strict";
 const crypto = require("crypto");
+const net = require("net");
 
 // Vercel can add a custom prefix to the database variables (e.g. STORAGE_REST_API_URL), so look for any name that ends the right way.
 const envFind = (re) => { for (const k of Object.keys(process.env)) if (re.test(k) && process.env[k]) return process.env[k]; return ""; };
-const dbUrl = () => (process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || envFind(/(REST_API_URL|REDIS_REST_URL)$/)).replace(/\/$/, "");
-const dbToken = () => process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || envFind(/(REST_API_TOKEN|REDIS_REST_TOKEN)$/);
-const dbReady = () => !!(dbUrl() && dbToken());
+// The URL and the token are always taken from the SAME pair, so one service's token is never sent to another service.
+function dbPair() {
+  const env = process.env;
+  const names = ["UPSTASH_REDIS_REST_URL", "KV_REST_API_URL", ...Object.keys(env).filter((k) => /(REST_API_URL|REDIS_REST_URL)$/.test(k)).sort()];
+  for (const k of names) {
+    const url = env[k], token = env[k.replace(/URL$/, "TOKEN")];
+    if (url && token) return { url: url.replace(/\/$/, ""), token };
+  }
+  return { url: "", token: "" };
+}
+const dbUrl = () => dbPair().url;
+const dbReady = () => !!dbUrl();
 const accountsReady = () => dbReady() && String(process.env.SESSION_SECRET || "").length >= 16;
 // A short reason for the log in button staying hidden (no secrets in it).
 const notReadyWhy = () => !dbReady() ? "The database variables are missing (the REST URL and token)." : String(process.env.SESSION_SECRET || "").length < 16 ? "SESSION_SECRET is missing or shorter than 16 characters." : "";
 
-async function call(url, body) {
-  const r = await fetch(url, { method: "POST", headers: { Authorization: "Bearer " + dbToken(), "Content-Type": "application/json" }, body: JSON.stringify(body) });
+const DB_TIMEOUT = 8000;
+async function call(path, body) {
+  const db = dbPair();
+  const r = await fetch(db.url + path, { method: "POST", headers: { Authorization: "Bearer " + db.token, "Content-Type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(DB_TIMEOUT) });
   const j = await r.json().catch(() => null);
   if (!r.ok || !j) throw new Error("database answered " + r.status);
   return j;
 }
 // One command, e.g. cmd(["INCR", "key"])
 async function cmd(args) {
-  const j = await call(dbUrl(), args);
+  const j = await call("", args);
   if (j.error) throw new Error(j.error);
   return j.result;
 }
 // Many commands in one round trip. Returns the results in order.
 async function pipe(list) {
-  const j = await call(dbUrl() + "/pipeline", list);
+  const j = await call("/pipeline", list);
   return j.map((x) => { if (x && x.error) throw new Error(x.error); return x ? x.result : null; });
 }
 
@@ -42,10 +54,15 @@ const send = (res, code, body) => {
   res.end(body === undefined ? "" : JSON.stringify(body));
 };
 
+// `max` is in bytes and applies to a body the platform already parsed too.
 async function readBody(req, max = 600000) {
-  if (req.body !== undefined && req.body !== null && req.body !== "") {
-    if (typeof req.body === "object" && !Buffer.isBuffer(req.body)) return req.body;
-    try { return JSON.parse(Buffer.isBuffer(req.body) ? req.body.toString("utf8") : String(req.body)); } catch { return null; }
+  let body;
+  try { body = req.body; } catch { return null; }   // the platform throws here on broken JSON
+  if (body !== undefined && body !== null && body !== "") {
+    if (typeof body === "object" && !Buffer.isBuffer(body)) return Buffer.byteLength(JSON.stringify(body)) > max ? null : body;
+    const buf = Buffer.isBuffer(body) ? body : Buffer.from(String(body));
+    if (buf.length > max) return null;
+    try { return JSON.parse(buf.toString("utf8")); } catch { return null; }
   }
   const chunks = []; let n = 0;
   for await (const c of req) { n += c.length; if (n > max) return null; chunks.push(c); }
@@ -53,7 +70,21 @@ async function readBody(req, max = 600000) {
 }
 
 const header = (req, k) => { const v = req.headers[k]; return Array.isArray(v) ? v[0] : v || ""; };
-const clientIp = (req) => (header(req, "x-forwarded-for").split(",")[0] || (req.socket && req.socket.remoteAddress) || "unknown").trim();
+const first = (req, k) => String(header(req, k)).split(",")[0].trim();
+// Vercel writes these headers itself. Anything that is not an IP address is ignored, so it cannot become part of a database key.
+function clientIp(req) {
+  for (const k of ["x-vercel-forwarded-for", "x-real-ip", "x-forwarded-for"]) { const v = first(req, k); if (net.isIP(v)) return v; }
+  return (req.socket && req.socket.remoteAddress) || "unknown";
+}
+// The site address as the visitor used it, for robots.txt, the sitemap and sign-in redirects. Only a plain host name is accepted.
+const HOST = /^(\[[0-9a-f:.]+\]|[a-z0-9]([a-z0-9.-]{0,251}[a-z0-9])?)(:\d{1,5})?$/i;
+function publicBase(req) {
+  let host = first(req, "x-forwarded-host") || first(req, "host");
+  if (!HOST.test(host)) host = "cronoff.vercel.app";
+  let proto = first(req, "x-forwarded-proto").toLowerCase();
+  if (proto !== "http" && proto !== "https") proto = isLocal(req) ? "http" : "https";
+  return proto + "://" + host;
+}
 const today = () => new Date().toISOString().slice(0, 10);
 
 // Allow at most `max` hits per `seconds` for this key. Returns true when the limit is passed.
@@ -102,4 +133,4 @@ const googleReady = () => !!(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_
 // State-changing calls must carry this header: a plain cross-site form cannot add it.
 const sameSiteCall = (req) => header(req, "x-cronoff") === "1";
 
-module.exports = { dbReady, accountsReady, notReadyWhy, googleReady, isLocal, addCookie, signToken, readToken, cookies, sessionInfo, cmd, pipe, send, readBody, header, clientIp, today, overLimit, sessionUser, setSession, clearSession, sameSiteCall };
+module.exports = { dbReady, accountsReady, notReadyWhy, googleReady, isLocal, addCookie, signToken, readToken, cookies, sessionInfo, cmd, pipe, send, readBody, header, clientIp, publicBase, today, overLimit, sessionUser, setSession, clearSession, sameSiteCall };

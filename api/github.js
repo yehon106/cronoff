@@ -30,9 +30,7 @@ const secure = (req) => (L.isLocal(req) ? "" : "; Secure");
 
 function redirectUri(req) {
   if (process.env.GITHUB_REDIRECT_URI) return process.env.GITHUB_REDIRECT_URI;
-  const host = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim();
-  const proto = String(req.headers["x-forwarded-proto"] || (L.isLocal(req) ? "http" : "https")).split(",")[0].trim();
-  return proto + "://" + host + "/api/github";
+  return L.publicBase(req) + "/api/github";
 }
 
 // The parked token is encrypted (AES-256-GCM, key from SESSION_SECRET) so it is not readable in the cookie jar.
@@ -83,7 +81,7 @@ module.exports = async (req, res) => {
       if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return back("failed");
 
       const r = await fetch(TOKEN_URL(), {
-        method: "POST", headers: { Accept: "application/json", "Content-Type": "application/x-www-form-urlencoded" },
+        method: "POST", headers: { Accept: "application/json", "Content-Type": "application/x-www-form-urlencoded" }, signal: AbortSignal.timeout(10000),
         body: new URLSearchParams({ client_id: clientId, client_secret: process.env.GITHUB_CLIENT_SECRET, code, redirect_uri: redirectUri(req) }).toString(),
       });
       const j = await r.json().catch(() => null);   // GitHub answers 200 even for errors: look at the body
@@ -113,7 +111,7 @@ module.exports = async (req, res) => {
     if (!TOKEN_SHAPE.test(token)) return L.send(res, 400, { error: "Bad request." });
     try {
       const r = await fetch(API_URL() + "/applications/" + encodeURIComponent(process.env.GITHUB_CLIENT_ID) + "/token", {
-        method: "DELETE",
+        method: "DELETE", signal: AbortSignal.timeout(10000),
         headers: { Accept: "application/vnd.github+json", "Content-Type": "application/json", "User-Agent": "cronoff", Authorization: "Basic " + Buffer.from(process.env.GITHUB_CLIENT_ID + ":" + process.env.GITHUB_CLIENT_SECRET).toString("base64") },
         body: JSON.stringify({ access_token: token }),
       });
