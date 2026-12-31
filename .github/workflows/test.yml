@@ -46,7 +46,7 @@ jobs:
 
           # every test runs even after one fails; the step fails at the end with the list
           failed=""
-          for t in smoke tests-challenges collab live-7b live-7i run-7d runtimes-7d tabs-7d perf-7e progress-7h split-7i share-7d security-7d fixes-7a i18n lessons-7g indicators-7e offline-7e audit-4 audit-5 audit-b10-b11 audit-b12; do
+          for t in smoke tests-challenges collab live-7b live-7i run-7d runtimes-7d tabs-7d perf-7e progress-7h split-7i share-7d security-7d fixes-7a i18n lessons-7g indicators-7e offline-7e audit-4 audit-5 audit-b10-b11 audit-b12 audit-medium-2; do
             echo "::group::$t"
             timeout 360 node "tests/$t.mjs" || failed="$failed $t"
             echo "::endgroup::"
