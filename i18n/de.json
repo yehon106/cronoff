@@ -282,6 +282,8 @@
  "panel.files": "Dateien",
  "panel.aria": "Panel {name}",
  "panel.show_hint": "Klicken zum Anzeigen. Ziehen, um es woanders anzudocken.",
+ "panel.move_hint": "Tastatur: Alt+Shift+Pfeiltasten verschieben diesen Bereich.",
+ "panel.resize": "Bereichsgröße ändern. Pfeiltasten ändern die Größe, Doppelklick setzt sie zurück.",
  "panel.hide": "{name} ausblenden",
  "layout.hint_phone": "Handy: Wähle Fokus (nur Editor) oder Gestapelt (Editor oben, Tabs unten). Freies Andocken ist für größere Bildschirme.",
  "layout.hint_desktop": "Ziehe den Titel eines Panels auf ein anderes Panel, um es anzudocken. Ziehe einen Teiler zum Anpassen der Größe, Doppelklick setzt ihn zurück.",

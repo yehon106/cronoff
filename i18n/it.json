@@ -282,6 +282,8 @@
  "panel.files": "File",
  "panel.aria": "Pannello {name}",
  "panel.show_hint": "Clicca per mostrare. Trascina per agganciarlo altrove.",
+ "panel.move_hint": "Tastiera: Alt+Shift+frecce spostano questo pannello.",
+ "panel.resize": "Ridimensiona i pannelli. Le frecce ridimensionano, il doppio clic ripristina.",
  "panel.hide": "Nascondi {name}",
  "layout.hint_phone": "Telefono: scegli Concentrazione (solo editor) o Impilata (editor sopra, schede sotto). L'aggancio libero è per schermi più grandi.",
  "layout.hint_desktop": "Trascina il titolo di un pannello su un altro pannello per agganciarlo. Trascina un divisore per ridimensionare, doppio clic per reimpostarlo.",

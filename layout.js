@@ -46,7 +46,7 @@
     if (!n || typeof n !== "object" || depth > 8) return false;
     if (n.t === "g") {
       if (!Array.isArray(n.p) || !n.p.length) return false;
-      for (const id of n.p) { if (!PANELS[id] || seen.has(id)) return false; seen.add(id); }
+      for (const id of n.p) { if (typeof id !== "string" || !Object.hasOwn(PANELS, id) || seen.has(id)) return false; seen.add(id); }
       if (!n.p.includes(n.a)) n.a = n.p[0];
       return true;
     }
@@ -193,6 +193,38 @@
     render(); save();
   }
 
+  const tabOf = (id) => root.querySelector('.lyTab[data-p="' + id + '"]');
+  const focusTab = (id) => { const b = tabOf(id); if (b) b.focus({ preventScroll: true }); };
+  // Keyboard alternative to dragging: join the panel next to this one, or split away when there is none that way.
+  function moveByKey(id, dir) {
+    const b = tabOf(id), leaf = b && b.closest(".lyLeaf");
+    if (!leaf || isNarrow()) return;
+    const r = leaf.getBoundingClientRect(), across = dir === "l" || dir === "r";
+    let best = null, bestGap = Infinity, bestOver = 0;
+    for (const o of root.querySelectorAll(".lyLeaf")) {
+      if (o === leaf) continue;
+      const q = o.getBoundingClientRect();
+      const gap = dir === "l" ? r.left - q.right : dir === "r" ? q.left - r.right : dir === "t" ? r.top - q.bottom : q.top - r.bottom;
+      const over = across ? Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top) : Math.min(r.right, q.right) - Math.max(r.left, q.left);
+      if (gap < -2 || over <= 0) continue;
+      if (gap < bestGap - 1 || (gap < bestGap + 1 && over > bestOver)) { best = o; bestGap = gap; bestOver = over; }
+    }
+    if (best) dock(id, best._n, "c");
+    else if (leaf._n.p.length > 1) dock(id, leaf._n, dir);
+    else return;
+    st.preset = "custom"; render(); save(); focusTab(id);
+  }
+  function tabKeys(ev, id, n) {
+    const arrow = { ArrowLeft: "l", ArrowRight: "r", ArrowUp: "t", ArrowDown: "b" }[ev.key];
+    if (arrow && ev.altKey && ev.shiftKey) { ev.preventDefault(); ev.stopPropagation(); moveByKey(id, arrow); return; }
+    if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    const v = visTabs(n), i = v.indexOf(id);
+    const j = ev.key === "ArrowRight" ? i + 1 : ev.key === "ArrowLeft" ? i - 1 : ev.key === "Home" ? 0 : ev.key === "End" ? v.length - 1 : null;
+    if (j === null) return;
+    ev.preventDefault();
+    n.a = v[(j + v.length) % v.length]; render(); save(); focusTab(n.a);
+  }
+
   function buildEl(n) {
     if (n.t === "g") {
       const v = visTabs(n), a = activeOf(n);
@@ -206,7 +238,10 @@
         const b = mk("button", "lyTab");
         b.type = "button"; b.dataset.p = id; b.textContent = PANELS[id].title;
         b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(id === a));
-        b.title = t("panel.show_hint", "Click to show. Drag to dock it somewhere else.");
+        b.id = "lyt-" + id; b.tabIndex = id === a ? 0 : -1;
+        if (id === a) b.setAttribute("aria-controls", "lyp-" + id);
+        b.title = t("panel.show_hint", "Click to show. Drag to dock it somewhere else.") + " " + t("panel.move_hint", "Keyboard: Alt+Shift+arrow keys move this panel.");
+        b.addEventListener("keydown", (ev) => tabKeys(ev, id, n));
         wireTab(b, id, n);
         tabs.appendChild(b);
       }
@@ -220,6 +255,7 @@
         head.appendChild(x);
       }
       const bd = mk("div", "lyBody");
+      bd.id = "lyp-" + a; bd.setAttribute("role", "tabpanel"); bd.setAttribute("aria-labelledby", "lyt-" + a);
       bd.appendChild(PANELS[a].el);
       if (PANELS[a].btns) acts.append(...PANELS[a].btns);
       el.append(head, bd);
@@ -246,7 +282,10 @@
     const d = mk("div", "lyDiv"), horiz = n.d === "r";
     d.dataset.d = n.d; d.tabIndex = 0;
     d.setAttribute("role", "separator"); d.setAttribute("aria-orientation", horiz ? "vertical" : "horizontal");
-    d.setAttribute("aria-label", "Resize panels. Double-click to reset. Arrow keys also work.");
+    d.setAttribute("aria-label", t("panel.resize", "Resize panels. Arrow keys resize, double-click resets."));
+    d.setAttribute("aria-valuemin", "0"); d.setAttribute("aria-valuemax", "100");
+    const value = () => d.setAttribute("aria-valuenow", String(Math.round((100 * n.w[A.i]) / (n.w[A.i] + n.w[B.i]))));
+    value();
     const size = (e) => { const r = e.getBoundingClientRect(); return horiz ? r.width : r.height; };
     let s0 = null;
     const setPair = (sa, sb, wa, wb, newA) => {
@@ -255,7 +294,7 @@
       const W = wa + wb;
       n.w[A.i] = Math.max(0.001, W * newA / tot); n.w[B.i] = Math.max(0.001, W - n.w[A.i]);
       A.e.style.flexGrow = n.w[A.i]; B.e.style.flexGrow = n.w[B.i];
-      kick();
+      value(); kick();
     };
     d.addEventListener("pointerdown", (ev) => {
       if (ev.button) return;
@@ -279,14 +318,15 @@
       const W = n.w[A.i] + n.w[B.i], r = n.dw[A.i] / (n.dw[A.i] + n.dw[B.i]);
       n.w[A.i] = W * r; n.w[B.i] = W - W * r;
       A.e.style.flexGrow = n.w[A.i]; B.e.style.flexGrow = n.w[B.i];
-      save(); kick();
+      value(); save(); kick();
     });
     d.addEventListener("keydown", (ev) => {
       const back = horiz ? "ArrowLeft" : "ArrowUp", fwd = horiz ? "ArrowRight" : "ArrowDown";
-      if (ev.key !== back && ev.key !== fwd) return;
+      if (ev.key !== back && ev.key !== fwd && ev.key !== "Home" && ev.key !== "End") return;
       ev.preventDefault();
       const sa = size(A.e), sb = size(B.e), step = (sa + sb) * 0.03;
-      setPair(sa, sb, n.w[A.i], n.w[B.i], sa + (ev.key === fwd ? step : -step));
+      const to = ev.key === "Home" ? 0 : ev.key === "End" ? sa + sb : sa + (ev.key === fwd ? step : -step);
+      setPair(sa, sb, n.w[A.i], n.w[B.i], to);
       save();
     });
     return d;
@@ -379,7 +419,9 @@
     f.type = "button"; f.textContent = window.t("ui.files", "Files"); f.id = "lyBarFiles";
     f.setAttribute("aria-pressed", String(body.classList.contains("fs-open")));
     f.addEventListener("click", () => $("fsBtn").click());
+    const had = bar.contains(document.activeElement) ? document.activeElement : null;
     bar.replaceChildren(...btns, f);
+    if (had) { const again = had.id === "lyBarFiles" ? f : btns.find((x) => x.dataset.p === had.dataset.p); if (again) again.focus({ preventScroll: true }); }
   }
   function phoneShow(id) {
     if (id === "editor") st.ph = "focus";
@@ -400,6 +442,13 @@
     if (force || sg !== lastSig) {
       lastSig = sg;
       const keep = document.activeElement;
+      // tabs, close buttons and dividers are rebuilt below: remember which one had the focus
+      let again = "", divAt = -1;
+      if (keep && root.contains(keep)) {
+        if (keep.classList.contains("lyTab")) again = '.lyTab[data-p="' + keep.dataset.p + '"]';
+        else if (keep.classList.contains("lyDiv")) divAt = [...root.querySelectorAll(".lyDiv")].indexOf(keep);
+        else if (keep.classList.contains("lyX")) again = '.lyTab[aria-selected="true"]';
+      }
       const scr = [];
       for (const id of IDS) PANELS[id].el.querySelectorAll(SCROLLERS).forEach((e) => { if (e.scrollTop || e.scrollLeft) scr.push([e, e.scrollTop, e.scrollLeft]); });
       for (const id of IDS) { const p = PANELS[id]; if (p.btns) p.stash.append(...p.btns); }
@@ -410,7 +459,9 @@
       const el = buildEl(t);
       root.replaceChildren(el);
       for (const [e, top, left] of scr) { e.scrollTop = top; e.scrollLeft = left; }
-      if (keep && keep !== body && document.contains(keep) && keep.focus) { try { keep.focus({ preventScroll: true }); } catch {} }
+      let to = keep && keep !== body && document.contains(keep) ? keep : null;
+      if (!to && (again || divAt >= 0)) to = (divAt >= 0 ? root.querySelectorAll(".lyDiv")[divAt] : root.querySelector(again)) || root.querySelector('.lyTab[aria-selected="true"]');
+      if (to && to.focus) { try { to.focus({ preventScroll: true }); } catch {} }
       kick();
     }
     updateBar();
@@ -473,12 +524,21 @@
   /* ----- History panel: #histDlg keeps its dialog API (open, showModal, close, "close" event) ----- */
   function adoptHistory(el) {
     Object.defineProperty(el, "open", { get: () => el.hasAttribute("open") });
-    el.showModal = () => { el.setAttribute("open", ""); showPanel("history"); };
+    let opener = null;
+    el.showModal = () => {
+      if (!el.hasAttribute("open")) opener = document.activeElement;
+      el.setAttribute("open", ""); showPanel("history");
+    };
     el.show = el.showModal;
     el.close = () => {
       if (!el.hasAttribute("open")) return;
+      const had = el.contains(document.activeElement);
       el.removeAttribute("open");
       render();
+      if (had) {   // back to where History was opened from
+        const to = [opener, tabOf("editor"), bar.querySelector('[data-p="editor"]')].find((x) => x && x !== body && x.isConnected && x.offsetParent);
+        if (to) to.focus({ preventScroll: true });
+      }
       el.dispatchEvent(new Event("close"));
     };
     return el;

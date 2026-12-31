@@ -282,6 +282,8 @@
  "panel.files": "Bestanden",
  "panel.aria": "Paneel {name}",
  "panel.show_hint": "Klik om te tonen. Sleep om het ergens anders te dokken.",
+ "panel.move_hint": "Toetsenbord: Alt+Shift+pijltjestoetsen verplaatsen dit paneel.",
+ "panel.resize": "Panelen vergroten of verkleinen. Pijltjestoetsen passen aan, dubbelklik herstelt.",
  "panel.hide": "{name} verbergen",
  "layout.hint_phone": "Telefoon: kies Focus (alleen editor) of Gestapeld (editor boven, tabbladen eronder). Vrij dokken is voor grotere schermen.",
  "layout.hint_desktop": "Sleep de titel van een paneel naar een ander paneel om het te dokken. Sleep een scheiding om de grootte aan te passen, dubbelklik om te resetten.",

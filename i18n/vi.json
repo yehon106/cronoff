@@ -282,6 +282,8 @@
  "panel.files": "Tệp",
  "panel.aria": "Khung {name}",
  "panel.show_hint": "Bấm để hiện. Kéo để gắn vào chỗ khác.",
+ "panel.move_hint": "Bàn phím: Alt+Shift+phím mũi tên di chuyển bảng này.",
+ "panel.resize": "Đổi kích thước bảng. Phím mũi tên đổi kích thước, nhấp đúp để đặt lại.",
  "panel.hide": "Ẩn {name}",
  "layout.hint_phone": "Điện thoại: chọn Tập trung (chỉ trình soạn thảo) hoặc Xếp chồng (trình soạn thảo ở trên, tab ở dưới). Gắn tự do dành cho màn hình lớn hơn.",
  "layout.hint_desktop": "Kéo tiêu đề của một khung thả lên khung khác để gắn vào. Kéo thanh chia để đổi kích thước, nhấp đúp để đặt lại.",
