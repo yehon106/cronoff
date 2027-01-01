@@ -1,5 +1,5 @@
 // Phase 6 browser test: live pair coding between two separate browsers, with a real WebRTC connection.
-// Start the local server first (node local-server/cronoff-server.js --port 3000). Needs:  npm install --no-save playwright aedes ws
+// Start the local server first (node local-server/cronoff-server.js --port 3000). Needs:  cd tests && npm ci
 // The free public relays cannot be used in tests, so a small MQTT broker runs on this machine and both browsers are pointed at it
 // through localStorage "cronoff-live-signal" (the same setting a person can use to run their own broker).
 import { chromium, devices } from "playwright";

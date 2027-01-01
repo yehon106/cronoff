@@ -1,13 +1,13 @@
 # Optional log in and Google log in (by yehon106)
 
 Log in is optional: nobody has to. An account lets you save your tabs online and open them on another device. The **Log in** button only shows when you finish the steps below.
-Cronoff does not count or track anything.
+Cronoff has no analytics; it sends error reports to Sentry (see `privacy.html`).
 
 ## 1. A free database (10 minutes)
 
 1. Vercel, your project, **Storage**, **Create Database**, choose **Upstash for Redis** (free plan). Connect it to your Cronoff project (tick Production).
    Vercel adds the database variables for you (names ending in `REST_API_URL` and `REST_API_TOKEN`; any prefix works).
-2. Settings, Environment Variables, add `SESSION_SECRET` = a long random text (30+ characters, never share it).
+2. Settings, Environment Variables, add `SESSION_SECRET` = a long random text, never shared (16 characters is the minimum, 32 or more is better).
 3. Deployments, **Redeploy**.
 4. Open `https://YOUR-SITE/api/auth`. You should see `{"ready":true,"user":null}`. If it says `"ready":false`, the `why` line tells you what is missing.
 

@@ -9,7 +9,7 @@ const fs = require("fs"), path = require("path"), crypto = require("crypto");
 
 const APP_API = 1;                                    // the version of the app's own (native) part; the site says which one it needs
 const MAX_FILE = 30 * 1024 * 1024;
-const SAFE = /^(?:i18n\/)?[A-Za-z0-9][A-Za-z0-9._-]*$/;   // a plain file name, or one inside i18n/ (the interface language files)
+const SAFE = /^(?:(?:i18n|screenshots)\/)?[A-Za-z0-9][A-Za-z0-9._-]*$/;   // a plain file name, or one inside i18n/ or screenshots/
 const sha = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
 const readJson = (f) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return null; } };
 

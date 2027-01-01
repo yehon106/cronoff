@@ -34,7 +34,7 @@ Every deploy of your site publishes `/app-manifest.json` (a list of the website'
 
 ## Privacy
 
-The app sends nothing about you anywhere. The only thing it does online is ask your own site "is there something newer?" (step 2 address).
+The app asks your site "is there something newer?" (step 2 address). It runs the same page as the website, so when online an editor crash also sends an error report to Sentry. Features you choose to use (GitHub, live sessions, packages) go online too. See `privacy.html`.
 
 ## Phones
 

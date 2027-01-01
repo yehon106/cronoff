@@ -111,7 +111,7 @@ function buildMenu() {
       { label: "Diagnostics...", click: diagnostics },
       { type: "separator" },
       { label: "About Cronoff", click: about },
-      { label: "Cronoff on GitHub", click: () => shell.openExternal("https://github.com/yehon106/py") },
+      { label: "Cronoff on GitHub", click: () => shell.openExternal("https://github.com/yehon106/cronoff") },
     ] },
   ];
   Menu.setApplicationMenu(Menu.buildFromTemplate(template));
