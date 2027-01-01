@@ -484,6 +484,8 @@
  "sa.need_query": "Scrivi cosa cercare.",
  "sa.found": "Corrispondenze: {total} in {tabs} schede. Controllale, poi clicca su Sostituisci tutto.",
  "sa.none": "Nessuna corrispondenza.",
+ "sa.timeout": "La ricerca ha impiegato troppo tempo ed è stata interrotta. Prova un modello più semplice.",
+ "sa.stale": "Il codice è cambiato dopo l’anteprima. Nulla è stato sostituito; controlla la nuova anteprima.",
  "tests.timeout": "Il programma è andato avanti per più di {n} secondi ed è stato fermato. C'è un ciclo che non finisce mai?",
  "tests.noload": "Il programma non ha potuto avviarsi.",
  "tests.noload_hint": "Controlla la connessione e riprova.",

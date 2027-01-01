@@ -484,6 +484,8 @@
  "sa.need_query": "Gib ein, was gesucht werden soll.",
  "sa.found": "Treffer: {total} in {tabs} Tabs. Prüfe sie und klicke dann auf Alle ersetzen.",
  "sa.none": "Keine Treffer.",
+ "sa.timeout": "Die Suche dauerte zu lange und wurde abgebrochen. Versuche ein einfacheres Muster.",
+ "sa.stale": "Der Code wurde nach der Vorschau geändert. Nichts wurde ersetzt; prüfe die neue Vorschau.",
  "tests.timeout": "Das Programm lief länger als {n} Sekunden und wurde gestoppt. Gibt es eine Endlosschleife?",
  "tests.noload": "Das Programm konnte nicht starten.",
  "tests.noload_hint": "Prüfe deine Verbindung und versuche es erneut.",

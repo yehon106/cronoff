@@ -484,6 +484,8 @@
  "sa.need_query": "Wpisz, czego szukać.",
  "sa.found": "Dopasowania: {total} w {tabs} kartach. Sprawdź je, a potem kliknij Zamień wszystko.",
  "sa.none": "Brak dopasowań.",
+ "sa.timeout": "Wyszukiwanie trwało zbyt długo i zostało zatrzymane. Spróbuj prostszego wzorca.",
+ "sa.stale": "Kod zmienił się po podglądzie. Nic nie zastąpiono; sprawdź nowy podgląd.",
  "tests.timeout": "Program działał dłużej niż {n} s i został zatrzymany. Czy jest pętla, która nigdy się nie kończy?",
  "tests.noload": "Program nie mógł się uruchomić.",
  "tests.noload_hint": "Sprawdź połączenie i spróbuj ponownie.",

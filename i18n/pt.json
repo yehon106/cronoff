@@ -484,6 +484,8 @@
  "sa.need_query": "Digite o que procurar.",
  "sa.found": "Correspondências: {total} em {tabs} abas. Confira-as e clique em Substituir tudo.",
  "sa.none": "Nenhuma correspondência.",
+ "sa.timeout": "A busca demorou demais e foi interrompida. Tente um padrão mais simples.",
+ "sa.stale": "O código mudou após a prévia. Nada foi substituído; confira a nova prévia.",
  "tests.timeout": "O programa rodou por mais de {n} segundos e foi parado. Há um laço que nunca termina?",
  "tests.noload": "O programa não conseguiu iniciar.",
  "tests.noload_hint": "Verifique sua conexão e tente de novo.",

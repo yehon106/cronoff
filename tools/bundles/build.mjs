@@ -62,6 +62,11 @@ const BUNDLES = {
   "prolog.js": 'const pl=require("tau-prolog");require("tau-prolog/modules/lists")(pl);require("tau-prolog/modules/random")(pl);require("tau-prolog/modules/format")(pl);self.pl=pl;',
 };
 
+// First line of each file: what is inside and in which version (read from package-lock.json).
+const lock = JSON.parse(fs.readFileSync(path.join(here, "package-lock.json"), "utf8")).packages;
+const version = (p) => p + "@" + lock["node_modules/" + p].version;
+const INSIDE = { "ts.js": "sucrase", "jscpp.js": "JSCPP", "scheme.js": "biwascheme", "prolog.js": "tau-prolog" };
+
 const check = process.argv.includes("--check");
 let bad = 0;
 for (const [name, entry] of Object.entries(BUNDLES)) {
@@ -76,6 +81,7 @@ for (const [name, entry] of Object.entries(BUNDLES)) {
     external: name === "jscpp.js" ? [] : ["fs", "path", "readline", "util", "child_process", "crypto", "os"],
     plugins: name === "jscpp.js" ? [plugin] : [],
     legalComments: "eof",
+    banner: { js: "/*! Cronoff bundle " + name + ": " + version(INSIDE[name]) + " | built by tools/bundles with " + version("esbuild") + " */" },
     logLevel: "warning",
   });
   const out = Buffer.from(result.outputFiles[0].contents);

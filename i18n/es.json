@@ -484,6 +484,8 @@
  "sa.need_query": "Escribe qué buscar.",
  "sa.found": "Coincidencias: {total} en {tabs} pestañas. Revísalas y luego pulsa Reemplazar todo.",
  "sa.none": "Sin coincidencias.",
+ "sa.timeout": "La búsqueda tardó demasiado y se detuvo. Prueba un patrón más sencillo.",
+ "sa.stale": "El código cambió después de la vista previa. No se reemplazó nada; revisa la nueva vista previa.",
  "tests.timeout": "El programa se ejecutó más de {n} segundos y se detuvo. ¿Hay un bucle que nunca termina?",
  "tests.noload": "El programa no pudo iniciarse.",
  "tests.noload_hint": "Comprueba tu conexión e inténtalo de nuevo.",

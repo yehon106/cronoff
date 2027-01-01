@@ -6557,51 +6557,78 @@ box-shadow|Shadow
     window.CronoffFmt = syncFmt; syncFmt();
 
     /* ----- search and replace in all tabs ----- */
-    let saHits = null;
-    function saPlan() {
-      const q = $("saFind").value, rep = $("saRepl").value;
-      if (!q) return { err: t("sa.need_query", "Type what to find.") };
-      let re;
-      try { re = new RegExp($("saRe").checked ? q : q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gm" + ($("saCase").checked ? "" : "i")); } catch (e) { return { err: "Bad regex: " + e.message }; }
-      const plain = !$("saRe").checked, hits = [];
-      files.forEach((f, i) => {
-        if (f.ro) return;
+    // The matching runs in a worker with a time limit: a pattern such as (a+)+$ can take hours and would freeze the page.
+    const SA_LIMIT = 3000, SA_SRC = `onmessage = (e) => {
+      const { tabs, source, flags, rep, plain } = e.data, re = new RegExp(source, flags);
+      const one = plain ? null : new RegExp(source, flags.replace("g", ""));
+      const swap = (...a) => (plain ? rep : a[0].replace(one, rep));
+      const hits = [];
+      for (const f of tabs) {
         let n = 0;
-        const out = f.code.replace(re, (...a) => { n++; return plain ? rep : a[0].replace(new RegExp(re.source, re.flags.replace("g", "")), rep); });
-        if (n) hits.push({ i, n, out, lines: f.code.split("\n").map((l, k) => [k + 1, l, l.replace(re, (...a) => (plain ? rep : a[0].replace(new RegExp(re.source, re.flags.replace("g", "")), rep)))]).filter((x) => x[1] !== x[2]) });
+        const out = f.from.replace(re, (...a) => { n++; return swap(...a); });
+        if (n) hits.push({ id: f.id, name: f.name, from: f.from, n, out, lines: f.from.split("\\n").map((l, k) => [k + 1, l, l.replace(re, swap)]).filter((x) => x[1] !== x[2]) });
+      }
+      postMessage(hits);
+    };`;
+    let saHits = null, saSeq = 0, saStop = null;
+    const saCode = (f) => (f === files[active] ? codeEl.value : f.code);
+    function saReset() { saSeq++; if (saStop) saStop(); saHits = null; $("saGo").disabled = true; }
+    function saRun(job) {
+      return new Promise((resolve) => {
+        const url = URL.createObjectURL(new Blob([SA_SRC], { type: "text/javascript" }));
+        const w = new Worker(url);
+        const done = (res) => { clearTimeout(timer); w.terminate(); URL.revokeObjectURL(url); saStop = null; resolve(res); };
+        const timer = setTimeout(() => done({ err: t("sa.timeout", "The search took too long and was stopped. Try a simpler pattern.") }), SA_LIMIT);
+        saStop = () => done({ err: "" });
+        w.onmessage = (e) => done({ hits: e.data });
+        w.onerror = (e) => { e.preventDefault(); done({ err: "Bad regex: " + e.message }); };
+        w.postMessage(job);
       });
-      return { hits };
     }
-    function saPreview() {
-      const p = saPlan(), list = $("saList"); list.textContent = ""; saHits = null; $("saGo").disabled = true;
+    async function saPreview() {
+      const list = $("saList"); list.textContent = ""; saReset();
+      const q = $("saFind").value, rep = $("saRepl").value, plain = !$("saRe").checked;
+      if (!q) { $("saMsg").textContent = t("sa.need_query", "Type what to find."); return; }
+      let re;
+      try { re = new RegExp(plain ? q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") : q, "gm" + ($("saCase").checked ? "" : "i")); } catch (e) { $("saMsg").textContent = "Bad regex: " + e.message; return; }
+      const seq = saSeq, tabs = files.filter((f) => !f.ro).map((f) => ({ id: f.id, name: f.name, from: saCode(f) }));
+      $("saMsg").textContent = "…";
+      const p = await saRun({ tabs, source: re.source, flags: re.flags, rep, plain });
+      if (seq !== saSeq) return;   // the search fields changed, or a newer search started
       if (p.err) { $("saMsg").textContent = p.err; return; }
-      const total = p.hits.reduce((t, h) => t + h.n, 0);
+      const total = p.hits.reduce((n, h) => n + h.n, 0);
       $("saMsg").textContent = total ? t("sa.found", "Matches: {total} in {tabs} tabs. Check them, then click Replace all.", { total: total, tabs: p.hits.length }) : t("sa.none", "No matches.");
       let shown = 0;
-      for (const h of p.hits) for (const [ln, a, b] of h.lines) { if (shown++ < 200) list.append(document.createTextNode(files[h.i].name + ":" + ln + "\n  - " + a.trim() + "\n  + " + b.trim() + "\n")); }
+      for (const h of p.hits) for (const [ln, a, b] of h.lines) { if (shown++ < 200) list.append(document.createTextNode(h.name + ":" + ln + "\n  - " + a.trim() + "\n  + " + b.trim() + "\n")); }
       if (shown > 200) list.append(document.createTextNode("...and " + (shown - 200) + " more lines"));
       if (total) { saHits = p.hits; $("saGo").disabled = false; }
     }
-    function saReplace() {
+    // Replaces exactly what was previewed. If any of those tabs changed since, nothing is replaced and the preview is made again.
+    async function saReplace() {
       if (!saHits) return;
-      const p = saPlan(), cur = files[active];
-      if (p.err) return;
+      const hits = saHits, cur = files[active];
+      const targets = hits.map((h) => files.find((f) => f.id === h.id));
+      if (targets.some((f, i) => !f || f.ro || saCode(f) !== hits[i].from)) {
+        await saPreview();
+        $("saMsg").textContent = t("sa.stale", "The code changed after the preview. Nothing was replaced; check the new preview.");
+        return;
+      }
       let n = 0;
-      for (const h of p.hits) {
+      hits.forEach((h, i) => {
         n += h.n;
-        if (files[h.i] === cur) {
+        if (targets[i] === cur) {
           const v = curEd.view, old = codeEl.value;
           if (v) v.dispatch({ changes: { from: 0, to: old.length, insert: h.out }, selection: { anchor: 0 }, userEvent: "input.replace" });
           else { codeEl.setSelectionRange(0, old.length); codeEl.insertText(h.out); }
-        } else files[h.i].code = h.out;
-      }
+        } else targets[i].code = h.out;
+      });
       saveFiles(); shown[0] = null; shown[1] = null; switchTo(files.indexOf(cur));
       $("saMsg").textContent = "Replaced " + n + ". In the open tab, Undo restores it.";
       $("saList").textContent = ""; $("saGo").disabled = true; saHits = null;
     }
-    function openSearch() { $("saMsg").textContent = ""; $("saList").textContent = ""; $("saGo").disabled = true; saHits = null; $("saDlg").showModal(); $("saFind").focus(); }
+    function openSearch() { saReset(); $("saMsg").textContent = ""; $("saList").textContent = ""; $("saDlg").showModal(); $("saFind").focus(); }
     $("saBtn").onclick = openSearch; $("saPrev").onclick = saPreview; $("saGo").onclick = saReplace; $("saClose").onclick = () => $("saDlg").close();
-    for (const id of ["saFind", "saRepl", "saCase", "saRe"]) $(id).addEventListener("input", () => { $("saGo").disabled = true; saHits = null; });
+    for (const id of ["saFind", "saRepl", "saCase", "saRe"]) $(id).addEventListener("input", saReset);
 
     /* ----- Phase 3 + 4: test cases, challenges, lessons ----- */
     // Per tab: files[i].tests = { limit, cases: [{ input, expected, hidden? }], rules? }, saved with the tab on this device.
@@ -6613,7 +6640,7 @@ box-shadow|Shadow
       const contentLang = (kind) => { const l = window.CronoffI18n && window.CronoffI18n.lang; return CONTENT_LANGS[kind].includes(l) ? l : "en"; };
       const dirOf = (l) => (["he", "ar", "fa"].includes(l) ? "rtl" : "ltr");
       const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-      const progress = () => { try { const p = JSON.parse(localStorage.getItem(PKEY) || "null"); return { ch: (p && p.ch) || {}, ls: (p && p.ls) || {} }; } catch { return { ch: {}, ls: {} }; } };
+      const progress = () => { try { const p = JSON.parse(localStorage.getItem(PKEY) || "null"); const o = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : {}); return { ch: o(p && p.ch), ls: o(p && p.ls) }; } catch { return { ch: {}, ls: {} }; } };
       const saveProgress = (p) => { try { localStorage.setItem(PKEY, JSON.stringify(p)); } catch {} };
       const markDone = (kind, id) => { const p = progress(); window.dispatchEvent(new CustomEvent("cronoff-solved", { detail: { kind, id } })); if (p[kind][id]) return false; p[kind][id] = Date.now(); saveProgress(p); return true; };
       const testable = () => { const k = curKey(); return !!(k && LANGS[k] && !LANGS[k].remote && !LANGS[k].preview && !LANGS[k].assets); };

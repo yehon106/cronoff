@@ -484,6 +484,8 @@
  "sa.need_query": "Typ wat je zoekt.",
  "sa.found": "Treffers: {total} in {tabs} tabbladen. Controleer ze en klik dan op Alles vervangen.",
  "sa.none": "Geen treffers.",
+ "sa.timeout": "Het zoeken duurde te lang en is gestopt. Probeer een eenvoudiger patroon.",
+ "sa.stale": "De code is na het voorbeeld gewijzigd. Er is niets vervangen; controleer het nieuwe voorbeeld.",
  "tests.timeout": "Het programma liep langer dan {n} seconden en is gestopt. Zit er een lus in die nooit eindigt?",
  "tests.noload": "Het programma kon niet starten.",
  "tests.noload_hint": "Controleer je verbinding en probeer het opnieuw.",

@@ -86,3 +86,7 @@ You do not have to create these folders by hand: see `START-HERE.md`. `arrange-f
 Cronoff by yehon106. Python runs with [Pyodide](https://pyodide.org), SQL with [sql.js](https://sql.js.org), Lua with [wasmoon](https://github.com/ceifa/wasmoon), Ruby with [ruby.wasm](https://github.com/ruby/ruby.wasm), C / C++ with [JSCPP](https://github.com/felixhao28/JSCPP), TypeScript types are removed with [sucrase](https://github.com/alangpierce/sucrase), Prolog with [Tau Prolog](http://tau-prolog.org). The desktop app uses [Electron](https://www.electronjs.org).
 
 Versions and licences of all bundled software: `vendor/licenses/THIRD-PARTY-NOTICES.txt`.
+
+## Hosting requirement
+
+Serve Cronoff from the root of a domain or subdomain (`https://example.com/`). A sub-folder (`https://example.com/cronoff/`) is not supported: the page, the service worker and the runtime files use paths that start with `/`.
