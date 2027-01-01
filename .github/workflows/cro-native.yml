@@ -1,5 +1,5 @@
 # Put this file at .github/workflows/cro-native.yml in the cronoff repo.
-# Builds the Cro Native installers (Windows, macOS, Linux) when you push a tag like cro-v0.1.0, or run it by hand.
+# Builds the Cronoff Native installers (Windows, macOS, Linux) when you push a tag like cro-v1.0.0, or run it by hand.
 name: cro-native
 on:
   push:
@@ -48,6 +48,6 @@ jobs:
         with:
           projectPath: native
           tagName: ${{ github.ref_name }}
-          releaseName: "Cro Native ${{ github.ref_name }}"
+          releaseName: "Cronoff Native ${{ github.ref_name }}"
           releaseDraft: true
           args: ${{ matrix.args }}
