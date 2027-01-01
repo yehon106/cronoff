@@ -1087,5 +1087,6 @@
  "gh.p_pr_failed": "Dosyalar gönderildi ancak pull request oluşturulamadı: {error}",
  "gh.p_pr_nothing": "Bu dalda {branch} dalında zaten olmayan bir şey yok.",
  "gh.p_pr_title": "Cronoff’tan güncelleme",
- "gh.p_pr_body": "Cronoff’tan açıldı."
+ "gh.p_pr_body": "Cronoff’tan açıldı.",
+ "ch.lang_note": "Meydan okumalar yalnızca İngilizce ve İbranice olarak sunulur."
 }

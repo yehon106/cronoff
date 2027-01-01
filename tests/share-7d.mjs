@@ -1,6 +1,7 @@
 // Part 7d batch 4a: share links. Start the local server first: node local-server/cronoff-server.js --port 3000
 import { chromium, devices } from "playwright";
 import assert from "node:assert";
+import { openShare } from "./harness.mjs";
 
 const URL = process.env.URL || "http://localhost:3000";
 const browser = await chromium.launch();
@@ -13,7 +14,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   await page.waitForFunction(() => window.CronoffShare);
   const tabs = page.locator("#tabs .ftab");
   const link = (tab) => page.evaluate((t) => window.CronoffShare._t.pack({ v: 1, m: "f", a: 0, t }), tab);
-  const open = async (hash) => { await page.evaluate((h) => { location.hash = h; }, hash); await page.waitForTimeout(500); };
+  const open = (hash) => openShare(page, hash);
 
   // the dialog says when the Input text goes into the link
   await page.click("#shareBtn");

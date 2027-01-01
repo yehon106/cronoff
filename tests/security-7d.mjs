@@ -2,6 +2,7 @@
 import { chromium, devices } from "playwright";
 import assert from "node:assert";
 import { createServer } from "node:http";
+import { openShare } from "./harness.mjs";
 
 // a private server that shared code must never reach (import, a full npm URL, beacon, picture, sound)
 let hits = 0;
@@ -47,8 +48,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   };
   const open = async (t) => {
     const body = await page.evaluate((t) => window.CronoffShare._t.pack({ v: 1, m: "f", a: 0, t }), t);
-    await page.evaluate((h) => { location.hash = h; }, "#share=" + body);
-    await page.waitForTimeout(800);
+    await openShare(page, "#share=" + body);
   };
 
   await open([{ n: "a.js", c: js }]);

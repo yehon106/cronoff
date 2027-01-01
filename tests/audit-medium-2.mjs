@@ -5,6 +5,7 @@ import { createServer } from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { openShare, quiet, until } from "./harness.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
@@ -54,21 +55,19 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   await page.waitForFunction(() => window.CronoffShare);
   const open = async (t) => {
     const body = await page.evaluate((t) => window.CronoffShare._t.pack({ v: 1, m: "f", a: 0, t }), t);
-    await page.evaluate((h) => { location.hash = h; }, "#share=" + body);
-    await page.waitForTimeout(800);
+    await openShare(page, "#share=" + body);
     await page.click("#run");
   };
   const out = () => page.locator("#output, #out").first().innerText();
   const want = async (re) => {
-    for (let i = 0; i < 240; i++) { if (re.test(await out())) return; await page.waitForTimeout(500); }
-    assert.fail(name + ": no " + re + " in\n" + (await out()));
+    await until(async () => re.test(await out()), re, 120000, 500).catch(async () => assert.fail(name + ": no " + re + " in\n" + (await out())));
   };
 
   // shared page: its own messages still arrive, and it cannot navigate away
   const to = "http://127.0.0.1:" + trap.address().port + "/leak";
   await open([{ n: "a.html", c: `<p>hi</p><script>console.log("inside", 1 + 1); setTimeout(function () { location.href = "${to}"; }, 100);</script>` }]);
   await want(/inside 2/);
-  await page.waitForTimeout(1500);
+  await quiet();
   assert.strictEqual(hits, 0, name + ": the shared page navigated");
 
   // https passes the site's own policy, so only the inner "frame-src 'none'" can stop it
@@ -76,7 +75,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   page.on("console", (m) => { if (/frame-src 'none'/.test(m.text())) refused.push(m.text()); });
   await open([{ n: "b.html", c: `<script>console.log("second"); setTimeout(function () { location.href = "https://example.invalid/x"; }, 100);</script>` }]);
   await want(/second/);
-  await page.waitForTimeout(1500);
+  await quiet();
   assert(refused.length > 0, name + ": https navigation was not refused by the shield");
 
   // export: has the tabs, leaves the secrets out

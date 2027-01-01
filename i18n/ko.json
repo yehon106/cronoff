@@ -1087,5 +1087,6 @@
  "gh.p_pr_failed": "파일은 푸시했지만 풀 리퀘스트는 만들지 못했습니다: {error}",
  "gh.p_pr_nothing": "이 브랜치에는 {branch}에 없는 내용이 없습니다.",
  "gh.p_pr_title": "Cronoff에서 업데이트",
- "gh.p_pr_body": "Cronoff에서 열었습니다."
+ "gh.p_pr_body": "Cronoff에서 열었습니다.",
+ "ch.lang_note": "챌린지는 영어와 히브리어로만 제공됩니다."
 }

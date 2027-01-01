@@ -3,6 +3,7 @@
 import { chromium, devices } from "playwright";
 import assert from "node:assert";
 import fs from "node:fs";
+import { until } from "./harness.mjs";
 
 const URL = process.env.URL || "http://localhost:3000";
 const lessons = JSON.parse(fs.readFileSync(new globalThis.URL("../lessons.json", import.meta.url))).lessons;
@@ -21,7 +22,7 @@ async function open(ctx) {
 const editorText = (page) => page.evaluate(() => [...document.querySelectorAll(".cm-content")].find((c) => c.offsetParent).innerText.replace(/\u200b/g, ""));
 const waitEditor = async (page, want) => {
   const norm = (s) => s.replace(/\n+/g, "\n").replace(/\n$/, "");
-  for (let i = 0; i < 100; i++) { if (norm(await editorText(page)) === norm(want)) return; await page.waitForTimeout(100); }
+  await until(async () => norm(await editorText(page)) === norm(want), "editor text", 10000).catch(() => {});
   assert.equal(norm(await editorText(page)), norm(want));
 };
 const click = (page, id) => page.evaluate((i) => document.getElementById(i).click(), id);

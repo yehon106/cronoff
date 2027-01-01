@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import { createRequire } from "node:module";
 import { chromium, devices } from "playwright";
+import { quiet, until } from "./harness.mjs";
 
 const require = createRequire(import.meta.url);
 const { listSiteFiles, COMMITTED_VENDOR } = require("../local-server/site-files.js");
@@ -24,9 +25,10 @@ for (const [name, options] of [["desktop", {}], ["Pixel 7", devices["Pixel 7"]]]
   page.on("download", () => count++);
   await page.goto("http://localhost:3000/");
   await page.waitForSelector(".cm-content");
-  await page.waitForTimeout(1500);
+  await page.waitForFunction(() => window.CronoffShare);
   await page.evaluate(() => document.getElementById("download").click());
-  await page.waitForTimeout(1500);
+  await until(() => count, name + ": a download");
+  await quiet();   // a second file must not arrive
   check(count === 1, name + ": Download saved " + count + " files, expected 1");
   await context.close();
 }

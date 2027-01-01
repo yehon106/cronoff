@@ -4,6 +4,7 @@ import { createServer } from "node:http";
 import { WebSocketServer, createWebSocketStream } from "ws";
 import { Aedes } from "aedes";
 import assert from "node:assert";
+import { quiet } from "./harness.mjs";
 
 const URL = process.env.URL || "http://localhost:3000", PORT = 18832;
 const aedes = typeof Aedes.createBroker === "function" ? await Aedes.createBroker() : new Aedes();
@@ -47,7 +48,7 @@ for (const [name, device] of [["desktop", { viewport: { width: 1280, height: 800
   await shared(B, "one"); await people(A, 2);
   await until(B, () => window.CronoffLive._t.state().ro && window.CronoffLive._t.state().end > 0);
   await type(B, "XX");
-  await B.page.waitForTimeout(1500);
+  await quiet();
   assert.equal((await st(B)).text, "one", "guest cannot type");
   assert.equal((await st(A)).text, "one");
   await type(A, " two");

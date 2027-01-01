@@ -1087,5 +1087,6 @@
  "gh.p_pr_failed": "De bestanden zijn gepusht, maar de pull request is niet gemaakt: {error}",
  "gh.p_pr_nothing": "Deze branch bevat niets dat {branch} niet al heeft.",
  "gh.p_pr_title": "Update vanuit Cronoff",
- "gh.p_pr_body": "Geopend vanuit Cronoff."
+ "gh.p_pr_body": "Geopend vanuit Cronoff.",
+ "ch.lang_note": "Uitdagingen zijn alleen beschikbaar in het Engels en Hebreeuws."
 }

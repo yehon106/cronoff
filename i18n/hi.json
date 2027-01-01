@@ -1087,5 +1087,6 @@
  "gh.p_pr_failed": "फ़ाइलें पुश हो गईं, पर pull request नहीं बना: {error}",
  "gh.p_pr_nothing": "इस ब्रांच में ऐसा कुछ नहीं है जो {branch} में पहले से न हो।",
  "gh.p_pr_title": "Cronoff से अपडेट",
- "gh.p_pr_body": "Cronoff से खोला गया।"
+ "gh.p_pr_body": "Cronoff से खोला गया।",
+ "ch.lang_note": "चुनौतियाँ केवल अंग्रेज़ी और हिब्रू में उपलब्ध हैं।"
 }

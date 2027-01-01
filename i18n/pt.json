@@ -1087,5 +1087,6 @@
  "gh.p_pr_failed": "Os arquivos foram enviados, mas o pull request não foi criado: {error}",
  "gh.p_pr_nothing": "Este branch não tem nada que {branch} já não tenha.",
  "gh.p_pr_title": "Atualização do Cronoff",
- "gh.p_pr_body": "Aberto pelo Cronoff."
+ "gh.p_pr_body": "Aberto pelo Cronoff.",
+ "ch.lang_note": "Os desafios estão disponíveis apenas em inglês e hebraico."
 }

@@ -1,4 +1,4 @@
-// Cro Native shim: makes the existing Cronoff page talk to the Rust backend instead of a web server.
+// Cronoff Native shim: makes the existing Cronoff page talk to the Rust backend instead of a web server.
 (function () {
   if (!window.__TAURI_INTERNALS__) return;
   const inv = (c, a) => window.__TAURI_INTERNALS__.invoke(c, a || {});

@@ -1087,5 +1087,6 @@
  "gh.p_pr_failed": "فایل‌ها پوش شدند، اما pull request ساخته نشد: {error}",
  "gh.p_pr_nothing": "این شاخه چیزی ندارد که {branch} از قبل نداشته باشد.",
  "gh.p_pr_title": "به‌روزرسانی از Cronoff",
- "gh.p_pr_body": "از Cronoff باز شد."
+ "gh.p_pr_body": "از Cronoff باز شد.",
+ "ch.lang_note": "چالش‌ها فقط به انگلیسی و عبری در دسترس‌اند."
 }

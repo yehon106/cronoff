@@ -1087,5 +1087,6 @@
  "gh.p_pr_failed": "دُفعت الملفات، لكن لم يُنشأ طلب السحب: {error}",
  "gh.p_pr_nothing": "لا يحتوي هذا الفرع على شيء غير موجود في {branch}.",
  "gh.p_pr_title": "تحديث من Cronoff",
- "gh.p_pr_body": "فُتح من Cronoff."
+ "gh.p_pr_body": "فُتح من Cronoff.",
+ "ch.lang_note": "التحديات متوفرة بالإنجليزية والعبرية فقط."
 }

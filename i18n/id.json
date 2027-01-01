@@ -1087,5 +1087,6 @@
  "gh.p_pr_failed": "Berkas sudah di-push, tetapi pull request tidak dibuat: {error}",
  "gh.p_pr_nothing": "Branch ini tidak punya apa pun yang belum ada di {branch}.",
  "gh.p_pr_title": "Pembaruan dari Cronoff",
- "gh.p_pr_body": "Dibuka dari Cronoff."
+ "gh.p_pr_body": "Dibuka dari Cronoff.",
+ "ch.lang_note": "Tantangan hanya tersedia dalam bahasa Inggris dan Ibrani."
 }

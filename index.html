@@ -62,7 +62,7 @@ window.sentryOnLoad = function () {
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=84">
+<link rel="stylesheet" href="/style.css?v=85">
 <script>
 /* Cronoff Phase 3: theme, font and contrast are applied here, in <head>, so the page never flashes the wrong colours.
    The palettes are CSS (search "Phase 3" in style.css). The choices are saved with the other editor settings (key pyro-editset2).
@@ -359,6 +359,7 @@ window.sentryOnLoad = function () {
     <select id="chLang" aria-label="Language for the new tab" data-i18n-aria-label="ui.language_for_the_new_tab"><option value="py">Python</option><option value="js">JavaScript</option></select>
     <label><input type="checkbox" id="chHide"> <span data-i18n="ui.hide_solved">Hide solved</span></label>
   </div>
+  <p id="chLangNote" data-i18n="ch.lang_note" hidden>Challenges are available in English and Hebrew only.</p>
   <p id="chMsg" role="status"></p>
   <div id="chList"></div>
   <p id="chProg" role="status"></p>
@@ -504,7 +505,7 @@ window.sentryOnLoad = function () {
   <div class="row"><button id="pkgClose" type="button" data-i18n="ui.close">Close</button></div>
 </dialog>
 <script>CronoffI18n.start();   /* Phase 5: translate the page above before any program code runs */</script>
-<script src="/runners.js?v=84"></script>
+<script src="/runners.js?v=85"></script>
 
 
 
@@ -524,8 +525,8 @@ window.sentryOnLoad = function () {
 
 
 <script src="/vendor/codemirror/cm.js"></script>
-<script src="/layout.js?v=84"></script>
-<script src="/app.js?v=84"></script>
+<script src="/layout.js?v=85"></script>
+<script src="/app.js?v=85"></script>
 <script src="/github.js" defer></script>
 <script src="/progress.js" defer></script>
 <script src="collab.js" defer></script>
