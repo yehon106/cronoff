@@ -1,0 +1,20 @@
+{
+  "name": "cronoff-bundles",
+  "private": true,
+  "description": "Pinned recipe for ts.js, jscpp.js, scheme.js and prolog.js",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check"
+  },
+  "devDependencies": {
+    "JSCPP": "2.0.9",
+    "biwascheme": "0.8.3",
+    "esbuild": "0.28.1",
+    "sucrase": "3.35.1",
+    "tau-prolog": "0.3.4"
+  },
+  "overrides": {
+    "@jridgewell/resolve-uri": "3.1.2",
+    "pegjs-util": "1.4.21"
+  }
+}
