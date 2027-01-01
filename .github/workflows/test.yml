@@ -30,6 +30,7 @@ jobs:
       - run: node tests/audit-medium-1.mjs
       - run: node tests/audit-low-1.mjs
       - run: node tests/audit-low-2.mjs
+      - run: node tests/audit-low-2b.mjs
       - name: ts.js, jscpp.js, scheme.js and prolog.js match their pinned recipe
         run: npm ci --ignore-scripts --no-audit --no-fund && node build.mjs --check
         working-directory: tools/bundles
