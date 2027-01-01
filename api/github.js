@@ -109,6 +109,8 @@ module.exports = async (req, res) => {
   if (b.action === "revoke") {
     const token = String(b.token || "");
     if (!TOKEN_SHAPE.test(token)) return L.send(res, 400, { error: "Bad request." });
+    // this call uses the site's client secret, so it is limited per address (when there is a database to count in)
+    try { if (L.dbReady() && await L.overLimit("rl:ghrevoke:" + L.clientIp(req), 30, 3600)) return L.send(res, 429, { error: "Too many tries. Try again later." }); } catch {}
     try {
       const r = await fetch(API_URL() + "/applications/" + encodeURIComponent(process.env.GITHUB_CLIENT_ID) + "/token", {
         method: "DELETE", signal: AbortSignal.timeout(10000),

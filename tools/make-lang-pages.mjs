@@ -36,8 +36,8 @@ export function makeLangPages() {
     let h = put(en, "lang-links", links(lang), '<link rel="icon"');
     h = h.replace('<html lang="en">', '<html lang="' + lang + '" dir="' + (RTL.includes(lang) ? "rtl" : "ltr") + '">');
     h = h.replace(/<title>[\s\S]*?<\/title>/, () => "<title>" + plain(d[0]) + "</title>");
-    h = h.replace(/(<meta (?:name|property)="(?:og:)?description" content=")[^"]*(">)/g, (m, a, b) => a + attr(d[5]) + b);
-    h = h.replace(/(<meta property="og:title" content=")[^"]*(">)/, (m, a, b) => a + attr(d[0]) + b);
+    h = h.replace(/(<meta (?:name|property)="(?:og:|twitter:)?description" content=")[^"]*(">)/g, (m, a, b) => a + attr(d[5]) + b);
+    h = h.replace(/(<meta (?:property="og|name="twitter):title" content=")[^"]*(">)/g, (m, a, b) => a + attr(d[0]) + b);
     // translated text in place of every element that has a data-a number
     h = h.replace(/<(\w+)([^<>]*?) data-a="(\d+)"([^<>]*)>[\s\S]*?<\/\1>/g, (m, tag, a, n, b) => "<" + tag + a + b + ">" + need(d, n, lang) + "</" + tag + ">");
     h = h.replace(/(<meta property="og:url" content=")[^"]*(">)/, (m, a, b) => a + SITE + file(lang) + b);
