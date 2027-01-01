@@ -2101,6 +2101,7 @@
   let mounting = false;
   function run(dbg) {
     if ((runBtn.disabled && !dbg) || mounting) return;
+    if (window.CronoffStats && window.CronoffStats.tryOpen(files[active].name, codeEl.value)) return;   // the hidden stats terminal (stats.js)
     const F = window.CronoffFS;
     if (curKey() === "py" && F && F.mountable()) {      // Phase 6: read the opened folder first (async), then start
       mounting = true;
@@ -2116,8 +2117,9 @@
     delete runErr[id];
     if (id === tid()) queueMarks(codeEl.value);
     if (!k) { write(window.t("status.unknown_type", "Unknown file type. Rename it to {list}.", { list: EXT_LIST }) + "\n", "err", id); return; }
-    if (LANGS[k].preview) { runPreview(id); return; }
+    if (LANGS[k].preview) { if (window.CronoffStats) window.CronoffStats.ran(k); runPreview(id); return; }
     if (LANGS[k].assets) { write(window.t("run.css_note", "CSS is used by HTML tabs. Open the .html tab and press Run there.") + "\n", "info", id); return; }
+    if (window.CronoffStats) window.CronoffStats.ran(k);
     if (LANGS[k].remote) { runRemote(k, id); return; }
     runs[id] = { startedAt: performance.now(), dbg: dbg || null, key: k, input: false, ctl: null, slot: null, err: false, errText: "", errLine: 0, errFile: "", code: codeEl.value, stdinLines: stdinLinesOf(stdinBox.value), stdinPos: 0, stdinWarned: false,
                  safe: !!files[active].un, project: linked(files[active]).map((f) => ({ name: f.name, code: f.id === id ? codeEl.value : f.code })) };   // the code as it was when Run was pressed
