@@ -109,7 +109,10 @@ function readToken(token, secret) {
 }
 function cookies(req) {
   const out = {};
-  for (const part of header(req, "cookie").split(";")) { const i = part.indexOf("="); if (i > 0) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim()); }
+  for (const part of header(req, "cookie").split(";")) { const i = part.indexOf("="); if (i <= 0) continue;
+    // a broken value (a lone % sign) is skipped: it must not turn every request into an error
+    try { out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim()); } catch {}
+  }
   return out;
 }
 const COOKIE = "cronoff_session";
