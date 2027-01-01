@@ -80,7 +80,7 @@ await p6.waitForFunction(() => window.CronoffTests);
 const workers = [];
 p6.on("worker", (w) => workers.push(w.url()));
 await p6.context().route("https://esm.sh/**", (r) => r.fulfill({ contentType: "text/javascript", headers: { "access-control-allow-origin": "*", "cross-origin-resource-policy": "cross-origin" }, body: "if (self.indexedDB) throw new Error('not safe'); export default 1;" }));
-await p6.click("#pkgBtn");
+await p6.click("#moreBtn"); await p6.click("#pkgBtn");
 await p6.click("#pkgTabJs");
 assert.match(await p6.innerText("#npmWarn"), /runs its code/);
 for (const bad of ["..", "lodash/../x", "@../x"]) {

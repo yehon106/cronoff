@@ -3888,6 +3888,7 @@ box-shadow|Shadow
     const ins = it.insert || it.label;
     if (lineLenAfter(ins.length - (caret - a.from)) > maxCols()) return;
     put(a.from, caret, ins, a.from + ins.length - (it.back || 0));
+    if (a.mode === "closetag") dropExtraClose(ins.replace(/>$/, ""));
     if (it.call && a.mode !== "import" && a.mode !== "fromimport") {
       const next = codeEl.value[codeEl.selectionStart];
       if (next !== "(") {
@@ -3938,6 +3939,14 @@ box-shadow|Shadow
   }
 
   // ---- keys and typing ----
+  // "</name>" was just typed or completed in front of the same closing tag that auto-close added: keep only one.
+  function dropExtraClose(name) {
+    const v = codeEl.value, pos = codeEl.selectionStart, close = "</" + name + ">";
+    if (!settings.autoClose || !v.startsWith(close, pos)) return;
+    const opens = (v.match(new RegExp("<" + name + "(?=[\\s/>])[^<>]*(?<!/)>", "gi")) || []).length;
+    const closes = (v.match(new RegExp("</" + name + "\\s*>", "gi")) || []).length;
+    if (closes > opens) put(pos, pos + close.length, "", pos);
+  }
   const htmlHere = () => langOf(files[active].name) === "html" && htmlContext(codeEl.value, codeEl.selectionStart) === "html";
   codeEl.addEventListener("keydown", (e) => {
     if (e.isComposing) return;
@@ -3952,6 +3961,12 @@ box-shadow|Shadow
         if (m && (seg.match(/"/g) || []).length % 2 === 0 && !seg.endsWith("/") && !HTML_VOID.has(m[1].toLowerCase()) && settings.autoClose) {
           eat(); acClose();
           if (!v.slice(pos).startsWith("</" + m[1] + ">")) put(pos, pos, "></" + m[1] + ">", pos + 1); else put(pos, pos, ">", pos + 1);
+          return;
+        }
+        const end = /^<\/([A-Za-z][\w-]*)$/.exec(seg);
+        if (end && settings.autoClose && v.startsWith("</" + end[1] + ">", pos)) {
+          eat(); acClose();
+          put(pos, pos, ">", pos + 1); dropExtraClose(end[1]);
           return;
         }
       } else if (e.key === "Enter" && settings.autoIndent && !ac) {
@@ -4208,13 +4223,18 @@ box-shadow|Shadow
     window.addEventListener("load", mark);
     if (window.CronoffI18n) window.CronoffI18n.onChange(() => setTimeout(mark, 0));
     mark();
-    // More button (phones): every header button at once. A tap on a button, a tap outside or Escape closes it.
+    // More button: every header button at once. A tap on a button, a tap outside or Escape closes it.
     const more = $("moreBtn");
     const setOpen = (on) => { row.classList.toggle("open", on); more.setAttribute("aria-expanded", String(on)); mark(); };
     const isOpen = () => row.classList.contains("open");
     more.addEventListener("click", () => setOpen(!isOpen()));
     // Capture: close first, so a panel that a button opens is placed under the closed header.
-    row.addEventListener("click", (e) => { if (isOpen() && e.target.closest("button")) setOpen(false); }, true);
+    row.addEventListener("click", (e) => {
+      const b = isOpen() && e.target.closest("button");
+      if (!b) return;
+      setOpen(false);
+      if (!b.offsetParent) more.focus();   // the button is hidden again: a dialog it opens gives the focus back to More
+    }, true);
     document.addEventListener("pointerdown", (e) => { if (isOpen() && !row.contains(e.target) && !more.contains(e.target)) setOpen(false); });
     document.addEventListener("keydown", (e) => {
       if (e.key !== "Escape" || !isOpen() || e.defaultPrevented || document.querySelector("dialog[open]")) return;
@@ -5766,7 +5786,7 @@ box-shadow|Shadow
       const hasRoot = !!root;
       $("fsOpenDir").hidden = !HAS_FSA;
       for (const id of ["fsNewFile", "fsNewDir", "fsRefresh", "fsClose"]) $(id).hidden = !hasRoot;
-      $("fsSaveAll").textContent = hasRoot ? window.t("ui.save_all", "Save all") : "Save all (zip)";
+      $("fsSaveAll").textContent = hasRoot ? window.t("ui.save_all", "Save all") : window.t("ui.save_all_zip", "Save all (zip)");
       $("fsReconnect").hidden = !(HAS_FSA && ((pending && !root) || (root && perm !== "granted")));
       $("fsRecName").textContent = root ? rootName : pending ? pending.name : "";
       btnEl.classList.toggle("on", hasRoot);
@@ -5829,6 +5849,7 @@ box-shadow|Shadow
     });
     $("fsBtn").addEventListener("click", () => showSide(!sideOpen()));
     $("fsHide").addEventListener("click", () => { showSide(false); btnEl.focus(); });
+    if (window.CronoffI18n) window.CronoffI18n.onChange(() => render());
     $("fsOpenDir").addEventListener("click", () => openFolder());
     $("fsOpenFiles").addEventListener("click", openFiles);
     $("fsInput").addEventListener("change", (e) => { const l = Array.from(e.target.files || []); if (l.length) filesChosen(l); });
