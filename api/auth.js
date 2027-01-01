@@ -7,6 +7,8 @@ const crypto = require("crypto");
 const L = require("./_lib");
 
 const NAME = /^[a-z0-9_]{3,20}$/;
+// Google accounts are stored as "g_<number>", so a password account may not take a name of that shape.
+const RESERVED = /^g_\d+$/;
 // Password hashing settings by version. A record without "v" is version 1; it is upgraded at the next log in.
 const KDF = { 1: { N: 16384, r: 8, p: 1 }, 2: { N: 32768, r: 8, p: 3 } };
 const KDF_NOW = 2;
@@ -38,6 +40,7 @@ module.exports = async (req, res) => {
 
     if (b.action === "register") {
       if (await L.overLimit("rl:reg:" + ip, 5, 3600)) return L.send(res, 429, { error: "Too many new accounts from here. Try again later." });
+      if (RESERVED.test(name)) return L.send(res, 409, { error: "That name is taken. Pick another." });
       const low = pw.toLowerCase();
       if (COMMON.has(low) || low === name) return L.send(res, 400, { error: "That password is too easy to guess. Pick another." });
       const rec = await makeRecord(pw, Date.now());
@@ -49,6 +52,9 @@ module.exports = async (req, res) => {
 
     if (b.action === "login") {
       if (await L.overLimit("rl:login:" + ip + ":" + name, 8, 600)) return L.send(res, 429, { error: "Too many tries. Wait 10 minutes." });
+      // one address trying many names (a whole class behind one address still fits), and many addresses trying one name
+      if (await L.overLimit("rl:loginip:" + ip, 100, 600)) return L.send(res, 429, { error: "Too many tries. Wait 10 minutes." });
+      if (await L.overLimit("rl:loginname:" + name, 50, 3600)) return L.send(res, 429, { error: "Too many tries for this name. Try again in an hour." });
       const raw = await L.cmd(["GET", "u:" + name]);
       let rec = null; try { rec = raw ? JSON.parse(raw) : null; } catch {}
       // always do the same amount of work, so a wrong name and a wrong password look alike
