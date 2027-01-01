@@ -37,19 +37,28 @@ on:
         required: false
         default: "app-v1"
 
+# read-only by default; only the jobs that save files or publish a release get write access
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: cronoff-tasks-${{ github.ref }}-${{ github.event_name == 'push' && 'arrange' || inputs.task }}
+  cancel-in-progress: false
 
 jobs:
   # ------------------------------------------------------------------ 1. folders
   arrange:
     if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.task == 'arrange-files')
+    permissions:
+      contents: write
+    timeout-minutes: 10
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
-          node-version: 20
+          node-version: 22
+          package-manager-cache: false
       - name: Move loose files into their folders
         id: move
         run: |
@@ -71,12 +80,16 @@ jobs:
   # ------------------------------------------------------------------ 2. language files
   language-files:
     if: github.event_name == 'workflow_dispatch' && inputs.task == 'fetch-language-files'
+    permissions:
+      contents: write
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
-          node-version: 20
+          node-version: 22
+          package-manager-cache: false
       - name: Download (checked against npm's hashes)
         run: node local-server/get-vendor.js --force
       - name: Verify Pyodide (version, all 5 files, valid wasm and zip)
@@ -104,23 +117,26 @@ jobs:
   # ------------------------------------------------------------------ 3. desktop apps
   build:
     if: github.event_name == 'workflow_dispatch' && inputs.task == 'build-desktop-apps'
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         os: [windows-latest, macos-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
-          node-version: 20
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
       - name: Install
         working-directory: desktop
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Build the app
         working-directory: desktop
         run: npm run dist
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: app-${{ matrix.os }}
           path: |
@@ -132,17 +148,19 @@ jobs:
   # ------------------------------------------------------------------ 3b. Android app (made by make-android-app.js)
   build-android:
     if: github.event_name == 'workflow_dispatch' && inputs.task == 'build-desktop-apps'
+    timeout-minutes: 45
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
-          node-version: 20
-      - uses: actions/setup-java@v4
+          node-version: 22
+          package-manager-cache: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
         with:
           distribution: temurin
           java-version: 17
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
         with:
           gradle-version: "8.9"
       - name: Android tools
@@ -152,7 +170,7 @@ jobs:
       - name: Make the Android project (the site and Python files go inside)
         run: node make-android-app.js
       - name: Signing key (kept between builds, so a new apk installs over the old one)
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ~/.android/cronoff.keystore
           key: cronoff-android-key-v1
@@ -165,7 +183,7 @@ jobs:
         run: gradle --no-daemon assembleRelease
       - name: Name the file
         run: cp android-build/app/build/outputs/apk/release/app-release.apk Cronoff-Android.apk
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: app-android
           path: Cronoff-Android.apk
@@ -175,15 +193,18 @@ jobs:
     needs: [build, build-android]
     # the desktop apps are released even when the Android build failed
     if: ${{ !cancelled() && needs.build.result == 'success' }}
+    permissions:
+      contents: write
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           path: apps
           merge-multiple: true
       - name: Show what was built
         run: ls -la apps
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
           tag_name: ${{ github.event.inputs.tag }}
           name: Cronoff apps (${{ github.event.inputs.tag }})
