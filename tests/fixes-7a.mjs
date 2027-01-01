@@ -36,7 +36,7 @@ for (const [name, size] of sizes) {
   // lessons: every one of them opens with its starter code
   const count = name === "desktop" ? lessons.length : 2;
   for (let i = 0; i < count; i++) {
-    if (await page.locator(".ftab").count() >= 11) { await click(page, "resetAll"); await page.locator("dialog[open] button").filter({ hasText: "Reset all" }).click(); }
+    if (await page.locator(".ftab").count() >= 11) { await click(page, "moreBtn"); await click(page, "resetAll"); await page.locator("dialog[open] button").filter({ hasText: "Reset all" }).click(); }
     await click(page, "lsBtn");
     await page.waitForSelector("#lsList button");
     await page.locator("#lsList button").nth(i).click();

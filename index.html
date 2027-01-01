@@ -28,7 +28,7 @@ window.sentryOnLoad = function () {
 };
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<title>Cronoff - Online/Offline Python Runner by yehon106</title>
+<title data-i18n="ui.page_title">Cronoff - Online/Offline Python Runner by yehon106</title>
 <meta name="description" content="Cronoff runs Python, JavaScript, TypeScript, SQL, Lua, Ruby, C/C++, Scheme and Prolog right in your browser. A free online code runner that also works offline. No sign-up needed.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://cronoff.vercel.app/">
@@ -62,7 +62,7 @@ window.sentryOnLoad = function () {
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=83">
+<link rel="stylesheet" href="/style.css?v=84">
 <script>
 /* Cronoff Phase 3: theme, font and contrast are applied here, in <head>, so the page never flashes the wrong colours.
    The palettes are CSS (search "Phase 3" in style.css). The choices are saved with the other editor settings (key pyro-editset2).
@@ -113,7 +113,7 @@ window.sentryOnLoad = function () {
 </head>
 <body>
 <header>
-  <h1 class="srOnly">Cronoff - free online Python and code runner</h1>
+  <h1 class="srOnly" data-i18n="ui.page_heading">Cronoff - free online Python and code runner</h1>
   <div class="brand"><span class="dot" aria-hidden="true"></span>Cronoff<small data-i18n="ui.code_runner_online_offline">Code runner &middot; online/offline</small></div>
   <span class="by" title="Made by yehon106" data-i18n-title="ui.made_by_yehon106">by yehon106</span>
   <select id="lang" aria-label="Language" title="Change language (renames the file extension)" data-i18n-title="ui.change_language_renames_the_file_extensi" data-i18n-aria-label="ui.language"><option value="" disabled hidden data-i18n="ui.language">Language</option></select>
@@ -122,8 +122,8 @@ window.sentryOnLoad = function () {
   <button id="stop" disabled data-i18n="ui.stop">Stop</button>
   <div class="hbtns">
     <button id="palBtn" type="button" title="Command palette (Ctrl+K)" aria-label="Command palette" aria-haspopup="dialog" data-i18n="ui.commands" data-i18n-title="ui.command_palette_ctrl_k" data-i18n-aria-label="ui.command_palette">Commands</button>
-    <button id="fmtBtn" type="button" data-i18n="ui.format">Format</button>
-    <button id="saBtn" type="button" title="Search and replace in all tabs" data-i18n="ui.find_in_tabs" data-i18n-title="ui.search_and_replace_in_all_tabs">Find in tabs</button>
+    <button class="adv" id="fmtBtn" type="button" data-i18n="ui.format">Format</button>
+    <button class="adv" id="saBtn" type="button" title="Search and replace in all tabs" data-i18n="ui.find_in_tabs" data-i18n-title="ui.search_and_replace_in_all_tabs">Find in tabs</button>
     <button id="exBtn" type="button" title="Ready-made programs for every language" aria-haspopup="dialog" data-i18n="ui.examples" data-i18n-title="ui.ready_made_programs_for_every_language">Examples</button>
     <button id="tpBtn" type="button" title="Test cases: expected output, Run all, pass or fail with a diff" aria-haspopup="dialog" data-i18n="ui.tests" data-i18n-title="ui.test_cases_expected_output_run_all">Tests</button>
     <button id="chBtn" type="button" title="Coding challenges: easy, medium and hard, checked automatically" aria-haspopup="dialog" data-i18n="ui.challenges" data-i18n-title="ui.coding_challenges_easy_medium_and_hard">Challenges</button>
@@ -132,15 +132,16 @@ window.sentryOnLoad = function () {
     <button id="liveBtn" type="button" title="Edit one tab together with someone else" aria-haspopup="dialog" data-i18n="live.btn" data-i18n-title="live.btn_title">Live</button>
     <button id="fsBtn" type="button" title="Files: open a folder from your computer, or open files" aria-controls="fsSide" aria-expanded="false" data-i18n="ui.files" data-i18n-title="ui.files_open_a_folder_from_your">Files</button>
     <button id="download" data-i18n="ui.download">Download</button>
-    <button id="pkgBtn" title="Install Python packages (micropip) and save JavaScript packages (npm via esm.sh) for offline use" data-i18n="ui.packages" data-i18n-title="ui.install_python_packages_micropip_and_sav">Packages</button>
-    <button id="splitBtn" title="Split the editor in two (Ctrl+\)" aria-pressed="false" data-i18n="ui.split" data-i18n-title="ui.split_the_editor_in_two_ctrl">Split</button>
-    <button id="rotate" title="Move the console: bottom or right" data-i18n="ui.console_bottom" data-i18n-title="ui.move_the_console_bottom_or_right">Console: Bottom</button>
-    <button id="reset" data-i18n="ui.reset">Reset</button>
-    <button id="resetAll" title="Delete every tab and start over with one empty main.py" data-i18n="ui.reset_all" data-i18n-title="ui.delete_every_tab_and_start_over">Reset all</button>
-    <button id="installBtn" title="Get Cronoff as a real app for Windows, Mac, Linux or Android, or add it to this browser" data-i18n="ui.get_the_app" data-i18n-title="ui.get_cronoff_as_a_real_app">Get the app</button>
+    <button class="adv" id="pkgBtn" title="Install Python packages (micropip) and save JavaScript packages (npm via esm.sh) for offline use" data-i18n="ui.packages" data-i18n-title="ui.install_python_packages_micropip_and_sav">Packages</button>
+    <button class="adv" id="splitBtn" title="Split the editor in two (Ctrl+\)" aria-pressed="false" data-i18n="ui.split" data-i18n-title="ui.split_the_editor_in_two_ctrl">Split</button>
+    <button class="adv" id="rotate" title="Move the console: bottom or right" data-i18n="ui.console_bottom" data-i18n-title="ui.move_the_console_bottom_or_right">Console: Bottom</button>
+    <button class="adv" id="reset" data-i18n="ui.reset">Reset</button>
+    <button class="adv" id="resetAll" title="Delete every tab and start over with one empty main.py" data-i18n="ui.reset_all" data-i18n-title="ui.delete_every_tab_and_start_over">Reset all</button>
+    <button class="adv" id="installBtn" title="Get Cronoff as a real app for Windows, Mac, Linux or Android, or add it to this browser" data-i18n="ui.get_the_app" data-i18n-title="ui.get_cronoff_as_a_real_app">Get the app</button>
     <button id="acctBtn" title="Log in (optional): save your tabs online" hidden data-i18n="ui.log_in" data-i18n-title="ui.log_in_optional_save_your_tabs">Log in</button>
     <button id="gear" title="Editor settings" aria-label="Editor settings" aria-haspopup="true" aria-expanded="false" aria-controls="setPanel" data-i18n-title="ui.editor_settings" data-i18n-aria-label="ui.editor_settings">&#9881;&#xFE0E;</button>
   </div>
+  <button id="moreBtn" type="button" title="All buttons" aria-label="All buttons" aria-expanded="false" data-i18n-title="ui.all_buttons" data-i18n-aria-label="ui.all_buttons">&#8943;</button>
   <span aria-live="polite"><button id="saveStat" type="button" class="saveStat saved" hidden title="Saved on this device. Click for version history." aria-haspopup="dialog" data-i18n="ui.saved" data-i18n-title="ui.saved_on_this_device_click_for">Saved</button></span>
   <span id="netState" role="status" aria-live="polite">
     <span id="netOff" class="netChip off" hidden></span>
@@ -150,7 +151,6 @@ window.sentryOnLoad = function () {
   <span id="status" role="status" data-i18n="ui.loading_cronoff">Loading Cronoff...</span>
   <span id="smartEl" role="status" title="Which engine gives code suggestions for this tab" data-i18n="ui.smart_completion_basic" data-i18n-title="ui.which_engine_gives_code_suggestions_for">Smart completion: basic</span>
   <button id="retryBtn" hidden title="Try loading this language again" data-i18n="ui.try_again" data-i18n-title="ui.try_loading_this_language_again">Try again</button>
-  <button id="moreBtn" type="button" title="All buttons" aria-label="All buttons" aria-expanded="false" data-i18n-title="ui.all_buttons" data-i18n-aria-label="ui.all_buttons">&#8943;</button>
 </header>
 <div id="dbgBar" role="toolbar" aria-label="Debugger controls" data-i18n-aria-label="ui.debugger_controls">
   <button id="dbgContinue" type="button" title="Continue to the next breakpoint (F8)" disabled data-i18n-title="ui.continue_to_the_next_breakpoint_f8"><span data-i18n="ui.continue">Continue</span><kbd>F8</kbd></button>
@@ -504,7 +504,7 @@ window.sentryOnLoad = function () {
   <div class="row"><button id="pkgClose" type="button" data-i18n="ui.close">Close</button></div>
 </dialog>
 <script>CronoffI18n.start();   /* Phase 5: translate the page above before any program code runs */</script>
-<script src="/runners.js?v=83"></script>
+<script src="/runners.js?v=84"></script>
 
 
 
@@ -524,8 +524,8 @@ window.sentryOnLoad = function () {
 
 
 <script src="/vendor/codemirror/cm.js"></script>
-<script src="/layout.js?v=83"></script>
-<script src="/app.js?v=83"></script>
+<script src="/layout.js?v=84"></script>
+<script src="/app.js?v=84"></script>
 <script src="/github.js" defer></script>
 <script src="/progress.js" defer></script>
 <script src="collab.js" defer></script>

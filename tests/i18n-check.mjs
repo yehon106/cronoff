@@ -41,6 +41,9 @@ for (const m of body.matchAll(/<(\w+)((?:\s[^<>]*)?)>/g)) {
   }
 }
 
+// 1a) the page title is in <head>, outside the part above
+for (const m of html.slice(0, bodyStart).matchAll(/<title data-i18n="([^"]+)">([^<]*)<\/title>/g)) add(m[1], unescapeHtml(m[2]).trim(), "<title>");
+
 // 1b) dialogs that a script builds from HTML strings
 for (const m of fs.readFileSync(path.join(root, "github.js"), "utf8").matchAll(/\sdata-i18n="([^"]+)"[^<>]*>([^<]+)</g)) add(m[1], unescapeHtml(m[2]).trim(), "github.js");
 
