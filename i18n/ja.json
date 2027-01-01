@@ -1087,5 +1087,6 @@
  "gh.p_pr_failed": "ファイルはプッシュしましたが、プルリクエストは作成できませんでした: {error}",
  "gh.p_pr_nothing": "このブランチには {branch} にない内容がありません。",
  "gh.p_pr_title": "Cronoff からの更新",
- "gh.p_pr_body": "Cronoff から作成しました。"
+ "gh.p_pr_body": "Cronoff から作成しました。",
+ "ch.lang_note": "チャレンジは英語とヘブライ語のみで提供されています。"
 }

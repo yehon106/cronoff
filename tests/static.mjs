@@ -58,7 +58,24 @@ for (const f of ["desktop/scripts/prepare-site.js", "make-android-app.js"]) chec
 
 // Every test file runs in CI (static.mjs and i18n-check.mjs have their own lines there).
 const workflow = read(".github/workflows/test.yml");
-for (const f of fs.readdirSync("tests").filter((f) => f.endsWith(".mjs"))) check(new RegExp("(^|[ /])" + f.replace(/\.mjs$/, "") + "([ ;]|\\.mjs|$)", "m").test(workflow), "tests/" + f + " does not run in CI");
+for (const f of fs.readdirSync("tests").filter((f) => f.endsWith(".mjs") && f !== "harness.mjs")) check(new RegExp("(^|[ /])" + f.replace(/\.mjs$/, "") + "([ ;]|\\.mjs|$)", "m").test(workflow), "tests/" + f + " does not run in CI");
+
+// C11: the root copy is the one people paste into GitHub (START-HERE.md); it must stay identical to the real workflow.
+check(read("cronoff-workflow.yml") === read(".github/workflows/cronoff.yml"), "cronoff-workflow.yml differs from .github/workflows/cronoff.yml: copy one over the other");
+
+// C15: both desktop apps use the same version, and the Cronoff name.
+const appVersion = JSON.parse(read("desktop/package.json")).version;
+const tauri = JSON.parse(read("native/src-tauri/tauri.conf.json"));
+const versions = {
+  "desktop/package-lock.json": JSON.parse(read("desktop/package-lock.json")).version,
+  "native/package.json": JSON.parse(read("native/package.json")).version,
+  "native/package-lock.json": JSON.parse(read("native/package-lock.json")).version,
+  "native/src-tauri/tauri.conf.json": tauri.version,
+  "native/src-tauri/Cargo.toml": (read("native/src-tauri/Cargo.toml").match(/^version = "([^"]+)"/m) || [])[1],
+  "native/src-tauri/Cargo.lock": (read("native/src-tauri/Cargo.lock").match(/name = "cro-native"\r?\nversion = "([^"]+)"/) || [])[1],
+};
+for (const [file, v] of Object.entries(versions)) check(v === appVersion, file + " has version " + v + ", desktop/package.json has " + appVersion);
+check(tauri.productName === "Cronoff Native", "the native app must be named Cronoff Native");
 
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 console.log("static checks passed");

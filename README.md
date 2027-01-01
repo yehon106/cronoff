@@ -12,6 +12,14 @@ Write code, press **Run** (or Ctrl+Enter), see the result. Python, JavaScript, H
 
 The code-server languages run on the site's code server, or on **your own computer** with the local server or the desktop app (you need the compiler installed).
 
+### Content languages (by design)
+
+- **Interface and Python lessons:** all 20 site languages.
+- **Challenges** (titles, texts, hints): **English and Hebrew only**. Other languages see English, and the Challenges window says so.
+- **Examples:** the code, its comments and its sample input are **English**.
+
+Developers: this is set in `CONTENT_LANGS` in `app.js` and `challengeLang()` in `progress.js`. To add a challenge language, add `challenges.<code>.json` and list the code in both places.
+
 ## What it does
 
 - **Tabs** with several files. Tabs can **work together**: `import utils` in Python, `import` / `require` in JavaScript and TypeScript, `require` in Lua, and `<link>` / `<script src>` in HTML.
@@ -36,10 +44,10 @@ The code-server languages run on the site's code server, or on **your own comput
 | --- | --- | --- |
 | The website | Put these files on GitHub, Vercel deploys them | `START-HERE.md` |
 | The desktop app | GitHub builds Windows, Mac and Linux installers; the app updates itself | `SETUP-DESKTOP-APP.md` |
-| Cro Native (early, separate app) | A second, Tauri + Rust desktop app that runs programs installed on your PC, with languages you can add as JSON files | `native/README.md` |
+| Cronoff Native (early, separate app) | A second, Tauri + Rust desktop app that runs programs installed on your PC, with languages you can add as JSON files | `native/README.md` |
 | Your own PC | `START-CRONOFF.bat` (Windows) or `sh start-cronoff.sh`; also runs Java, C#, Go, Rust, Kotlin | `SETUP-LOCAL-PC.md` |
 
-There are two desktop apps. **Cronoff** (`desktop/`, Electron) is the main one: the website packaged with its languages, self-updating. **Cro Native** (`native/`, Tauri) is separate and experimental: built by the `cro-native` workflow (a `cro-v*` tag or run by hand) as a draft release, without self-update.
+There are two desktop apps. **Cronoff** (`desktop/`, Electron) is the main one: the website packaged with its languages, self-updating. **Cronoff Native** (`native/`, Tauri) is separate and experimental: built by the `cro-native` workflow (a `cro-v*` tag or run by hand) as a draft release, without self-update.
 
 ## The guides
 
@@ -65,7 +73,7 @@ vercel.json                                                                hosti
 api/            log in, saved tabs, Google, code server, sitemap           (Vercel runs these)
 local-server/   Cronoff on your PC, the language file downloader
 desktop/        the desktop app (Electron) and its updater
-native/         Cro Native, the second desktop app (Tauri)
+native/         Cronoff Native, the second desktop app (Tauri)
 make-android-app.js                                                        builds the Android app
 tests/          checks and browser tests (cd tests && npm ci)
 tools/          data checks and the About page generator

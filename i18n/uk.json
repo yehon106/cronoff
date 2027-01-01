@@ -1087,5 +1087,6 @@
  "gh.p_pr_failed": "Файли надіслано, але pull request не створено: {error}",
  "gh.p_pr_nothing": "У цій гілці немає нічого, чого ще немає в {branch}.",
  "gh.p_pr_title": "Оновлення з Cronoff",
- "gh.p_pr_body": "Відкрито з Cronoff."
+ "gh.p_pr_body": "Відкрито з Cronoff.",
+ "ch.lang_note": "Завдання доступні лише англійською та івритом."
 }

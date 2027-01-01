@@ -1087,5 +1087,6 @@
  "gh.p_pr_failed": "Tệp đã được đẩy, nhưng không tạo được pull request: {error}",
  "gh.p_pr_nothing": "Nhánh này không có gì mà {branch} chưa có.",
  "gh.p_pr_title": "Cập nhật từ Cronoff",
- "gh.p_pr_body": "Được mở từ Cronoff."
+ "gh.p_pr_body": "Được mở từ Cronoff.",
+ "ch.lang_note": "Thử thách chỉ có bằng tiếng Anh và tiếng Do Thái."
 }

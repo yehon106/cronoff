@@ -1087,5 +1087,6 @@
  "gh.p_pr_failed": "Die Dateien sind übertragen, aber der Pull Request wurde nicht erstellt: {error}",
  "gh.p_pr_nothing": "Dieser Branch enthält nichts, was {branch} nicht schon hat.",
  "gh.p_pr_title": "Aktualisierung aus Cronoff",
- "gh.p_pr_body": "Aus Cronoff geöffnet."
+ "gh.p_pr_body": "Aus Cronoff geöffnet.",
+ "ch.lang_note": "Aufgaben gibt es nur auf Englisch und Hebräisch."
 }

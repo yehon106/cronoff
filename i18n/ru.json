@@ -1087,5 +1087,6 @@
  "gh.p_pr_failed": "Файлы отправлены, но pull request не создан: {error}",
  "gh.p_pr_nothing": "В этой ветке нет ничего, чего ещё нет в {branch}.",
  "gh.p_pr_title": "Обновление из Cronoff",
- "gh.p_pr_body": "Открыто из Cronoff."
+ "gh.p_pr_body": "Открыто из Cronoff.",
+ "ch.lang_note": "Задачи доступны только на английском и иврите."
 }

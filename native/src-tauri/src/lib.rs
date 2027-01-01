@@ -1,4 +1,4 @@
-// Cro Native backend: runs real programs for any language described by a JSON config.
+// Cronoff Native backend: runs real programs for any language described by a JSON config.
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 use std::{
@@ -1033,7 +1033,7 @@ pub fn run() {
                 tauri::async_runtime::spawn(async move { selftest(h).await; std::process::exit(0) });
             }
             WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()))
-                .title("Cro")
+                .title("Cronoff Native")
                 .inner_size(1200.0, 800.0)
                 .initialization_script(script)
                 .build()?;
@@ -1058,7 +1058,7 @@ pub fn run() {
             lsp_stop
         ])
         .run(tauri::generate_context!())
-        .expect("error while running Cro");
+        .expect("error while running Cronoff Native");
 }
 
 

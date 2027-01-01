@@ -1,6 +1,7 @@
 // Audit B10 and B11. Start the local server first: node local-server/cronoff-server.js --port 3000
 import { chromium } from "playwright";
 import assert from "node:assert";
+import { until } from "./harness.mjs";
 
 const URL = process.env.URL || "http://localhost:3000";
 const browser = await chromium.launch();
@@ -71,12 +72,12 @@ const once = ([items]) => { if (sessionStorage.getItem("seeded")) return; sessio
   const tabs = await page.evaluate(() => window.CronoffLiveHost.all().map((f) => f.code).sort());
   assert.deepEqual(tabs, ["cloud text", "local text", "not mine"]);
   await page.evaluate(() => window.CronoffSync.syncNow({}));
-  await page.waitForTimeout(500);
+  await until(() => sent.some((n) => n.startsWith("main")), "main.py to be sent");
   assert.ok(sent.includes("main.py") || sent.some((n) => n.startsWith("main")));
   assert.ok(!sent.includes("shared.py"));
   await page.evaluate(() => { window.CronoffSync.syncNow({ manual: true }); });
   await page.locator("dialog[open]").getByRole("button", { name: "Save them" }).click();
-  for (let i = 0; i < 100 && !sent.includes("shared.py"); i++) await page.waitForTimeout(100);
+  await until(() => sent.includes("shared.py"), "shared.py to be sent", 10000);
   assert.ok(sent.includes("shared.py"));
 }
 
@@ -87,11 +88,12 @@ const once = ([items]) => { if (sessionStorage.getItem("seeded")) return; sessio
   for (let i = 0; i < 6; i++) {
     await page.evaluate((n) => { const H = window.CronoffLiveHost; H.setCode(H.active().id, String(n).repeat(200000)); window.CronoffSync.snapshotRun(H.active().id); }, i);
   }
-  await page.waitForTimeout(500);
-  const bytes = await page.evaluate(() => new Promise((ok) => {
+  const read = () => page.evaluate(() => new Promise((ok) => {
     const r = indexedDB.open("cronoff-sync", 1);
-    r.onsuccess = () => { const q = r.result.transaction("versions").objectStore("versions").getAll(); q.onsuccess = () => ok(q.result.reduce((n, v) => n + v.code.length, 0)); };
+    r.onsuccess = () => { const q = r.result.transaction("versions").objectStore("versions").getAll(); q.onsuccess = () => ok({ bytes: q.result.reduce((n, v) => n + v.code.length, 0), last: q.result.some((v) => v.code.startsWith("5")) }); };
   }));
+  let bytes = 0;
+  await until(async () => { const v = await read(); bytes = v.bytes; return v.last && bytes <= 500000; }, "the last version, within the cap", 10000).catch(() => {});
   assert.ok(bytes > 0 && bytes <= 500000, "versions use " + bytes);
 }
 

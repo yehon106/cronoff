@@ -1087,5 +1087,6 @@
  "gh.p_pr_failed": "I file sono stati inviati, ma la pull request non è stata creata: {error}",
  "gh.p_pr_nothing": "Questo branch non ha nulla che {branch} non abbia già.",
  "gh.p_pr_title": "Aggiornamento da Cronoff",
- "gh.p_pr_body": "Aperta da Cronoff."
+ "gh.p_pr_body": "Aperta da Cronoff.",
+ "ch.lang_note": "Le sfide sono disponibili solo in inglese ed ebraico."
 }

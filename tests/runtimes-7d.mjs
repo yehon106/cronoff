@@ -4,6 +4,7 @@ import assert from "node:assert";
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
+import { until } from "./harness.mjs";
 
 const URL_ = process.env.URL || "http://localhost:3000";
 const browser = await chromium.launch();
@@ -54,7 +55,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   await run(page, "a.\n?- a.", /true[\s\S]*finished/);
   const before = alive;
   await page.clock.runFor("06:00");
-  await page.waitForTimeout(500);
+  await until(() => alive < before, "an idle runner to be freed", 10000).catch(() => {});
   assert.ok(alive < before, "no runner was freed: " + before + " -> " + alive);
   await run(page, "b.\n?- b.", /true[\s\S]*finished/);          // still runs
   await page.selectOption("#lang", "js");

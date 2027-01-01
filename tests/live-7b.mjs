@@ -4,6 +4,7 @@ import { createServer } from "node:http";
 import { WebSocketServer, createWebSocketStream } from "ws";
 import { Aedes } from "aedes";
 import assert from "node:assert";
+import { quiet, sleep, until } from "./harness.mjs";
 
 const URL = process.env.URL || "http://localhost:3000", PORT = 18831;
 const aedes = typeof Aedes.createBroker === "function" ? await Aedes.createBroker() : new Aedes();
@@ -73,7 +74,7 @@ async function join(hash, name, extra) {
   // simultaneous edits converge
   for (const [P, t] of [[A, "A"], [B, "B"], [C, "C"]]) { await P.page.locator(".cm-content:visible").first().click(); await P.page.keyboard.press("Control+End"); }
   await Promise.all([A, B, C].map((P, i) => P.page.keyboard.type("abc"[i].repeat(5), { delay: 30 })));
-  await A.page.waitForTimeout(2000);
+  await until(async () => { const t = await Promise.all([A, B, C].map(async (P) => (await st(P)).text)); return t[0] === t[1] && t[1] === t[2] && t[0].length === 18; }, "the three texts to converge", 20000).catch(() => {});
   const texts = await Promise.all([A, B, C].map(async (P) => (await st(P)).text));
   assert.ok(texts[0] === texts[1] && texts[1] === texts[2] && texts[0].length === 18, "converge " + texts);
   await C.page.close();
@@ -89,7 +90,7 @@ async function join(hash, name, extra) {
   await msg(A, /People here: 2/);
   const C = await join(A.hash, "Cat", max);
   await C.page.waitForFunction(() => /session is full/.test(document.getElementById("lvStatus").textContent), null, { timeout: 30000 });
-  await A.page.waitForTimeout(1500);
+  await quiet();
   assert.equal((await st(A)).people.length, 2);
   assert.equal((await st(B)).people.length, 2);
   await A.ctx.close(); await B.ctx.close(); await C.ctx.close(); console.log("ok full room");
@@ -97,11 +98,11 @@ async function join(hash, name, extra) {
 // cancel while the library is loading
 {
   const A = await open();
-  await A.page.route("**/collab-lib.js", async (r) => { await new Promise((s) => setTimeout(s, 3000)); await r.continue(); });
+  await A.page.route("**/collab-lib.js", async (r) => { await sleep(3000); await r.continue(); });
   await A.page.evaluate(() => document.getElementById("liveBtn").click());
   await A.page.click("#lvGo");
   await A.page.click("#lvCancelWait");
-  await A.page.waitForTimeout(4000);
+  await quiet(4000);
   assert.equal(await A.page.evaluate(() => window.CronoffLive.active()), false);
   await A.ctx.close(); console.log("ok cancel");
 }

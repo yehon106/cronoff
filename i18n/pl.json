@@ -1087,5 +1087,6 @@
  "gh.p_pr_failed": "Pliki wysłano, ale nie utworzono pull requestu: {error}",
  "gh.p_pr_nothing": "Ta gałąź nie ma niczego, czego nie ma już {branch}.",
  "gh.p_pr_title": "Aktualizacja z Cronoff",
- "gh.p_pr_body": "Otwarto z Cronoff."
+ "gh.p_pr_body": "Otwarto z Cronoff.",
+ "ch.lang_note": "Wyzwania są dostępne tylko po angielsku i hebrajsku."
 }

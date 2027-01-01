@@ -2,9 +2,9 @@
 // Run from the repo root: node tests/offline-7e.mjs   (starts and stops its own local server)
 import { chromium, devices } from "playwright";
 import assert from "node:assert";
-import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
+import { startServer, until } from "./harness.mjs";
 
 const sw = fs.readFileSync("sw.js", "utf8");
 const val = (n) => sw.match(new RegExp("const " + n + ' = "([^"]+)"'))[1];
@@ -16,19 +16,9 @@ for (const f of ["prettier", "sqlformatter", "ruff", "fonts", "acorn"].flatMap((
 assert.strictEqual(val("VENDOR_HASH"), h.digest("hex").slice(0, 10), "VENDOR_HASH in sw.js is out of date");
 
 const PORT = 3457, URL = "http://localhost:" + PORT;
-// The server looks for installed compilers before it listens: seconds on a CI machine. So wait until it answers.
-async function ready(server) {
-  for (let i = 0; i < 240; i++) {
-    if (server.exitCode !== null) throw new Error("the local server stopped with code " + server.exitCode);
-    if (await fetch(URL).then((r) => r.ok, () => false)) return;
-    await new Promise((r) => setTimeout(r, 250));
-  }
-  throw new Error("the local server did not answer at " + URL + " within 60 seconds");
-}
 const browser = await chromium.launch();
 for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 } }], ["phone", devices["Pixel 7"]]]) {
-  const server = spawn("node", ["local-server/cronoff-server.js", "--port", String(PORT)], { stdio: "ignore" });
-  await ready(server);
+  const { server } = await startServer(PORT);
   const context = await browser.newContext(opts);
   const page = await context.newPage();
   const errors = [];
@@ -37,10 +27,10 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   const need = ["/", "/vendor/pyodide/pyodide.asm.wasm", "/vendor/acorn/acorn.js", "/vendor/prettier/standalone.js", "/i18n/ko.json", "/jscpp.js"];
   // (waitForFunction cannot be used here: an async check returns a promise, which counts as true at once)
   let missing = need;
-  for (let i = 0; i < 240 && missing.length; i++) {
-    await page.waitForTimeout(500);
+  await until(async () => {
     missing = await page.evaluate(async (list) => { const m = []; for (const u of list) if (!(await caches.match(u))) m.push(u); return m; }, need).catch(() => need);
-  }
+    return !missing.length;
+  }, name + " files saved", 120000, 500).catch(() => {});
   assert.deepStrictEqual(missing, [], name + " files not saved");
   server.kill();                       // truly offline: the server is gone
   await page.reload();

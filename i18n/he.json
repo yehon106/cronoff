@@ -1087,5 +1087,6 @@
  "gh.p_pr_failed": "הקבצים נדחפו, אבל ה-pull request לא נוצר: {error}",
  "gh.p_pr_nothing": "בענף הזה אין שום דבר שאין כבר ב-{branch}.",
  "gh.p_pr_title": "עדכון מ-Cronoff",
- "gh.p_pr_body": "נפתח מתוך Cronoff."
+ "gh.p_pr_body": "נפתח מתוך Cronoff.",
+ "ch.lang_note": "האתגרים זמינים רק באנגלית ובעברית."
 }

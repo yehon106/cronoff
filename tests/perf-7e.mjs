@@ -1,6 +1,7 @@
 // Phase 7e batch 3. Start the local server first: node local-server/cronoff-server.js --port 3000
 import { chromium, devices } from "playwright";
 import assert from "node:assert";
+import { quiet } from "./harness.mjs";
 
 const URL = process.env.URL || "http://localhost:3000";
 const browser = await chromium.launch();
@@ -46,17 +47,17 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   await page.click("#run");
   const out = (s) => page.waitForFunction((x) => document.getElementById("out").textContent.includes(x), s, { timeout: 60000 });
   await out("299");
-  await page.waitForTimeout(300);
+  await quiet(300);
   await page.evaluate(() => { document.getElementById("out").scrollTop = 0; });
   await out("later");
-  await page.waitForTimeout(300);
+  await quiet(300);
   assert.strictEqual(await page.evaluate(() => document.getElementById("out").scrollTop), 0, name + " stays where the reader is");
 
   // and it still follows from the bottom
   await page.waitForSelector("#run:not([disabled])");
   await page.click("#run");
   await out("later");
-  await page.waitForTimeout(300);
+  await quiet(300);
   assert.ok(await page.evaluate(() => { const o = document.getElementById("out"); return o.scrollHeight - o.scrollTop - o.clientHeight < 40; }), name + " follows");
 
   // the time limit still stops a loop (its timer now starts with the run)

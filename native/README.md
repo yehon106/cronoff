@@ -1,4 +1,4 @@
-# Cro Native (Tauri 2 + Rust)
+# Cronoff Native (Tauri 2 + Rust)
 
 Desktop app that runs real programs. Languages are JSON files in the app data folder `languages/`.
 

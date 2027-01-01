@@ -1087,5 +1087,6 @@
  "gh.p_pr_failed": "Los archivos se subieron, pero no se creó el pull request: {error}",
  "gh.p_pr_nothing": "Esta rama no tiene nada que {branch} no tenga ya.",
  "gh.p_pr_title": "Actualización desde Cronoff",
- "gh.p_pr_body": "Abierto desde Cronoff."
+ "gh.p_pr_body": "Abierto desde Cronoff.",
+ "ch.lang_note": "Los retos solo están disponibles en inglés y hebreo."
 }

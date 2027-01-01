@@ -1087,5 +1087,6 @@
  "gh.p_pr_failed": "文件已推送，但未能创建拉取请求：{error}",
  "gh.p_pr_nothing": "该分支没有任何 {branch} 尚未包含的内容。",
  "gh.p_pr_title": "来自 Cronoff 的更新",
- "gh.p_pr_body": "由 Cronoff 创建。"
+ "gh.p_pr_body": "由 Cronoff 创建。",
+ "ch.lang_note": "挑战题仅提供英语和希伯来语版本。"
 }
