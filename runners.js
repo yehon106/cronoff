@@ -84,6 +84,43 @@ for (const m of ["log", "info", "debug", "warn", "error", "trace", "group", "gro
 let i32, bytes;
 // Runtime files (Python, SQL, Lua, Ruby) are tried from this site first, then from the public CDN. BASES comes from the page.
 let RUNTIME_SRC = "";
+// Runtime files from the CDN are checked against pinned hashes, here too, because the first visit has no service worker yet.
+// The same list is in sw.js (tests/audit-low-3.mjs compares them). Update both when a version changes.
+const CDN_SRI = {
+  "https://cdn.jsdelivr.net/npm/sql.js@1.14.2/dist/sql-wasm.js": "sha384-7Zym2PlgXfg8ap8cqJUwlZrLl+VEwt0NVbzYfhH28IWLnSpAgQOnSCY2+EXo5MtM",
+  "https://cdn.jsdelivr.net/npm/sql.js@1.14.2/dist/sql-wasm.wasm": "sha384-x0YkuPkDHnKTZcB1JO4eb6j5+eU36aka+jBA6tOKTFaTz98b9V7fPT0QgZ9qyQW2",
+  "https://cdn.jsdelivr.net/npm/wasmoon@1.16.0/dist/index.js": "sha384-5L/cu3YcvA5cVntTMFaEw24CrZg2ka3UYPm+hXLjp3jKXUSROddLvOhoBky9PtwG",
+  "https://cdn.jsdelivr.net/npm/wasmoon@1.16.0/dist/glue.wasm": "sha384-txHgNrBRsW+tcBOWQ42NC3sHL0NyMefsw2VSSB2jZUnQ02jMHmPAxS0cPzDbEjQ/",
+  "https://cdn.jsdelivr.net/npm/@ruby/3.4-wasm-wasi@2.8.1/dist/browser.umd.js": "sha384-LBf+VE14CMkeDIrg4tNKy8PQyxeRelJ1kSZdrd7Tbl/5BoytQNjEZxXOTofU4lJh",
+  "https://cdn.jsdelivr.net/npm/@ruby/3.4-wasm-wasi@2.8.1/dist/ruby+stdlib.wasm": "sha384-vaY+jdhDu8/WtV8oCFHPTwXhG+Ubk+OyplnuYKe8KoyULO8bydngNzZGH2eEcxGP",
+  "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js": "sha384-i3R37b3tF+HWudsUf1VSEOY2YxwSNMqY8DQa9Z0O3xh+NkJ9o+yjcGyIi5huj+nB",
+  "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.js": "sha384-yZKhBBiP0ZceJh1RKKbMUfptsNLc0SyfFA4nZmJysRCsIJg0eYjy5Bonr0NN9U3X",
+  "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.wasm": "sha384-UPLqVXovAmYvDGP3QsAICvyhkugIB8nhuGo3wgsxZD7DlcFDUSpYlRUfpwfq87uX",
+  "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/python_stdlib.zip": "sha384-PawoekFvzx+5AUUlZ8VtwwUSpml23vie0wrGq/euGJEkRjl0FXWCXytybeVgbK5c",
+  "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide-lock.json": "sha384-N3VHChchW0Cig+dw+pboPe9oVagcHuwzNGe4VFUqwaMPrEe/ewVorZ58G5lGQxHc",
+  "https://cdn.jsdelivr.net/pyodide/v0.28.0/full/pyodide.js": "sha384-aD6ek5pFVnSSMGK0qubk9ZJdMYGjPs8F6jdJaDJiyZbTcH9jLWR4LJNJ7yY430qI",
+  "https://cdn.jsdelivr.net/pyodide/v0.28.0/full/pyodide.asm.js": "sha384-RfvYZpzCf9SYKIZNBuw21RuXYZNMBD6Ii2mPEzEKzYc2JmITmyCcpyW/EswXw0de",
+  "https://cdn.jsdelivr.net/pyodide/v0.28.0/full/pyodide.asm.wasm": "sha384-nmltu7flheCw5NzKFX44e8BEt8XM61Av/mLIbzbS4aOf2COxsQxE2u75buNoSrVg",
+  "https://cdn.jsdelivr.net/pyodide/v0.28.0/full/python_stdlib.zip": "sha384-4I7VS5rLifhHXDjV2LgkRuzn0jm/4huPn85wbVzDDQsgiVO7MPcb4mBdsehIhBHx",
+  "https://cdn.jsdelivr.net/pyodide/v0.28.0/full/pyodide-lock.json": "sha384-2t7FpZqshEP49Av2AHAvKgiBBKi4lIjL2MqLocHFbE+bqa7/KYAhcqVPtO37bir1",
+};
+const cdnHash = (u) => { const k = String(u).split("?")[0]; return Object.prototype.hasOwnProperty.call(CDN_SRI, k) ? CDN_SRI[k] : ""; };
+{
+  const plainFetch = self.fetch;
+  self.fetch = function fetch(input, init) {
+    const url = typeof input === "string" ? input : (input && (input.url || input.href)) || "";
+    const method = String((init && init.method) || (input && input.method) || "GET").toUpperCase();
+    const h = method === "GET" ? cdnHash(url) : "";   // a HEAD answer has no body to check
+    return plainFetch.call(self, input, h ? Object.assign({}, init, { integrity: h }) : init);
+  };
+}
+// importScripts() cannot check a hash, so a pinned CDN script is downloaded with one and then run.
+async function loadScript(url) {
+  if (!cdnHash(url)) return importScripts(url);
+  const r = await fetch(url);
+  if (!r.ok) throw new Error("HTTP " + r.status + " for " + url);
+  (0, eval)(await r.text() + "\n//# sourceURL=" + url);
+}
 async function withBases(fn, probe) {
   const notes = [];
   for (const b of (typeof BASES !== "undefined" ? BASES : [BASE])) {
@@ -433,7 +470,8 @@ async function pyoStdlib(b) {
 async function pyoLoad(b, mode) {   // mode 0 normal, 1 plain, 2 Pyodide fetches its own standard library, 3 standard library straight from the network
   const said = [], std = await pyoStdlib(b);
   self.loadPyodide = undefined; self._createPyodideModule = undefined;   // a failed earlier attempt must not leak into this one
-  importScripts(b + "pyodide.js");
+  await loadScript(b + "pyodide.js");
+  if (cdnHash(b + "pyodide.asm.js")) await loadScript(b + "pyodide.asm.js");   // pyodide.js would fetch it without a check
   if (typeof self.loadPyodide !== "function") throw new Error("pyodide.js loaded but loadPyodide is missing");
   const o = mode === 1 ? { indexURL: b, stdLibURL: std.url }
     : mode === 2 ? { indexURL: b, lockFileURL: b + "pyodide-lock.json" }
@@ -487,7 +525,8 @@ async function pyoStartOnce() {
   if (typeof PYO_FALLBACK === "string" && PYO_FALLBACK) {
     try {
       self.loadPyodide = undefined; self._createPyodideModule = undefined;
-      importScripts(PYO_FALLBACK + "pyodide.js");
+      await loadScript(PYO_FALLBACK + "pyodide.js");
+      await loadScript(PYO_FALLBACK + "pyodide.asm.js");
       const py = await self.loadPyodide({ indexURL: PYO_FALLBACK });
       RUNTIME_SRC = "the internet (CDN, newer Python build)";
       return py;
@@ -1581,7 +1620,7 @@ function table(cols, body, total) {   // body: at most MAX_ROWS rows, already tu
 
 const LANG = {
   async init() {
-    await withBases(async (b) => { importScripts(b + "sql-wasm.js"); SQL = await initSqlJs({ locateFile: (f) => b + f }); }, "sql-wasm.wasm");
+    await withBases(async (b) => { await loadScript(b + "sql-wasm.js"); SQL = await initSqlJs({ locateFile: (f) => b + f }); }, "sql-wasm.wasm");
     const db = new SQL.Database();
     const v = db.exec("select sqlite_version()")[0].values[0][0];
     db.close();
@@ -1620,7 +1659,7 @@ let factory;
 
 const LANG = {
   async init() {
-    await withBases(async (b) => { importScripts(b + "index.js"); factory = new wasmoon.LuaFactory(b + "glue.wasm"); await (await factory.createEngine()).global.close(); }, "glue.wasm");
+    await withBases(async (b) => { await loadScript(b + "index.js"); factory = new wasmoon.LuaFactory(b + "glue.wasm"); await (await factory.createEngine()).global.close(); }, "glue.wasm");
     const lua = await factory.createEngine();
     const v = await lua.doString("return _VERSION");
     lua.global.close();
@@ -1741,7 +1780,7 @@ async function makeVM() {
 const LANG = {
   async init() {
     await withBases(async (b) => {
-      importScripts(b + "browser.umd.js");
+      await loadScript(b + "browser.umd.js");
       const res = await fetch(b + "ruby+stdlib.wasm");
       if (!res.ok) throw new Error("Ruby download failed: " + res.status);
       rmod = await WebAssembly.compile(await res.arrayBuffer());

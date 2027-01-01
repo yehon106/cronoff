@@ -484,6 +484,8 @@
  "sa.need_query": "Neyi bulacağını yaz.",
  "sa.found": "Eşleşmeler: {tabs} sekmede {total}. Kontrol et, sonra Tümünü değiştir'e tıkla.",
  "sa.none": "Eşleşme yok.",
+ "sa.timeout": "Arama çok uzun sürdü ve durduruldu. Daha basit bir kalıp deneyin.",
+ "sa.stale": "Kod önizlemeden sonra değişti. Hiçbir şey değiştirilmedi; yeni önizlemeyi kontrol edin.",
  "tests.timeout": "Program {n} saniyeden uzun çalıştı ve durduruldu. Hiç bitmeyen bir döngü var mı?",
  "tests.noload": "Program başlatılamadı.",
  "tests.noload_hint": "Bağlantını kontrol et ve tekrar dene.",

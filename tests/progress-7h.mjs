@@ -20,7 +20,15 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   await page.fill("#pgName", "Noa"); await page.click("#pgShare");
   const link = (await page.evaluate(() => window.shared[1])).url;
   await page.evaluate((h) => { location.hash = h; }, link.slice(link.indexOf("#")));
+  await page.waitForSelector("#pgAsk");   // a friend link asks first
+  assert.strictEqual(await page.evaluate(() => (JSON.parse(localStorage.getItem("cronoff-meta")).friends || []).length), 0);
+  await page.click("#pgAdd");
   await page.waitForFunction(() => /Noa/.test(document.getElementById("pgBoard").textContent) && !location.hash);
+  assert.strictEqual(await page.evaluate(() => JSON.parse(localStorage.getItem("cronoff-meta")).friends.length), 1);
+  // damaged saved data does not break the window
+  await page.evaluate(() => { localStorage.setItem("cronoff-meta", JSON.stringify({ days: "x", daily: 5, friends: [null, { n: 1 }, "x"] })); localStorage.setItem("cronoff-progress", JSON.stringify({ ls: "abc", ch: { x: "y" } })); });
+  await page.keyboard.press("Escape"); await page.click("#pgBtn");
+  await page.waitForFunction(() => /Score: 0 /.test(document.getElementById("pgStats").textContent));
   await page.click("#pgDaily");
   await page.waitForSelector("#coach:not([hidden])");
   assert.deepStrictEqual(errors, []);

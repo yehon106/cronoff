@@ -682,6 +682,8 @@
  "sa.need_query": "Type what to find.",
  "sa.found": "Matches: {total} in {tabs} tabs. Check them, then click Replace all.",
  "sa.none": "No matches.",
+ "sa.timeout": "The search took too long and was stopped. Try a simpler pattern.",
+ "sa.stale": "The code changed after the preview. Nothing was replaced; check the new preview.",
  "tests.matching": "({n} matching lines)",
  "tests.diff_key": "- expected     + your output",
  "tests.empty_line": "(empty line)",

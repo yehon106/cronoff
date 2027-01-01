@@ -484,6 +484,8 @@
  "sa.need_query": "Tapez ce qu'il faut chercher.",
  "sa.found": "Correspondances : {total} dans {tabs} onglets. Vérifiez-les, puis cliquez sur Tout remplacer.",
  "sa.none": "Aucune correspondance.",
+ "sa.timeout": "La recherche a pris trop de temps et a été arrêtée. Essayez un motif plus simple.",
+ "sa.stale": "Le code a changé après l’aperçu. Rien n’a été remplacé ; vérifiez le nouvel aperçu.",
  "tests.timeout": "Le programme a tourné plus de {n} secondes et a été arrêté. Y a-t-il une boucle sans fin ?",
  "tests.noload": "Le programme n'a pas pu démarrer.",
  "tests.noload_hint": "Vérifiez votre connexion et réessayez.",

@@ -484,6 +484,8 @@
  "sa.need_query": "Ketik apa yang dicari.",
  "sa.found": "Kecocokan: {total} di {tabs} tab. Periksa, lalu klik Ganti semua.",
  "sa.none": "Tidak ada kecocokan.",
+ "sa.timeout": "Pencarian terlalu lama dan dihentikan. Coba pola yang lebih sederhana.",
+ "sa.stale": "Kode berubah setelah pratinjau. Tidak ada yang diganti; periksa pratinjau baru.",
  "tests.timeout": "Program berjalan lebih dari {n} detik dan dihentikan. Apakah ada perulangan yang tidak pernah berakhir?",
  "tests.noload": "Program tidak dapat dimulai.",
  "tests.noload_hint": "Periksa koneksi Anda dan coba lagi.",

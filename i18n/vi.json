@@ -484,6 +484,8 @@
  "sa.need_query": "Hãy gõ nội dung cần tìm.",
  "sa.found": "Số khớp: {total} trong {tabs} tab. Hãy kiểm tra, rồi bấm Thay tất cả.",
  "sa.none": "Không có kết quả khớp.",
+ "sa.timeout": "Tìm kiếm mất quá lâu nên đã bị dừng. Hãy thử mẫu đơn giản hơn.",
+ "sa.stale": "Mã đã thay đổi sau khi xem trước. Chưa thay thế gì; hãy kiểm tra bản xem trước mới.",
  "tests.timeout": "Chương trình chạy quá {n} giây và đã bị dừng. Có vòng lặp nào không bao giờ kết thúc không?",
  "tests.noload": "Chương trình không thể khởi động.",
  "tests.noload_hint": "Hãy kiểm tra kết nối và thử lại.",
