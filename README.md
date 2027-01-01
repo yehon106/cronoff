@@ -2,7 +2,7 @@
 
 A code runner and editor that runs in your browser, with no sign-up, and keeps working offline. Made by **yehon106**.
 
-Write code, press **Run** (or Ctrl+Enter), see the result. Python, JavaScript, HTML and more run on your own device, so nothing you type is uploaded.
+Write code, press **Run** (or Ctrl+Enter), see the result. Python, JavaScript, HTML and more run on your own device, so running your code does not upload it (see [Privacy](privacy.html) for what does leave the browser).
 
 ## Languages
 
@@ -28,7 +28,7 @@ The code-server languages run on the site's code server, or on **your own comput
 - **Step debugger** for Python and JavaScript: click the space left of a line number to set a breakpoint (right-click or long-press for a condition), press **Debug** (F5), then Continue (F8), Step over (F10), Step in (F11), Step out (Shift+F11), Stop (Shift+F5). Variables, call stack, watch expressions and a breakpoint list sit above the output. Breakpoints are saved with the tab. Without cross-origin isolation it falls back to a limited mode and says so.
 - **Live pair coding**: the Live button starts a session on the current tab and gives a link; the other person joins and you both edit the same tab with each other's cursors visible. Yjs over WebRTC through free public relays, no server of ours, never auto-runs (every person runs the code on their own device). See `SETUP-LIVE.md`.
 - **Optional log in** (name and password, or Google) to save your tabs online. Nobody has to log in.
-- **No tracking.** Cronoff does not count visits or runs.
+- **No analytics.** Cronoff does not count visits or runs. When the editor crashes, an error report goes to Sentry (EU); it can quote a piece of your code. Details in `privacy.html`.
 
 ## Three ways to use it
 
@@ -36,7 +36,10 @@ The code-server languages run on the site's code server, or on **your own comput
 | --- | --- | --- |
 | The website | Put these files on GitHub, Vercel deploys them | `START-HERE.md` |
 | The desktop app | GitHub builds Windows, Mac and Linux installers; the app updates itself | `SETUP-DESKTOP-APP.md` |
+| Cro Native (early, separate app) | A second, Tauri + Rust desktop app that runs programs installed on your PC, with languages you can add as JSON files | `native/README.md` |
 | Your own PC | `START-CRONOFF.bat` (Windows) or `sh start-cronoff.sh`; also runs Java, C#, Go, Rust, Kotlin | `SETUP-LOCAL-PC.md` |
+
+There are two desktop apps. **Cronoff** (`desktop/`, Electron) is the main one: the website packaged with its languages, self-updating. **Cro Native** (`native/`, Tauri) is separate and experimental: built by the `cro-native` workflow (a `cro-v*` tag or run by hand) as a draft release, without self-update.
 
 ## The guides
 
@@ -50,16 +53,24 @@ The code-server languages run on the site's code server, or on **your own comput
 ## How the repo is laid out
 
 ```
-index.html, about.html, python-runner.html, sw.js, manifest.json, icons    the website
+index.html, style.css, app.js, layout.js, runners.js, safe-worker.js       the editor
+sw.js, manifest.json, icons, screenshots/                                  offline use and install
+about*.html, privacy.html, privacy.js, python-runner.html, 404.html        other pages
+i18n.js, i18n/                                                             interface languages
+lessons*.json, challenges*.json, examples.json, progress.js, backup.js     lessons, progress, backup
 jscpp.js, ts.js, scheme.js, prolog.js                                      language engines
-github.js, api/github.js, SETUP-GITHUB.md                                  GitHub: Gist and repository push (Phase 9)
-collab.js, collab-lib.js, SETUP-LIVE.md, vendor/collab/                    Live pair coding (Phase 6)
+github.js, api/github.js, SETUP-GITHUB.md                                  GitHub: Gist and repository push
+collab.js, collab-lib.js, SETUP-LIVE.md, vendor/collab/                    live pair coding
 vercel.json                                                                hosting settings
 api/            log in, saved tabs, Google, code server, sitemap           (Vercel runs these)
 local-server/   Cronoff on your PC, the language file downloader
 desktop/        the desktop app (Electron) and its updater
-vendor/         Python, SQL and Lua files, saved here by the "fetch-language-files" task
-.github/workflows/cronoff.yml                                              moves uploaded files, fetches language files, builds the apps
+native/         Cro Native, the second desktop app (Tauri)
+make-android-app.js                                                        builds the Android app
+tests/          checks and browser tests (cd tests && npm ci)
+tools/          data checks and the About page generator
+vendor/         editor, fonts, formatters and language runtimes; licences in vendor/licenses/
+.github/workflows/   cronoff.yml (upload, language files, apps), test.yml, cro-native.yml
 ```
 
 You do not have to create these folders by hand: see `START-HERE.md`. `arrange-files.js` (loose in the root) moves uploaded files into them.
@@ -73,3 +84,5 @@ You do not have to create these folders by hand: see `START-HERE.md`. `arrange-f
 ## Credits
 
 Cronoff by yehon106. Python runs with [Pyodide](https://pyodide.org), SQL with [sql.js](https://sql.js.org), Lua with [wasmoon](https://github.com/ceifa/wasmoon), Ruby with [ruby.wasm](https://github.com/ruby/ruby.wasm), C / C++ with [JSCPP](https://github.com/felixhao28/JSCPP), TypeScript types are removed with [sucrase](https://github.com/alangpierce/sucrase), Prolog with [Tau Prolog](http://tau-prolog.org). The desktop app uses [Electron](https://www.electronjs.org).
+
+Versions and licences of all bundled software: `vendor/licenses/THIRD-PARTY-NOTICES.txt`.

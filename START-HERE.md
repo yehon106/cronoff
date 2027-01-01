@@ -28,7 +28,7 @@ Open `https://YOUR-SITE/vendor/pyodide/pyodide.asm.wasm`: it should start downlo
 
 ## Optional: the desktop apps
 
-First open `desktop/app-config.json` in GitHub (pencil icon) and put your real site address in it, for example `{ "siteUrl": "https://pyro.vercel.app" }`.
+First open `desktop/app-config.json` in GitHub (pencil icon) and put your real site address in it, for example `{ "siteUrl": "https://cronoff.vercel.app" }`.
 Then **Actions**, **Cronoff tasks**, **Run workflow**, choose `build-desktop-apps`. See `SETUP-DESKTOP-APP.md`.
 
 ## Using something other than 1 for the "/"

@@ -1,15 +1,17 @@
 # Cronoff Phase 7: audit fixes (71 findings)
 
+Status note (2027-01-01): this is the Phase 7 plan. Later audit fixes are in the git history (PRs #41 and after); the "Left" and "Not tested" lines below were true when each part was written.
+
 Rules for every part: one new conversation and one branch per part. Full files, no build step, no paid service, keep what works. Run `tests/i18n-check.mjs` and the browser tests. Never claim an unproven commit. No Vercel or domain changes without Yehonatan's approval (one official domain + redirect is a recommendation only).
 
-## 7a: data loss and blank screen (DONE, needs merge)
+## 7a: data loss and blank screen (DONE, merged)
 - Lessons opened as `undefined`: fixed, validation, Reset to starter, broken tabs repair themselves.
 - Live paste over the cap: blocked before sending, nobody disconnected, no silent drop.
 - Saving: visible warning + download, damaged records skipped with backup, two windows merge.
 - Output capped, also for one huge chunk (all workers and the console).
 - HTML preview no longer blanks the editor and terminal.
 
-## 7b: Live connection and safety (DONE, needs merge; not tested: real Nostr/torrent signaling, offline merge, undo, split pane)
+## 7b: Live connection and safety (DONE, merged; not tested: real Nostr/torrent signaling, offline merge, undo, split pane)
 - Wrong or dead link: timeout with a clear reason, Join can be retried, leave message, no ghost cursor for 30 s.
 - "Could not connect directly": clear recovery (Retry, how to switch network), more free STUN servers. No free TURN, so some networks will still fail.
 - Stuck status messages, Cancel while loading/connecting, the silent failure.
@@ -30,7 +32,7 @@ Rules for every part: one new conversation and one branch per part. Full files, 
 - Language file load failure shown in words; better i18n-check coverage.
 
 ## 7d: run, share, security (in 4 batches)
-### 7d-1: run, output, input (branch phase-7d-batch1, needs merge)
+### 7d-1: run, output, input (merged)
 - Truncate while collecting (SQL rows/cells, JS inspect).
 - Time limit: 60 s by default; does not count loading, downloads, input waiting or open graphics; server runs time out.
 - stdin: long lines are sent in pieces (no 64 KiB cut, no UTF-8 split); local server output no longer splits characters.
@@ -40,12 +42,12 @@ Rules for every part: one new conversation and one branch per part. Full files, 
 - Worker pool freeing, Ruby pre-warm, C++ iostream, Prolog `:- write`, unsupported-language messaging, per-language gaps, cross-origin isolation fallback, Format loading state.
 ### 7d-3: tabs
 - Name cut must keep the extension; close confirmation, last tab, rename during run.
-- Done on branch phase-7d-batch3 (needs merge).
+- Done and merged (PR #22).
 ### 7d-4: share links and security
 - Share: disclose stdin, clear the hash, FNV-32 collision, sender cap, %-encoding, hardcoded text and paths.
 - Sandbox shared code, security headers in vercel.json, access code and serverUrl, preview/graphics permissions.
 - 4a (merged, PR #23): all the Share items.
-- 4b (branch phase-7d-batch4b, needs merge): safe mode for shared code, access code tied to its server, files API header check, security headers.
+- 4b (merged): safe mode for shared code, access code tied to its server, files API header check, security headers.
 - Left: cloud sync drops the safe-mode mark on other devices; Gist loads and Live edits are not sandboxed.
 
 ## 7e: service worker, offline, speed (in batches)
@@ -93,16 +95,16 @@ Rules for every part: one new conversation and one branch per part. Full files, 
 - Test: `tests/progress-7h.mjs` (desktop + Pixel 7).
 - Left: new window text is English and Hebrew only (18 other languages show English); Hebrew not reviewed by a person; real-phone share sheet not checked.
 
-## 7i: upgrades 4-6 (DONE once batch 3 is merged)
-### 7i-1 (branch phase-7i-batch1, v54, needs merge)
+## 7i: upgrades 4-6 (DONE, merged)
+### 7i-1 (merged, PR #31, v54)
 - Backup file for all tabs (`backup.js`; command palette: "Back up all tabs" / "Restore from backup"). No account.
 - Live: typing locked until synced, synced indicator, custom-relay indicator (English and Hebrew).
 - `tests/static.mjs` and `i18n-check` run in CI.
 - Checked in Chromium: backup download and reading it back (same tabs, so nothing new was added). Not tested: restore on a fresh device, Live lock and indicators, other browser tests.
-### 7i-2 (branch phase-7i-batch2, v55, needs merge)
+### 7i-2 (merged, PR #32, v55)
 - Live: view-only guests, time limit, close for everyone, host rejoin after reload (`collab.js`). New text is English and Hebrew only.
 - Test: `tests/live-7i.mjs` (desktop + Pixel 7), added to CI. `live-7b` and `collab` pass locally. Not checked: real phones, real free relays.
-### 7i-3 (branch phase-7i-batch3, v56, needs merge)
+### 7i-3 (merged, PR #33, v56)
 - index.html split into style.css, runners.js (worker sources, helpers, example game), layout.js and app.js. No build step. index.html: 831 KB to 54 KB; the total download is about the same (nothing is loaded later).
 - The four parts are loaded with `?v=56`. On every APP_CACHE bump change that number in index.html and in SPLIT in sw.js (tests/static.mjs checks). CONTENT_LANGS (7g note) is now in app.js.
 - One About page per language (about-xx.html) with its own URL, canonical and hreflang; written by `node tools/make-lang-pages.mjs` (static.mjs fails when out of date). Their links open `/?lang=xx`, used only when no language was chosen on the device. Added to the sitemap.

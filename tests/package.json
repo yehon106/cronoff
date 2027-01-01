@@ -1,0 +1,9 @@
+{
+  "name": "cronoff-tests",
+  "private": true,
+  "devDependencies": {
+    "aedes": "2.2.1",
+    "playwright": "1.63.0",
+    "ws": "8.23.4"
+  }
+}
