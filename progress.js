@@ -1,4 +1,5 @@
-/* Cronoff Phase 7h: streak, daily challenge, score, learning path, sharing and friends. No server: everything stays on this device. */
+/* Cronoff Phase 7h: streak, daily and weekly challenge, score, learning path, sharing and friends.
+   Everything stays on this device, except the leaderboard (api/board.js), which is used only after joining. */
 (function () {
   "use strict";
   var LIVE = "https://cronoff.vercel.app/", META = "cronoff-meta", PROG = "cronoff-progress";
@@ -24,6 +25,30 @@
     ja: { btn: "進捗", title: "あなたの進捗", score: "スコア", streak: "連続日数", daily: "今日のチャレンジ", solve: "今日の問題を解く", done: "✓ 今日は完了", path: "学習コース", l1: "レベル1：基礎", l2: "レベル2：構成要素", l3: "レベル3：問題解決", friends: "友達", none: "まだ友達がいません。結果を送りましょう。友達から結果が届いたら、ここでリンクを開いてください。", you: "あなた", name: "あなたの名前", share: "結果を共有", app: "Cronoff を共有", close: "閉じる", copied: "リンクをコピーしました", manual: "このリンクをコピーしてください：", bad: "この結果リンクは壊れています。", msg: "私の Cronoff スコア：{s}、連続 {k} 日。超えられる？", appMsg: "Cronoff：ブラウザでコードを実行。", days: "{k} 日", on: "{d} 時点", ask: "{n} を友達に追加しますか？", add: "追加", no: "今はしない", load: "読み込めませんでした。一度接続すれば、以後はオフラインでも使えます。" },
     ko: { btn: "진행 상황", title: "나의 진행 상황", score: "점수", streak: "연속 일수", daily: "오늘의 도전", solve: "오늘 문제 풀기", done: "✓ 오늘 완료", path: "학습 경로", l1: "레벨 1: 기초", l2: "레벨 2: 구성 요소", l3: "레벨 3: 문제 해결", friends: "친구", none: "아직 친구가 없습니다. 결과를 보내세요. 친구가 결과를 보내면 여기에서 링크를 여세요.", you: "나", name: "이름", share: "내 결과 공유", app: "Cronoff 공유", close: "닫기", copied: "링크를 복사했습니다", manual: "이 링크를 복사하세요:", bad: "결과 링크가 손상되었습니다.", msg: "내 Cronoff 점수: {s}, 연속 {k}일. 이길 수 있나요?", appMsg: "Cronoff: 브라우저에서 코드를 실행하세요.", days: "{k}일", on: "{d} 기준", ask: "{n} 님을 친구에 추가할까요?", add: "추가", no: "나중에", load: "불러오지 못했습니다. 한 번 연결하면 이후에는 오프라인에서도 작동합니다." }
   };
+  // daily / weekly leaderboard texts, one line per language
+  var MORE = {
+    en: {"weekly": "Weekly challenge", "solveW": "Solve this week's", "doneW": "✓ Done this week", "lb": "Leaderboard", "join": "Join leaderboard", "leave": "Leave and remove my times", "info": "Optional, no account. Others see a random nickname and your time, counted from pressing Solve here until the tests pass.", "as": "You appear as {n}", "empty": "No times yet.", "off": "The leaderboard needs internet."},
+    he: {"weekly": "האתגר השבועי", "solveW": "לפתור את האתגר של השבוע", "doneW": "✓ בוצע השבוע", "lb": "טבלת מובילים", "join": "הצטרפות לטבלה", "leave": "עזיבה ומחיקת הזמנים שלי", "info": "לא חובה, בלי חשבון. אחרים רואים כינוי אקראי ואת הזמן שלך, מלחיצה על כפתור הפתרון כאן ועד שהבדיקות עוברות.", "as": "הכינוי שלך: {n}", "empty": "אין עדיין תוצאות.", "off": "טבלת המובילים דורשת אינטרנט."},
+    ar: {"weekly": "تحدي الأسبوع", "solveW": "حلّ تحدي هذا الأسبوع", "doneW": "✓ أُنجز هذا الأسبوع", "lb": "لوحة المتصدرين", "join": "الانضمام إلى اللوحة", "leave": "مغادرة اللوحة وحذف أوقاتي", "info": "اختياري ودون حساب. يرى الآخرون اسمًا مستعارًا عشوائيًا ووقتك، من الضغط على زر الحل هنا حتى نجاح الاختبارات.", "as": "اسمك الظاهر: {n}", "empty": "لا توجد أوقات بعد.", "off": "تحتاج لوحة المتصدرين إلى الإنترنت."},
+    fa: {"weekly": "چالش هفته", "solveW": "حل چالش این هفته", "doneW": "✓ این هفته انجام شد", "lb": "جدول برترین‌ها", "join": "پیوستن به جدول", "leave": "خروج و حذف زمان‌های من", "info": "اختیاری و بدون حساب. دیگران یک نام مستعار تصادفی و زمان شما را می‌بینند؛ از زدن دکمه حل در اینجا تا قبولی آزمون‌ها.", "as": "نام نمایشی شما: {n}", "empty": "هنوز زمانی ثبت نشده.", "off": "جدول برترین‌ها به اینترنت نیاز دارد."},
+    es: {"weekly": "Reto semanal", "solveW": "Resolver el de esta semana", "doneW": "✓ Hecho esta semana", "lb": "Clasificación", "join": "Unirme a la clasificación", "leave": "Salir y borrar mis tiempos", "info": "Opcional y sin cuenta. Los demás ven un apodo aleatorio y tu tiempo, desde que pulsas Resolver aquí hasta que pasan las pruebas.", "as": "Apareces como {n}", "empty": "Aún no hay tiempos.", "off": "La clasificación necesita internet."},
+    fr: {"weekly": "Défi de la semaine", "solveW": "Résoudre celui de la semaine", "doneW": "✓ Fait cette semaine", "lb": "Classement", "join": "Rejoindre le classement", "leave": "Quitter et effacer mes temps", "info": "Facultatif, sans compte. Les autres voient un pseudo aléatoire et votre temps, du clic sur Résoudre ici jusqu’à la réussite des tests.", "as": "Vous apparaissez comme {n}", "empty": "Aucun temps pour l’instant.", "off": "Le classement nécessite internet."},
+    de: {"weekly": "Wochenaufgabe", "solveW": "Wochenaufgabe lösen", "doneW": "✓ Diese Woche erledigt", "lb": "Bestenliste", "join": "Bestenliste beitreten", "leave": "Austreten und meine Zeiten löschen", "info": "Freiwillig, ohne Konto. Andere sehen einen zufälligen Spitznamen und deine Zeit, vom Klick auf Lösen hier bis zu bestandenen Tests.", "as": "Du erscheinst als {n}", "empty": "Noch keine Zeiten.", "off": "Die Bestenliste braucht Internet."},
+    it: {"weekly": "Sfida della settimana", "solveW": "Risolvi quella della settimana", "doneW": "✓ Fatta questa settimana", "lb": "Classifica", "join": "Partecipa alla classifica", "leave": "Esci e cancella i miei tempi", "info": "Facoltativo, senza account. Gli altri vedono un soprannome casuale e il tuo tempo, da quando premi Risolvi qui al superamento dei test.", "as": "Appari come {n}", "empty": "Ancora nessun tempo.", "off": "La classifica richiede internet."},
+    pt: {"weekly": "Desafio da semana", "solveW": "Resolver o desta semana", "doneW": "✓ Feito nesta semana", "lb": "Classificação", "join": "Entrar na classificação", "leave": "Sair e apagar meus tempos", "info": "Opcional, sem conta. Os outros veem um apelido aleatório e seu tempo, de quando você toca em Resolver aqui até os testes passarem.", "as": "Você aparece como {n}", "empty": "Ainda não há tempos.", "off": "A classificação precisa de internet."},
+    nl: {"weekly": "Uitdaging van de week", "solveW": "Die van deze week oplossen", "doneW": "✓ Deze week gedaan", "lb": "Ranglijst", "join": "Meedoen aan de ranglijst", "leave": "Verlaten en mijn tijden wissen", "info": "Optioneel, zonder account. Anderen zien een willekeurige bijnaam en je tijd, vanaf Oplossen hier tot de tests slagen.", "as": "Je staat erop als {n}", "empty": "Nog geen tijden.", "off": "De ranglijst heeft internet nodig."},
+    pl: {"weekly": "Wyzwanie tygodnia", "solveW": "Rozwiąż tygodniowe", "doneW": "✓ Zrobione w tym tygodniu", "lb": "Ranking", "join": "Dołącz do rankingu", "leave": "Wyjdź i usuń moje czasy", "info": "Opcjonalnie, bez konta. Inni widzą losowy pseudonim i twój czas od kliknięcia Rozwiąż tutaj do zaliczenia testów.", "as": "Widnieje nazwa: {n}", "empty": "Brak wyników.", "off": "Ranking wymaga internetu."},
+    ru: {"weekly": "Задача недели", "solveW": "Решить задачу недели", "doneW": "✓ На этой неделе выполнено", "lb": "Таблица лидеров", "join": "Участвовать в таблице", "leave": "Выйти и удалить мои результаты", "info": "По желанию, без аккаунта. Другие видят случайный псевдоним и ваше время: от нажатия «Решить» здесь до прохождения тестов.", "as": "Ваш псевдоним: {n}", "empty": "Результатов пока нет.", "off": "Для таблицы лидеров нужен интернет."},
+    uk: {"weekly": "Завдання тижня", "solveW": "Розв’язати завдання тижня", "doneW": "✓ Цього тижня виконано", "lb": "Таблиця лідерів", "join": "Приєднатися до таблиці", "leave": "Вийти й видалити мої результати", "info": "За бажанням, без облікового запису. Інші бачать випадковий псевдонім і ваш час: від натискання «Розв’язати» тут до проходження тестів.", "as": "Ваш псевдонім: {n}", "empty": "Результатів ще немає.", "off": "Для таблиці лідерів потрібен інтернет."},
+    tr: {"weekly": "Haftanın görevi", "solveW": "Bu haftakini çöz", "doneW": "✓ Bu hafta tamamlandı", "lb": "Liderlik tablosu", "join": "Tabloya katıl", "leave": "Ayrıl ve sürelerimi sil", "info": "İsteğe bağlı, hesap gerekmez. Diğerleri rastgele bir takma ad ve sürenizi görür; süre burada Çöz'e basınca başlar, testler geçince biter.", "as": "Görünen adın: {n}", "empty": "Henüz süre yok.", "off": "Liderlik tablosu için internet gerekir."},
+    hi: {"weekly": "साप्ताहिक चुनौती", "solveW": "इस हफ़्ते वाली हल करें", "doneW": "✓ इस हफ़्ते पूरी हुई", "lb": "लीडरबोर्ड", "join": "लीडरबोर्ड में शामिल हों", "leave": "छोड़ें और मेरे समय हटाएँ", "info": "वैकल्पिक, बिना खाते के। दूसरों को एक यादृच्छिक उपनाम और आपका समय दिखता है, यहाँ हल बटन दबाने से टेस्ट पास होने तक।", "as": "आपका उपनाम: {n}", "empty": "अभी कोई समय नहीं।", "off": "लीडरबोर्ड के लिए इंटरनेट चाहिए।"},
+    id: {"weekly": "Tantangan mingguan", "solveW": "Selesaikan yang minggu ini", "doneW": "✓ Selesai minggu ini", "lb": "Papan peringkat", "join": "Ikut papan peringkat", "leave": "Keluar dan hapus waktuku", "info": "Opsional, tanpa akun. Orang lain melihat nama samaran acak dan waktumu, sejak menekan Selesaikan di sini sampai tes lulus.", "as": "Kamu tampil sebagai {n}", "empty": "Belum ada waktu.", "off": "Papan peringkat butuh internet."},
+    vi: {"weekly": "Thử thách hằng tuần", "solveW": "Giải bài tuần này", "doneW": "✓ Tuần này đã xong", "lb": "Bảng xếp hạng", "join": "Tham gia bảng xếp hạng", "leave": "Rời đi và xóa thời gian của tôi", "info": "Không bắt buộc, không cần tài khoản. Người khác thấy biệt danh ngẫu nhiên và thời gian của bạn, từ lúc bấm Giải tại đây đến khi qua bài kiểm tra.", "as": "Bạn hiển thị là {n}", "empty": "Chưa có kết quả.", "off": "Bảng xếp hạng cần internet."},
+    zh: {"weekly": "每周挑战", "solveW": "解本周的题", "doneW": "✓ 本周已完成", "lb": "排行榜", "join": "加入排行榜", "leave": "退出并删除我的成绩", "info": "可选，无需账号。他人只能看到随机昵称和你的用时（从在此点击解题到测试通过）。", "as": "你的昵称：{n}", "empty": "暂无成绩。", "off": "排行榜需要联网。"},
+    ja: {"weekly": "今週のチャレンジ", "solveW": "今週の問題を解く", "doneW": "✓ 今週は完了", "lb": "ランキング", "join": "ランキングに参加", "leave": "退会して記録を削除", "info": "任意で、アカウント不要。他の人にはランダムなニックネームとタイム（ここで解くボタンを押してからテスト合格まで）が表示されます。", "as": "あなたの表示名：{n}", "empty": "まだ記録がありません。", "off": "ランキングにはインターネットが必要です。"},
+    ko: {"weekly": "주간 도전", "solveW": "이번 주 문제 풀기", "doneW": "✓ 이번 주 완료", "lb": "순위표", "join": "순위표 참여", "leave": "나가고 내 기록 삭제", "info": "선택 사항이며 계정이 필요 없습니다. 다른 사람에게는 무작위 별명과 시간(여기서 풀기를 누른 때부터 테스트 통과까지)이 보입니다.", "as": "내 별명: {n}", "empty": "아직 기록이 없습니다.", "off": "순위표는 인터넷이 필요합니다."}
+  };
+  Object.keys(MORE).forEach(function (c) { Object.assign(STR[c], MORE[c]); });
   function lang() { var c = window.CronoffI18n && window.CronoffI18n.lang; return STR.hasOwnProperty(c) ? c : "en"; }
   // Lesson titles exist in every interface language; challenge titles only in English and Hebrew.
   function lessonLang() { return ["he", "ar", "fa", "es", "fr", "de", "it", "pt", "nl", "pl", "ru", "uk", "tr", "hi", "id", "vi", "zh", "ja", "ko"].indexOf(lang()) >= 0 ? lang() : "en"; }
@@ -47,7 +72,7 @@
   }
   function meta() {
     var m = read(META), date = function (k) { return DATE.test(k); };
-    return { days: pick(m.days, date), daily: pick(m.daily, date), friends: (Array.isArray(m.friends) ? m.friends : []).map(friend).filter(Boolean).slice(0, 10), name: typeof m.name === "string" ? m.name.slice(0, 24) : "" };
+    return { days: pick(m.days, date), daily: pick(m.daily, date), weekly: pick(m.weekly, date), friends: (Array.isArray(m.friends) ? m.friends : []).map(friend).filter(Boolean).slice(0, 10), name: typeof m.name === "string" ? m.name.slice(0, 24) : "" };
   }
   function save(m) { try { localStorage.setItem(META, JSON.stringify(m)); } catch (e) {} }
   function day(d) { d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
@@ -63,6 +88,88 @@
   }
   // The same challenge for everyone on the same calendar date.
   function dailyId() { var d = new Date(); return challenges[Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) % challenges.length].id; }
+  // The week starts on Monday (local time). The same medium or hard challenge for everyone all week.
+  function monday() { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d; }
+  function weeklyId() {
+    var d = monday(), n = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5 - 4) / 7);
+    var pool = challenges.filter(function (c) { return c.level !== "easy"; });
+    if (!pool.length) pool = challenges;
+    return pool[n % pool.length].id;
+  }
+
+  /* ----- leaderboard: nothing is sent about this person until they press Join ----- */
+  var BOARD = "cronoff-board";
+  function periods() { return { d: day(), w: day(monday()) }; }
+  function board() {
+    var b = read(BOARD), now = periods(), times = {};
+    // only the current day and week are kept
+    Object.keys(now).forEach(function (k) {
+      var x = obj(obj(b.times)[k]);
+      if (x.p === now[k] && typeof x.start === "number") times[k] = { p: x.p, start: x.start, secs: count(x.secs) ? x.secs : 0 };
+    });
+    return { pid: /^[a-f0-9]{32}$/.test(b.pid) ? b.pid : "", joined: b.joined === true, times: times };
+  }
+  function saveBoard(b) { try { localStorage.setItem(BOARD, JSON.stringify(b)); } catch (e) {} }
+  function startClock(k) { var b = board(); if (!b.times[k]) { b.times[k] = { p: periods()[k], start: Date.now(), secs: 0 }; saveBoard(b); } }
+  function stopClock(k) {
+    var b = board(), x = b.times[k];
+    if (x && !x.secs) { x.secs = Math.max(1, Math.round((Date.now() - x.start) / 1000)); saveBoard(b); }
+  }
+  function api(data) {
+    return fetch("/api/board", { method: "POST", credentials: "omit", headers: { "Content-Type": "application/json", "X-Cronoff": "1" }, body: JSON.stringify(data) })
+      .then(function (r) { if (!r.ok) throw new Error("board " + r.status); return r.json(); });
+  }
+  // Also retried each time the window opens, so a time solved offline is sent later.
+  function submit() {
+    var b = board();
+    if (!b.joined || !b.pid) return Promise.resolve();
+    return Promise.all(Object.keys(b.times).filter(function (k) { return b.times[k].secs; }).map(function (k) {
+      return api({ a: "put", pid: b.pid, board: k, period: b.times[k].p, secs: b.times[k].secs });
+    }));
+  }
+  function clock(s) {
+    var h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, two = function (n) { return String(n).padStart(2, "0"); };
+    return (h ? h + ":" + two(m) : m) + ":" + two(s % 60);
+  }
+  function join() {
+    var b = board();
+    if (!b.pid) b.pid = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (x) { return x.toString(16).padStart(2, "0"); }).join("");
+    b.joined = true; saveBoard(b); draw();
+  }
+  function leave() {
+    var b = board();
+    // stays joined if the server could not be reached, so the button can be pressed again
+    api({ a: "leave", pid: b.pid }).then(function () { var n = board(); n.joined = false; n.pid = ""; saveBoard(n); draw(); })
+      .catch(function () { note.textContent = t("off"); });
+  }
+  function boardView() {
+    var box = mk("div"), status = mk("p"), b = board();
+    box.id = "pgLb";
+    box.append(mk("h3", t("lb")), status);
+    var act = b.joined ? button(t("leave"), leave) : button(t("join"), join);
+    act.id = b.joined ? "pgLeave" : "pgJoin";
+    if (!b.joined) box.append(mk("p", t("info")));
+    box.append(act);
+    submit().catch(function () {}).then(function () {
+      var now = periods(), q = { a: "list", d: now.d, w: now.w };
+      if (b.joined) q.pid = b.pid;
+      return api(q);
+    }).then(function (r) {
+      if (b.joined && r.you) status.textContent = t("as", { n: "\u2068" + r.you + "\u2069" });
+      [["d", "daily", "pgLbD"], ["w", "weekly", "pgLbW"]].forEach(function (g) {
+        var list = mk("ol"); list.id = g[2];
+        (r[g[0]] || []).forEach(function (x) {
+          var li = mk("li");
+          li.append(mk("bdi", x.n), " · " + clock(x.s) + (x.me ? " · " + t("you") : ""));
+          list.append(li);
+        });
+        box.insertBefore(mk("strong", t(g[1])), act);
+        box.insertBefore(list.childNodes.length ? list : mk("p", t("empty")), act);
+      });
+    }).catch(function () { status.textContent = t("off"); });
+    return box;
+  }
+
   function activeDays(m) {
     var p = prog(), set = Object.assign({}, m.days);
     [p.ls, p.ch].forEach(function (o) { Object.keys(o).forEach(function (id) { set[day(new Date(o[id]))] = 1; }); });
@@ -77,14 +184,22 @@
   }
   function score(m) {
     var p = prog(), pts = { easy: 20, medium: 30, hard: 50 };
-    var s = Object.keys(p.ls).length * 10 + Object.keys(m.daily).length * 15;
+    var s = Object.keys(p.ls).length * 10 + Object.keys(m.daily).length * 15 + Object.keys(m.weekly).length * 30;
     Object.keys(p.ch).forEach(function (id) { var c = challenges.find(function (x) { return x.id === id; }); if (c) s += pts[c.level] || 20; });
     return s;
   }
   window.addEventListener("cronoff-solved", function (e) {
     var m = meta(), today = day(), d = e.detail || {};
     m.days[today] = 1; save(m);
-    load().then(function () { if (d.kind === "ch" && d.id === dailyId()) { var n = meta(); n.daily[today] = d.id; save(n); } if (dlg.open) draw(); }).catch(function () {});
+    load().then(function () {
+      if (d.kind === "ch") {
+        var n = meta();
+        if (d.id === dailyId()) { n.daily[today] = d.id; stopClock("d"); }
+        if (d.id === weeklyId()) { n.weekly[periods().w] = d.id; stopClock("w"); }
+        save(n); submit().catch(function () {});
+      }
+      if (dlg.open) draw();
+    }).catch(function () {});
   });
 
   /* ----- friend links: #vs=<base64url JSON> ----- */
@@ -143,9 +258,13 @@
     var id = dailyId(), daily = mk("div");
     daily.append(mk("h3", t("daily") + ": " + ((chTitles[id] || {}).title || id)));
     if (done) daily.append(mk("p", t("done")));
-    var go = button(t("solve"), function () { dlg.close(); window.CronoffTests.openChallenge(id, "py"); }, "primary"); go.id = "pgDaily"; daily.append(go);
-    if (pending) body.append(h, askFriend(), stats, daily, mk("h3", t("path")));
-    else body.append(h, stats, daily, mk("h3", t("path")));
+    var go = button(t("solve"), function () { startClock("d"); dlg.close(); window.CronoffTests.openChallenge(id, "py"); }, "primary"); go.id = "pgDaily"; daily.append(go);
+    var wid = weeklyId(), weekly = mk("div");
+    weekly.append(mk("h3", t("weekly") + ": " + ((chTitles[wid] || {}).title || wid)));
+    if (m.weekly[periods().w]) weekly.append(mk("p", t("doneW")));
+    var goW = button(t("solveW"), function () { startClock("w"); dlg.close(); window.CronoffTests.openChallenge(wid, "py"); }, "primary"); goW.id = "pgWeekly"; weekly.append(goW);
+    if (pending) body.append(h, askFriend(), stats, daily, weekly, boardView(), mk("h3", t("path")));
+    else body.append(h, stats, daily, weekly, boardView(), mk("h3", t("path")));
     var list = mk("div", null, "pgList"); list.id = "pgPath";
     [[0, 8, "l1"], [8, 18, "l2"], [18, lessons.length, "l3"]].forEach(function (g) {
       var part = lessons.slice(g[0], g[1]);
