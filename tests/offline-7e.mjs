@@ -24,6 +24,10 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(URL);
+  // Only Python and the visitor's language are saved on their own; everything else waits for the button.
+  await page.waitForFunction(() => document.getElementById("offReady").textContent.startsWith("Ready for offline"), null, { timeout: 120000 });
+  assert.deepStrictEqual(await page.evaluate(async () => { const m = []; for (const u of ["/i18n/ko.json", "/jscpp.js", "/vendor/prettier/standalone.js"]) if (await caches.match(u)) m.push(u); return m; }), [], name + " saved too much");
+  await page.evaluate(() => document.getElementById("offAll").click());
   const need = ["/", "/vendor/pyodide/pyodide.asm.wasm", "/vendor/acorn/acorn.js", "/vendor/prettier/standalone.js", "/i18n/ko.json", "/jscpp.js"];
   // (waitForFunction cannot be used here: an async check returns a promise, which counts as true at once)
   let missing = need;

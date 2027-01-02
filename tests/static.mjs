@@ -11,8 +11,10 @@ const read = (f) => fs.readFileSync(f, "utf8");
 const html = read("index.html"), sw = read("sw.js");
 
 const head = html.slice(html.indexOf("<head>") + 6).trimStart().split("\n");
-check(head[0].includes("sentry-cdn.com"), "Sentry script must be the first line after <head>");
-check((head[1] || "").includes("Sentry DSN"), "Sentry DSN comment must follow the script");
+check(head[0].includes('charset="UTF-8"') && head[1].includes("viewport") && head[2].includes("<title"), "charset, viewport and title must come first in <head>");
+const sentry = head.findIndex((l) => l.includes("sentry-cdn.com") && l.includes("<script async "));
+check(sentry > 0 && html.indexOf("window.sentryOnLoad") < html.indexOf("sentry-cdn.com"), "Sentry script must be async and come after its settings");
+check((head[sentry + 1] || "").includes("Sentry DSN"), "Sentry DSN comment must follow the script");
 check(html.includes('<link rel="canonical" href="https://cronoff.vercel.app/">'), "canonical link missing or changed");
 
 const list = sw.match(/const OPTIONAL = \[([^\]]*)\]/);
@@ -21,7 +23,7 @@ for (const p of list ? JSON.parse("[" + list[1] + "]") : []) check(fs.existsSync
 for (const m of html.matchAll(/<script src="\/?([a-z0-9-]+\.js)"[^>]*><\/script>/g)) check(sw.includes('"/' + m[1] + '"'), "not saved for offline use: " + m[1]);
 
 const version = (sw.match(/cronoff-app-v(\d+)/) || [])[1];
-for (const p of ["style.css", "runners.js", "layout.js", "app.js"]) {
+for (const p of ["style.css", "runners.js", "layout.js", "app.js", "vendor/codemirror/cm.js"]) {
   check(html.includes('"/' + p + "?v=" + version + '"'), "index.html must load /" + p + "?v=" + version);
   check(sw.includes('"/' + p + '"'), "not saved for offline use: " + p);
 }
