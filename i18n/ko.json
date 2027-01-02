@@ -1091,5 +1091,19 @@
  "ch.lang_note": "챌린지는 영어와 히브리어로만 제공됩니다.",
  "ui.more": "더보기",
  "reset.tab_title": "이 탭을 초기화할까요?",
- "reset.tab_text": "\"{name}\"의 모든 코드가 삭제됩니다."
+ "reset.tab_text": "\"{name}\"의 모든 코드가 삭제됩니다.",
+ "ui.loading": "불러오는 중...",
+ "ed.indent": "들여쓰기",
+ "ed.unindent": "내어쓰기",
+ "ed.left": "커서 왼쪽",
+ "ed.right": "커서 오른쪽",
+ "ed.undo": "실행 취소",
+ "ed.redo": "다시 실행",
+ "ed.hide_kb": "키보드 숨기기",
+ "ed.suggestions": "제안",
+ "pkg.none_py": "아직 설치된 항목이 없습니다.",
+ "pkg.none_npm": "아직 저장된 항목이 없습니다. 프로그램이 가져오는 모듈은 자동으로 저장됩니다.",
+ "pkg.py_intro": "PyPI (micropip)의 순수 Python 패키지와 numpy 같은 Pyodide 패키지입니다. 설치한 패키지는 실행할 때마다 불러오며 오프라인용으로 저장됩니다.",
+ "pkg.js_intro": ".js 또는 .ts 탭에서 <code>import _ from \"lodash\"</code> 또는 <code>require(\"dayjs\")</code>를 쓰세요. 모듈은 esm.sh에서 가져와 오프라인용으로 저장됩니다.",
+ "pkg.npm_warn": "<b>경고:</b> 패키지를 저장하면 코드가 안전 모드에서 한 번 실행됩니다 (데이터나 탭에 접근 불가). 프로그램에서 가져오면 프로그램과 같은 권한을 가집니다. 신뢰하는 패키지만 추가하세요."
 }

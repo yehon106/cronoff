@@ -1091,5 +1091,19 @@
  "ch.lang_note": "Aufgaben gibt es nur auf Englisch und Hebräisch.",
  "ui.more": "Mehr",
  "reset.tab_title": "Diesen Tab zurücksetzen?",
- "reset.tab_text": "Der gesamte Code in \"{name}\" wird gelöscht."
+ "reset.tab_text": "Der gesamte Code in \"{name}\" wird gelöscht.",
+ "ui.loading": "Wird geladen...",
+ "ed.indent": "Einrücken",
+ "ed.unindent": "Ausrücken",
+ "ed.left": "Cursor nach links",
+ "ed.right": "Cursor nach rechts",
+ "ed.undo": "Rückgängig",
+ "ed.redo": "Wiederholen",
+ "ed.hide_kb": "Tastatur ausblenden",
+ "ed.suggestions": "Vorschläge",
+ "pkg.none_py": "Noch nichts installiert.",
+ "pkg.none_npm": "Noch nichts gespeichert. Jedes importierte Modul wird automatisch gespeichert.",
+ "pkg.py_intro": "Reine Python-Pakete von PyPI (micropip) und Pyodide-Pakete wie numpy. Installierte Pakete werden bei jedem Lauf geladen und offline gespeichert.",
+ "pkg.js_intro": "In einem .js- oder .ts-Tab schreibe <code>import _ from \"lodash\"</code> oder <code>require(\"dayjs\")</code>. Module kommen von esm.sh und werden offline gespeichert.",
+ "pkg.npm_warn": "<b>Warnung:</b> Beim Speichern läuft der Code eines Pakets einmal im sicheren Modus (ohne Zugriff auf Daten oder Tabs). Importiert dein Programm es, hat es denselben Zugriff. Füge nur vertrauenswürdige Pakete hinzu."
 }

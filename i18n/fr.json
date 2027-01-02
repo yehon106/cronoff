@@ -1091,5 +1091,19 @@
  "ch.lang_note": "Les défis sont disponibles uniquement en anglais et en hébreu.",
  "ui.more": "Plus",
  "reset.tab_title": "Réinitialiser cet onglet ?",
- "reset.tab_text": "Tout le code de \"{name}\" sera supprimé."
+ "reset.tab_text": "Tout le code de \"{name}\" sera supprimé.",
+ "ui.loading": "Chargement...",
+ "ed.indent": "Indenter",
+ "ed.unindent": "Désindenter",
+ "ed.left": "Curseur à gauche",
+ "ed.right": "Curseur à droite",
+ "ed.undo": "Annuler",
+ "ed.redo": "Rétablir",
+ "ed.hide_kb": "Masquer le clavier",
+ "ed.suggestions": "Propositions",
+ "pkg.none_py": "Rien d’installé pour l’instant.",
+ "pkg.none_npm": "Rien d’enregistré pour l’instant. Tout module importé par un programme est enregistré automatiquement.",
+ "pkg.py_intro": "Paquets Python purs de PyPI (micropip) et paquets de Pyodide comme numpy. Les paquets installés se chargent à chaque exécution et restent disponibles hors ligne.",
+ "pkg.js_intro": "Dans un onglet .js ou .ts, écrivez <code>import _ from \"lodash\"</code> ou <code>require(\"dayjs\")</code>. Les modules viennent d’esm.sh et restent disponibles hors ligne.",
+ "pkg.npm_warn": "<b>Attention :</b> enregistrer un paquet exécute son code une fois, en mode sûr (sans accès à vos données ni onglets). Importé par votre programme, il a le même accès que lui. N’ajoutez que des paquets fiables."
 }

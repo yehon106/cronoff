@@ -1091,5 +1091,19 @@
  "ch.lang_note": "Os desafios estão disponíveis apenas em inglês e hebraico.",
  "ui.more": "Mais",
  "reset.tab_title": "Redefinir esta aba?",
- "reset.tab_text": "Todo o código em \"{name}\" será apagado."
+ "reset.tab_text": "Todo o código em \"{name}\" será apagado.",
+ "ui.loading": "Carregando...",
+ "ed.indent": "Recuar",
+ "ed.unindent": "Remover recuo",
+ "ed.left": "Cursor à esquerda",
+ "ed.right": "Cursor à direita",
+ "ed.undo": "Desfazer",
+ "ed.redo": "Refazer",
+ "ed.hide_kb": "Ocultar teclado",
+ "ed.suggestions": "Sugestões",
+ "pkg.none_py": "Nada instalado ainda.",
+ "pkg.none_npm": "Nada salvo ainda. Todo módulo importado por um programa é salvo automaticamente.",
+ "pkg.py_intro": "Pacotes Python puros do PyPI (micropip) e pacotes do Pyodide como numpy. Os instalados carregam em toda execução e ficam salvos para uso offline.",
+ "pkg.js_intro": "Numa aba .js ou .ts escreva <code>import _ from \"lodash\"</code> ou <code>require(\"dayjs\")</code>. Os módulos vêm do esm.sh e ficam salvos para uso offline.",
+ "pkg.npm_warn": "<b>Aviso:</b> salvar um pacote executa o código dele uma vez, em modo seguro (sem acesso aos seus dados ou abas). Quando seu programa o importa, ele tem o mesmo acesso. Adicione só pacotes confiáveis."
 }

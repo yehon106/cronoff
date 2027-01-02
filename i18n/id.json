@@ -1091,5 +1091,19 @@
  "ch.lang_note": "Tantangan hanya tersedia dalam bahasa Inggris dan Ibrani.",
  "ui.more": "Lainnya",
  "reset.tab_title": "Reset tab ini?",
- "reset.tab_text": "Semua kode di \"{name}\" akan dihapus."
+ "reset.tab_text": "Semua kode di \"{name}\" akan dihapus.",
+ "ui.loading": "Memuat...",
+ "ed.indent": "Indentasi",
+ "ed.unindent": "Kurangi indentasi",
+ "ed.left": "Kursor ke kiri",
+ "ed.right": "Kursor ke kanan",
+ "ed.undo": "Urungkan",
+ "ed.redo": "Ulangi",
+ "ed.hide_kb": "Sembunyikan keyboard",
+ "ed.suggestions": "Saran",
+ "pkg.none_py": "Belum ada yang terpasang.",
+ "pkg.none_npm": "Belum ada yang disimpan. Setiap modul yang diimpor program disimpan otomatis.",
+ "pkg.py_intro": "Paket Python murni dari PyPI (micropip) dan paket Pyodide seperti numpy. Paket terpasang dimuat di setiap eksekusi dan disimpan untuk offline.",
+ "pkg.js_intro": "Di tab .js atau .ts tulis <code>import _ from \"lodash\"</code> atau <code>require(\"dayjs\")</code>. Modul berasal dari esm.sh dan disimpan untuk offline.",
+ "pkg.npm_warn": "<b>Peringatan:</b> menyimpan paket menjalankan kodenya sekali dalam mode aman (tanpa akses ke data atau tab). Saat programmu mengimpornya, aksesnya sama dengan program. Tambahkan hanya paket tepercaya."
 }
