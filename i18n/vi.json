@@ -1,7 +1,7 @@
 {
  "ui.code_runner_online_offline": "Trình chạy mã · trực tuyến/ngoại tuyến",
  "ui.made_by_yehon106": "Tạo bởi yehon106",
- "ui.change_language_renames_the_file_extensi": "Đổi ngôn ngữ (đổi phần mở rộng của tệp)",
+ "ui.change_language_renames_the_file_extensi": "Đổi ngôn ngữ. Thẻ có mã được giữ lại và một thẻ mới mở ra",
  "ui.language": "Ngôn ngữ",
  "ui.run": "Chạy",
  "ui.debug": "Gỡ lỗi",
@@ -1088,5 +1088,8 @@
  "gh.p_pr_nothing": "Nhánh này không có gì mà {branch} chưa có.",
  "gh.p_pr_title": "Cập nhật từ Cronoff",
  "gh.p_pr_body": "Được mở từ Cronoff.",
- "ch.lang_note": "Thử thách chỉ có bằng tiếng Anh và tiếng Do Thái."
+ "ch.lang_note": "Thử thách chỉ có bằng tiếng Anh và tiếng Do Thái.",
+ "ui.more": "Thêm",
+ "reset.tab_title": "Đặt lại thẻ này?",
+ "reset.tab_text": "Toàn bộ mã trong \"{name}\" sẽ bị xóa."
 }

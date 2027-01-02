@@ -1,7 +1,7 @@
 {
  "ui.code_runner_online_offline": "कोड रनर · ऑनलाइन/ऑफ़लाइन",
  "ui.made_by_yehon106": "yehon106 द्वारा बनाया गया",
- "ui.change_language_renames_the_file_extensi": "भाषा बदलें (फ़ाइल का एक्सटेंशन बदल देता है)",
+ "ui.change_language_renames_the_file_extensi": "भाषा बदलें। कोड वाला टैब बना रहता है और नया टैब खुलता है",
  "ui.language": "भाषा",
  "ui.run": "चलाएँ",
  "ui.debug": "डीबग",
@@ -1088,5 +1088,8 @@
  "gh.p_pr_nothing": "इस ब्रांच में ऐसा कुछ नहीं है जो {branch} में पहले से न हो।",
  "gh.p_pr_title": "Cronoff से अपडेट",
  "gh.p_pr_body": "Cronoff से खोला गया।",
- "ch.lang_note": "चुनौतियाँ केवल अंग्रेज़ी और हिब्रू में उपलब्ध हैं।"
+ "ch.lang_note": "चुनौतियाँ केवल अंग्रेज़ी और हिब्रू में उपलब्ध हैं।",
+ "ui.more": "और",
+ "reset.tab_title": "यह टैब रीसेट करें?",
+ "reset.tab_text": "\"{name}\" का सारा कोड मिटा दिया जाएगा।"
 }

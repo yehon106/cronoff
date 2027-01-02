@@ -1,7 +1,7 @@
 {
  "ui.code_runner_online_offline": "Ejecutor de código · en línea/sin conexión",
  "ui.made_by_yehon106": "Hecho por yehon106",
- "ui.change_language_renames_the_file_extensi": "Cambiar de lenguaje (renombra la extensión del archivo)",
+ "ui.change_language_renames_the_file_extensi": "Cambiar de lenguaje. La pestaña con código se conserva y se abre una nueva",
  "ui.language": "Lenguaje",
  "ui.run": "Ejecutar",
  "ui.debug": "Depurar",
@@ -1088,5 +1088,8 @@
  "gh.p_pr_nothing": "Esta rama no tiene nada que {branch} no tenga ya.",
  "gh.p_pr_title": "Actualización desde Cronoff",
  "gh.p_pr_body": "Abierto desde Cronoff.",
- "ch.lang_note": "Los retos solo están disponibles en inglés y hebreo."
+ "ch.lang_note": "Los retos solo están disponibles en inglés y hebreo.",
+ "ui.more": "Más",
+ "reset.tab_title": "¿Restablecer esta pestaña?",
+ "reset.tab_text": "Se borrará todo el código de \"{name}\"."
 }

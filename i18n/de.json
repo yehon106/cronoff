@@ -1,7 +1,7 @@
 {
  "ui.code_runner_online_offline": "Code-Ausführer · online/offline",
  "ui.made_by_yehon106": "Von yehon106",
- "ui.change_language_renames_the_file_extensi": "Sprache wechseln (benennt die Dateiendung um)",
+ "ui.change_language_renames_the_file_extensi": "Sprache wechseln. Ein Tab mit Code bleibt erhalten und ein neuer Tab wird geöffnet",
  "ui.language": "Sprache",
  "ui.run": "Ausführen",
  "ui.debug": "Debuggen",
@@ -1088,5 +1088,8 @@
  "gh.p_pr_nothing": "Dieser Branch enthält nichts, was {branch} nicht schon hat.",
  "gh.p_pr_title": "Aktualisierung aus Cronoff",
  "gh.p_pr_body": "Aus Cronoff geöffnet.",
- "ch.lang_note": "Aufgaben gibt es nur auf Englisch und Hebräisch."
+ "ch.lang_note": "Aufgaben gibt es nur auf Englisch und Hebräisch.",
+ "ui.more": "Mehr",
+ "reset.tab_title": "Diesen Tab zurücksetzen?",
+ "reset.tab_text": "Der gesamte Code in \"{name}\" wird gelöscht."
 }

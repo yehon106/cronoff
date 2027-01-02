@@ -9,7 +9,7 @@ import { until } from "./harness.mjs";
 const URL_ = process.env.URL || "http://localhost:3000";
 const browser = await chromium.launch();
 const open = async (page, file) => {
-  await page.click("#palBtn");
+  await page.click("#moreBtn"); await page.click("#palBtn");
   await page.keyboard.type("New from template");
   await page.keyboard.press("Enter");
   await page.keyboard.type("bubble");
@@ -51,6 +51,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   await page.goto(URL_);
   await open(page, "js");
   await run(page, "console.log('x')", /finished/);
+  await page.locator(".cm-content:visible").first().click(); await page.keyboard.press("Control+a"); await page.keyboard.press("Delete");
   await page.selectOption("#lang", "pl");
   await run(page, "a.\n?- a.", /true[\s\S]*finished/);
   const before = alive;
@@ -58,6 +59,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   await until(() => alive < before, "an idle runner to be freed", 10000).catch(() => {});
   assert.ok(alive < before, "no runner was freed: " + before + " -> " + alive);
   await run(page, "b.\n?- b.", /true[\s\S]*finished/);          // still runs
+  await page.locator(".cm-content:visible").first().click(); await page.keyboard.press("Control+a"); await page.keyboard.press("Delete");
   await page.selectOption("#lang", "js");
   await run(page, "console.log('again')", /again[\s\S]*finished/);   // loads again
   console.log("ok idle runners");

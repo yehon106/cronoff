@@ -10,7 +10,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(URL);
   const palette = async (cmd, item) => {
-    await page.click("#palBtn");
+    await page.click("#moreBtn"); await page.click("#palBtn");
     await page.keyboard.type(cmd);
     await page.keyboard.press("Enter");
     if (item) { await page.keyboard.type(item); await page.keyboard.press("Enter"); }

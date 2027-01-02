@@ -2447,11 +2447,39 @@
     langSel.value = curKey() || "";
   }
   buildLangOptions();
-  // Picking a language swaps the open file's extension (the language always follows the extension).
+  // Starter programs for a language switch.
+  const HELLO = {
+    py: 'print("Hello, world!")\n',
+    js: 'console.log("Hello, world!");\n',
+    ts: 'const greeting: string = "Hello, world!";\nconsole.log(greeting);\n',
+    sql: "SELECT 'Hello, world!' AS greeting;\n",
+    lua: 'print("Hello, world!")\n',
+    rb: 'puts "Hello, world!"\n',
+    cpp: '#include <iostream>\nusing namespace std;\n\nint main() {\n  cout << "Hello, world!" << endl;\n  return 0;\n}\n',
+    scm: '(display "Hello, world!")\n(newline)\n',
+    pl: ":- initialization(main).\nmain :- write('Hello, world!'), nl.\n",
+    java: 'public class Main {\n  public static void main(String[] args) {\n    System.out.println("Hello, world!");\n  }\n}\n',
+    cs: 'using System;\n\nclass Program {\n  static void Main() {\n    Console.WriteLine("Hello, world!");\n  }\n}\n',
+    go: 'package main\n\nimport "fmt"\n\nfunc main() {\n  fmt.Println("Hello, world!")\n}\n',
+    rs: 'fn main() {\n    println!("Hello, world!");\n}\n',
+    kt: 'fun main() {\n    println("Hello, world!")\n}\n',
+    html: '<!doctype html>\n<h1>Hello, world!</h1>\n',
+    css: 'body {\n  font-family: sans-serif;\n}\n',
+  };
+  // Picking a language never leaves old code under the new extension: an empty or untouched starter tab is reused, any other tab is kept and a new one opens.
   langSel.addEventListener("change", () => {
-    if (runs[tid()] || !langSel.value || files[active].ro) { updateUI(); return; }
-    files[active].name = uniqueName(splitExt(files[active].name)[0] + "." + LANGS[langSel.value].exts[0], active);
-    saveFiles(); renderTabs(); refresh(); syncLang();
+    const k = langSel.value, f = files[active];
+    if (runs[tid()] || !k || f.ro || k === curKey()) { updateUI(); return; }
+    const code = codeEl.value, starter = code !== "" && code === HELLO[curKey()], ext = "." + LANGS[k].exts[0];
+    if (!f.src && (!code.trim() || starter)) {
+      f.name = uniqueName(splitExt(f.name)[0] + ext, active);
+      if (starter) { f.code = HELLO[k] || ""; codeEl.value = f.code; }
+      saveFiles(); renderTabs(); refresh(); syncLang();
+    } else {
+      if (files.length >= MAX_TABS) { uiAlert(t("sync.no_room_text", "Close a tab first: {n} tabs are open.", { n: MAX_TABS }), t("sync.no_room", "No room for a new tab")); updateUI(); return; }
+      files.push({ id: newFileId(), name: uniqueName("main" + ext, -1), code: HELLO[k] || "", stdin: "" });
+      switchTo(files.length - 1);
+    }
     codeEl.focus();
   });
 
@@ -2492,11 +2520,13 @@
     btn.textContent = ok ? t("out.copied", "Copied") : t("out.copy_failed", "Copy failed");
     setTimeout(() => { btn.textContent = window.t("ui.copy", "Copy"); }, 1200);
   });
-  $("reset").addEventListener("click", () => {
-    if (files[active].ro) return;   // Phase 7: a read-only shared tab cannot be emptied (Fork it first)
-    const code = "";
-    codeEl.value = code; refresh(); applyLayout();
-    files[active].code = code; saveFiles();
+  $("reset").addEventListener("click", async () => {
+    const f = files[active];
+    if (f.ro || !codeEl.value) return;   // Phase 7: a read-only shared tab cannot be emptied (Fork it first)
+    if (!(await uiConfirm(t("reset.tab_text", 'All the code in "{name}" will be deleted.', { name: f.name }), t("reset.tab_title", "Reset this tab?"), t("ui.reset", "Reset"), true))) return;
+    if (files[active] !== f || f.ro) return;
+    codeEl.value = ""; refresh(); applyLayout();
+    f.code = ""; saveFiles();
   });
   // Reset all: every tab, its output and its run are removed; one empty main.py is left (the same state as a first visit).
   $("resetAll").addEventListener("click", async () => {
@@ -4173,7 +4203,7 @@ box-shadow|Shadow
     setPanel.hidden = !open;
     gearBtn.setAttribute("aria-expanded", String(open));
     if (open) {
-      const r = (gearBtn.offsetParent ? gearBtn : $("moreBtn")).getBoundingClientRect();   // short screens hide the button row
+      const r = (gearBtn.offsetParent ? gearBtn : $("moreBtn")).getBoundingClientRect();   // the button waits in the More menu
       setPanel.style.top = Math.round(r.bottom + 6) + "px";
       setPanel.style.left = Math.max(8, Math.min(Math.round(r.left), window.innerWidth - setPanel.offsetWidth - 8)) + "px";
     }
@@ -4206,28 +4236,12 @@ box-shadow|Shadow
       if (el && el.offsetParent && el.contains(document.activeElement)) { e.preventDefault(); $(btn).click(); return; }
     }
   });
-  // Part 7f: the header button row shows that it scrolls, and a mouse wheel moves it.
+  // The More menu.
   (() => {
     const row = document.querySelector(".hbtns");
-    const mark = () => {
-      const max = row.scrollWidth - row.clientWidth, x = Math.abs(row.scrollLeft), rtl = document.documentElement.dir === "rtl";
-      const before = max > 1 && x > 1, after = max > 1 && x < max - 1;
-      row.classList.toggle("more-l", rtl ? after : before);
-      row.classList.toggle("more-r", rtl ? before : after);
-    };
-    row.addEventListener("scroll", mark, { passive: true });
-    row.addEventListener("wheel", (e) => {
-      if (row.scrollWidth <= row.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      e.preventDefault();
-      row.scrollLeft += document.documentElement.dir === "rtl" ? -e.deltaY : e.deltaY;
-    }, { passive: false });
-    window.addEventListener("resize", mark);
-    window.addEventListener("load", mark);
-    if (window.CronoffI18n) window.CronoffI18n.onChange(() => setTimeout(mark, 0));
-    mark();
-    // More button: every header button at once. A tap on a button, a tap outside or Escape closes it.
+    // More button: every other header button. A tap on a button, a tap outside or Escape closes it.
     const more = $("moreBtn");
-    const setOpen = (on) => { row.classList.toggle("open", on); more.setAttribute("aria-expanded", String(on)); mark(); };
+    const setOpen = (on) => { row.classList.toggle("open", on); more.setAttribute("aria-expanded", String(on)); };
     const isOpen = () => row.classList.contains("open");
     more.addEventListener("click", () => setOpen(!isOpen()));
     // Capture: close first, so a panel that a button opens is placed under the closed header.

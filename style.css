@@ -327,10 +327,11 @@
     body.side-open #scrim { display: block; position: absolute; inset: 0; z-index: 25; background: rgba(0,0,0,.5); }
   }
   /* ---------- phones and tablets ---------- */
-  .hbtns { display: contents; }
-  /* rarely used buttons wait behind the More button */
-  .hbtns:not(.open) > .adv { display: none; }
-  #moreBtn { min-width: 40px; padding: 4px 8px; font-size: 18px; }
+  /* Only Run, Debug, Stop, the language, Examples and More stay in the header: every other button lives in the More menu */
+  header { position: relative; }
+  .hbtns { display: none; }
+  .hbtns.open { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; position: absolute; top: 100%; inset-inline-end: 8px; z-index: 40; width: min(360px, calc(100vw - 16px)); max-height: calc(100dvh - 130px); overflow-y: auto; padding: 8px; background: var(--bar); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  .hbtns.open > button[hidden] { display: none; }
   #moreBtn[aria-expanded="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
   #keybar, #pad { display: none; }
   html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
@@ -372,32 +373,16 @@
     #run, #dbgBtn, #stop { white-space: nowrap; }
     #status { order: 1; flex: 1 1 0; min-width: 0; margin-inline-start: 0; text-align: end; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
     #retryBtn { order: 2; }
-    .hbtns { display: flex; order: 3; flex: 1 1 100%; gap: 6px; overflow-x: auto; scrollbar-width: none; }
-    .hbtns::-webkit-scrollbar { display: none; }
-    /* Part 7f: fade the edge where more buttons are hidden */
-    .hbtns { --fl: #000; --fr: #000; }
-    .hbtns.more-l { --fl: transparent; }
-    .hbtns.more-r { --fr: transparent; }
-    .hbtns.more-l, .hbtns.more-r { -webkit-mask-image: linear-gradient(to right, var(--fl), #000 32px, #000 calc(100% - 32px), var(--fr)); mask-image: linear-gradient(to right, var(--fl), #000 32px, #000 calc(100% - 32px), var(--fr)); }
-    .hbtns > button { flex: 0 0 auto; white-space: nowrap; }
-    /* the More button shows every header button at once */
-    #moreBtn { order: 2; flex: 0 0 auto; }
-    .hbtns:not(.open) > .adv:not([hidden]) { display: inline-block; }   /* phones: the row scrolls, as before */
-    header .hbtns.open { display: flex; order: 5; flex: 1 1 100%; flex-wrap: wrap; max-height: 50dvh; overflow-y: auto; -webkit-mask-image: none; mask-image: none; }
-    .hbtns.open > button:not(.iconbtn) { flex: 1 0 auto; }
     #setPanel { max-width: calc(100vw - 16px); max-height: 75dvh; overflow-y: auto; }
     #setPanel label { white-space: normal; }
     #outSec .tab, #editorSec .tab { padding-left: 8px; padding-right: 8px; }
   }
   @media (max-height: 500px) and (pointer: coarse) {
     header { flex-wrap: nowrap; }
-    .hbtns { display: none; }
-    header:has(.hbtns.open) { flex-wrap: wrap; }
     #lang { flex: 0 1 130px; min-width: 80px; }
     #run, #dbgBtn, #stop { padding-left: 8px; padding-right: 8px; }
     #status { order: 2; flex: 1 1 0; min-width: 48px; }
     #retryBtn { order: 3; }
-    #moreBtn { order: 4; }
   }
   /* narrow phones: Run, Debug and Stop stay on the first row */
   @media (max-width: 420px) {

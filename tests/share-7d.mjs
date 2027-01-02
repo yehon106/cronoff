@@ -17,7 +17,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   const open = (hash) => openShare(page, hash);
 
   // the dialog says when the Input text goes into the link
-  await page.click("#shareBtn");
+  await page.click("#moreBtn"); await page.click("#shareBtn");
   assert.equal(await page.locator("#shStdin").isVisible(), false, name);
   await page.click("#shClose");
 
@@ -26,7 +26,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   await open("#share=" + body);
   assert.equal(await tabs.count(), 2, name);
   assert.equal(await page.evaluate(() => location.hash), "", name);
-  await page.click("#shareBtn");
+  await page.click("#moreBtn"); await page.click("#shareBtn");
   assert.equal(await page.locator("#shStdin").isVisible(), true, name);
   await page.click("#shClose");
 

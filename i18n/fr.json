@@ -1,7 +1,7 @@
 {
  "ui.code_runner_online_offline": "Exécuteur de code · en ligne/hors ligne",
  "ui.made_by_yehon106": "Créé par yehon106",
- "ui.change_language_renames_the_file_extensi": "Changer de langage (renomme l'extension du fichier)",
+ "ui.change_language_renames_the_file_extensi": "Changer de langage. L’onglet qui contient du code est conservé et un nouvel onglet s’ouvre",
  "ui.language": "Langage",
  "ui.run": "Exécuter",
  "ui.debug": "Déboguer",
@@ -1088,5 +1088,8 @@
  "gh.p_pr_nothing": "Cette branche n’a rien que {branch} n’ait déjà.",
  "gh.p_pr_title": "Mise à jour depuis Cronoff",
  "gh.p_pr_body": "Ouverte depuis Cronoff.",
- "ch.lang_note": "Les défis sont disponibles uniquement en anglais et en hébreu."
+ "ch.lang_note": "Les défis sont disponibles uniquement en anglais et en hébreu.",
+ "ui.more": "Plus",
+ "reset.tab_title": "Réinitialiser cet onglet ?",
+ "reset.tab_text": "Tout le code de \"{name}\" sera supprimé."
 }

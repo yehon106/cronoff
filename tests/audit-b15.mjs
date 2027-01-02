@@ -68,7 +68,7 @@ async function runCode(page, lang, code, expect) {
   await page.goto(URL);
   await page.waitForSelector("#run:not([disabled])", { timeout: 90000 });
   const code = page.locator(".cm-content:visible").first();
-  const open = async () => { await page.click("#palBtn"); await page.keyboard.type("Search and replace in all tabs"); await page.keyboard.press("Enter"); await page.waitForSelector("#saDlg[open]"); };
+  const open = async () => { await page.click("#moreBtn"); await page.click("#palBtn"); await page.keyboard.type("Search and replace in all tabs"); await page.keyboard.press("Enter"); await page.waitForSelector("#saDlg[open]"); };
   await code.fill("a".repeat(40) + "!");
   await open();
   await page.check("#saRe"); await page.fill("#saFind", "(a+)+$"); await page.click("#saPrev");

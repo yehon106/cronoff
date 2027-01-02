@@ -34,7 +34,7 @@ const saved = (page) => page.evaluate(() => JSON.parse(localStorage.getItem("pyr
   await page.evaluate(() => document.getElementById("exClose").click());
   await page.locator("#tabs .ftab").first().waitFor();
   await page.keyboard.press("Escape");
-  await page.click("#palBtn");
+  await page.click("#moreBtn"); await page.click("#palBtn");
   await page.keyboard.type("New tab");
   await page.keyboard.press("Enter");
   await page.waitForFunction(() => document.querySelectorAll("#tabs .ftab").length === 2);

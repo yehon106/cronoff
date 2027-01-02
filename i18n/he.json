@@ -1,7 +1,7 @@
 {
  "ui.code_runner_online_offline": "מריץ קוד · מקוון/לא מקוון",
  "ui.made_by_yehon106": "נוצר על ידי yehon106",
- "ui.change_language_renames_the_file_extensi": "החלפת שפת תכנות (משנה את סיומת הקובץ)",
+ "ui.change_language_renames_the_file_extensi": "החלפת שפה. כרטיסייה עם קוד נשמרת ונפתחת כרטיסייה חדשה",
  "ui.language": "שפה",
  "ui.run": "הרצה",
  "ui.debug": "ניפוי שגיאות",
@@ -1088,5 +1088,8 @@
  "gh.p_pr_nothing": "בענף הזה אין שום דבר שאין כבר ב-{branch}.",
  "gh.p_pr_title": "עדכון מ-Cronoff",
  "gh.p_pr_body": "נפתח מתוך Cronoff.",
- "ch.lang_note": "האתגרים זמינים רק באנגלית ובעברית."
+ "ch.lang_note": "האתגרים זמינים רק באנגלית ובעברית.",
+ "ui.more": "עוד",
+ "reset.tab_title": "לאפס את הכרטיסייה?",
+ "reset.tab_text": "כל הקוד ב־\"{name}\" יימחק."
 }

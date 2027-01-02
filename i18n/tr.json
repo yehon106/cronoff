@@ -1,7 +1,7 @@
 {
  "ui.code_runner_online_offline": "Kod çalıştırıcı · çevrimiçi/çevrimdışı",
  "ui.made_by_yehon106": "yehon106 tarafından yapıldı",
- "ui.change_language_renames_the_file_extensi": "Dili değiştir (dosya uzantısını yeniden adlandırır)",
+ "ui.change_language_renames_the_file_extensi": "Dili değiştir. Kod içeren sekme korunur ve yeni bir sekme açılır",
  "ui.language": "Dil",
  "ui.run": "Çalıştır",
  "ui.debug": "Hata ayıkla",
@@ -1088,5 +1088,8 @@
  "gh.p_pr_nothing": "Bu dalda {branch} dalında zaten olmayan bir şey yok.",
  "gh.p_pr_title": "Cronoff’tan güncelleme",
  "gh.p_pr_body": "Cronoff’tan açıldı.",
- "ch.lang_note": "Meydan okumalar yalnızca İngilizce ve İbranice olarak sunulur."
+ "ch.lang_note": "Meydan okumalar yalnızca İngilizce ve İbranice olarak sunulur.",
+ "ui.more": "Diğer",
+ "reset.tab_title": "Bu sekme sıfırlansın mı?",
+ "reset.tab_text": "\"{name}\" içindeki tüm kod silinecek."
 }

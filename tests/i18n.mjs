@@ -61,7 +61,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(URL);
     await page.waitForFunction(() => window.CronoffI18n);
-    await page.click("#gear");
+    await page.click("#moreBtn"); await page.click("#gear");
     assert.equal(await page.locator("#langPick option").count(), 21, "picker has Automatic + 20 languages");
     await page.selectOption("#langPick", "de");
     await page.waitForFunction(() => document.documentElement.lang === "de");
@@ -74,7 +74,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
     await page.reload();
     await page.waitForFunction(() => window.CronoffI18n);
     assert.equal(await page.evaluate(() => document.documentElement.lang), "ar", "choice is remembered");
-    await page.click("#gear");
+    await page.click("#moreBtn"); await page.click("#gear");
     assert.equal(await page.inputValue("#langPick"), "ar");
     await page.selectOption("#langPick", "auto");
     await page.waitForFunction(() => document.documentElement.lang === "en" && document.documentElement.dir === "ltr");
