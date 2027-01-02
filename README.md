@@ -36,7 +36,7 @@ Developers: this is set in `CONTENT_LANGS` in `app.js` and `challengeLang()` in 
 - **Step debugger** for Python and JavaScript: click the space left of a line number to set a breakpoint (right-click or long-press for a condition), press **Debug** (F5), then Continue (F8), Step over (F10), Step in (F11), Step out (Shift+F11), Stop (Shift+F5). Variables, call stack, watch expressions and a breakpoint list sit above the output. Breakpoints are saved with the tab. Without cross-origin isolation it falls back to a limited mode and says so.
 - **Live pair coding**: the Live button starts a session on the current tab and gives a link; the other person joins and you both edit the same tab with each other's cursors visible. Yjs over WebRTC through free public relays, no server of ours, never auto-runs (every person runs the code on their own device). See `SETUP-LIVE.md`.
 - **Optional log in** (name and password, or Google) to save your tabs online. Nobody has to log in.
-- **No analytics.** Cronoff does not count visits or runs. When the editor crashes, an error report goes to Sentry (EU); it can quote a piece of your code. Details in `privacy.html`.
+- **Anonymous usage counts, no ads or profiles.** The site adds up visits, new browsers, runs and which language ran; your code, name and files are not part of it, and browsers that send Do Not Track or Global Privacy Control are not counted. The optional weekly leaderboard sends solve times only after you press Join. When the editor crashes, an error report goes to Sentry (EU); it can quote a piece of your code. Details in `privacy.html`.
 
 ## Three ways to use it
 

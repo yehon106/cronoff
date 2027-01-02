@@ -23,7 +23,7 @@
  "21": "Mon code est-il envoyé quelque part ?",
  "22": "Non. Le code des langages du navigateur s’exécute sur votre appareil. Java, C#, Go, Rust et Kotlin ne sont pas disponibles sur ce site pour le moment. Si vous connectez votre propre serveur de code, leur code lui est envoyé.",
  "23": "Cronoff me suit-il ?",
- "24": "Non. Cronoff ne compte ni les visites, ni les exécutions, ni quoi que ce soit d’autre à votre sujet. Vos onglets sont enregistrés uniquement dans votre navigateur (ou dans votre compte, si vous le souhaitez).",
+ "24": "Ni publicité ni profilage. Le site additionne des comptages anonymes des visites, des exécutions et des langages (sans votre code, et sans les navigateurs qui envoient Do Not Track ou Global Privacy Control). Les rapports de plantage vont à Sentry et peuvent citer un extrait de votre code. Détails : <a href=\"/privacy.html\">Confidentialité et mes données</a>.",
  "25": "Comment l’installer comme application ?",
  "26": "Appuyez sur <b>Obtenir l’appli</b> en haut de Cronoff. Sur iPhone ou iPad, utilisez Partager, puis Sur l’écran d’accueil.",
  "27": "Exécuteur de code"

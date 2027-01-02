@@ -17,7 +17,7 @@
     editor:   { get title() { return t("panel.editor", "Editor"); },   el: $("editorSec"), minW: 240, minH: 150 },
     terminal: { get title() { return t("panel.terminal", "Terminal"); }, el: $("outSec"),    minW: 160, minH: 90, acts: ["copyOut", "clear"], stash: $("lyStash") },
     output:   { get title() { return t("panel.output", "Output"); },   el: $("vizSec"),    minW: 160, minH: 90 },
-    stdin:    { get title() { return t("panel.stdin", "Stdin"); },    el: $("stdinPanel"), minW: 160, minH: 100 },
+    stdin:    { get title() { return t("panel.stdin", "Stdin"); },    el: $("stdinPanel"), minW: 160, minH: 84 },
     debug:    { get title() { return t("panel.debug", "Debug"); },    el: $("dbgPanel"), minW: 240, minH: 150 },
     history:  { get title() { return t("panel.history", "History"); },  el: $("histDlg"),  minW: 240, minH: 150 },
     sidebar:  { get title() { return t("panel.files", "Files"); },    el: $("fsSide"),   minW: 180, minH: 120 },
@@ -29,15 +29,15 @@
   const s = (d, c, w) => ({ t: "s", d, c, w: w.slice(), dw: w.slice() });
 
   function build(name, phone) {
-    const edCol = () => s("c", [g(["editor"]), g(["stdin"])], [0.78, 0.22]);
+    const edCol = () => s("c", [g(["editor"]), g(["stdin"])], [0.85, 0.15]);
     const con = () => g(["terminal", "history"], "terminal");
     const wrap = (m) => (phone ? m : s("r", [g(["sidebar"]), m], [0.2, 0.8]));
     switch (name) {
       case "focus": return g(["editor"]);
       case "side": return wrap(s("r", [edCol(), s("c", [g(["debug"]), g(["output"]), con()], [0.4, 0.3, 0.3])], [0.55, 0.45]));
-      case "debug": return wrap(s("c", [s("r", [edCol(), g(["debug"])], [0.6, 0.4]), s("c", [g(["output"]), con()], [0.4, 0.6])], [0.68, 0.32]));
-      case "stacked": return wrap(s("c", [edCol(), g(["terminal", "output", "debug", "history"], "terminal")], [0.62, 0.38]));
-      default: return wrap(s("c", [edCol(), s("c", [g(["debug"]), g(["output"]), con()], [0.4, 0.3, 0.3])], [0.6, 0.4]));
+      case "debug": return wrap(s("c", [s("r", [edCol(), g(["debug"])], [0.6, 0.4]), s("c", [g(["output"]), con()], [0.4, 0.6])], [0.72, 0.28]));
+      case "stacked": return wrap(s("c", [edCol(), g(["terminal", "output", "debug", "history"], "terminal")], [0.72, 0.28]));
+      default: return wrap(s("c", [edCol(), s("c", [g(["debug"]), g(["output"]), con()], [0.4, 0.3, 0.3])], [0.7, 0.3]));
     }
   }
 
@@ -57,15 +57,22 @@
     return n.c.every((c) => check(c, seen, depth + 1));
   }
   const okTree = (t) => { const seen = new Set(); return check(t, seen, 0) && seen.has("editor"); };
+  const COLLAPSIBLE = ["terminal", "stdin"];
+  const untouched = (n) => n.t !== "s" || (n.w.every((w, i) => Math.abs(w - n.dw[i]) < 0.001) && n.c.every(untouched));
+  const HEAD_H = 34;   // what a collapsed panel still needs: its header row
   function load() {
-    const st = { v: 1, preset: "default", tree: build("default"), ph: "stacked", phTree: build("stacked", true), pin: false };
+    const st = { v: 1, sz: 2, min: {}, preset: "default", tree: build("default"), ph: "stacked", phTree: build("stacked", true), pin: false };
     let sv = null;
     try { sv = JSON.parse(localStorage.getItem(KEY) || "null"); } catch {}
     if (sv && sv.v === 1) {
       if (sv.preset === "custom" || PRESETS.includes(sv.preset)) st.preset = sv.preset;
-      if (okTree(sv.tree)) st.tree = sv.tree;
+      // Saved before the smaller default sizes (no sz): a layout nobody resized or rearranged gets the new sizes.
+      const old = sv.sz !== 2;
+      if (okTree(sv.tree) && !(old && st.preset !== "custom" && untouched(sv.tree))) st.tree = sv.tree;
+      else if (old && PRESETS.includes(st.preset)) st.tree = build(st.preset);
+      for (const id of COLLAPSIBLE) if (sv.min && sv.min[id] === true) st.min[id] = true;
       if (sv.ph === "focus" || sv.ph === "stacked") st.ph = sv.ph;
-      if (okTree(sv.phTree)) st.phTree = sv.phTree;
+      if (okTree(sv.phTree) && !(old && untouched(sv.phTree))) st.phTree = sv.phTree;
       st.pin = sv.pin === true;
     }
     return st;
@@ -168,7 +175,7 @@
     return parts.length ? n.d + "(" + parts.join(";") + ")" : "";
   }
   function minOf(n, d) {
-    if (n.t === "g") { const v = visTabs(n); return v.length ? Math.max(...v.map((id) => (d === "r" ? PANELS[id].minW : PANELS[id].minH))) : 0; }
+    if (n.t === "g") { const v = visTabs(n); if (d === "c" && v.length && st.min[activeOf(n)]) return HEAD_H; return v.length ? Math.max(...v.map((id) => (d === "r" ? PANELS[id].minW : PANELS[id].minH))) : 0; }
     const m = n.c.map((c) => minOf(c, d)).filter((x) => x > 0);
     if (!m.length) return 0;
     return n.d === d ? m.reduce((a, b) => a + b, 0) + 6 * (m.length - 1) : Math.max(...m);
@@ -267,14 +274,41 @@
     if (kids.length === 1) return kids[0].e;
     const el = mk("div", "lySplit");
     el.dataset.d = n.d; el._n = n;
+    // Collapsing only makes sense for a panel stacked in a column: it shrinks to its header and the others take the room.
+    if (n.d === "c") for (const k of kids) if (k.e._n && k.e._n.t === "g" && COLLAPSIBLE.includes(k.e.dataset.g)) k.min = addCollapse(k.e, k.e.dataset.g);
     kids.forEach((k, j) => {
-      k.e.style.flex = n.w[k.i] + " 1 0px";
+      k.e.style.flex = k.min ? "0 0 auto" : n.w[k.i] * GROW + " 1 0px";
       k.e.style.minWidth = minOf(n.c[k.i], "r") + "px";
-      k.e.style.minHeight = minOf(n.c[k.i], "c") + "px";
-      if (j) el.appendChild(divider(n, kids[j - 1], k));
+      k.e.style.minHeight = k.min ? "0px" : minOf(n.c[k.i], "c") + "px";
+      if (j && !k.min && !kids[j - 1].min) el.appendChild(divider(n, kids[j - 1], k));
       el.appendChild(k.e);
     });
     return el;
+  }
+
+  /* ----- collapse the terminal or the input box to its header ----- */
+  const GROW = 100;   // flex-grow below 1 in total would leave a gap once a panel stops growing
+  function addCollapse(leaf, id) {
+    const min = !!st.min[id];
+    const b = mk("button", "lyMin");
+    b.type = "button"; b.textContent = min ? "\u25b4" : "\u25be";
+    b.title = min ? t("panel.expand", "Expand {name}", { name: PANELS[id].title }) : t("panel.collapse", "Collapse {name}", { name: PANELS[id].title });
+    b.setAttribute("aria-label", b.title); b.setAttribute("aria-expanded", String(!min));
+    b.addEventListener("click", () => {
+      setMin(id, !min);
+      const again = root.querySelector('.lyLeaf[data-g="' + id + '"] .lyMin');
+      if (again) again.focus({ preventScroll: true });
+    });
+    // the input box has its own header, which phones show instead of the panel header
+    if (id === "stdin") PANELS.stdin.el.querySelector(".stdinHead").appendChild(b);
+    else leaf.querySelector(".lyActs").appendChild(b);
+    leaf.classList.toggle("lyCollapsed", min);
+    return min;
+  }
+  function setMin(id, on) {
+    if (!!st.min[id] === on) return;
+    if (on) st.min[id] = true; else delete st.min[id];
+    render(); save();
   }
 
   /* ----- dividers: drag, double-click reset, arrow keys ----- */
@@ -293,7 +327,7 @@
       if (minA + minB <= tot) newA = Math.max(minA, Math.min(tot - minB, newA));
       const W = wa + wb;
       n.w[A.i] = Math.max(0.001, W * newA / tot); n.w[B.i] = Math.max(0.001, W - n.w[A.i]);
-      A.e.style.flexGrow = n.w[A.i]; B.e.style.flexGrow = n.w[B.i];
+      A.e.style.flexGrow = n.w[A.i] * GROW; B.e.style.flexGrow = n.w[B.i] * GROW;
       value(); kick();
     };
     d.addEventListener("pointerdown", (ev) => {
@@ -317,7 +351,7 @@
     d.addEventListener("dblclick", () => {
       const W = n.w[A.i] + n.w[B.i], r = n.dw[A.i] / (n.dw[A.i] + n.dw[B.i]);
       n.w[A.i] = W * r; n.w[B.i] = W - W * r;
-      A.e.style.flexGrow = n.w[A.i]; B.e.style.flexGrow = n.w[B.i];
+      A.e.style.flexGrow = n.w[A.i] * GROW; B.e.style.flexGrow = n.w[B.i] * GROW;
       value(); save(); kick();
     });
     d.addEventListener("keydown", (ev) => {
@@ -424,6 +458,7 @@
     if (had) { const again = had.id === "lyBarFiles" ? f : btns.find((x) => x.dataset.p === had.dataset.p); if (again) again.focus({ preventScroll: true }); }
   }
   function phoneShow(id) {
+    delete st.min[id];
     if (id === "editor") st.ph = "focus";
     else { st.ph = "stacked"; const gr = groupOf(st.phTree, id); if (gr) gr.a = id; }
     render(); save();
@@ -438,7 +473,7 @@
   function render(force) {
     const narrow = isNarrow();
     body.classList.toggle("narrow", narrow);
-    const t = tree(), sg = (narrow ? "P" : "D") + sig(t);
+    const t = tree(), sg = (narrow ? "P" : "D") + Object.keys(st.min).join() + sig(t);
     if (force || sg !== lastSig) {
       lastSig = sg;
       const keep = document.activeElement;
@@ -452,6 +487,8 @@
       const scr = [];
       for (const id of IDS) PANELS[id].el.querySelectorAll(SCROLLERS).forEach((e) => { if (e.scrollTop || e.scrollLeft) scr.push([e, e.scrollTop, e.scrollLeft]); });
       for (const id of IDS) { const p = PANELS[id]; if (p.btns) p.stash.append(...p.btns); }
+      const oldMin = PANELS.stdin.el.querySelector(".lyMin");
+      if (oldMin) oldMin.remove();
       for (const id of IDS) {
         if (id === "sidebar" && narrow) { $("fsShell").insertBefore(PANELS.sidebar.el, $("main")); continue; }
         park.appendChild(PANELS[id].el);
@@ -478,6 +515,7 @@
   /* ----- presets, reset, toggles ----- */
   function preset(name) {
     if (!PRESETS.includes(name)) return;
+    st.min = {};
     if (isNarrow()) {
       if (name === "focus") st.ph = "focus";
       else if (name === "stacked") { st.ph = "stacked"; st.phTree = build("stacked", true); }
@@ -486,10 +524,11 @@
     render(true); save();
   }
   function reset() {
-    st.tree = build("default"); st.preset = "default"; st.ph = "stacked"; st.phTree = build("stacked", true); st.pin = false; autoDbg = false;
+    st.tree = build("default"); st.preset = "default"; st.ph = "stacked"; st.phTree = build("stacked", true); st.pin = false; st.min = {}; autoDbg = false;
     render(true); save();
   }
   function showPanel(id) {
+    delete st.min[id];
     if (isNarrow()) { phoneShow(id); return; }
     if (!groupOf(st.tree, id)) { insertDefault(id); st.preset = "custom"; }
     groupOf(st.tree, id).a = id;
@@ -570,6 +609,7 @@
     if (on === lastInput) return;
     lastInput = on;
     if (!on) return;
+    delete st.min.terminal;
     if (isNarrow()) { st.ph = "stacked"; const gr = lowerGroup(); if (gr) gr.a = "terminal"; }
     else { if (!groupOf(st.tree, "terminal")) insertDefault("terminal"); groupOf(st.tree, "terminal").a = "terminal"; }
     render();
@@ -591,6 +631,8 @@
   mo(body, { attributes: true, attributeFilter: ["class"] }, onBody);
   mo(PANELS.stdin.el, { attributes: true, attributeFilter: ["hidden"] }, () => render());
   mo(PANELS.history.el, { attributes: true, attributeFilter: ["open"] }, () => render());
+  // new output opens a collapsed terminal, so a run never looks like it did nothing
+  mo($("out"), { childList: true }, () => { if ($("out").textContent) setMin("terminal", false); });
   mo($("inputRow"), { attributes: true, attributeFilter: ["class"] }, onInput);
   mo($("pvWrap"), { attributes: true, attributeFilter: ["style"] }, onViz);
   mo($("gfxWrap"), { attributes: true, attributeFilter: ["style"] }, onViz);

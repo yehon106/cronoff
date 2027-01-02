@@ -23,7 +23,7 @@
  "21": "Mã của tôi có bị tải lên không?",
  "22": "Không. Mã của các ngôn ngữ trong trình duyệt chạy trên thiết bị của bạn. Java, C#, Go, Rust và Kotlin hiện không dùng được trên trang này. Nếu bạn kết nối máy chủ mã của riêng mình, mã của chúng sẽ được gửi đến đó.",
  "23": "Cronoff có theo dõi tôi không?",
- "24": "Không. Cronoff không đếm lượt truy cập, lượt chạy hay bất cứ điều gì về bạn. Các thẻ chỉ được lưu trong trình duyệt của bạn (hoặc trong tài khoản, nếu bạn chọn).",
+ "24": "Không quảng cáo, không lập hồ sơ. Trang cộng dồn số liệu ẩn danh về lượt truy cập, lượt chạy và ngôn ngữ (không gồm mã của bạn, và không tính trình duyệt gửi Do Not Track hoặc Global Privacy Control). Báo cáo lỗi sập được gửi tới Sentry và có thể trích một đoạn mã của bạn. Chi tiết: <a href=\"/privacy.html\">Quyền riêng tư và dữ liệu của tôi</a>.",
  "25": "Làm sao cài đặt như ứng dụng?",
  "26": "Nhấn <b>Tải ứng dụng</b> ở đầu Cronoff. Trên iPhone hoặc iPad, chọn Chia sẻ rồi Thêm vào Màn hình chính.",
  "27": "Trình chạy mã"

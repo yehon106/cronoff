@@ -1105,5 +1105,7 @@
  "pkg.none_npm": "Belum ada yang disimpan. Setiap modul yang diimpor program disimpan otomatis.",
  "pkg.py_intro": "Paket Python murni dari PyPI (micropip) dan paket Pyodide seperti numpy. Paket terpasang dimuat di setiap eksekusi dan disimpan untuk offline.",
  "pkg.js_intro": "Di tab .js atau .ts tulis <code>import _ from \"lodash\"</code> atau <code>require(\"dayjs\")</code>. Modul berasal dari esm.sh dan disimpan untuk offline.",
- "pkg.npm_warn": "<b>Peringatan:</b> menyimpan paket menjalankan kodenya sekali dalam mode aman (tanpa akses ke data atau tab). Saat programmu mengimpornya, aksesnya sama dengan program. Tambahkan hanya paket tepercaya."
+ "pkg.npm_warn": "<b>Peringatan:</b> menyimpan paket menjalankan kodenya sekali dalam mode aman (tanpa akses ke data atau tab). Saat programmu mengimpornya, aksesnya sama dengan program. Tambahkan hanya paket tepercaya.",
+ "panel.collapse": "Ciutkan {name}",
+ "panel.expand": "Bentangkan {name}"
 }

@@ -1,7 +1,7 @@
 # Optional log in and Google log in (by yehon106)
 
 Log in is optional: nobody has to. An account lets you save your tabs online and open them on another device. The **Log in** button only shows when you finish the steps below.
-Cronoff has no analytics; it sends error reports to Sentry (see `privacy.html`).
+Cronoff keeps anonymous usage counts and sends error reports to Sentry (see `privacy.html`).
 
 ## 1. A free database (10 minutes)
 

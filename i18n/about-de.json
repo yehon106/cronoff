@@ -23,7 +23,7 @@
  "21": "Wird mein Code hochgeladen?",
  "22": "Nein. Code der Browser-Sprachen läuft auf deinem Gerät. Java, C#, Go, Rust und Kotlin sind auf dieser Seite derzeit nicht verfügbar. Wenn du einen eigenen Code-Server verbindest, wird ihr Code dorthin gesendet.",
  "23": "Verfolgt Cronoff mich?",
- "24": "Nein. Cronoff zählt weder Besuche noch Ausführungen oder sonst etwas über dich. Deine Tabs werden nur in deinem Browser gespeichert (oder in deinem Konto, wenn du das willst).",
+ "24": "Keine Werbung und keine Profile. Die Seite zählt anonym Besuche, Ausführungen und Sprachen (ohne Ihren Code und ohne Browser, die Do Not Track oder Global Privacy Control senden). Absturzberichte gehen an Sentry und können einen Teil Ihres Codes zitieren. Details: <a href=\"/privacy.html\">Datenschutz und meine Daten</a>.",
  "25": "Wie installiere ich es als App?",
  "26": "Tippe oben in Cronoff auf <b>App holen</b>. Auf iPhone oder iPad wähle Teilen und dann Zum Home-Bildschirm.",
  "27": "Code-Runner"
