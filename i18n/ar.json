@@ -1,7 +1,7 @@
 {
  "ui.code_runner_online_offline": "مشغّل الأكواد · متصل/غير متصل",
  "ui.made_by_yehon106": "من تطوير yehon106",
- "ui.change_language_renames_the_file_extensi": "تغيير لغة البرمجة (يغيّر امتداد الملف)",
+ "ui.change_language_renames_the_file_extensi": "تغيير اللغة. تبقى علامة التبويب التي فيها كود وتُفتح علامة جديدة",
  "ui.language": "اللغة",
  "ui.run": "تشغيل",
  "ui.debug": "تصحيح",
@@ -1088,5 +1088,8 @@
  "gh.p_pr_nothing": "لا يحتوي هذا الفرع على شيء غير موجود في {branch}.",
  "gh.p_pr_title": "تحديث من Cronoff",
  "gh.p_pr_body": "فُتح من Cronoff.",
- "ch.lang_note": "التحديات متوفرة بالإنجليزية والعبرية فقط."
+ "ch.lang_note": "التحديات متوفرة بالإنجليزية والعبرية فقط.",
+ "ui.more": "المزيد",
+ "reset.tab_title": "إعادة ضبط علامة التبويب؟",
+ "reset.tab_text": "سيُحذف كل الكود في \"{name}\"."
 }

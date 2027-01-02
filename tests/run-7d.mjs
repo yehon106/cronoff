@@ -11,7 +11,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   await page.goto(URL);
 
   const open = async (file) => {          // a new tab with this file name (made from a template, then renamed by the language picker)
-    await page.click("#palBtn");
+    await page.click("#moreBtn"); await page.click("#palBtn");
     await page.keyboard.type("New from template");
     await page.keyboard.press("Enter");
     await page.keyboard.type("bubble");

@@ -22,7 +22,7 @@ await page.evaluate(() => window.CronoffTests.openLesson("variables"));
 await page.waitForFunction(() => [...document.querySelectorAll(".cm-content")].some((e) => e.innerText.includes("Ada")), null, { timeout: 10000 });
 
 // L8: the share link is shown in a field
-await page.click("#shareBtn");
+await page.click("#moreBtn"); await page.click("#shareBtn");
 await page.waitForSelector("#shUrl:visible");
 assert.match(await page.inputValue("#shUrl"), /^https?:\/\/.+#/);
 await page.click("#shClose");
@@ -97,7 +97,7 @@ assert.equal(await p6.evaluate(() => JSON.parse(localStorage.getItem("cronoff-np
 await p6.click("#pkgClose");
 
 // B9: a fork stays in safe mode until the person presses Trust, which leaves it
-await p6.click("#shareBtn");
+await p6.click("#moreBtn"); await p6.click("#shareBtn");
 await p6.waitForSelector("#shUrl:visible");
 const link = await p6.inputValue("#shUrl");
 const p9 = await (await browser.newContext({ serviceWorkers: "block" })).newPage();

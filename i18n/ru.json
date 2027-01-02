@@ -1,7 +1,7 @@
 {
  "ui.code_runner_online_offline": "Запуск кода · онлайн/офлайн",
  "ui.made_by_yehon106": "Автор: yehon106",
- "ui.change_language_renames_the_file_extensi": "Сменить язык программирования (меняет расширение файла)",
+ "ui.change_language_renames_the_file_extensi": "Сменить язык. Вкладка с кодом сохраняется, открывается новая",
  "ui.language": "Язык",
  "ui.run": "Запустить",
  "ui.debug": "Отладка",
@@ -1088,5 +1088,8 @@
  "gh.p_pr_nothing": "В этой ветке нет ничего, чего ещё нет в {branch}.",
  "gh.p_pr_title": "Обновление из Cronoff",
  "gh.p_pr_body": "Открыто из Cronoff.",
- "ch.lang_note": "Задачи доступны только на английском и иврите."
+ "ch.lang_note": "Задачи доступны только на английском и иврите.",
+ "ui.more": "Ещё",
+ "reset.tab_title": "Сбросить эту вкладку?",
+ "reset.tab_text": "Весь код в «{name}» будет удалён."
 }

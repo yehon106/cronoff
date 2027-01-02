@@ -65,7 +65,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   await ctx.route("**/lessons.json", async (route) => { const r = await route.fetch(), j = await r.json(); j.lessons.push({ id: "broken" }); await route.fulfill({ json: j }); });
   await page.goto(URL);
   await page.waitForSelector("#run:not([disabled])", { timeout: 90000 });
-  await page.click("#lsBtn"); await page.waitForSelector("#lsList button");
+  await page.click("#moreBtn"); await page.click("#lsBtn"); await page.waitForSelector("#lsList button");
   assert.match(await page.locator("#lsList").innerText(), /אומרים שלום/);
   assert.match(await page.locator("#lsMsg").innerText(), /1 רשומות/);
   await page.locator("#lsList button").first().click();
@@ -73,7 +73,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   assert.strictEqual(await page.locator("#cBody pre").first().evaluate((e) => getComputedStyle(e).direction), "ltr");
   await page.click("#cCheck");
   await page.waitForSelector("#cRes .cBad", { timeout: 90000 });
-  await page.click("#chBtn"); await page.waitForSelector("#chList button");
+  await page.click("#moreBtn"); await page.click("#chBtn"); await page.waitForSelector("#chList button");
   await page.locator("#chList button", { hasText: "חיבור שני מספרים" }).click();
   await page.waitForFunction(() => /prompt|input/.test(document.getElementById("cBody").textContent) && !document.getElementById("cHint").hidden);
   await page.click("#cHint");

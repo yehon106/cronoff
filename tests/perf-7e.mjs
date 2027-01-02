@@ -61,7 +61,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   assert.ok(await page.evaluate(() => { const o = document.getElementById("out"); return o.scrollHeight - o.scrollTop - o.clientHeight < 40; }), name + " follows");
 
   // the time limit still stops a loop (its timer now starts with the run)
-  await page.click("#palBtn");
+  await page.click("#moreBtn"); await page.click("#palBtn");
   await page.keyboard.type("Run time limit");
   await page.keyboard.press("Enter");
   await page.keyboard.type("10 seconds");

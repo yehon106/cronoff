@@ -20,14 +20,14 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
     await page.evaluate((c) => { const dt = new DataTransfer(); dt.setData("text/plain", c); [...document.querySelectorAll(".cm-content")].find((e) => e.offsetParent).dispatchEvent(new ClipboardEvent("paste", { clipboardData: dt, bubbles: true, cancelable: true })); }, code);
   };
   const ready = () => page.waitForSelector("#run:not([disabled])", { timeout: 90000 });
-  const palette = async (cmd) => { await page.click("#palBtn"); await page.keyboard.type(cmd); await page.keyboard.press("Enter"); };
+  const palette = async (cmd) => { await page.click("#moreBtn"); await page.click("#palBtn"); await page.keyboard.type(cmd); await page.keyboard.press("Enter"); };
   const resultText = () => page.locator("#cRes").innerText();
   const freshTabs = async () => { if ((await page.locator("#tabs .ftab").count()) >= 9) { await page.context().close(); page = await (await browser.newContext(opts)).newPage(); watch(); await page.goto(URL); await ready(); } };
   await ready();
 
   // 1. Tests dialog on a plain tab
   await setCode("a, b = map(int, input().split())\nprint(a + b)\n");
-  await page.click("#tpBtn");
+  await page.click("#moreBtn"); await page.click("#tpBtn");
   await page.click("#tpAdd"); await page.locator("#tpList textarea").nth(0).fill("2 3"); await page.locator("#tpList textarea").nth(1).fill("5");
   await page.click("#tpAdd"); await page.locator("#tpList textarea").nth(2).fill("1 1"); await page.locator("#tpList textarea").nth(3).fill("3");
   await page.click("#tpRun");
@@ -37,7 +37,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   await page.click("#tpClose");
   // saved per tab: survives a reload
   await page.reload(); await ready();
-  await page.click("#tpBtn");
+  await page.click("#moreBtn"); await page.click("#tpBtn");
   assert.strictEqual(await page.locator("#tpList textarea").count(), 4, name + " tests saved per tab");
   await page.click("#tpClose");
   // the console of the tab did not change
@@ -45,14 +45,14 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
 
   // 2. time limit
   await setCode("while True:\n    pass\n");
-  await page.click("#tpBtn");
+  await page.click("#moreBtn"); await page.click("#tpBtn");
   await page.locator("#tpLimit").fill("1"); await page.locator("#tpLimit").dispatchEvent("change");
   await page.click("#tpRun");
   await page.waitForFunction(() => /TIME LIMIT/.test(document.getElementById("tpList").textContent), null, { timeout: 90000 });
   await page.click("#tpClose");
 
   // 3. a challenge
-  await page.click("#chBtn"); await page.waitForSelector("#chList button");
+  await page.click("#moreBtn"); await page.click("#chBtn"); await page.waitForSelector("#chList button");
   const nCh = await page.locator("#chList button").count();
   assert.ok(nCh >= 30, name + " at least 30 challenges, got " + nCh);
   await page.locator("#chList button", { hasText: "Add two numbers" }).click();
@@ -65,12 +65,12 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   await page.click("#cCheck");
   await page.waitForFunction(() => /tests passed/.test(document.getElementById("cRes").textContent) && /First failing/.test(document.getElementById("cRes").textContent), null, { timeout: 90000 });
   await page.reload(); await ready();
-  await page.click("#chBtn"); await page.waitForSelector("#chList button");
+  await page.click("#moreBtn"); await page.click("#chBtn"); await page.waitForSelector("#chList button");
   assert.ok(/1 of \d+ solved/.test(await page.locator("#chProg").innerText()), name + " progress saved");
   await page.click("#chClose");
 
   // 4. a lesson
-  await page.click("#lsBtn"); await page.waitForSelector("#lsList button");
+  await page.click("#moreBtn"); await page.click("#lsBtn"); await page.waitForSelector("#lsList button");
   const nLs = await page.locator("#lsList button").count();
   assert.ok(nLs >= 15, name + " at least 15 lessons, got " + nLs);
   await page.locator("#lsList button").first().click();
@@ -85,7 +85,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   if (ALL) {
     for (const id of Object.keys(refs)) {
       await freshTabs(); console.log(name, "challenge", id, await page.locator("#tabs .ftab").count());
-      await page.click("#chBtn"); await page.waitForSelector("#chList button");
+      await page.click("#moreBtn"); await page.click("#chBtn"); await page.waitForSelector("#chList button");
       const row = page.locator("#chList button").nth(Object.keys(refs).indexOf(id));
       await page.locator("#chHide").uncheck(); await page.locator("#chLevel").selectOption("");
       await row.click();
@@ -99,7 +99,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
     const ids = Object.keys(lsols);
     for (let i = 0; i < ids.length; i++) {
       await freshTabs();
-      await page.click("#lsBtn"); await page.waitForSelector("#lsList button");
+      await page.click("#moreBtn"); await page.click("#lsBtn"); await page.waitForSelector("#lsList button");
       await page.locator("#lsList button").nth(i).click();
       await page.waitForSelector("#coach:not([hidden])");
       await page.click("#cCheck");

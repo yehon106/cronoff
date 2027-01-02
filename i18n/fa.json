@@ -1,7 +1,7 @@
 {
  "ui.code_runner_online_offline": "اجراکنندهٔ کد · آنلاین/آفلاین",
  "ui.made_by_yehon106": "ساختهٔ yehon106",
- "ui.change_language_renames_the_file_extensi": "تغییر زبان برنامه‌نویسی (پسوند فایل را تغییر می‌دهد)",
+ "ui.change_language_renames_the_file_extensi": "تغییر زبان. زبانه‌ای که کد دارد می‌ماند و زبانه‌ای تازه باز می‌شود",
  "ui.language": "زبان",
  "ui.run": "اجرا",
  "ui.debug": "اشکال‌زدایی",
@@ -1088,5 +1088,8 @@
  "gh.p_pr_nothing": "این شاخه چیزی ندارد که {branch} از قبل نداشته باشد.",
  "gh.p_pr_title": "به‌روزرسانی از Cronoff",
  "gh.p_pr_body": "از Cronoff باز شد.",
- "ch.lang_note": "چالش‌ها فقط به انگلیسی و عبری در دسترس‌اند."
+ "ch.lang_note": "چالش‌ها فقط به انگلیسی و عبری در دسترس‌اند.",
+ "ui.more": "بیشتر",
+ "reset.tab_title": "این زبانه بازنشانی شود؟",
+ "reset.tab_text": "همهٔ کد در \"{name}\" پاک می‌شود."
 }

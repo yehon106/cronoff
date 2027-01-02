@@ -1,7 +1,7 @@
 {
  "ui.code_runner_online_offline": "コードランナー · オンライン/オフライン",
  "ui.made_by_yehon106": "yehon106 作",
- "ui.change_language_renames_the_file_extensi": "言語を切り替え（ファイルの拡張子が変わります）",
+ "ui.change_language_renames_the_file_extensi": "言語を変更。コードのあるタブは残り、新しいタブが開きます",
  "ui.language": "言語",
  "ui.run": "実行",
  "ui.debug": "デバッグ",
@@ -1088,5 +1088,8 @@
  "gh.p_pr_nothing": "このブランチには {branch} にない内容がありません。",
  "gh.p_pr_title": "Cronoff からの更新",
  "gh.p_pr_body": "Cronoff から作成しました。",
- "ch.lang_note": "チャレンジは英語とヘブライ語のみで提供されています。"
+ "ch.lang_note": "チャレンジは英語とヘブライ語のみで提供されています。",
+ "ui.more": "その他",
+ "reset.tab_title": "このタブをリセットしますか？",
+ "reset.tab_text": "「{name}」のコードはすべて削除されます。"
 }

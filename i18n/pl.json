@@ -1,7 +1,7 @@
 {
  "ui.code_runner_online_offline": "Uruchamianie kodu · online/offline",
  "ui.made_by_yehon106": "Autor: yehon106",
- "ui.change_language_renames_the_file_extensi": "Zmień język programowania (zmienia rozszerzenie pliku)",
+ "ui.change_language_renames_the_file_extensi": "Zmień język. Karta z kodem zostaje, a otwiera się nowa",
  "ui.language": "Język",
  "ui.run": "Uruchom",
  "ui.debug": "Debuguj",
@@ -1088,5 +1088,8 @@
  "gh.p_pr_nothing": "Ta gałąź nie ma niczego, czego nie ma już {branch}.",
  "gh.p_pr_title": "Aktualizacja z Cronoff",
  "gh.p_pr_body": "Otwarto z Cronoff.",
- "ch.lang_note": "Wyzwania są dostępne tylko po angielsku i hebrajsku."
+ "ch.lang_note": "Wyzwania są dostępne tylko po angielsku i hebrajsku.",
+ "ui.more": "Więcej",
+ "reset.tab_title": "Zresetować tę kartę?",
+ "reset.tab_text": "Cały kod w \"{name}\" zostanie usunięty."
 }

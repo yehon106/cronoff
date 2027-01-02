@@ -1,7 +1,7 @@
 {
  "ui.code_runner_online_offline": "Executor de código · online/offline",
  "ui.made_by_yehon106": "Feito por yehon106",
- "ui.change_language_renames_the_file_extensi": "Mudar de linguagem (renomeia a extensão do arquivo)",
+ "ui.change_language_renames_the_file_extensi": "Mudar de linguagem. A aba com código é mantida e abre-se uma nova",
  "ui.language": "Linguagem",
  "ui.run": "Executar",
  "ui.debug": "Depurar",
@@ -1088,5 +1088,8 @@
  "gh.p_pr_nothing": "Este branch não tem nada que {branch} já não tenha.",
  "gh.p_pr_title": "Atualização do Cronoff",
  "gh.p_pr_body": "Aberto pelo Cronoff.",
- "ch.lang_note": "Os desafios estão disponíveis apenas em inglês e hebraico."
+ "ch.lang_note": "Os desafios estão disponíveis apenas em inglês e hebraico.",
+ "ui.more": "Mais",
+ "reset.tab_title": "Redefinir esta aba?",
+ "reset.tab_text": "Todo o código em \"{name}\" será apagado."
 }

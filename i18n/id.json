@@ -1,7 +1,7 @@
 {
  "ui.code_runner_online_offline": "Penjalan kode · online/offline",
  "ui.made_by_yehon106": "Dibuat oleh yehon106",
- "ui.change_language_renames_the_file_extensi": "Ganti bahasa (mengubah ekstensi file)",
+ "ui.change_language_renames_the_file_extensi": "Ganti bahasa. Tab berisi kode tetap ada dan tab baru dibuka",
  "ui.language": "Bahasa",
  "ui.run": "Jalankan",
  "ui.debug": "Debug",
@@ -1088,5 +1088,8 @@
  "gh.p_pr_nothing": "Branch ini tidak punya apa pun yang belum ada di {branch}.",
  "gh.p_pr_title": "Pembaruan dari Cronoff",
  "gh.p_pr_body": "Dibuka dari Cronoff.",
- "ch.lang_note": "Tantangan hanya tersedia dalam bahasa Inggris dan Ibrani."
+ "ch.lang_note": "Tantangan hanya tersedia dalam bahasa Inggris dan Ibrani.",
+ "ui.more": "Lainnya",
+ "reset.tab_title": "Reset tab ini?",
+ "reset.tab_text": "Semua kode di \"{name}\" akan dihapus."
 }

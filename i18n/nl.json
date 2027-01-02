@@ -1,7 +1,7 @@
 {
  "ui.code_runner_online_offline": "Code-uitvoerder · online/offline",
  "ui.made_by_yehon106": "Gemaakt door yehon106",
- "ui.change_language_renames_the_file_extensi": "Taal wisselen (hernoemt de bestandsextensie)",
+ "ui.change_language_renames_the_file_extensi": "Taal wijzigen. Een tabblad met code blijft staan en er opent een nieuw tabblad",
  "ui.language": "Taal",
  "ui.run": "Uitvoeren",
  "ui.debug": "Debuggen",
@@ -1088,5 +1088,8 @@
  "gh.p_pr_nothing": "Deze branch bevat niets dat {branch} niet al heeft.",
  "gh.p_pr_title": "Update vanuit Cronoff",
  "gh.p_pr_body": "Geopend vanuit Cronoff.",
- "ch.lang_note": "Uitdagingen zijn alleen beschikbaar in het Engels en Hebreeuws."
+ "ch.lang_note": "Uitdagingen zijn alleen beschikbaar in het Engels en Hebreeuws.",
+ "ui.more": "Meer",
+ "reset.tab_title": "Dit tabblad resetten?",
+ "reset.tab_text": "Alle code in \"{name}\" wordt verwijderd."
 }
