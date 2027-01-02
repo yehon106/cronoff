@@ -2443,6 +2443,12 @@
   });
   async function runRemote(k, id) {
     const L = LANGS[k], ctl = new AbortController();
+    // Shared and live code has no safe mode outside the browser: on your own computer (or a server you typed in) it would run with your permissions.
+    const f = files.find((x) => x.id === id);
+    if (f && f.un && (serverLocal || serverBase())) {
+      write(t("share.server_blocked", "Blocked: this is shared code, and {name} would run outside safe mode, with your permissions. Read the code, then press \"{trust}\" (in a live session, after it ends).", { name: L.name, trust: t("share.trust", "Trust this code") }) + "\n", "err", id);
+      return;
+    }
     runs[id] = { key: k, input: false, ctl, t0: Date.now() };
     if (canvasFree()) { gfxReset(false); sndReset(); gfxOwner = null; }
     syncInput(); updateUI(); markTabs();

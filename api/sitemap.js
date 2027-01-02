@@ -2,9 +2,9 @@
 "use strict";
 const L = require("./_lib");
 const LANGS = "he ar fa es fr de it pt nl pl ru uk tr hi id vi zh ja ko".split(" ");
-const PAGES = ["/", "/about.html", "/python-runner.html"].concat(LANGS.map((l) => "/about-" + l + ".html"));
+const PAGES = ["/", "/about.html", "/privacy.html", "/python-runner.html"].concat(LANGS.map((l) => "/about-" + l + ".html"));
 // Set to the day the pages above last changed.
-const UPDATED = "2027-01-01";
+const UPDATED = "2027-01-02";
 module.exports = (req, res) => {
   const base = L.publicBase(req);
   res.statusCode = 200;

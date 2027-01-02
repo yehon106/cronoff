@@ -818,6 +818,7 @@
  "share.native_text": "来自 Cronoff 的共享代码。运行前请先检查。",
  "share.too_big": "代码太大，无法放入链接（超过 2 MB）。请改为下载文件。",
  "share.safe_mode": "安全模式：分享的代码无法读取你保存的数据或其他标签页。它仍可访问互联网，请勿在其中输入密码或机密信息。",
+ "share.server_blocked": "已阻止：这是他人分享的代码，{name} 会在安全模式之外以你的权限运行。请先阅读代码，再点击“{trust}”（实时会话需在结束后）。",
  "offline.title": "离线使用",
  "offline.now": "你已离线",
  "offline.partial": "离线下载未完成",

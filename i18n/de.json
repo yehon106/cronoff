@@ -818,6 +818,7 @@
  "share.native_text": "Von Cronoff geteilter Code. Prüfe ihn, bevor du ihn ausführst.",
  "share.too_big": "Dieser Code ist zu groß für einen Link (mehr als 2 MB). Lade ihn stattdessen als Datei herunter.",
  "share.safe_mode": "Sicherer Modus: Geteilter Code kann weder deine gespeicherten Daten noch deine anderen Tabs lesen. Er kann weiterhin das Internet nutzen, gib darin also keine Passwörter oder Geheimnisse ein.",
+ "share.server_blocked": "Blockiert: Das ist geteilter Code, und {name} liefe außerhalb des sicheren Modus mit deinen Rechten. Lies den Code und drücke dann „{trust}“ (in einer Live-Sitzung erst nach deren Ende).",
  "offline.title": "Offline-Nutzung",
  "offline.now": "Du bist offline",
  "offline.partial": "Offline-Download unvollständig",

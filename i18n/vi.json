@@ -818,6 +818,7 @@
  "share.native_text": "Mã được chia sẻ từ Cronoff. Hãy kiểm tra trước khi chạy.",
  "share.too_big": "Mã này quá lớn để đưa vào liên kết (hơn 2 MB). Hãy tải xuống dưới dạng tệp.",
  "share.safe_mode": "Chế độ an toàn: mã được chia sẻ không thể đọc dữ liệu đã lưu hoặc các tab khác của bạn. Mã vẫn có thể dùng internet, vì vậy đừng nhập mật khẩu hay thông tin bí mật vào đó.",
+ "share.server_blocked": "Đã chặn: đây là mã được chia sẻ và {name} sẽ chạy ngoài chế độ an toàn, với quyền của bạn. Hãy đọc mã rồi nhấn \"{trust}\" (trong phiên trực tiếp, sau khi phiên kết thúc).",
  "offline.title": "Dùng ngoại tuyến",
  "offline.now": "Bạn đang ngoại tuyến",
  "offline.partial": "Tải về để dùng ngoại tuyến chưa xong",
