@@ -1105,5 +1105,7 @@
  "pkg.none_npm": "Rien d’enregistré pour l’instant. Tout module importé par un programme est enregistré automatiquement.",
  "pkg.py_intro": "Paquets Python purs de PyPI (micropip) et paquets de Pyodide comme numpy. Les paquets installés se chargent à chaque exécution et restent disponibles hors ligne.",
  "pkg.js_intro": "Dans un onglet .js ou .ts, écrivez <code>import _ from \"lodash\"</code> ou <code>require(\"dayjs\")</code>. Les modules viennent d’esm.sh et restent disponibles hors ligne.",
- "pkg.npm_warn": "<b>Attention :</b> enregistrer un paquet exécute son code une fois, en mode sûr (sans accès à vos données ni onglets). Importé par votre programme, il a le même accès que lui. N’ajoutez que des paquets fiables."
+ "pkg.npm_warn": "<b>Attention :</b> enregistrer un paquet exécute son code une fois, en mode sûr (sans accès à vos données ni onglets). Importé par votre programme, il a le même accès que lui. N’ajoutez que des paquets fiables.",
+ "panel.collapse": "Réduire {name}",
+ "panel.expand": "Développer {name}"
 }

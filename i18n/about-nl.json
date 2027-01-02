@@ -23,7 +23,7 @@
  "21": "Wordt mijn code geüpload?",
  "22": "Nee. Code in de browsertalen draait op je apparaat. Java, C#, Go, Rust en Kotlin zijn op dit moment niet beschikbaar op deze site. Als je een eigen codeserver verbindt, wordt hun code daarheen gestuurd.",
  "23": "Volgt Cronoff mij?",
- "24": "Nee. Cronoff telt geen bezoeken, uitvoeringen of iets anders over jou. Je tabbladen worden alleen in je browser bewaard (of in je account, als je daarvoor kiest).",
+ "24": "Geen advertenties en geen profielen. De site telt anoniem bezoeken, uitvoeringen en talen (niet je code, en niet van browsers die Do Not Track of Global Privacy Control sturen). Crashrapporten gaan naar Sentry en kunnen een stukje van je code bevatten. Details: <a href=\"/privacy.html\">Privacy en mijn gegevens</a>.",
  "25": "Hoe installeer ik het als app?",
  "26": "Druk bovenaan in Cronoff op <b>Download de app</b>. Gebruik op een iPhone of iPad Delen en dan Zet op beginscherm.",
  "27": "Code-runner"

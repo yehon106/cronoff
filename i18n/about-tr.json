@@ -23,7 +23,7 @@
  "21": "Kodum bir yere yükleniyor mu?",
  "22": "Hayır. Tarayıcı dillerindeki kod cihazınızda çalışır. Java, C#, Go, Rust ve Kotlin şu anda bu sitede kullanılamıyor. Kendi kod sunucunuzu bağlarsanız kodları ona gönderilir.",
  "23": "Cronoff beni izliyor mu?",
- "24": "Hayır. Cronoff ziyaretleri, çalıştırmaları veya hakkınızda başka bir şeyi saymaz. Sekmeleriniz yalnızca tarayıcınızda (ya da isterseniz hesabınızda) kaydedilir.",
+ "24": "Reklam ve profil yok. Site; ziyaret, çalıştırma ve dil sayılarını anonim olarak toplar (kodunuz dahil değildir; Do Not Track veya Global Privacy Control gönderen tarayıcılar sayılmaz). Çökme raporları Sentry’ye gider ve kodunuzun bir parçasını içerebilir. Ayrıntılar: <a href=\"/privacy.html\">Gizlilik ve verilerim</a>.",
  "25": "Uygulama olarak nasıl kurarım?",
  "26": "Cronoff’un üst kısmındaki <b>Uygulamayı edin</b> düğmesine basın. iPhone veya iPad’de Paylaş, ardından Ana Ekrana Ekle’yi seçin.",
  "27": "Kod çalıştırıcı"

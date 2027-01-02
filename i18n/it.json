@@ -1105,5 +1105,7 @@
  "pkg.none_npm": "Ancora nulla di salvato. Ogni modulo importato viene salvato automaticamente.",
  "pkg.py_intro": "Pacchetti Python puri da PyPI (micropip) e pacchetti di Pyodide come numpy. Quelli installati si caricano a ogni esecuzione e restano disponibili offline.",
  "pkg.js_intro": "In una scheda .js o .ts scrivi <code>import _ from \"lodash\"</code> o <code>require(\"dayjs\")</code>. I moduli arrivano da esm.sh e restano disponibili offline.",
- "pkg.npm_warn": "<b>Attenzione:</b> salvare un pacchetto ne esegue il codice una volta, in modalità sicura (senza accesso a dati o schede). Quando il tuo programma lo importa, ha lo stesso accesso. Aggiungi solo pacchetti fidati."
+ "pkg.npm_warn": "<b>Attenzione:</b> salvare un pacchetto ne esegue il codice una volta, in modalità sicura (senza accesso a dati o schede). Quando il tuo programma lo importa, ha lo stesso accesso. Aggiungi solo pacchetti fidati.",
+ "panel.collapse": "Comprimi {name}",
+ "panel.expand": "Espandi {name}"
 }

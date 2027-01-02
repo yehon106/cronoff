@@ -1105,5 +1105,7 @@
  "pkg.none_npm": "Chưa lưu gì. Mọi mô-đun chương trình nhập đều được lưu tự động.",
  "pkg.py_intro": "Gói Python thuần từ PyPI (micropip) và gói của Pyodide như numpy. Gói đã cài được nạp ở mỗi lần chạy và lưu để dùng ngoại tuyến.",
  "pkg.js_intro": "Trong tab .js hoặc .ts hãy viết <code>import _ from \"lodash\"</code> hoặc <code>require(\"dayjs\")</code>. Mô-đun lấy từ esm.sh và được lưu để dùng ngoại tuyến.",
- "pkg.npm_warn": "<b>Cảnh báo:</b> lưu một gói sẽ chạy mã của nó một lần ở chế độ an toàn (không truy cập dữ liệu hay tab). Khi chương trình của bạn nhập nó, nó có cùng quyền truy cập. Chỉ thêm gói bạn tin cậy."
+ "pkg.npm_warn": "<b>Cảnh báo:</b> lưu một gói sẽ chạy mã của nó một lần ở chế độ an toàn (không truy cập dữ liệu hay tab). Khi chương trình của bạn nhập nó, nó có cùng quyền truy cập. Chỉ thêm gói bạn tin cậy.",
+ "panel.collapse": "Thu gọn {name}",
+ "panel.expand": "Mở rộng {name}"
 }

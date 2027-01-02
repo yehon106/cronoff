@@ -1105,5 +1105,7 @@
  "pkg.none_npm": "Henüz bir şey kaydedilmedi. İçe aktarılan her modül otomatik kaydedilir.",
  "pkg.py_intro": "PyPI (micropip) saf Python paketleri ve numpy gibi Pyodide paketleri. Yüklenen paketler her çalıştırmada açılır ve çevrimdışı kullanım için saklanır.",
  "pkg.js_intro": "Bir .js veya .ts sekmesinde <code>import _ from \"lodash\"</code> ya da <code>require(\"dayjs\")</code> yazın. Modüller esm.sh’den gelir ve çevrimdışı için saklanır.",
- "pkg.npm_warn": "<b>Uyarı:</b> paketi kaydetmek kodunu güvenli modda bir kez çalıştırır (verilerinize ve sekmelere erişemez). Programınız içe aktardığında programla aynı erişime sahiptir. Yalnızca güvendiğiniz paketleri ekleyin."
+ "pkg.npm_warn": "<b>Uyarı:</b> paketi kaydetmek kodunu güvenli modda bir kez çalıştırır (verilerinize ve sekmelere erişemez). Programınız içe aktardığında programla aynı erişime sahiptir. Yalnızca güvendiğiniz paketleri ekleyin.",
+ "panel.collapse": "{name} panelini daralt",
+ "panel.expand": "{name} panelini genişlet"
 }

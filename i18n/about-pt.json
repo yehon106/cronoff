@@ -23,7 +23,7 @@
  "21": "Meu código é enviado?",
  "22": "Não. O código das linguagens do navegador roda no seu aparelho. Java, C#, Go, Rust e Kotlin não estão disponíveis neste site no momento. Se você conectar seu próprio servidor de código, o código delas será enviado a ele.",
  "23": "O Cronoff me rastreia?",
- "24": "Não. O Cronoff não conta visitas, execuções nem nada sobre você. Suas abas ficam salvas apenas no seu navegador (ou na sua conta, se você escolher salvá-las lá).",
+ "24": "Sem anúncios nem perfis. O site soma contagens anônimas de visitas, execuções e linguagens (sem o seu código e sem contar navegadores que enviam Do Not Track ou Global Privacy Control). Relatórios de falhas vão para o Sentry e podem citar um trecho do seu código. Detalhes: <a href=\"/privacy.html\">Privacidade e meus dados</a>.",
  "25": "Como instalar como aplicativo?",
  "26": "Toque em <b>Obter o app</b> no topo do Cronoff. No iPhone ou iPad, use Compartilhar e depois Adicionar à Tela de Início.",
  "27": "Executor de código"

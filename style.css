@@ -789,6 +789,13 @@
   .lyBody > #histDlg .histBody > * { min-width: 200px; }
   #histDlg { display: none; }
   #histDlg[open] { display: flex; }
+  .lyLeaf.lyCollapsed > .lyBody { display: none; }
+  .lyLeaf.lyCollapsed[data-g="stdin"] > .lyBody { display: flex; flex: 0 0 auto; }
+  .lyLeaf.lyCollapsed[data-g="stdin"] > .lyBody > * { flex: 0 0 auto !important; }
+  .lyLeaf.lyCollapsed #stdinPanel #stdinBox { display: none; }
+  .lyLeaf.lyCollapsed[data-g="stdin"] .stdinHead { padding-bottom: 4px; }
+  .stdinHead .lyMin { padding: 1px 8px; font-size: 11px; min-height: 24px; min-width: 24px; }
+  @media (pointer: coarse) { .stdinHead .lyMin, .lyActs .lyMin { min-height: 44px; min-width: 44px; } }
   #lyStash { display: none; }
   #vizSec { position: relative; }
   #vizSec #pvWrap { flex: 1 1 0; height: auto; max-height: none; resize: none; border-bottom: 0; }
