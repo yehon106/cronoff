@@ -1959,6 +1959,60 @@
     updateUI();
   }
 
+  /* UX 6: a short Hebrew explanation under common Python and JavaScript errors, only when the interface is in Hebrew */
+  const HE_LANGS = { py: 1, js: 1, ts: 1 };
+  const HE_HINTS = [   // [python or js, pattern for "Name: text", explanation]; $1 is taken from the pattern; the first match wins
+    ["py", /expected an indented block/, "אחרי שורה שמסתיימת בנקודתיים (if, for, def, else) השורה הבאה חייבת להיות מוזחת. לחצו Tab בתחילת השורה."],
+    ["py", /unexpected indent/, "השורה מוזחת, אבל שום דבר מעליה לא דורש זאת. מחקו את הרווחים המיותרים בתחילתה."],
+    ["py", /unindent does not match|inconsistent use of tabs/, "הרווחים בתחילת השורה לא מיושרים עם השורות שמעליה."],
+    ["py", /unterminated (?:triple-quoted )?(?:f-)?string|unterminated triple/, "חסרה מירכאה סוגרת. בדקו שלכל \" או ' יש בן זוג."],
+    ["py", /was never closed/, "נפתח סוגר ולא נסגר. חפשו ) ] או } חסר."],
+    ["py", /unmatched '|closing parenthesis .* does not match/, "יש סוגר סוגר שלא מתאים לסוגר פותח. בדקו את הסוגריים בשורה."],
+    ["py", /expected ':'/, "חסרות נקודתיים (:) בסוף השורה."],
+    ["py", /Missing parentheses in call to 'print'/, "ב-Python 3 צריך סוגריים: print(...)."],
+    ["py", /^(?:SyntaxError|IndentationError|TabError)/, "Python לא מצליח לקרוא את השורה. חפשו נקודתיים, מירכאה או סוגר חסרים בשורה הזו או בשורה שמעליה."],
+    ["py", /^NameError: name '([^']+)'/, "Python לא מכיר את השם $1. בדקו את האיות (אות גדולה ואות קטנה שונות), או הגדירו אותו לפני השימוש."],
+    ["py", /^UnboundLocalError/, "המשתנה בשימוש בתוך הפונקציה לפני שקיבל בה ערך."],
+    ["py", /^ZeroDivisionError/, "חילקתם באפס."],
+    ["py", /^IndexError/, "המיקום הזה לא קיים ברשימה. האיבר הראשון הוא מספר 0."],
+    ["py", /^KeyError/, "המפתח הזה לא קיים במילון."],
+    ["py", /^ValueError/, "הערך מהסוג הנכון אבל התוכן לא מתאים, למשל int(\"abc\")."],
+    ["py", /^TypeError: .*not callable/, "ניסיתם להפעיל עם סוגריים משהו שאינו פונקציה."],
+    ["py", /^TypeError: .*(?:missing \d+ required|positional argument)/, "מספר הערכים שנשלחו לפונקציה לא מתאים להגדרה שלה."],
+    ["py", /^TypeError/, "ערך מסוג לא מתאים, למשל חיבור מספר לטקסט. המירו עם str() או int()."],
+    ["py", /^AttributeError/, "לאובייקט הזה אין שם או פעולה כאלה. בדקו את האיות."],
+    ["py", /^RecursionError/, "פונקציה קוראת לעצמה שוב ושוב ולא עוצרת."],
+    ["py", /^ModuleNotFoundError: No module named '([^']+)'/, "המודול $1 לא נמצא. בדקו את האיות, או התקינו אותו דרך Packages (חבילות)."],
+    ["py", /^ImportError/, "הייבוא נכשל. בדקו את השם שאחרי import."],
+    ["py", /^FileNotFoundError/, "הקובץ לא קיים כאן. בדפדפן, קבצים לא נשמרים מהרצה להרצה."],
+    ["py", /^EOFError/, "התוכנית ביקשה יותר קלט ממה שיש בתיבת הקלט. הוסיפו שורות והריצו שוב."],
+    ["js", /^ReferenceError: Cannot access '([^']+)' before initialization/, "משתמשים ב-$1 לפני השורה שמגדירה אותו (let או const)."],
+    ["js", /^ReferenceError: (\S+) is not defined/, "השם $1 לא הוגדר. בדקו את האיות (אות גדולה ואות קטנה שונות), או הגדירו אותו עם let או const."],
+    ["js", /^TypeError: Assignment to constant/, "אי אפשר לשנות ערך של const. השתמשו ב-let."],
+    ["js", /^TypeError: Cannot (?:read|set) propert(?:y|ies) .*\b(?:undefined|null)/, "ניסיתם לגשת למאפיין של undefined או null. בדקו שהמשתנה באמת קיבל ערך."],
+    ["js", /^TypeError: (.+) is not a function/, "$1 אינו פונקציה. בדקו את האיות ושזה באמת משהו שאפשר להפעיל."],
+    ["js", /^TypeError: .* is not iterable/, "אי אפשר לעבור על הערך הזה בלולאה. הוא לא מערך או מחרוזת."],
+    ["js", /^TypeError/, "ערך מסוג לא מתאים לפעולה הזו."],
+    ["js", /^SyntaxError: .*already been declared/, "השם כבר הוגדר. אל תכתבו let או const פעם שנייה."],
+    ["js", /^SyntaxError: (?:Unexpected end of input|missing \) after)/, "חסר סוגר סוגר: ) ] או }."],
+    ["js", /^SyntaxError: (?:Invalid or unexpected token|Unterminated)/, "תו לא צפוי, לרוב מירכאה שלא נסגרה."],
+    ["js", /^SyntaxError/, "JavaScript לא מצליח לקרוא את הקוד. בדקו סוגריים, פסיקים ומירכאות ליד המקום הזה."],
+    ["js", /^RangeError: Maximum call stack/, "פונקציה קוראת לעצמה שוב ושוב ולא עוצרת."],
+    ["js", /^RangeError/, "מספר מחוץ לטווח המותר, למשל אורך מערך שלילי."],
+  ];
+  const heUI = (key) => !!(HE_LANGS[key] && window.CronoffI18n && window.CronoffI18n.lang === "he");
+  function heHint(key, errText) {
+    if (!heUI(key)) return "";
+    const all = String(errText).match(/^(?:Uncaught )?(?:[A-Z]\w*(?:Error|Exception))\b.*$/gm);
+    if (!all) return "";
+    const last = all[all.length - 1].replace(/^Uncaught /, ""), side = key === "py" ? "py" : "js";
+    for (const [k, re, text] of HE_HINTS) {
+      const m = k === side && re.exec(last);
+      // U+2067 ... U+2069: a right-to-left run inside the left-to-right console; U+2066 ... U+2069 keeps a code name in order
+      if (m) return "\u2067רמז: " + text.replace("$1", () => "\u2066" + m[1] + "\u2069") + "\u2069";
+    }
+    return "";
+  }
   const SAFE_MSGS = new Set(["ready", "fail", "check", "out", "input", "inputmore", "done", "clock", "gfx", "gfxshow", "snd", "errline", "dbg", "dbgack"]);
   // Messages a worker may send only for the run it is working on right now.
   const RUN_MSGS = new Set(["out", "input", "inputmore", "done", "clock", "gfx", "gfxshow", "snd", "errline", "dbg", "fsync"]);
@@ -2052,7 +2106,7 @@
       if (m.err) { run.err = true; if (run.errText.length < 4000) run.errText += m.text.slice(0, 4000); }
       if (run.cap) { const c = run.cap, room = 1000000 - c.n; if (room > 0) { (m.err ? c.err : c.out).push(m.text.slice(0, room)); c.n += Math.min(room, m.text.length); } if (m.text.length > room || m.cut) c.cut = true; return; }   // Phase 3: a test run keeps its output here, not in the console
       if (m.cut) write(cutNote(m.cut), "info", id);
-      write(m.text, m.err ? "err" : "", id);
+      write(m.err && heUI(key) ? m.text.replace(/\n+Hint: .*(?=\n|$)/, "") : m.text, m.err ? "err" : "", id);   // UX 6: the Hebrew hint replaces the English one
     } else if (m.type === "input") {
       if (!run) return;
       if (run.stdinLines) { feedStdin(run, slot, id); return; }
@@ -2069,6 +2123,7 @@
       delete runs[id];
       if (slot.owner === id) slot.owner = null;
       tabMark[id] = run.err && id !== tid() ? "err" : "";
+      if (run.err) { const he = heHint(key, run.errText); if (he) write(he + "\n", "err", id); }
       if (run.err && run.stdinShort) write(window.t("run.no_input", "[No more input: the program asked for more lines than the Input box has. Add lines to the Input box and press Run again.]") + "\n", "err", id);
       if (run.err) {                  // remember where it failed; shown as a red marker while the code stays the same
         const line = run.errLine || errLineFrom(run.key, run.errText);
