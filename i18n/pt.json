@@ -818,6 +818,7 @@
  "share.native_text": "Código partilhado a partir do Cronoff. Verifique-o antes de o executar.",
  "share.too_big": "Este código é demasiado grande para um link (mais de 2 MB). Descarregue-o como ficheiro.",
  "share.safe_mode": "Modo seguro: o código compartilhado não pode ler os dados salvos nem as outras abas. Ele ainda pode usar a internet, então não digite senhas nem segredos nele.",
+ "share.server_blocked": "Bloqueado: este é código compartilhado e {name} rodaria fora do modo seguro, com as suas permissões. Leia o código e pressione \"{trust}\" (em uma sessão ao vivo, depois que terminar).",
  "offline.title": "Uso offline",
  "offline.now": "Você está offline",
  "offline.partial": "Download offline incompleto",

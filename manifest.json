@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Cronoff - Code Runner Online/Offline",
   "short_name": "Cronoff",
-  "description": "Run Python, JavaScript, TypeScript, SQL, Lua, Ruby, C/C++, Scheme and Prolog in your browser, online or offline. Made by yehon106",
+  "description": "Run Python, JavaScript, TypeScript, HTML, CSS, SQL, Lua, Ruby, C/C++, Scheme and Prolog in your browser, online or offline. Made by yehon106",
   "lang": "en",
   "dir": "ltr",
   "start_url": "./",

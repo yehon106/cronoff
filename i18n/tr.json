@@ -818,6 +818,7 @@
  "share.native_text": "Cronoff'tan paylaşılan kod. Çalıştırmadan önce kontrol edin.",
  "share.too_big": "Bu kod bir bağlantı için çok büyük (2 MB'den fazla). Bunun yerine dosya olarak indirin.",
  "share.safe_mode": "Güvenli mod: paylaşılan kod, kayıtlı verilerinizi veya diğer sekmelerinizi okuyamaz. Yine de interneti kullanabilir; bu yüzden içine parola veya gizli bilgi yazmayın.",
+ "share.server_blocked": "Engellendi: bu paylaşılan bir kod ve {name} güvenli modun dışında, sizin izinlerinizle çalışırdı. Kodu okuyun, sonra \"{trust}\" düğmesine basın (canlı oturumda, oturum bittikten sonra).",
  "offline.title": "Çevrimdışı kullanım",
  "offline.now": "Çevrimdışısınız",
  "offline.partial": "Çevrimdışı indirme tamamlanmadı",
