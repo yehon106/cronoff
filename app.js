@@ -8161,7 +8161,9 @@ box-shadow|Shadow
 
   /* ---------- offline support ---------- */
   // Part 7e: the indicators. warm: "" unknown, "saving", "ready", "part" (something is missing), "saver" (data saver). store: null unknown, true protected, false not.
-  const net = { warm: "", store: null, update: false, slow: false, done: false };
+  const ALL_MB = 22;   // size of everything the button saves
+  const net = { warm: "", store: null, update: false, slow: false, done: false, asked: false, wantAll: false, all: false };
+  const offlineAll = () => { try { return localStorage.getItem("cronoff-offline-all") === "1"; } catch (e) { return false; } };
   const paintNet = () => {
     const off = navigator.onLine === false;
     $("netOff").hidden = !off;
@@ -8170,15 +8172,18 @@ box-shadow|Shadow
     const ready = $("netReady");
     ready.hidden = !(saving || part || done);
     ready.textContent = part ? t("offline.partial", "Offline download incomplete") : done ? t("offline.ready", "Ready for offline") : t("offline.saving", "Saving for offline…");
-    ready.title = part ? t("offline.retry", "Not everything was saved. Click to try again.") : done ? t("offline.ready_hint", "Ruby is saved after its first use.") : "";
+    const hint = net.all ? t("offline.ready_hint", "Ruby is saved after its first use.") : t("offline.base_hint", "Python is saved. Other languages are saved after first use.");
+    ready.title = part ? t("offline.retry", "Not everything was saved. Click to try again.") : done ? hint : "";
     $("netUpd").hidden = !net.update;
     $("netUpd").textContent = t("offline.update", "Update ready: reload");
     $("offReady").textContent =
-      net.warm === "ready" ? t("offline.ready", "Ready for offline") + ". " + t("offline.ready_hint", "Ruby is saved after its first use.")
+      net.warm === "ready" ? t("offline.ready", "Ready for offline") + ". " + hint
       : net.warm === "part" ? t("offline.retry", "Not everything was saved. Click to try again.")
-      : net.warm === "saver" ? t("offline.saver", "Data saver is on: offline files are not downloaded.")
+      : net.warm === "saver" ? t("offline.saver", "Slow connection or data saver: files are saved only as you use them.")
       : net.warm === "saving" ? t("offline.saving", "Saving for offline…")
       : t("offline.checking", "Checking offline files…");
+    $("offAll").hidden = net.all || net.warm === "saving" || !("serviceWorker" in navigator);
+    $("offAll").textContent = t("offline.all_btn", "Save all languages for offline (about {n} MB)", { n: ALL_MB });
     $("offStore").textContent = net.store === null ? "" : net.store
       ? t("offline.store_ok", "Saved files are protected: the browser will not delete them on its own.")
       : t("offline.store_no", "The browser may delete saved files if space runs low. Installing the app can help.");
@@ -8195,12 +8200,15 @@ box-shadow|Shadow
     const askWarm = async () => {
       const sw = (await navigator.serviceWorker.ready).active;
       if (!sw) return;
-      if (navigator.connection && navigator.connection.saveData) { net.warm = "saver"; paintNet(); return; }
+      const c = navigator.connection;
+      // Data saver or a slow connection: nothing is downloaded unless the visitor asked for it in this visit.
+      if (!net.asked && c && (c.saveData || /2g|3g/.test(c.effectiveType || ""))) { net.warm = "saver"; paintNet(); return; }
+      net.wantAll = offlineAll();
       net.warm = "saving"; net.done = false;
       clearTimeout(slowTimer);
       slowTimer = setTimeout(() => { net.slow = true; paintNet(); }, 1500);
       paintNet();
-      sw.postMessage({ type: "cronoff-warm" });
+      sw.postMessage({ type: "cronoff-warm", all: net.wantAll, langs: [(window.CronoffI18n && window.CronoffI18n.lang) || "en"] });
     };
     const warmDone = (ok) => {
       clearTimeout(slowTimer);
@@ -8214,6 +8222,11 @@ box-shadow|Shadow
       paintNet();
     };
     $("netReady").addEventListener("click", () => { if (net.warm === "part") askWarm(); });
+    $("offAll").addEventListener("click", () => {
+      try { localStorage.setItem("cronoff-offline-all", "1"); } catch (e) {}
+      net.asked = true; askWarm();
+    });
+    if (window.CronoffI18n) window.CronoffI18n.onChange(() => { if (navigator.serviceWorker.controller) askWarm(); });   // save the new language
     window.addEventListener("online", () => { if (net.warm === "part") askWarm(); });
     navigator.serviceWorker.register("/sw.js")
       .then((reg) => {
@@ -8240,7 +8253,7 @@ box-shadow|Shadow
         };
         await probe();
         // Download the rest for offline use now that the page is up (not when the phone asks to save data).
-        navigator.serviceWorker.addEventListener("message", (e) => { if (e.data && e.data.type === "cronoff-warm-done") { warmDone(!!e.data.ok); probe(); } });
+        navigator.serviceWorker.addEventListener("message", (e) => { if (e.data && e.data.type === "cronoff-warm-done") { if (net.wantAll && !e.data.all) return; net.all = !!e.data.all && !!e.data.ok; warmDone(!!e.data.ok); probe(); } });
         navigator.serviceWorker.startMessages();
         await askWarm();
       })

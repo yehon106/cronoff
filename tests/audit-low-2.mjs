@@ -67,7 +67,7 @@ for (const p of ["/tests", "/diag.html", "/*.md"]) check(ignored.includes(p), "A
 check(!ignored.includes("/local-server"), "A17: the build scripts are deployed");
 const cfg = JSON.parse(read("vercel.json"));
 for (const source of ["/((?!safe-worker\\.js).*)", "/safe-worker.js"]) check(cfg.headers.find((h) => h.source === source).headers.some((h) => h.key === "Strict-Transport-Security"), "A18: HSTS on " + source);
-check(!read("vercel.json").includes("immutable"), "A18: no file with a fixed name is immutable");
+check(cfg.headers.every((h) => !JSON.stringify(h.headers).includes("immutable") || (h.has || []).some((c) => c.type === "query" && c.key === "v")), "A18: a file is immutable only when asked for by version (?v=)");
 
 if (bad) { console.log(bad + " failed"); process.exit(1); }
 console.log("audit-low-2: all passed");

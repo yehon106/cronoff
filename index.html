@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="https://js-de.sentry-cdn.com/687ee38e9c1d2a79d70b34af9f91de45.min.js" crossorigin="anonymous"></script>
-<!-- Sentry DSN: https://687ee38e9c1d2a79d70b34af9f91de45@o4512646584598528.ingest.de.sentry.io/4512646607536208 -->
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title data-i18n="ui.page_title">Cronoff - Online/Offline Python Runner by yehon106</title>
 <script>
 /* Sentry privacy and quota (docs: privacy.html). The loader calls this once its SDK is in. */
 window.sentryOnLoad = function () {
@@ -27,8 +27,8 @@ window.sentryOnLoad = function () {
   });
 };
 </script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<title data-i18n="ui.page_title">Cronoff - Online/Offline Python Runner by yehon106</title>
+<script async src="https://js-de.sentry-cdn.com/687ee38e9c1d2a79d70b34af9f91de45.min.js" crossorigin="anonymous"></script>
+<!-- Sentry DSN: https://687ee38e9c1d2a79d70b34af9f91de45@o4512646584598528.ingest.de.sentry.io/4512646607536208 -->
 <meta name="description" content="Cronoff runs Python, JavaScript, TypeScript, HTML, CSS, SQL, Lua, Ruby, C/C++, Scheme and Prolog right in your browser. A free online code runner that also works offline. No sign-up needed.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://cronoff.vercel.app/">
@@ -62,7 +62,7 @@ window.sentryOnLoad = function () {
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=92">
+<link rel="stylesheet" href="/style.css?v=93">
 <script>
 /* Cronoff Phase 3: theme, font and contrast are applied here, in <head>, so the page never flashes the wrong colours.
    The palettes are CSS (search "Phase 3" in style.css). The choices are saved with the other editor settings (key pyro-editset2).
@@ -188,6 +188,7 @@ window.sentryOnLoad = function () {
     <div class="setLbl" id="offLbl" data-i18n="offline.title">Offline use</div>
     <div class="setHint" id="offReady"></div>
     <div class="setHint" id="offStore"></div>
+    <div class="setRow"><button id="offAll" type="button" hidden></button></div>
   </div>
   <div class="setSec" role="group" aria-labelledby="layLbl">
     <div class="setLbl" id="layLbl" data-i18n="ui.layout">Layout</div>
@@ -506,7 +507,7 @@ window.sentryOnLoad = function () {
   <div class="row"><button id="pkgClose" type="button" data-i18n="ui.close">Close</button></div>
 </dialog>
 <script>CronoffI18n.start();   /* Phase 5: translate the page above before any program code runs */</script>
-<script src="/runners.js?v=92"></script>
+<script src="/runners.js?v=93"></script>
 
 
 
@@ -525,12 +526,33 @@ window.sentryOnLoad = function () {
 
 
 
-<script src="/vendor/codemirror/cm.js"></script>
-<script src="/layout.js?v=92"></script>
-<script src="/app.js?v=92"></script>
-<script src="/github.js" defer></script>
-<script src="/progress.js" defer></script>
-<script src="collab.js" defer></script>
-<script src="/backup.js" defer></script>
+<script src="/vendor/codemirror/cm.js?v=93"></script>
+<script src="/layout.js?v=93"></script>
+<script src="/app.js?v=93"></script>
+<script>
+/* Not needed to start typing: these load once the page is idle, or at once when a link or a click needs them. */
+(function () {
+  var FILES = ["/github.js", "/progress.js", "/collab.js", "/backup.js"], all = null, ready = false;
+  function add(src) {
+    return new Promise(function (done) {
+      var s = document.createElement("script");
+      s.src = src; s.async = false; s.onload = s.onerror = done;
+      document.body.appendChild(s);
+    });
+  }
+  function load() { return all || (all = Promise.all(FILES.map(add)).then(function () { ready = true; })); }
+  function idle() { if (window.requestIdleCallback) window.requestIdleCallback(load, { timeout: 1500 }); else setTimeout(load, 200); }
+  document.addEventListener("click", function (e) {   // clicked before the file arrived: load it, then click again
+    var b = !ready && e.target.closest && e.target.closest("#liveBtn, #ghConnect, #ghSetGist, #ghSetRepo, #ghSetLoad, #ghDisconnect");
+    if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    load().then(function () { b.click(); });
+  }, true);
+  window.addEventListener("hashchange", load);
+  if (/^#(live|vs)=/i.test(location.hash) || /[?&]github=/.test(location.search)) load();
+  else if (document.readyState === "complete") idle();
+  else window.addEventListener("load", idle);
+})();
+</script>
 </body>
 </html>
