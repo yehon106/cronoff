@@ -1091,5 +1091,19 @@
  "cmd.saveVersion": "Save Version",
  "cmd.history": "Open History",
  "cmd.syncNow": "Sync Now",
- "cmd.files": "Toggle Files sidebar"
+ "cmd.files": "Toggle Files sidebar",
+ "ui.loading": "Loading...",
+ "ed.indent": "Indent",
+ "ed.unindent": "Unindent",
+ "ed.left": "Cursor left",
+ "ed.right": "Cursor right",
+ "ed.undo": "Undo",
+ "ed.redo": "Redo",
+ "ed.hide_kb": "Hide keyboard",
+ "ed.suggestions": "Suggestions",
+ "pkg.none_py": "Nothing installed yet.",
+ "pkg.none_npm": "Nothing saved yet. Any module a program imports is saved automatically.",
+ "pkg.py_intro": "Pure-Python packages from PyPI (micropip) and Pyodide's own packages such as numpy. Installed packages load automatically in every Python run, and downloaded files are saved for offline use.",
+ "pkg.js_intro": "In a .js or .ts tab just write <code>import _ from \"lodash\"</code> or <code>require(\"dayjs\")</code>. Modules come from esm.sh and are saved for offline use after the first load.",
+ "pkg.npm_warn": "<b>Warning:</b> saving a package runs its code once, in safe mode (no access to your saved data or your tabs). When your own program imports it, it runs with the same access as your program. Add only packages you trust."
 }

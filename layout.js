@@ -610,6 +610,8 @@
   document.addEventListener("DOMContentLoaded", () => requestAnimationFrame(() => { render(true); ready(); }));
   setTimeout(ready, 3000);
 
+  window.addEventListener("cronoff-lang", () => render(true));
+
   window.CronoffLayout = {
     preset, reset, toggle, show: showPanel, hide: hidePanel, dockOf, toggleDock, adoptHistory,
     isNarrow, vis, state: () => JSON.parse(JSON.stringify(st)), render: () => render(true),

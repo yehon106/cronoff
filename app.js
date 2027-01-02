@@ -1846,7 +1846,6 @@
   }
 
   if (window.CronoffI18n) window.CronoffI18n.onChange(() => updateUI());
-  if (window.CronoffI18n) window.CronoffI18n.canReload = () => !Object.keys(runs).length && !queue.length && $("liveBar").hidden && $("fsClose").hidden;
   function startSlot(key, r) {
     if (!crossOriginIsolated && !r.dbgForce) { updateUI(); return; }   // Phase 11: the debugger's fallback mode may start a runner without shared memory
     if (r.worker) r.worker.terminate();
@@ -2447,6 +2446,7 @@
     langSel.value = curKey() || "";
   }
   buildLangOptions();
+  if (window.CronoffI18n) window.CronoffI18n.onChange(() => { buildLangOptions(); updateUI(); });
   // Starter programs for a language switch.
   const HELLO = {
     py: 'print("Hello, world!")\n',
@@ -3236,7 +3236,8 @@ box-shadow|Shadow
 
   /* ---------- autocomplete: the engine ---------- */
   const acEl = document.createElement("div");
-  acEl.id = "ac"; acEl.hidden = true; acEl.setAttribute("role", "listbox"); acEl.setAttribute("aria-label", "Suggestions");
+  acEl.id = "ac"; acEl.hidden = true; acEl.setAttribute("role", "listbox"); const acName = () => acEl.setAttribute("aria-label", window.t("ed.suggestions", "Suggestions")); acName();
+  if (window.CronoffI18n) window.CronoffI18n.onChange(acName);
   acEl.innerHTML = '<ul></ul><div class="acdoc"></div>';
   document.body.appendChild(acEl);
   const acList = acEl.querySelector("ul"), acDocEl = acEl.querySelector(".acdoc");
@@ -4308,6 +4309,11 @@ box-shadow|Shadow
     window.addEventListener("cronoff-look", () => { syncUI(); remeasure(); const f = L.state().fontCss; if (document.fonts && document.fonts.load && f) document.fonts.load("400 16px " + f, "Ag->").then(remeasure, () => {}); });
     if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", remeasure);
     L.apply();
+    if (window.CronoffI18n) window.CronoffI18n.onChange(() => cards.forEach((b) => {
+      const id = b.dataset.id;
+      if (id === "system") b.title = window.t("theme.system_hint", "Follow the light or dark setting of your device");
+      if (id === "system" || id === "dark" || id === "light") b.querySelector(".thName").lastChild.textContent = id === "system" ? window.t("theme.system", "System") : id === "dark" ? window.t("theme.dark", "Dark") : window.t("theme.light", "Light");
+    }));
   })();
 
   codeEl.addEventListener("keydown", (e) => {
@@ -4370,17 +4376,20 @@ box-shadow|Shadow
   }
   const moveCaret = (d) => { const p = Math.max(0, Math.min(codeEl.value.length, codeEl.selectionStart + d)); codeEl.focus(); codeEl.setSelectionRange(p, p); };
   const QUICK = [
-    ["Tab", "Indent", () => { codeEl.focus(); replay("Tab"); }],
-    ["\u21E4", "Unindent", () => { codeEl.focus(); replay("Tab", { shiftKey: true }); }],
-    ["\u25C0", "Cursor left", () => moveCaret(-1)],
-    ["\u25B6", "Cursor right", () => moveCaret(1)],
-    ["\u21B6", "Undo", () => { codeEl.focus(); codeEl.undo(); }],
-    ["\u21B7", "Redo", () => { codeEl.focus(); codeEl.redo(); }],
+    ["Tab", () => window.t("ed.indent", "Indent"), () => { codeEl.focus(); replay("Tab"); }],
+    ["\u21E4", () => window.t("ed.unindent", "Unindent"), () => { codeEl.focus(); replay("Tab", { shiftKey: true }); }],
+    ["\u25C0", () => window.t("ed.left", "Cursor left"), () => moveCaret(-1)],
+    ["\u25B6", () => window.t("ed.right", "Cursor right"), () => moveCaret(1)],
+    ["\u21B6", () => window.t("ed.undo", "Undo"), () => { codeEl.focus(); codeEl.undo(); }],
+    ["\u21B7", () => window.t("ed.redo", "Redo"), () => { codeEl.focus(); codeEl.redo(); }],
   ].concat("( ) [ ] { } \" ' : = # _ ; , . + - * / < > & | ! ? \\ @ $ % ^ ~".split(" ").map((c) => [c, c, () => typeSym(c)]))
-   .concat([["\u2304", "Hide keyboard", () => codeEl.blur()]]);
+   .concat([["\u2304", () => window.t("ed.hide_kb", "Hide keyboard"), () => codeEl.blur()]]);
   for (const [label, title, fn] of QUICK) {
     const b = document.createElement("button");
-    b.type = "button"; b.textContent = label; b.title = title; b.setAttribute("aria-label", title);
+    b.type = "button"; b.textContent = label;
+    const name = () => { const n = typeof title === "function" ? title() : title; b.title = n; b.setAttribute("aria-label", n); };
+    name();
+    if (window.CronoffI18n) window.CronoffI18n.onChange(name);
     b.addEventListener("mousedown", (e) => e.preventDefault());       // keep the keyboard open
     b.addEventListener("pointerdown", (e) => e.preventDefault());
     b.addEventListener("click", fn);
@@ -5220,12 +5229,12 @@ box-shadow|Shadow
     for (const sp of pyPkgs) { const i = pkgInfo[specName(sp)]; pkgItem(pkgListEl, sp, i ? "v" + i.version : "loads on next Run", () => removePy(sp)); }
     const others = Object.keys(pkgInfo).filter((n) => !mine.has(n)).sort().slice(0, 40);
     for (const n of others) pkgItem(pkgListEl, pkgInfo[n].name, "v" + pkgInfo[n].version + " \u00b7 loaded now");
-    if (!pkgListEl.children.length) { const li = document.createElement("li"); li.className = "empty"; li.textContent = "Nothing installed yet."; pkgListEl.appendChild(li); }
+    if (!pkgListEl.children.length) { const li = document.createElement("li"); li.className = "empty"; li.textContent = window.t("pkg.none_py", "Nothing installed yet."); pkgListEl.appendChild(li); }
   }
   function renderNpm() {
     npmListEl.replaceChildren();
     for (const sp of npmSaved) pkgItem(npmListEl, sp, "saved for offline");
-    if (!npmListEl.children.length) { const li = document.createElement("li"); li.className = "empty"; li.textContent = "Nothing saved yet. Any module a program imports is saved automatically."; npmListEl.appendChild(li); }
+    if (!npmListEl.children.length) { const li = document.createElement("li"); li.className = "empty"; li.textContent = window.t("pkg.none_npm", "Nothing saved yet. Any module a program imports is saved automatically."); npmListEl.appendChild(li); }
   }
   function npmSeen(spec, ok) {
     if (!ok || !npmSpecOk(spec) || !npmKeep(spec)) return;
@@ -6279,6 +6288,7 @@ box-shadow|Shadow
       renderWatch();
       if (S) { send({ cmd: "cfg", watches }); if (S.status === "paused") send({ cmd: "watch", i: S.fi }); }
     });
+    if (window.CronoffI18n) window.CronoffI18n.onChange(() => renderBps());
     function renderBps() {
       const b = body.bps;
       b.textContent = "";
@@ -7051,8 +7061,9 @@ box-shadow|Shadow
         $("lsGo").textContent = list.length && nextId !== list[0].id ? t("ls.continue", "Continue with the next lesson") : t("ui.start_lesson_1", "Start lesson 1");
       }
       async function openLessons() {
-        $("lsMsg").textContent = ""; $("lsDlg").showModal();
+        $("lsMsg").textContent = window.t("ui.loading", "Loading..."); $("lsDlg").showModal();
         if (!(await load("ls"))) { $("lsMsg").textContent = window.t("ls.load_failed", "Could not load the lessons. Connect once, then they work offline."); return; }
+        $("lsMsg").textContent = "";
         if (data.lsBad) $("lsMsg").textContent = t("ls.damaged", "{n} damaged entries were skipped.", { n: data.lsBad });
         drawLessons();
       }
@@ -7072,8 +7083,9 @@ box-shadow|Shadow
         $("chProg").textContent = list.length ? window.t("ch.progress", "{n} of {total} solved", { n: Object.keys(p).filter((x) => list.some((l) => l.id === x)).length, total: list.length }) : "";
       }
       async function openChallenges() {
-        $("chMsg").textContent = ""; $("chLangNote").hidden = ["en", "he"].includes((window.CronoffI18n && window.CronoffI18n.lang) || "en"); $("chDlg").showModal();
+        $("chMsg").textContent = window.t("ui.loading", "Loading..."); $("chLangNote").hidden = ["en", "he"].includes((window.CronoffI18n && window.CronoffI18n.lang) || "en"); $("chDlg").showModal();
         if (!(await load("ch"))) { $("chMsg").textContent = window.t("ch.load_failed", "Could not load the challenges. Connect once, then they work offline."); return; }
+        $("chMsg").textContent = "";
         if (data.chBad) $("chMsg").textContent = t("ls.damaged", "{n} damaged entries were skipped.", { n: data.chBad });
         drawChallenges();
       }
@@ -7340,7 +7352,10 @@ box-shadow|Shadow
       if (off && cmd.passWhenOff) return;     // Phase 11: F5 / F10 / F11 keep their browser meaning when the debugger cannot use them
       e.preventDefault(); e.stopPropagation();
       if (e.repeat) return;
-      if (off) return;
+      if (off) {   // say why Run does nothing (no code server, offline, still loading); a running program needs no note
+        if (cmd.id === "run" && !runs[tid()]) write(statusEl.textContent + "\n", "info", tid());
+        return;
+      }
       runCmd(cmd);
     }, true);
     window.CronoffKeys = { run: (id) => { const c = byId[id]; if (c && (!c.enabled || c.enabled())) runCmd(c); }, open: () => openPalette() };
@@ -7362,6 +7377,7 @@ box-shadow|Shadow
     }
     if (!["default", "vim", "emacs"].includes(settings.keymap)) settings.keymap = "default";
     kmSel.disabled = !hasEngines;
+    if (window.CronoffI18n) window.CronoffI18n.onChange(() => { applyKeymap(); renderKeys(); });
     kmSel.addEventListener("change", () => { settings.keymap = kmSel.value; persist(); applyKeymap(); });
 
     /* ----- Settings > Keys: change a shortcut ----- */

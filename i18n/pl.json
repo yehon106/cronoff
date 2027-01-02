@@ -1091,5 +1091,19 @@
  "ch.lang_note": "Wyzwania są dostępne tylko po angielsku i hebrajsku.",
  "ui.more": "Więcej",
  "reset.tab_title": "Zresetować tę kartę?",
- "reset.tab_text": "Cały kod w \"{name}\" zostanie usunięty."
+ "reset.tab_text": "Cały kod w \"{name}\" zostanie usunięty.",
+ "ui.loading": "Wczytywanie...",
+ "ed.indent": "Wcięcie",
+ "ed.unindent": "Usuń wcięcie",
+ "ed.left": "Kursor w lewo",
+ "ed.right": "Kursor w prawo",
+ "ed.undo": "Cofnij",
+ "ed.redo": "Ponów",
+ "ed.hide_kb": "Ukryj klawiaturę",
+ "ed.suggestions": "Podpowiedzi",
+ "pkg.none_py": "Nic jeszcze nie zainstalowano.",
+ "pkg.none_npm": "Nic jeszcze nie zapisano. Każdy importowany moduł zapisuje się automatycznie.",
+ "pkg.py_intro": "Czyste pakiety Pythona z PyPI (micropip) i pakiety Pyodide, np. numpy. Zainstalowane ładują się przy każdym uruchomieniu i działają offline.",
+ "pkg.js_intro": "W karcie .js lub .ts napisz <code>import _ from \"lodash\"</code> lub <code>require(\"dayjs\")</code>. Moduły pochodzą z esm.sh i są zapisywane do pracy offline.",
+ "pkg.npm_warn": "<b>Uwaga:</b> zapisanie pakietu uruchamia raz jego kod w trybie bezpiecznym (bez dostępu do danych i kart). Zaimportowany przez twój program ma taki sam dostęp jak program. Dodawaj tylko zaufane pakiety."
 }

@@ -1091,5 +1091,19 @@
  "ch.lang_note": "チャレンジは英語とヘブライ語のみで提供されています。",
  "ui.more": "その他",
  "reset.tab_title": "このタブをリセットしますか？",
- "reset.tab_text": "「{name}」のコードはすべて削除されます。"
+ "reset.tab_text": "「{name}」のコードはすべて削除されます。",
+ "ui.loading": "読み込み中...",
+ "ed.indent": "インデント",
+ "ed.unindent": "インデント解除",
+ "ed.left": "カーソルを左へ",
+ "ed.right": "カーソルを右へ",
+ "ed.undo": "元に戻す",
+ "ed.redo": "やり直す",
+ "ed.hide_kb": "キーボードを隠す",
+ "ed.suggestions": "候補",
+ "pkg.none_py": "まだ何もインストールされていません。",
+ "pkg.none_npm": "まだ何も保存されていません。プログラムがインポートしたモジュールは自動で保存されます。",
+ "pkg.py_intro": "PyPI (micropip) の純粋な Python パッケージと、numpy などの Pyodide パッケージ。インストール済みは実行のたびに読み込まれ、オフライン用に保存されます。",
+ "pkg.js_intro": ".js か .ts のタブで <code>import _ from \"lodash\"</code> か <code>require(\"dayjs\")</code> と書くだけです。モジュールは esm.sh から取得し、オフライン用に保存されます。",
+ "pkg.npm_warn": "<b>警告:</b> 保存時にパッケージのコードがセーフモードで一度実行されます (データやタブにはアクセス不可)。プログラムからインポートすると同じ権限で動きます。信頼できるものだけ追加してください。"
 }

@@ -1091,5 +1091,19 @@
  "ch.lang_note": "Uitdagingen zijn alleen beschikbaar in het Engels en Hebreeuws.",
  "ui.more": "Meer",
  "reset.tab_title": "Dit tabblad resetten?",
- "reset.tab_text": "Alle code in \"{name}\" wordt verwijderd."
+ "reset.tab_text": "Alle code in \"{name}\" wordt verwijderd.",
+ "ui.loading": "Laden...",
+ "ed.indent": "Inspringen",
+ "ed.unindent": "Uitspringen",
+ "ed.left": "Cursor naar links",
+ "ed.right": "Cursor naar rechts",
+ "ed.undo": "Ongedaan maken",
+ "ed.redo": "Opnieuw",
+ "ed.hide_kb": "Toetsenbord verbergen",
+ "ed.suggestions": "Suggesties",
+ "pkg.none_py": "Nog niets geïnstalleerd.",
+ "pkg.none_npm": "Nog niets opgeslagen. Elke geïmporteerde module wordt automatisch opgeslagen.",
+ "pkg.py_intro": "Pure Python-pakketten van PyPI (micropip) en Pyodide-pakketten zoals numpy. Geïnstalleerde pakketten laden bij elke run en blijven offline bewaard.",
+ "pkg.js_intro": "Schrijf in een .js- of .ts-tab <code>import _ from \"lodash\"</code> of <code>require(\"dayjs\")</code>. Modules komen van esm.sh en blijven offline bewaard.",
+ "pkg.npm_warn": "<b>Waarschuwing:</b> bij het opslaan draait de code van een pakket één keer in veilige modus (geen toegang tot je gegevens of tabs). Importeert je programma het, dan heeft het dezelfde toegang. Voeg alleen vertrouwde pakketten toe."
 }

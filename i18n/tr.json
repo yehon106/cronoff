@@ -1091,5 +1091,19 @@
  "ch.lang_note": "Meydan okumalar yalnızca İngilizce ve İbranice olarak sunulur.",
  "ui.more": "Diğer",
  "reset.tab_title": "Bu sekme sıfırlansın mı?",
- "reset.tab_text": "\"{name}\" içindeki tüm kod silinecek."
+ "reset.tab_text": "\"{name}\" içindeki tüm kod silinecek.",
+ "ui.loading": "Yükleniyor...",
+ "ed.indent": "Girinti ekle",
+ "ed.unindent": "Girintiyi azalt",
+ "ed.left": "İmleç sola",
+ "ed.right": "İmleç sağa",
+ "ed.undo": "Geri al",
+ "ed.redo": "Yinele",
+ "ed.hide_kb": "Klavyeyi gizle",
+ "ed.suggestions": "Öneriler",
+ "pkg.none_py": "Henüz bir şey yüklenmedi.",
+ "pkg.none_npm": "Henüz bir şey kaydedilmedi. İçe aktarılan her modül otomatik kaydedilir.",
+ "pkg.py_intro": "PyPI (micropip) saf Python paketleri ve numpy gibi Pyodide paketleri. Yüklenen paketler her çalıştırmada açılır ve çevrimdışı kullanım için saklanır.",
+ "pkg.js_intro": "Bir .js veya .ts sekmesinde <code>import _ from \"lodash\"</code> ya da <code>require(\"dayjs\")</code> yazın. Modüller esm.sh’den gelir ve çevrimdışı için saklanır.",
+ "pkg.npm_warn": "<b>Uyarı:</b> paketi kaydetmek kodunu güvenli modda bir kez çalıştırır (verilerinize ve sekmelere erişemez). Programınız içe aktardığında programla aynı erişime sahiptir. Yalnızca güvendiğiniz paketleri ekleyin."
 }

@@ -1091,5 +1091,19 @@
  "ch.lang_note": "Los retos solo están disponibles en inglés y hebreo.",
  "ui.more": "Más",
  "reset.tab_title": "¿Restablecer esta pestaña?",
- "reset.tab_text": "Se borrará todo el código de \"{name}\"."
+ "reset.tab_text": "Se borrará todo el código de \"{name}\".",
+ "ui.loading": "Cargando...",
+ "ed.indent": "Sangrar",
+ "ed.unindent": "Quitar sangría",
+ "ed.left": "Cursor a la izquierda",
+ "ed.right": "Cursor a la derecha",
+ "ed.undo": "Deshacer",
+ "ed.redo": "Rehacer",
+ "ed.hide_kb": "Ocultar teclado",
+ "ed.suggestions": "Sugerencias",
+ "pkg.none_py": "Aún no hay nada instalado.",
+ "pkg.none_npm": "Aún no hay nada guardado. Cada módulo que importa un programa se guarda automáticamente.",
+ "pkg.py_intro": "Paquetes de Python puro de PyPI (micropip) y paquetes de Pyodide como numpy. Los instalados se cargan en cada ejecución y quedan guardados para usarlos sin conexión.",
+ "pkg.js_intro": "En una pestaña .js o .ts escribe <code>import _ from \"lodash\"</code> o <code>require(\"dayjs\")</code>. Los módulos vienen de esm.sh y quedan guardados para usarlos sin conexión.",
+ "pkg.npm_warn": "<b>Aviso:</b> guardar un paquete ejecuta su código una vez, en modo seguro (sin acceso a tus datos ni pestañas). Cuando tu programa lo importa, tiene el mismo acceso que el programa. Añade solo paquetes de confianza."
 }

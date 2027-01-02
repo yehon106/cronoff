@@ -1091,5 +1091,19 @@
  "ch.lang_note": "挑战题仅提供英语和希伯来语版本。",
  "ui.more": "更多",
  "reset.tab_title": "重置此标签页？",
- "reset.tab_text": "“{name}”中的所有代码将被删除。"
+ "reset.tab_text": "“{name}”中的所有代码将被删除。",
+ "ui.loading": "正在加载...",
+ "ed.indent": "缩进",
+ "ed.unindent": "取消缩进",
+ "ed.left": "光标左移",
+ "ed.right": "光标右移",
+ "ed.undo": "撤销",
+ "ed.redo": "重做",
+ "ed.hide_kb": "隐藏键盘",
+ "ed.suggestions": "建议",
+ "pkg.none_py": "尚未安装任何内容。",
+ "pkg.none_npm": "尚未保存任何内容。程序导入的模块会自动保存。",
+ "pkg.py_intro": "来自 PyPI (micropip) 的纯 Python 包，以及 numpy 等 Pyodide 包。已安装的包会在每次运行时自动加载，并保存供离线使用。",
+ "pkg.js_intro": "在 .js 或 .ts 标签页中写 <code>import _ from \"lodash\"</code> 或 <code>require(\"dayjs\")</code>。模块来自 esm.sh，首次加载后可离线使用。",
+ "pkg.npm_warn": "<b>警告：</b> 保存包时会在安全模式下运行一次其代码（无法访问你的数据或标签页）。当你的程序导入它时，它拥有与程序相同的权限。只添加你信任的包。"
 }

@@ -62,7 +62,7 @@ window.sentryOnLoad = function () {
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=88">
+<link rel="stylesheet" href="/style.css?v=89">
 <script>
 /* Cronoff Phase 3: theme, font and contrast are applied here, in <head>, so the page never flashes the wrong colours.
    The palettes are CSS (search "Phase 3" in style.css). The choices are saved with the other editor settings (key pyro-editset2).
@@ -488,15 +488,15 @@ window.sentryOnLoad = function () {
   <h2 id="pkgTitle" data-i18n="ui.packages">Packages</h2>
   <div class="row seg"><button id="pkgTabPy" type="button" aria-pressed="true">Python</button><button id="pkgTabJs" type="button" aria-pressed="false">JavaScript</button></div>
   <div id="pkgPy">
-    <p>Pure-Python packages from PyPI (micropip) and Pyodide's own packages such as numpy. Installed packages load automatically in every Python run, and downloaded files are saved for offline use.</p>
+    <p data-i18n="pkg.py_intro">Pure-Python packages from PyPI (micropip) and Pyodide's own packages such as numpy. Installed packages load automatically in every Python run, and downloaded files are saved for offline use.</p>
     <div class="pkgRow"><input id="pkgName" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="requests  or  numpy==1.26.4" aria-label="Python package name" data-i18n-aria-label="ui.python_package_name"><button id="pkgInstall" type="button" class="primary" data-i18n="ui.install">Install</button></div>
     <h3 data-i18n="ui.installed">Installed</h3>
     <ul id="pkgList"></ul>
     <div class="row"><button id="pkgRefresh" type="button" title="Ask the Python runner what is loaded right now (starts Python if needed)" data-i18n="ui.refresh_list" data-i18n-title="ui.ask_the_python_runner_what_is">Refresh list</button></div>
   </div>
   <div id="pkgJs" hidden>
-    <p>In a .js or .ts tab just write <code>import _ from "lodash"</code> or <code>require("dayjs")</code>. Modules come from esm.sh and are saved for offline use after the first load.</p>
-    <p id="npmWarn" role="note"><b>Warning:</b> saving a package runs its code once, in safe mode (no access to your saved data or your tabs). When your own program imports it, it runs with the same access as your program. Add only packages you trust.</p>
+    <p data-i18n-html="pkg.js_intro">In a .js or .ts tab just write <code>import _ from "lodash"</code> or <code>require("dayjs")</code>. Modules come from esm.sh and are saved for offline use after the first load.</p>
+    <p id="npmWarn" role="note" data-i18n-html="pkg.npm_warn"><b>Warning:</b> saving a package runs its code once, in safe mode (no access to your saved data or your tabs). When your own program imports it, it runs with the same access as your program. Add only packages you trust.</p>
     <div class="pkgRow"><input id="npmName" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="lodash  or  dayjs@1.11.10" aria-label="npm package name" data-i18n-aria-label="ui.npm_package_name"><button id="npmAdd" type="button" class="primary" data-i18n="ui.save_for_offline">Save for offline</button></div>
     <h3 data-i18n="ui.saved">Saved</h3>
     <ul id="npmList"></ul>
@@ -506,7 +506,7 @@ window.sentryOnLoad = function () {
   <div class="row"><button id="pkgClose" type="button" data-i18n="ui.close">Close</button></div>
 </dialog>
 <script>CronoffI18n.start();   /* Phase 5: translate the page above before any program code runs */</script>
-<script src="/runners.js?v=88"></script>
+<script src="/runners.js?v=89"></script>
 
 
 
@@ -526,8 +526,8 @@ window.sentryOnLoad = function () {
 
 
 <script src="/vendor/codemirror/cm.js"></script>
-<script src="/layout.js?v=88"></script>
-<script src="/app.js?v=88"></script>
+<script src="/layout.js?v=89"></script>
+<script src="/app.js?v=89"></script>
 <script src="/github.js" defer></script>
 <script src="/progress.js" defer></script>
 <script src="collab.js" defer></script>

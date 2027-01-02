@@ -165,19 +165,8 @@
       var u = new URL(location.href);
       if (u.searchParams.has("lang")) { u.searchParams.delete("lang"); history.replaceState(null, "", u); }
     } catch (e) {}
-    var code = resolve(c);
-    // A full reload redraws every text (shortcuts, themes, panels). While a program, a live session or a folder is open, translate in place.
-    if (code === cur || (api.canReload && !api.canReload())) return use(code);
-    var file = code === "en" ? Promise.resolve(null) : fetch(langUrl(code), { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
-    return file.then(function (d) {
-      if (choice !== c) return;
-      if (d) writeCache(code, d);
-      try {
-        var panel = document.getElementById("setPanel");
-        if (panel && !panel.hidden) sessionStorage.setItem("cronoff-lang-reopen", "1");
-      } catch (e) {}
-      setTimeout(function () { location.reload(); }, 0);
-    }).catch(function () { return use(code); });
+    // Translate in place: a reload would restart Python and interrupt what is on screen.
+    return use(resolve(c));
   }
 
   /* ----- the picker in Settings (<select id="langPick">) ----- */
@@ -228,15 +217,6 @@
       if (JSON.stringify(dict) !== before) { apply(document); syncPicker(); emit(); }
     });
   }
-  // Open Settings again after a language reload, once every script has wired its buttons.
-  window.addEventListener("load", function () {
-    try {
-      if (!sessionStorage.getItem("cronoff-lang-reopen")) return;
-      sessionStorage.removeItem("cronoff-lang-reopen");
-      var gear = document.getElementById("gear");
-      if (gear) gear.click();
-    } catch (e) {}
-  });
   var started = false;
   // Called by a small script right after the static HTML (before any program code runs): translates the page and starts watching for new nodes.
   api.start = function () {
